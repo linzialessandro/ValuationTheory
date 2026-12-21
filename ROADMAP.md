@@ -1061,6 +1061,30 @@ formalized in `FundamentalInequality/Tame/ArtinSchreierCompletion.lean` (`InComp
 `theorem14_19_b`, `theorem14_19_b_not_approxEquiv`, `theorem14_19_c_approxEquiv_iff`,
 `theorem14_19_c`, `distance_pow_iff`).
 
+Kuhlmann §14.5 (fields without dependent Artin–Schreier defect extensions) and §14.6
+(persistence of independent Artin–Schreier defect extensions) are formalized in
+`FundamentalInequality/Tame/ArtinSchreierNoDependent.lean`
+(`HasNoDependentArtinSchreierDefect`, `HasNoIndependentArtinSchreierDefect`,
+`IsDenseIn`, `IsCompleteInAlgClosure`,
+`exists_artinSchreier_root_lt_one_of_valuation_lt_one`, **Corollary 14.20**
+`inCompletion_of_pow_mem_of_isImmediate` and
+`inCompletion_of_isPurelyInseparable_of_isImmediate`, **Lemma 14.21**
+`IsArtinSchreierClosed.of_isDenseIn`, `HasNoDependentArtinSchreierDefect.of_isDenseIn`,
+and `HasNoIndependentArtinSchreierDefect.of_isDenseIn`, **Corollary 14.22**
+`IsSeparableAlgebraicallyMaximal.hasNoDependentArtinSchreierDefect`,
+`IsSeparableAlgebraicallyMaximal.hasNoIndependentArtinSchreierDefect`,
+`eq_bot_of_isPurelyInseparable_of_isImmediate_of_isDenseIn`, and
+`IsSeparableAlgebraicallyMaximal.eq_bot_of_isPurelyInseparable_of_isImmediate_of_isDenseIn`,
+and the end-of-§14.5 theorem `IsArtinSchreierClosed.perfectField_of_isDenseIn`) and
+`FundamentalInequality/Tame/ArtinSchreierPersistence.lean` (**Lemma 14.23**
+`exists_independentArtinSchreierDefect_in_algebraicallyMaximal`, **Corollary 14.24**
+`not_independentArtinSchreierDefect_distance_one_of_exists_sepAlgClosed`, coarsening by
+a convex subgroup `IsCoarsening`, `IsConvexSubgroup`, `coarseningByConvexSubgroup`,
+`isCoarsening_coarseningByConvexSubgroup`, `isHenselian_coarseningByConvexSubgroup`,
+and **Lemma 14.25** `hasNoIndependentArtinSchreierDefect_of_forall_coarsening`).
+Deferred in §14.6: Lemma 14.26 and Proposition 14.27 (pending Krull/maximal-field
+existence of immediate algebraically maximal extensions).
+
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
