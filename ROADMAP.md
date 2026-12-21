@@ -1016,15 +1016,24 @@ compositum, and enlargement of a finite approximation),
 compositum remains exact after the base is enlarged), and
 `Lemma14_1Equiv.lean` (Frobenius identifies the degree, the inertia degree, and
 the ramification index of a finite layer of `K^{1/p^{n+1}} / K^{1/p^n}` with
-those of its image).
-The full converse of Lemma 14.1, Theorem 14.2, Corollary 14.3, Theorem 14.5(a)–(b),
-Lemma 14.7, Corollary 14.8 and Lemma 14.9 are not yet proved. The remaining
-step for Lemma 14.1 is to turn those layer comparisons into an induction on the
-Frobenius iterates, and then infinite-tower transitivity.
-Parts (c)–(d) of Theorem 14.5, Corollary 14.4
-(elementarity), Corollary 14.6, and Theorem 14.10 (transcendental valuation bases) remain
-out of scope for this slice: (c)–(d) need Theorem 8.22, and 14.10 needs the henselization
-comparison of Theorem 11.12 together with standard valuation transcendence bases.
+those of its image),
+`Lemma14_1Complete.lean` (full **Lemma 14.1**: infinite-tower transitivity, iterate
+induction, `isInseparablyDefectless_iff_isDefectlessInPthRootField`,
+`isInseparablyDefectless_iff_isDefectlessOverPthPowers`),
+`InseparablyDefectlessExtremal.lean` (**Theorem 14.2**:
+`isInseparablyDefectless_iff_isKExtremal_pPolynomial`,
+`isInseparablyDefectless_iff_isOExtremal_pPolynomial`, and **Corollary 14.3**:
+`IsExtremal.isInseparablyDefectless`), and
+`FiniteInseparability.lean` (converse of Lemma 6.17 `isDefectlessIn_of_isValuationBasis`,
+**Theorem 14.5(a)–(b)** `isInseparablyDefectless_iff_isDefectlessIn_pthPowers`,
+`isInseparablyDefectless_iff_finrank_pthPowers_eq`,
+`isInseparablyDefectless_iff_isDefectlessIn_pthRootField`, **Lemma 14.7**
+`isInseparablyDefectless_and_finiteDimensional_pthPowers_iff` via Lemma 24.32,
+**Corollary 14.8** `isInseparablyDefectless_iff_exists_isValuationPBasis`, and
+**Lemma 14.9** `IsInseparablyDefectless.of_finiteDimensional`).
+Remaining deferred items in §14.2: parts (c)–(d) of Theorem 14.5 (need Theorem 8.22),
+Corollary 14.4 (elementarity), Corollary 14.6, and Theorem 14.10 (needs Theorem 11.12
+and valuation transcendence bases).
 
 Kuhlmann §14.3 (classification of Artin–Schreier defect extensions) is formalized in
 `FundamentalInequality/Tame/ArtinSchreierDefect.lean`: generator classification (14.4)
