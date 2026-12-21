@@ -26,4 +26,4 @@ name = "Examples"
 roots = ["Examples.ArtinSchreier", "Examples.Ostrowski", "Examples.Bridge", "Examples.ArtinSchreierDefect",
   "Examples.PadicSqrtP", "Examples.ExtensionExistence", "Examples.Comap", "Examples.Conjugacy",
   "Examples.UniqueExtension", "Examples.Henselization", "Examples.PurelyInseparable", "Examples.Defect", "Examples.Ramification", "Examples.RamificationField",
-  "Examples.Separation"]
+  "Examples.Separation", "Examples.ExtensionCount"]

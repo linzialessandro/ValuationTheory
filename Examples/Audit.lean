@@ -68,6 +68,7 @@ public import FundamentalInequality.Ramification.AbsoluteIntersectionRamificatio
 public import FundamentalInequality.Ramification.AbsoluteIntersectionRamification
 public import FundamentalInequality.Henselian.DecompositionField
 public import FundamentalInequality.Henselian.DecompositionFieldProps
+public import FundamentalInequality.Henselian.ExtensionCount
 public import FundamentalInequality.Henselian.Henselization
 public import FundamentalInequality.Henselian.UniversalProperty
 public import FundamentalInequality.Henselian.IsHenselization
@@ -403,6 +404,8 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuationSubring.map_restrictNormalHom_decompositionSubgroup
 #print axioms ValuationSubring.decompositionField_inf_eq_lift
 #print axioms ValuativeRel.natCard_extensions_eq_finrank_decompositionField
+#print axioms ValuativeRel.natCard_extensions_dvd_finrank
+#print axioms ValuativeRel.natCard_extensions_eq_one_or_eq_finrank_of_prime
 #print axioms ValuativeRel.algHom_eq_of_comap_eq_smul
 #print axioms ValuativeRel.decompositionField_inf_eq_lift
 
