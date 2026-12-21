@@ -1085,6 +1085,25 @@ and **Lemma 14.25** `hasNoIndependentArtinSchreierDefect_of_forall_coarsening`).
 Deferred in §14.6: Lemma 14.26 and Proposition 14.27 (pending Krull/maximal-field
 existence of immediate algebraically maximal extensions).
 
+Kuhlmann §14.7 (finite extensions of inseparably defectless fields) is formalized in
+`FundamentalInequality/Tame/ArtinSchreierPurelyInseparable.lean` (**Lemma 14.28**
+`lemma14_28`, `artinSchreier_pow_prime_pow`, `exists_pow_prime_pow_mem_range`,
+`exists_artinSchreier_of_isPurelyInseparable`,
+`isIndependentArtinSchreierDefect_of_isPurelyInseparable`),
+`FundamentalInequality/Tame/InseparablyDefectlessTransfer.lean` (inseparably defectless
+variants of **Corollary 11.9** `IsInseparablyDefectless.of_isPurelyInseparable`,
+`IsInseparablyDefectless.of_ringEquiv`, `isInseparablyDefectless_congr_ringEquiv`,
+`perfectHull_eq_perfectHull_bot_sup_of_isSeparable`,
+`exists_finiteDimensional_isPurelyInseparable_le_sup`, **Theorem 11.12**
+`isInseparablyDefectless_iff_isInseparablyDefectless_henselization`, and
+**Theorem 11.79 / Lemma 13.4**
+`isInseparablyDefectless_iff_of_le_absoluteRamificationField`),
+`FundamentalInequality/Tame/InseparablyDefectlessArtinSchreier.lean` (Artin–Schreier
+step `IsInseparablyDefectless.of_artinSchreier`), and
+`FundamentalInequality/Tame/InseparablyDefectlessFinite.lean` (**Lemma 14.29**
+`IsInseparablyDefectless.of_finiteDimensional_of_isHenselian` and
+`IsInseparablyDefectless.of_finiteDimensional_of_charP`).
+
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
