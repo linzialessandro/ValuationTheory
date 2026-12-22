@@ -1082,8 +1082,19 @@ and the end-of-§14.5 theorem `IsArtinSchreierClosed.perfectField_of_isDenseIn`)
 a convex subgroup `IsCoarsening`, `IsConvexSubgroup`, `coarseningByConvexSubgroup`,
 `isCoarsening_coarseningByConvexSubgroup`, `isHenselian_coarseningByConvexSubgroup`,
 and **Lemma 14.25** `hasNoIndependentArtinSchreierDefect_of_forall_coarsening`).
-Deferred in §14.6: Lemma 14.26 and Proposition 14.27 (pending Krull/maximal-field
-existence of immediate algebraically maximal extensions).
+Maximal immediate extensions (Kuhlmann, §8.5, Theorem 8.22) are constructed in
+`FundamentalInequality/Tame/GravettBound.lean` (**Lemma 8.21**
+`card_le_residue_pow_valueGroup`), the power-set ambient files `MaxAmbient.lean`
+through `MaxZorn.lean`, and `MaxMaximal.lean`
+(`exists_maximal_immediate_extension`, `IsMaximalField`). Maximal fields are
+henselian and algebraically maximal (`MaximalHenselian.lean`). Spherical
+completeness implies maximality (`SphericalImpliesMaximal.lean`, one direction of
+**Theorem 8.28**). Nested-ball lemmas toward the converse are in
+`BallStability.lean`, `PolyBall.lean`, and `AlgClosureBall.lean`.
+Deferred in §14.6: Lemma 14.26 and Proposition 14.27, which still need that
+finite extensions of maximal fields are maximal (equivalently, that maximal
+fields are spherically complete). §14.8 remains deferred on that persistence
+result.
 
 Kuhlmann §14.7 (finite extensions of inseparably defectless fields) is formalized in
 `FundamentalInequality/Tame/ArtinSchreierPurelyInseparable.lean` (**Lemma 14.28**
