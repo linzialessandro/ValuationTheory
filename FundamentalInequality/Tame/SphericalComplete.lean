@@ -45,13 +45,12 @@ def IsNestedBallFamily (B : K → Set K) : Prop :=
   ∀ c d : K, B c ⊆ B d ∨ B d ⊆ B c
 
 /-- `(K, v)` is spherically complete when every nested family of closed
-balls with the finite intersection property, here encoded as a nested
-family of nonempty balls, has nonempty intersection. -/
+balls has nonempty intersection. -/
 def IsSphericallyComplete : Prop :=
-  ∀ (B : K → Set K),
-    (∀ c, (B c).Nonempty) →
-      IsNestedBallFamily B →
-        (⋂ c, B c).Nonempty
+  ∀ (c γ : K → K),
+    (∀ i, (closedBall (c i) (γ i)).Nonempty) →
+      IsNestedBallFamily (fun i ↦ closedBall (c i) (γ i)) →
+        (⋂ i, closedBall (c i) (γ i)).Nonempty
 
 /-- Balls cut out by an element of an immediate extension. -/
 noncomputable def approxBall {L : Type u} [Field L] [Algebra K L]

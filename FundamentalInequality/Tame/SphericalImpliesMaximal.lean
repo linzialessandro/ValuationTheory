@@ -85,7 +85,8 @@ theorem IsSphericallyComplete.isMaximalField
   have hnest' : IsNestedBallFamily B' := by
     intro c d
     simpa [← hBB'] using hnest c d
-  obtain ⟨b, hb⟩ := hK B' hne' hnest'
+  obtain ⟨b, hb⟩ := hK (fun c ↦ c) (fun c ↦ Classical.choose (hB c))
+    hne' hnest'
   refine ⟨b, ?_⟩
   by_contra hx
   have hxb : x ≠ algebraMap K L b := fun h ↦ hx h.symm
