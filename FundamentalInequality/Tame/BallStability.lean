@@ -106,4 +106,35 @@ lemma NestedBalls.exists_ball_avoiding_finset (B : NestedBalls K)
     exact hxmiss (hmin (idx x) (Finset.mem_image.mpr ⟨x, hx, rfl⟩) hmem)
   · refine ⟨0, fun x hx ↦ (hs ⟨x, hx⟩).elim⟩
 
+lemma NestedBalls.exists_ball_avoiding_roots (B : NestedBalls K)
+    (hempty : (⋂ i, closedBall (B.centre i) (B.radius i)) = ∅)
+    {f : K[X]} (hf : f ≠ 0) :
+    ∃ i, ∀ x ∈ closedBall (B.centre i) (B.radius i), ¬ f.IsRoot x := by
+  classical
+  let s := f.roots.toFinset
+  obtain ⟨i, hi⟩ := B.exists_ball_avoiding_finset hempty s
+  refine ⟨i, fun x hx hroot ↦ ?_⟩
+  have : x ∈ s := by
+    simpa [s, mem_roots hf] using hroot
+  exact hi x this hx
+
+lemma valuation_sub_eq_of_not_mem_closedBall {c γ r x : K}
+    (hx : x ∈ closedBall c γ) (hr : r ∉ closedBall c γ) :
+    valuation K (x - r) = valuation K (c - r) := by
+  have hx' : valuation K (x - c) ≤ valuation K γ :=
+    (valuation K).vle_iff_le.mp hx
+  have hr' : ¬ valuation K (r - c) ≤ valuation K γ := by
+    intro h
+    exact hr ((valuation K).vle_iff_le.mpr h)
+  have hlt : valuation K γ < valuation K (r - c) :=
+    lt_of_not_ge hr'
+  have : valuation K (x - c) < valuation K (c - r) := by
+    have : valuation K (c - r) = valuation K (r - c) := by
+      rw [← neg_sub, Valuation.map_neg]
+    rw [this]
+    exact hx'.trans_lt hlt
+  have hxr : x - r = (x - c) + (c - r) := by ring
+  rw [hxr]
+  exact Valuation.map_add_eq_of_lt_right (valuation K) this
+
 end ValuativeRel
