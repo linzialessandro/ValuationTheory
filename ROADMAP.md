@@ -1091,10 +1091,25 @@ henselian and algebraically maximal (`MaximalHenselian.lean`). Spherical
 completeness implies maximality (`SphericalImpliesMaximal.lean`, one direction of
 **Theorem 8.28**). Nested-ball lemmas toward the converse are in
 `BallStability.lean`, `PolyBall.lean`, and `AlgClosureBall.lean`.
-Deferred in §14.6: Lemma 14.26 and Proposition 14.27, which still need that
-finite extensions of maximal fields are maximal (equivalently, that maximal
-fields are spherically complete). §14.8 remains deferred on that persistence
-result.
+The converse of **Theorem 8.28** is `IsMaximalField.isSphericallyComplete`
+in `FundamentalInequality/Tame/MaximalSphericallyComplete.lean`. **Theorem 11.27**,
+that a finite extension of a spherically complete field is spherically complete,
+and the consequence that finite extensions of maximal fields are maximal, are
+`IsSphericallyComplete.of_finiteDimensional` and
+`IsMaximalField.of_finiteDimensional` in
+`FundamentalInequality/Tame/FiniteExtensionMaximal.lean`.
+**Lemma 14.26** is `lemma14_26` in
+`FundamentalInequality/Tame/Lemma14_26Packaged.lean`: the compositum of a maximal
+immediate extension with a finite defectless extension is maximal and immediate,
+and the finite extension is separable-algebraically closed in the compositum.
+**Proposition 14.27** is
+`hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal` in
+`FundamentalInequality/Tame/Proposition14_27.lean`.
+**§14.8** (printed Theorem 15.38) is
+`isDefectless_iff_isSeparableAlgebraicallyMaximal_and_isInseparablyDefectless`
+in `FundamentalInequality/Tame/Section14_8.lean`: in characteristic `p > 0`, a
+henselian valued field is defectless if and only if it is
+separable-algebraically maximal and inseparably defectless.
 
 Kuhlmann §14.7 (finite extensions of inseparably defectless fields) is formalized in
 `FundamentalInequality/Tame/ArtinSchreierPurelyInseparable.lean` (**Lemma 14.28**
