@@ -7,12 +7,12 @@ module
 
 import Examples.ArtinSchreierDefect.ResidueGeneral
 import Examples.PadicSqrtP
-import FundamentalInequality.Ramification.InertiaDegree
+import ValuationTheory.Ramification.InertiaDegree
 
 /-!
 # Examples of ramification theory (Stage 7A)
 
-Worked checks exercising Stage 7A (`FundamentalInequality.Ramification.*`):
+Worked checks exercising Stage 7A (`ValuationTheory.Ramification.*`):
 
 * For a trivial extension `K / K`, `G^i = ⊤`, `G^r = ⊤`, `T = ⊥`, and `V = ⊥`.
 * For the totally ramified quadratic extension `ℚ_[p](√p) / ℚ_[p]` (for every prime `p`),

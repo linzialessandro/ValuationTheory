@@ -5,13 +5,13 @@ Authors: Alessandro Linzi
 -/
 module
 
-import FundamentalInequality.Conjugacy
+import ValuationTheory.Conjugacy
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-!
 # Examples of conjugacy and uniqueness of valuation extensions
 
-Worked checks exercising `FundamentalInequality.Conjugacy`:
+Worked checks exercising `ValuationTheory.Conjugacy`:
 * conjugacy of extensions to an algebraic closure (Kuhlmann, Corollary 6.54),
 * uniqueness of extensions to a purely inseparable extension (Kuhlmann, Corollary 6.57),
 * incomparability of extensions to an algebraic extension (Kuhlmann, Corollary 6.59).

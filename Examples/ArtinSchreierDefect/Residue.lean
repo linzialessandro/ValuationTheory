@@ -684,9 +684,6 @@ theorem quadratic_sum_strict :
     2 = Module.finrank Hull Extension := by
   simpa using General.sum_strict 2
 
-
-@[deprecated (since := "2026-11-16")] alias concrete_residueDegree := concrete_inertiaDeg
-
 end ArtinSchreierDefect.Quadratic
 
 namespace ArtinSchreierDefect

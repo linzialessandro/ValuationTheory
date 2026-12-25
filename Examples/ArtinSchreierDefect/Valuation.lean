@@ -274,10 +274,6 @@ theorem hull_unique (other : ValuativeRel (Hull p))
   purelyInseparable_unique (Base p) (Hull p) p other (hullValuativeRel p) h
     (baseHullValuativeExtension p)
 
-@[deprecated (since := "2026-11-16")]
-alias ramificationIndex_eq_one_of_pow_surjective := ramificationIdx_eq_one_of_pow_surjective
-@[deprecated (since := "2026-11-16")] alias concrete_ramificationIndex := concrete_ramificationIdx
-
 end ArtinSchreierDefect.General
 
 /-! ### Backwards-compatible quadratic API -/
@@ -368,10 +364,6 @@ theorem hull_unique (other : ValuativeRel Hull)
 
 instance instScalarTowerBaseHullExtension : IsScalarTower Base Hull Extension :=
   General.instScalarTowerBaseHullExtension 2
-
-@[deprecated (since := "2026-11-16")]
-alias ramificationIndex_eq_one_of_square_surjective := ramificationIdx_eq_one_of_square_surjective
-@[deprecated (since := "2026-11-16")] alias concrete_ramificationIndex := concrete_ramificationIdx
 
 end ArtinSchreierDefect.Quadratic
 

@@ -5,7 +5,7 @@ Authors: Alessandro Linzi
 -/
 module
 
-import FundamentalInequality.Comap
+import ValuationTheory.Comap
 import Mathlib.FieldTheory.IntermediateField.Basic
 
 /-!

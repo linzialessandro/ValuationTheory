@@ -39,11 +39,11 @@ feature".
 
 | File | Error class | Likely fix | Effort |
 | --- | --- | --- | --- |
-| `FundamentalInequality.lean` (`ValuativeExtension K K`, and `comp`) | implicit lambda / rewrite under `∀ {a b}` | `vle_iff_vle := by intro a b; …`. Dropping the binders is enough for the identity instance: `vle_iff_vle := by simp` elaborated | one site each |
-| `FundamentalInequality/ValuationSubring.lean` | same, at `fun x y ↦` | `fun {x y} ↦`. Confirmed: that edit builds | one site |
-| `FundamentalInequality/Comap.lean` | same, at `fun _ _ ↦` | `fun {_ _} ↦ … _ _`. Confirmed: that edit builds | one site |
-| `FundamentalInequality/Ostrowski/Finite.lean` | same | `fun {x y} ↦` at both `ValuativeExtension` instances | two sites |
-| `FundamentalInequality/Henselian/UniqueExtension.lean` | same | drop explicit binders and `intro` before `rw` | two sites |
+| `ValuationTheory.lean` (`ValuativeExtension K K`, and `comp`) | implicit lambda / rewrite under `∀ {a b}` | `vle_iff_vle := by intro a b; …`. Dropping the binders is enough for the identity instance: `vle_iff_vle := by simp` elaborated | one site each |
+| `ValuationTheory/ValuationSubring.lean` | same, at `fun x y ↦` | `fun {x y} ↦`. Confirmed: that edit builds | one site |
+| `ValuationTheory/Comap.lean` | same, at `fun _ _ ↦` | `fun {_ _} ↦ … _ _`. Confirmed: that edit builds | one site |
+| `ValuationTheory/Ostrowski/Finite.lean` | same | `fun {x y} ↦` at both `ValuativeExtension` instances | two sites |
+| `ValuationTheory/Henselian/UniqueExtension.lean` | same | drop explicit binders and `intro` before `rw` | two sites |
 
 The same pattern, not yet elaborated because a dependency failed, is in
 `Henselian/Immediate.lean`, `Henselian/ImmediateFinite.lean`,
@@ -54,7 +54,7 @@ and `Examples/ArtinSchreierDefect/Valuation.lean`. Uses of the lemma
 `vle_iff_vle a b` (as opposed to constructing the instance) were not the
 failures that appeared.
 
-`FundamentalInequality.lean` did elaborate past `comp`. The only error left in
+`ValuationTheory.lean` did elaborate past `comp`. The only error left in
 that file after the identity-instance edit was `comp` itself. The proofs of
 `exists_max_val_mul`, `valuation_independence`, and
 `ramificationIdx_mul_inertiaDeg_le_finrank` did not report an error. A numeric
@@ -101,7 +101,7 @@ Master's mathlib standard set warns on numeric projections (`.1`, `.2`) of
 The second scratch log has 263 such warnings, in files that did elaborate,
 including `ProPGroup.lean`, `Ostrowski/DoubleCoset.lean`, `Ostrowski/Finite.lean`,
 `Henselian/UniqueExtension.lean`, `Conjugacy.lean`, `ExtensionDictionary.lean`,
-and `FundamentalInequality.lean`. They did not fail `lake build`.
+and `ValuationTheory.lean`. They did not fail `lake build`.
 
 Likely fix: project the named field. Effort: widespread and mechanical, after
 the two errors above. Not required for a green `lake build` unless warnings

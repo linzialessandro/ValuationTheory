@@ -7,13 +7,13 @@ module
 
 import Examples.ArtinSchreierDefect.ResidueGeneral
 import Examples.PadicSqrtP.Stage3
-import FundamentalInequality.Defect.Tower
+import ValuationTheory.Defect.Tower
 import Mathlib.NumberTheory.Padics.LocalField
 
 /-!
 # Examples of the defect and defectless extensions (Stage 6A)
 
-Worked checks exercising Stage 6A (`FundamentalInequality.Defect.Basic`, `Defectless`, and `Tower`):
+Worked checks exercising Stage 6A (`ValuationTheory.Defect.Basic`, `Defectless`, and `Tower`):
 
 * For every prime `p`, the Artin–Schreier defect extension
   `ArtinSchreierDefect.General.Extension p / ArtinSchreierDefect.Hull p` is not defectless

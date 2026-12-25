@@ -1,7 +1,7 @@
-name = "FundamentalInequality"
+name = "ValuationTheory"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["FundamentalInequality"]
+defaultTargets = ["ValuationTheory"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -15,9 +15,9 @@ scope = "leanprover-community"
 rev = "7bb03b4c5313d552989ba5b1c6d3f0f436f65d73"
 
 [[lean_lib]]
-name = "FundamentalInequality"
+name = "ValuationTheory"
 # `.*` is Lake Glob.andSubmodules: the root and every submodule. `.+` excludes the root.
-globs = ["FundamentalInequality.*"]
+globs = ["ValuationTheory.*"]
 
 # Example modules live under Examples/ and are not part of the default library target.
 # Examples.Audit is deliberately not a root: it is an axiom-audit script, not a library module.

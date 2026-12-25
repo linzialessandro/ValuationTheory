@@ -5,7 +5,7 @@ Authors: Demetrios Chiuratto Agourakis
 -/
 module
 
-import FundamentalInequality.PurelyInseparable
+import ValuationTheory.PurelyInseparable
 import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 
 /-! # Examples of valuation subrings of purely inseparable extensions -/

@@ -5,11 +5,11 @@ Author: **Alessandro Linzi**
 This repository formalizes valuation theory for algebraic extensions of valued
 fields in Lean 4, following Franz-Viktor Kuhlmann's book *Valuation Theory*, on
 top of Mathlib's `ValuativeRel` / `ValuativeExtension` / `ValueGroupWithZero`
-API. It started with the simple fundamental inequality (the Lean library root
-remains `FundamentalInequality`) and now covers the fundamental inequality,
-defectless equality over complete discretely valued fields, henselian fields and
-henselization, Ostrowski's sum, defect theory, absolute ramification theory, and
-tame and purely wild extensions.
+API. The Lean package and library root are `ValuationTheory`. The development
+covers the fundamental inequality, defectless equality over complete discretely
+valued fields, henselian fields and henselization, Ostrowski's sum, defect
+theory, absolute ramification theory, tame and purely wild extensions, and
+Kuhlmann Chapter 14 through §14.6 Lemma 14.26, Proposition 14.27, and §14.8.
 
 The staged progress, open gaps, and Mathlib upstreaming plan live in
 [`ROADMAP.md`](ROADMAP.md). Nothing in this repository is a pull request against
@@ -38,46 +38,49 @@ is the subgroup index of the image of `(ValueGroupWithZero K)ˣ` under
 | Defect & Lemma of Ostrowski | `ValuativeRel.defect`, `exists_finrank_eq_pow_mul_of_isHenselian`, `exists_defect_eq_pow`, `IsDefectless.of_charZero_residueField` | Ch. 11, Lemmas 11.1–11.25, Thm 11.23 |
 | Ramification theory | Inertia/ramification groups and fields `Z, T, V`; `absoluteInertiaField` (`K^i`), `absoluteRamificationField` (`K^r`) | §7.1–7.5, §7.7, Thms 7.13, 7.16, 7.19, 7.27 |
 | Tame & purely wild extensions | `isTame_iff_le_absoluteRamificationField`, `isPurelyWild_iff_linearDisjoint'`, `IsTameField`, `artinSchreier_case3`, `kummerOneUnit_case1_2`, `exists_pow_eq_one_add` | §13.1–13.5, §13.9, Lemmas 9.35–9.37 |
+| Defectless, maximal, and inseparably defectless fields | `lemma14_26`, `hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal`, `isDefectless_iff_isSeparableAlgebraicallyMaximal_and_isInseparablyDefectless` | Ch. 14, §14.6 Lemma 14.26, Prop. 14.27, §14.8 |
 
 ## Scope by stage
 
 Full file-by-file details and remaining gaps are tracked in [`ROADMAP.md`](ROADMAP.md).
 
-- **Stages 1–3 (`FundamentalInequality.lean`, `DiscreteComplete.lean`, `RankOne.lean`):**
+- **Stages 1–3 (`ValuationTheory.lean`, `DiscreteComplete.lean`, `RankOne.lean`):**
   `ramificationIdx`, `inertiaDeg`, tower multiplicativity, immediate extensions,
   the fundamental inequality, and the equality `e f = [L:K]` over complete
   discretely valued rank-at-most-one fields. (The earlier `ramificationIndex` /
   `residueDegree` names remain as deprecated aliases.)
-- **Stage 4 (`FundamentalInequality/Henselian/`, `Comap.lean`, `Conjugacy.lean`, `ExtensionExistence.lean`, `PurelyInseparable.lean`):**
+- **Stage 4 (`ValuationTheory/Henselian/`, `Comap.lean`, `Conjugacy.lean`, `ExtensionExistence.lean`, `PurelyInseparable.lean`):**
   extension existence, Galois conjugacy, purely inseparable uniqueness, the
   equivalence `isHenselian_iff_hasUniqueExtensions` in arbitrary rank, the
   decomposition field, construction and universal property of the henselization,
   and immediateness of every henselization.
-- **Stage 5 (`FundamentalInequality/Ostrowski/`):**
+- **Stage 5 (`ValuationTheory/Ostrowski/`):**
   finiteness of extensions, double-coset bijection with `extensions K L`,
   Ostrowski's fundamental inequality `∑ w, e(w) f(w) ≤ [L:K]` in arbitrary rank
   and characteristic, `e f g ≤ [L:K]` for normal extensions, and DVR equality
   when the integral closure is finite.
-- **Stage 6 (`FundamentalInequality/Defect/`):**
+- **Stage 6 (`ValuationTheory/Defect/`):**
   rational-valued defect `d(L/K, v)`, defectless extensions and fields,
   transitivity/multiplicativity in towers, henselization invariance, Ostrowski's
   Lemma (`d = p^n`), residue-characteristic-zero defectlessness, and defect
   invariance along `Z, T, V` and `K^r` (Lemmas 11.78, Theorem 11.79 in the
   henselian / `K̃` setting).
-- **Stage 7 (`FundamentalInequality/Ramification/`):**
+- **Stage 7 (`ValuationTheory/Ramification/`):**
   decomposition, inertia, and ramification groups and fields (`Z, T, V`) for
   arbitrary normal algebraic extensions in arbitrary rank and characteristic,
   pro-`p` / pro-`p'` structure, ramification pairing and faithfulness, and
   absolute inertia/ramification fields `K^i`, `K^r` with Lemma 7.32.
-- **Stage 8 (`FundamentalInequality/Tame/`, in progress):**
+- **Stage 8 (`ValuationTheory/Tame/`, in progress):**
   tame, unramified, and purely wild extensions (§13.1, including arbitrary
   algebraic linear disjointness in `PurelyWildConverse.lean`), valuation
   independence and Ax's trace-diameter theorem (§13.2–13.3), Artin–Schreier
   extensions (§13.4, Lemmas 13.15–13.18), Kummer extensions (§13.5, Lemmas
-  13.19–13.21 plus Chapter 9 prerequisites Lemmas 9.35–9.36 and Corollary 9.37;
-  Lemma 13.22 next), Lemma 13.30 (`FieldComplements.lean`), and tame /
-  algebraically maximal fields (§13.9, Lemmas 13.33–13.37 forward and Corollary
-  13.38 forward).
+  13.19–13.21 plus Chapter 9 prerequisites Lemmas 9.35–9.36 and Corollary 9.37),
+  Lemma 13.30 (`FieldComplements.lean`), tame / algebraically maximal fields
+  (§13.9–13.10), and Kuhlmann Chapter 14 through §14.6 Lemma 14.26
+  (`Lemma14_26Packaged.lean`), Proposition 14.27 (`Proposition14_27.lean`),
+  §14.7 finite extensions of inseparably defectless fields, and §14.8
+  (`Section14_8.lean`).
 - **Stage 9 (Mathlib upstreaming):**
   steps 1–3 prepared in-repo (`RankOne.lean`, invariants, fundamental
   inequality); a scratch bump assessment is in `docs/mathlib-bump-assessment.md`.
@@ -99,7 +102,7 @@ Full file-by-file details and remaining gaps are tracked in [`ROADMAP.md`](ROADM
 ## References
 
 - Franz-Viktor Kuhlmann, *Valuation Theory*, book in preparation, available at
-  <https://www.fvkuhlmann.de/Fvkbook.htm> (Chapters 5–7, 9, 11, and 13).
+  <https://www.fvkuhlmann.de/Fvkbook.htm> (Chapters 5–7, 9, 11, 13, and 14).
 - N. Bourbaki, *Commutative Algebra*, Chapters 1–7, Chapter VI.
   Bibliography keys: `docs/references.bib`.
 

@@ -5,18 +5,18 @@ Authors: Alessandro Linzi
 -/
 module
 
-import FundamentalInequality.Defect.ResidueCharZero
-import FundamentalInequality.Ramification.AbsoluteImmediate
-import FundamentalInequality.Ramification.AbsoluteIntersectionRamification
-import FundamentalInequality.Ramification.Characters
-import FundamentalInequality.Ramification.RamificationSynopsis
-import FundamentalInequality.Ramification.RamificationTower
-import FundamentalInequality.Ramification.RestrictNormal
+import ValuationTheory.Defect.ResidueCharZero
+import ValuationTheory.Ramification.AbsoluteImmediate
+import ValuationTheory.Ramification.AbsoluteIntersectionRamification
+import ValuationTheory.Ramification.Characters
+import ValuationTheory.Ramification.RamificationSynopsis
+import ValuationTheory.Ramification.RamificationTower
+import ValuationTheory.Ramification.RestrictNormal
 
 /-!
 # Examples of the ramification field (Stage 7B, Kuhlmann §7.5)
 
-Worked checks exercising Stage 7B (`FundamentalInequality.Ramification.*`):
+Worked checks exercising Stage 7B (`ValuationTheory.Ramification.*`):
 
 * Trivial extension `K / K`: `G^r = ⊥` and `V = ⊤`.
 * Residue characteristic zero (`[CharZero 𝓀[K]]`): `G^r = ⊥` and `V = separableClosure K L`.
