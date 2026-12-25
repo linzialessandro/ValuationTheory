@@ -6,7 +6,7 @@ Authors: Demetrios Chiuratto Agourakis
 module
 
 public import Examples.PadicSqrtP.Stage3
-public import FundamentalInequality.Henselian.Complete
+public import ValuationTheory.Henselian.Complete
 
 /-!
 # The defectless extension `ℚ_p(√p)`

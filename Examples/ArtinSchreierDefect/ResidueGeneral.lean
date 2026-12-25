@@ -965,6 +965,4 @@ theorem sum_strict :
     (Fact.out : p.Prime).one_lt (concrete_ramificationIdx p) (concrete_inertiaDeg p)
     (ArtinSchreierDefect.extension_degree p)
 
-@[deprecated (since := "2026-11-16")] alias concrete_residueDegree := concrete_inertiaDeg
-
 end ArtinSchreierDefect.General

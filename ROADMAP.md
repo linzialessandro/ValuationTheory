@@ -1,10 +1,10 @@
 # Roadmap: toward a Mathlib valuation-theory submission
 
-This file plans how the repository grows from the fundamental inequality into
-a larger body of valuation theory intended for Mathlib. It is a plan, not a
-record of finished work: Stages 1 and 2, and the equality part of Stage 3, are
-done. The long-term target is the theory of the defect and of tame extensions,
-following Kuhlmann's book.
+This file records the `ValuationTheory` development and the remaining gaps on
+the way to a Mathlib submission. Stages 1–7 are in place, and Stage 8 now
+covers Kuhlmann Chapters 13 and 14 through §14.6 Lemma 14.26, Proposition 14.27,
+and §14.8, following Kuhlmann's book. Remaining Chapter 13–14 items are listed
+under Stage 8.
 
 Two rules hold for every stage.
 
@@ -20,7 +20,7 @@ Two rules hold for every stage.
   statements unchanged.
 
 Declaration names follow the Mathlib-consistent names introduced in #5
-(see "Naming and notation"). Until #5 merges, main uses the old names.
+(see "Naming and notation").
 
 [`docs/ROADMAP_NODE.md`](docs/ROADMAP_NODE.md) remains the contract for Stage 1 (the
 Tau Ceti node draft). Its scope boundary is the boundary of Stage 1; the
@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields (Kuhlmann Ch. 13); long-term target | 8A partial (13.1–13.5, 13.6 pt 1, 9.35–9.37; Lemma 13.5 one way); 8B: 11.78, 11.79, Lemma 13.5 converse | XL |
+| 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.9–13.11 gaps; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, and §14.8 | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -54,7 +54,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
   (`ramificationIdx_mul_inertiaDeg_le_finrank`, alias `fundamental_inequality`;
   Kuhlmann, Lemma 6.13), with both invariants positive, multiplicative in
   towers (Lemma 6.16), and `e = f = 1` exactly for immediate extensions.
-- **Where.** `FundamentalInequality.lean`; contract in `docs/ROADMAP_NODE.md`.
+- **Where.** `ValuationTheory.lean`; contract in `docs/ROADMAP_NODE.md`.
 - **Examples.** `Examples/ArtinSchreierDefect/` proves, for every prime `p`,
   that `X^p - X - t⁻¹` over the perfect hull of `𝔽_p((t))` gives an extension
   with `[L:K] = p`, a unique extension of the valuation, and `e = f = 1`: a
@@ -119,13 +119,13 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
      `Ideal.inertiaDeg` of the maximal ideals. This connects the valuative and
      ideal-theoretic APIs.
 - **Implemented.** The equality is proved in
-  `FundamentalInequality/DiscreteComplete.lean`
+  `ValuationTheory/DiscreteComplete.lean`
   (`ramificationIdx_mul_inertiaDeg_eq_finrank`), by successive approximation
   over `K` without steps 1 and 2; `Examples/PadicSqrtP/Stage3.lean` checks it
   on `ℚ_p(√p)`. The bridge lemmas of step 4 (`inertiaDeg_eq_ideal_inertiaDeg`
   in arbitrary rank, and `ramificationIdx_eq_ideal_ramificationIdx` in the DVR
-  case) are now implemented in `FundamentalInequality/Ostrowski/IdealBridge.lean`
-  and `FundamentalInequality/Ostrowski/Equality.lean`.
+  case) are now implemented in `ValuationTheory/Ostrowski/IdealBridge.lean`
+  and `ValuationTheory/Ostrowski/Equality.lean`.
 - **Mathlib found.**
   - `Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean`:
     `spectralNorm_unique_field_norm_ext`, `spectralNorm_extends`, and the
@@ -186,21 +186,21 @@ first in the order below.
 ## Stage 4: henselian valued fields (done: 4A–4D)
 
 Stage 4A defines `ValuativeRel.IsHenselian` through `HenselianLocalRing 𝒪[K]`.
-`FundamentalInequality/Henselian/Complete.lean` identifies the maximal-ideal-adic
+`ValuationTheory/Henselian/Complete.lean` identifies the maximal-ideal-adic
 topology with the valuation topology on the ring of integers in the discrete,
 rank-at-most-one case. It deduces henselianity when the field is complete,
 including for the trivial valuation. `PadicSqrtP.isHenselian` applies this to
 `ℚ_[p]` for each prime `p`.
 
 Stage 4B (complete) establishes the valuation-extension API: restriction
-(`FundamentalInequality/Comap.lean`), the valuation-subring criterion
-(`FundamentalInequality/ValuationSubring.lean`), existence of extensions
-(`FundamentalInequality/ExtensionExistence.lean`), the equivariant dictionary
-(`FundamentalInequality/ExtensionDictionary.lean`: `ValuativeRel.valuationSubringEquiv`,
+(`ValuationTheory/Comap.lean`), the valuation-subring criterion
+(`ValuationTheory/ValuationSubring.lean`), existence of extensions
+(`ValuationTheory/ExtensionExistence.lean`), the equivariant dictionary
+(`ValuationTheory/ExtensionDictionary.lean`: `ValuativeRel.valuationSubringEquiv`,
 `ValuativeRel.extensions`, `ValuationSubring.lyingOver`, `ValuativeRel.extensionsEquivLyingOver`,
 `Nonempty` instances, the Galois actions on both sides, equivariance, and the
 decomposition-subgroup characterization `ValuativeRel.mem_decompositionSubgroup_iff`),
-and conjugacy (`FundamentalInequality/Conjugacy.lean`: center determination and
+and conjugacy (`ValuationTheory/Conjugacy.lean`: center determination and
 incomparability for algebraic extensions — Kuhlmann, Lemma 6.50 and Corollary 6.59;
 uniqueness for purely inseparable extensions — Corollary 6.57; and Galois conjugacy
 for normal extensions of arbitrary degree — Theorem 6.52, both for `ValuationSubring.lyingOver`
@@ -210,11 +210,11 @@ Stage 4C (complete) proves the equivalence of Hensel's Lemma (`ValuativeRel.IsHe
 i.e. `HenselianLocalRing 𝒪[K]`) with unique extension of the valuation to every algebraic
 extension (`ValuativeRel.HasUniqueExtensions`) for valuations of arbitrary rank and in all
 characteristics:
-- `FundamentalInequality/Henselian/Decomposition.lean`: the decomposition-group criterion for
+- `ValuationTheory/Henselian/Decomposition.lean`: the decomposition-group criterion for
   uniqueness in arbitrary normal extensions (`Subsingleton (A.lyingOver L)` and
   `Subsingleton (ValuativeRel.extensions K L)` iff `decompositionSubgroup K = ⊤`, equivalently
   `∀ σ, ValuativeRel.comap σ = w`; Kuhlmann, §7.1, (7.1), Remark 7.1, and Theorem 6.52).
-- `FundamentalInequality/Henselian/UniqueExtension.lean`: `ValuativeRel.HasUniqueExtensions`,
+- `ValuationTheory/Henselian/UniqueExtension.lean`: `ValuativeRel.HasUniqueExtensions`,
   reduction to `AlgebraicClosure K` and to finite Galois extensions, stability under algebraic
   extensions, the separably closed case (Kuhlmann, Lemma 7.33), the embedding characterization
   (Lemma 7.34), and both directions of `ValuativeRel.isHenselian_iff_hasUniqueExtensions`
@@ -225,29 +225,29 @@ characteristics:
 
 Stage 4D (complete) develops the decomposition field and henselization for valuations of
 arbitrary rank and in all characteristics:
-- `FundamentalInequality/Henselian/DecompositionField.lean` and
-  `FundamentalInequality/Henselian/DecompositionFieldProps.lean`: Krull-topology closedness of the
+- `ValuationTheory/Henselian/DecompositionField.lean` and
+  `ValuationTheory/Henselian/DecompositionFieldProps.lean`: Krull-topology closedness of the
   decomposition subgroup (Kuhlmann, Theorem 7.2(a)), the decomposition field
   `ValuationSubring.decompositionField` / `ValuativeRel.decompositionField` inside
   `separableClosure K L` for arbitrary normal algebraic extensions `L/K` (§7.1, (7.10)),
   conjugacy (Corollary 7.4), `Gal(L / Z) = G^d` (§7.1), Lemma 7.9(a)–(f), and restriction to
   normal subextensions (Lemma 7.10).
-- `FundamentalInequality/Henselian/Henselization.lean`: `ValuativeRel.henselization w` (the
+- `ValuationTheory/Henselian/Henselization.lean`: `ValuativeRel.henselization w` (the
   decomposition field `(K̃|K, w)^d` inside `AlgebraicClosure K`, §7.8) and the canonical bundled
   type `ValuativeRel.Henselization K`, henselianity and separability, conjugacy and unique
   isomorphism (Lemma 7.35), minimality and unique embeddings in `AlgebraicClosure K` (Lemma 7.36),
   `IsHenselian K ↔ henselization w = ⊥` (Corollary 7.37), and `(E, w)^h = E ⊔ K^h`
   (Corollary 7.40).
-- `FundamentalInequality/Henselian/UniversalProperty.lean` and
-  `FundamentalInequality/Henselian/IsHenselization.lean`: relative separable closure in any
+- `ValuationTheory/Henselian/UniversalProperty.lean` and
+  `ValuationTheory/Henselian/IsHenselization.lean`: relative separable closure in any
   henselian extension is henselian (Corollary 7.38), the universe-polymorphic predicate
   `ValuativeRel.IsHenselization`, its equivalence with isomorphism to `(K̃|K, w)^d`, the full
   universe-polymorphic universal property into arbitrary henselian valuative extensions
   (Theorem 7.39), uniqueness up to unique valuation-preserving `K`-isomorphism, and the converse
   characterization `IsHenselization.of_universal`.
-- `FundamentalInequality/Henselian/Approximation.lean`,
-  `FundamentalInequality/Henselian/ImmediateFinite.lean`, and
-  `FundamentalInequality/Henselian/Immediate.lean`: simultaneous residue approximation on the
+- `ValuationTheory/Henselian/Approximation.lean`,
+  `ValuationTheory/Henselian/ImmediateFinite.lean`, and
+  `ValuationTheory/Henselian/Immediate.lean`: simultaneous residue approximation on the
   integral closure (Lemma 6.60), unique root-value lemma (Lemma 5.6(d)), immediacy of the
   decomposition field for finite and arbitrary-degree normal extensions via Ax's argument
   (Lemma 7.12, Remark 7.43), and immediacy of every henselization (Theorem 7.42).
@@ -283,23 +283,23 @@ Stage 5 is complete for valuations of arbitrary rank, in all characteristics, an
 generality (`K : Type u`, `L : Type v`), following Kuhlmann §7.9 and bridging to Mathlib's
 ideal-theoretic API for the DVR equality case:
 
-- `FundamentalInequality/Ostrowski/Finite.lean`: surjectivity of restriction in towers
+- `ValuationTheory/Ostrowski/Finite.lean`: surjectivity of restriction in towers
   (`ValuationSubring.restrictLyingOver_surjective`), finiteness of `A.lyingOver L` and
   `ValuativeRel.extensions K L` for finite extensions `L/K` (`ValuationSubring.instFiniteLyingOver`,
   `ValuativeRel.instFiniteExtensions`), and transport equivalences along `L ≃ₐ[K] L'`
   (`ValuationSubring.lyingOverEquivOfAlgEquiv`, `ValuativeRel.extensionsEquivOfAlgEquiv`).
-- `FundamentalInequality/Ostrowski/Invariants.lean`: invariance of `ramificationIdx` and
+- `ValuationTheory/Ostrowski/Invariants.lean`: invariance of `ramificationIdx` and
   `inertiaDeg` under valuation-preserving `K`-algebra equivalences and immediate diamonds,
   per-extension wrappers `ValuativeRel.extensionRamificationIdx` and
   `ValuativeRel.extensionInertiaDeg` reusing Stage 1's definitions, and constancy of `e` and `f`
   across all extensions in a normal extension (Kuhlmann, Corollary 6.55).
-- `FundamentalInequality/Ostrowski/DoubleCoset.lean` and
-  `FundamentalInequality/Ostrowski/LocalDegree.lean`: Kuhlmann's Lemma 7.46 (double cosets
+- `ValuationTheory/Ostrowski/DoubleCoset.lean` and
+  `ValuationTheory/Ostrowski/LocalDegree.lean`: Kuhlmann's Lemma 7.46 (double cosets
   `Gal(K̃/K') \ Gal(K̃/K) / Gal(K̃/L)`, finiteness, compositum degree sums (7.23) for separable
   `L/K` and (7.22) with `q_i = 1` for separable `K'/K` via `IntermediateField.LinearDisjoint`) and
   Lemma 7.47 (bijection `ValuativeRel.doubleCosetEquivExtensions` with `extensions K L` and local
   henselization identification `finrank_henselization_sup_eq`).
-- `FundamentalInequality/Ostrowski/Sum.lean`: Kuhlmann's Corollary 7.48
+- `ValuationTheory/Ostrowski/Sum.lean`: Kuhlmann's Corollary 7.48
   (`ValuativeRel.sum_localDegree_eq_finrank`, equation (7.24)), the local inequality (7.25)
   combining Stage 1's fundamental inequality on `L^{h(v)} / K^{h(v)}` with Stage 4D immediacy
   (Theorem 7.42), Theorem 7.49 (`sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank`
@@ -308,8 +308,8 @@ ideal-theoretic API for the DVR equality case:
   `ValuationSubring.natCard_lyingOver_le_finrank` (Corollary 6.56), Corollary 7.50
   (`ramificationIdx_mul_inertiaDeg_mul_natCard_le_finrank`, equation (7.27)), and the
   unique-extension specialization (7.28).
-- `FundamentalInequality/Ostrowski/IdealBridge.lean` and
-  `FundamentalInequality/Ostrowski/Equality.lean`: localization at the center
+- `ValuationTheory/Ostrowski/IdealBridge.lean` and
+  `ValuationTheory/Ostrowski/Equality.lean`: localization at the center
   (`ValuationSubring.isLocalization_atPrime_idealOfLyingOver`, from Lemma 6.50), the bijection
   with primes of `integralClosure A L` (`ValuationSubring.lyingOverEquivPrimesOver`, Lemma 6.58),
   the bridge lemmas `ValuativeExtension.inertiaDeg_eq_ideal_inertiaDeg` (arbitrary rank) and
@@ -324,15 +324,15 @@ ideal-theoretic API for the DVR equality case:
 - **Remaining / gaps.** Lemma 7.46(b) with general inseparable `K'/K` (exact factors `q_i` in
   (7.22)) and Lemma 7.46(d) (irreducible factorization over separable `K'`) were not needed for
   Theorem 7.49 and remain optional; arbitrary-rank weak approximation (the alternative route
-  without henselizations) is likewise not needed. Stage 6 (defect) is next.
+  without henselizations) is likewise not needed.
 
-## Stage 6: the defect (6A done; 6B core done)
+## Stage 6: the defect (6A–6D done through 11.12 and h-finite 11.17)
 
 Stage 6A is complete for valuations of arbitrary rank, in all characteristics, and in full universe
 generality (`IsDefectlessIn` and `IsDefectless` for `K : Type u`, `L : Type v`; `defect` for
 intermediate fields of `AlgebraicClosure K / K`):
 
-- `FundamentalInequality/Defect/Basic.lean`: rational-valued defect `ValuativeRel.defect`
+- `ValuationTheory/Defect/Basic.lean`: rational-valued defect `ValuativeRel.defect`
   (Kuhlmann, §11.1, equation (11.1)), independence of the chosen extension to `AlgebraicClosure K`
   (`defect_eq_of_comap_eq`), `defect_pos`, `one_le_defect` (from (7.25)),
   `localDegree_eq_defect_mul`, `defect_eq_one_iff`, equation (11.2)
@@ -343,7 +343,7 @@ intermediate fields of `AlgebraicClosure K / K`):
   `finrank_eq_defect_mul_of_normal`, equation (11.4)), invariance under `K`-algebra equivalences
   (`localDegree_extensionsEquivOfAlgEquiv`, `defect_extensionsEquivOfAlgEquiv`; cf. Lemma 11.2),
   and `localDegree_bot` / `defect_bot`.
-- `FundamentalInequality/Defect/Defectless.lean`: `ValuativeRel.IsDefectlessIn` (Kuhlmann, §11.2,
+- `ValuationTheory/Defect/Defectless.lean`: `ValuativeRel.IsDefectlessIn` (Kuhlmann, §11.2,
   fundamental equality `∑ᶠ w, e(w) * f(w) = [L : K]`), `isDefectlessIn_iff_sum_eq_finrank`,
   `isDefectlessIn_congr`, `isDefectlessIn_iff_forall_defect_eq_one`, Corollary 11.13
   (`isDefectlessIn_iff_defect_eq_one_of_normal`,
@@ -354,7 +354,7 @@ intermediate fields of `AlgebraicClosure K / K`):
   `isDefectlessIn_of_isDiscreteValuationRing` /
   `isDefectlessIn_of_isDiscreteValuationRing_of_isSeparable`, and complete-discrete
   `isDefectlessIn_of_completeSpace_of_isDiscrete`).
-- `FundamentalInequality/Defect/Tower.lean`: extension restriction and fiber equivalence
+- `ValuationTheory/Defect/Tower.lean`: extension restriction and fiber equivalence
   (`restrictExtension`, `extensionsEquivSigma`, `restrictExtension_surjective`), tower
   factorization of Ostrowski's sum, **Lemma 11.6** transitivity (`isDefectlessIn_tower_iff`,
   `IsDefectlessIn.of_tower`, `IsDefectlessIn.tower_top`, `IsDefectlessIn.trans`), **Lemma 11.4**
@@ -369,12 +369,12 @@ intermediate fields of `AlgebraicClosure K / K`):
   on `ℚ_[p](√p)` / `ℚ_[p]`, plus separable DVR tower transitivity.
 
 - **Stage 6B (landed):**
-  - `FundamentalInequality/Defect/OstrowskiLemma.lean`: `ValuativeExtension.ringExpChar_residueField_eq`,
+  - `ValuationTheory/Defect/OstrowskiLemma.lean`: `ValuativeExtension.ringExpChar_residueField_eq`,
     `ValuativeExtension.exists_finrank_eq_pow_mul_of_isHenselian_of_normal`, and
     `ValuativeExtension.exists_finrank_eq_pow_mul_of_isHenselian` (**Kuhlmann, Lemma 11.17**,
     henselian Type-level core: `[L : K] = p ^ n * e(L/K) * f(L/K)` in full universe generality,
     proved via the ramification field `V` in the normal case and normal closure in general).
-  - `FundamentalInequality/Defect/OstrowskiLemmaGeneral.lean`:
+  - `ValuationTheory/Defect/OstrowskiLemmaGeneral.lean`:
     `ValuativeRel.exists_localDegree_eq_pow_mul`, `ValuativeRel.exists_defect_eq_pow`
     (**Kuhlmann, Lemma 11.17**, defect form: `d(L/K, v) = p ^ n` for finite
     `L : IntermediateField K (AlgebraicClosure K)`), and the h-finite forms
@@ -387,7 +387,7 @@ intermediate fields of `AlgebraicClosure K / K`):
     `ValuativeRel.isDefectlessIn_of_prime_finrank_of_not_isImmediate_of_isHenselian` /
     `ValuativeRel.isDefectlessIn_and_subsingleton_of_prime_finrank_of_not_isImmediate_of_normal`
     (**Corollary 11.20**).
-  - `FundamentalInequality/Defect/ResidueCharZero.lean`:
+  - `ValuationTheory/Defect/ResidueCharZero.lean`:
     `ValuativeRel.defect_eq_one_of_charZero_residueField`,
     `ValuativeRel.IsDefectless.of_charZero_residueField` (**Kuhlmann, Theorem 11.23**: every
     valued field of residue characteristic zero is defectless),
@@ -395,19 +395,19 @@ intermediate fields of `AlgebraicClosure K / K`):
     `ValuativeExtension.ramificationIdx_mul_inertiaDeg_eq_finrank_of_charZero_of_isHenselian`, and
     `ValuativeExtension.ramificationIdx_mul_inertiaDeg_mul_natCard_eq_finrank_of_charZero_of_normal`.
 - **Stage 6C (landed, rest of chapter 11, partial):**
-  - `FundamentalInequality/Defect/RamificationDefect.lean` (**Kuhlmann, Lemma 11.21**):
+  - `ValuationTheory/Defect/RamificationDefect.lean` (**Kuhlmann, Lemma 11.21**):
     Type-level `ValuativeExtension.finrank_div_eq_decompositionField`,
     `finrank_div_eq_inertiaField`, `finrank_div_eq_ramificationField` (the ratio
     `[L : X] / (e * f)` is the same for `X = K, Z, T, V`), and the literal defect forms
     `ValuativeRel.defect_eq_defect_decompositionField`, `defect_eq_defect_inertiaField`,
     `defect_eq_defect_ramificationField` for finite normal `L ≤ K̃`.
-  - `FundamentalInequality/Defect/RamificationDefectless.lean` (**Kuhlmann, Lemma 11.22**):
+  - `ValuationTheory/Defect/RamificationDefectless.lean` (**Kuhlmann, Lemma 11.22**):
     `ValuativeExtension.isDefectlessIn_of_decompositionField_le_of_le_ramificationField`,
     `finrank_eq_mul_of_decompositionField_le_of_le_ramificationField` (Type form, assumes
     `Z ≤ K₀`, i.e. works above the decomposition field instead of passing to `K₀^h`), and
     `ValuativeRel.defect_eq_one_of_le_ramificationField` (defect form, `K₀ = K`, finite
     `L ≤ (K̃|K)^r`). The general `K ⊆ K₀ ⊆ K₁ ⊆ (Ω|K)^r` defect form is not yet stated.
-  - `FundamentalInequality/Defect/ResidueCharZeroClosed.lean`: **Corollary 11.24**
+  - `ValuationTheory/Defect/ResidueCharZeroClosed.lean`: **Corollary 11.24**
     (`ValuativeRel.isAlgClosed_of_charZero_residueField_of_divisible_of_isHenselian`,
     `isAlgClosed_of_isHenselization_of_charZero_residueField_of_divisible`,
     `isAlgClosed_henselization_of_charZero_residueField_of_divisible`), helper
@@ -417,20 +417,20 @@ intermediate fields of `AlgebraicClosure K / K`):
     `absoluteGalEquivResidueGal_of_charZero_of_divisible_of_isHenselian`, stated with
     `AlgebraicClosure` automorphisms, which equal the absolute Galois groups in characteristic 0).
 - **Stage 6D (landed, partial):**
-  - `FundamentalInequality/Defect/DefectTowerGeneral.lean` (**Kuhlmann, Lemma 11.4**, general
+  - `ValuationTheory/Defect/DefectTowerGeneral.lean` (**Kuhlmann, Lemma 11.4**, general
     case, and **Corollary 11.14**): `ValuativeRel.localDegree_tower`, `localDegree_pos_tower_iff`,
     `defect_tower` (`d(L|K) = d(L|E) * d(E|K)` for `K ≤ E ≤ L ≤ K̃`, no unique-extension or
     henselian hypothesis; `L` over `E` is moved into `AlgebraicClosure E` by an explicit
     `E`-algebra equivalence), `defect_eq_one_tower_iff`, `defect_eq_one_of_le`, and
     `exists_algEquiv_intermediateField_extensions` (such a transport always exists).
-  - `FundamentalInequality/Defect/HenselizationFinite.lean` (the part of **Lemma 24.37** used
+  - `ValuationTheory/Defect/HenselizationFinite.lean` (the part of **Lemma 24.37** used
     in Lemma 11.11): `ValuativeRel.exists_finiteDimensional_le_and_le_sup`,
     `exists_finiteDimensional_normal_le_and_le_sup`,
     `exists_finiteDimensional_normal_le_and_le_sup_henselization`,
     `exists_finiteDimensional_normal_le_sup_henselization`,
     `exists_finiteDimensional_le_sup_henselization` (every finite `E'|K^h` inside `K̃` lies in
     `E.K^h` for a finite, optionally normal, `E|K`).
-  - `FundamentalInequality/Defect/HenselizationDefectless.lean` (**Kuhlmann, Lemmas 11.10–11.11,
+  - `ValuationTheory/Defect/HenselizationDefectless.lean` (**Kuhlmann, Lemmas 11.10–11.11,
     Theorem 11.12**): `IsDefectless.of_ringEquiv`, `isDefectless_congr_ringEquiv`,
     `isDefectless_iff_forall_defect_eq_one`,
     `isDefectlessIn_iff_isDefectlessIn_henselization_sup_of_normal`,
@@ -438,11 +438,11 @@ intermediate fields of `AlgebraicClosure K / K`):
     `isDefectless_iff_isDefectless_henselization`, `isDefectless_henselization_iff`, and
     `isDefectless_iff_of_isHenselization`. Separably defectless and inseparably defectless variants
     in Theorem 11.12 are not separate typeclasses; the normal form applies to `separableClosure`.
-  - `FundamentalInequality/Defect/DefectlessExtension.lean` (**Kuhlmann, Lemma 11.9**):
+  - `ValuationTheory/Defect/DefectlessExtension.lean` (**Kuhlmann, Lemma 11.9**):
     `isDefectless_iff_isDefectlessIn_and_forall_isDefectless` (full (a), including the converse of
     `IsDefectless.of_finiteDimensional`), and Lemma 11.9(b) for a unique extension and for a normal
     extension.
-  - `FundamentalInequality/Defect/OstrowskiInfinite.lean` (**Corollaries 11.18–11.19**, beyond the
+  - `ValuationTheory/Defect/OstrowskiInfinite.lean` (**Corollaries 11.18–11.19**, beyond the
     finite normal case): `exists_finrank_eq_pow_mul_of_subsingleton` (finite, unique extension),
     `exists_finrank_eq_pow_mul_of_subsingleton_intermediate` and
     `exists_finrank_eq_pow_mul_natCard_of_normal_intermediate` (arbitrary algebraic degree, as the
@@ -463,13 +463,13 @@ intermediate fields of `AlgebraicClosure K / K`):
   On current main, Lemma 11.5 stays out of scope. The other items in this list have
   since been proved, as follows.
   - General Lemma 11.4 is proved in Stage 6D
-    (`FundamentalInequality/Defect/DefectTowerGeneral.lean`: `localDegree_tower`,
+    (`ValuationTheory/Defect/DefectTowerGeneral.lean`: `localDegree_tower`,
     `localDegree_pos_tower_iff`, `defect_tower`, `defect_eq_one_tower_iff`, and
     `exists_algEquiv_intermediateField_extensions`).
   - Lemma 11.5 (vector-space defect): out of scope; Kuhlmann calls the proof difficult
     ([GRE–MAT–POP1]).
   - Lemma 11.11 and Theorem 11.12 are proved in Stage 6D
-    (`FundamentalInequality/Defect/HenselizationDefectless.lean`, using the part of
+    (`ValuationTheory/Defect/HenselizationDefectless.lean`, using the part of
     Lemma 24.37 in `HenselizationFinite.lean`). The converse of Lemma 11.9(a) and
     Lemma 11.9(b) are proved in `DefectlessExtension.lean`
     (`isDefectless_iff_isDefectlessIn_and_forall_isDefectless`,
@@ -519,11 +519,11 @@ Stage 7A is complete in full generality for arbitrary-degree (not necessarily fi
 arbitrary-rank, arbitrary-characteristic normal algebraic valuative extensions `L/K` (separable
 or inseparable):
 
-- `FundamentalInequality/Ramification/ResidueNormal.lean`: normality of the residue field
+- `ValuationTheory/Ramification/ResidueNormal.lean`: normality of the residue field
   extension (`ValuativeExtension.instNormalResidueField`) and conjugate lifting
   (`exists_algEquiv_residue_eq_of_aeval_minpoly`, `exists_algEquiv_residue_eq`; Kuhlmann,
   Lemma 6.61).
-- `FundamentalInequality/Ramification/Inertia.lean`: the reduction homomorphism
+- `ValuationTheory/Ramification/Inertia.lean`: the reduction homomorphism
   `ValuativeExtension.residueAutHom` (§7.1, (7.2)), the inertia group
   `ValuationSubring.inertiaGroup` / `ValuativeRel.inertiaGroup` (mapping Mathlib's
   `ValuationSubring.inertiaSubgroup` into `L ≃ₐ[K] L`), kernel identification
@@ -533,7 +533,7 @@ or inseparable):
   (`instNormalInertiaSubgroup`, `conj_mem_inertiaGroup_of_mem_decompositionSubgroup`), Krull
   closedness (`isClosed_inertiaGroup`; Theorem 7.2(b)), and conjugacy (`inertiaGroup_smul`;
   Corollary 7.4).
-- `FundamentalInequality/Ramification/RamificationGroup.lean`: the ramification group
+- `ValuationTheory/Ramification/RamificationGroup.lean`: the ramification group
   `ValuationSubring.ramificationGroup` / `ValuativeRel.ramificationGroup`, the multiplicative
   pairing `ramificationPairingHom` and `ker_ramificationPairingHom` (§7.1, (7.4)–(7.6)),
   characterization `mem_ramificationGroup_iff` / `ValuativeRel.mem_ramificationGroup_iff_vlt`
@@ -541,7 +541,7 @@ or inseparable):
   (`instNormalRamificationGroupSubgroupOfDecomposition`,
   `instNormalRamificationGroupSubgroupOfInertia`), Krull closedness (`isClosed_ramificationGroup`;
   Theorem 7.2(c)), and conjugacy (`ramificationGroup_smul`; Corollary 7.4).
-- `FundamentalInequality/Ramification/FixedFields.lean`: inertia and ramification fields
+- `ValuationTheory/Ramification/FixedFields.lean`: inertia and ramification fields
   `ValuationSubring.inertiaField`, `ValuationSubring.ramificationField`,
   `ValuativeRel.inertiaField`, `ValuativeRel.ramificationField` inside `separableClosure K L`
   (§7.1, (7.10)), `Z ≤ T ≤ V` (`decompositionField_le_inertiaField`,
@@ -551,7 +551,7 @@ or inseparable):
   (§7.1), and Galoisness of `T/Z`, `V/Z`, `V/T` (`isGalois_inertiaField_over_decompositionField`,
   `isGalois_ramificationField_over_decompositionField`,
   `isGalois_ramificationField_over_inertiaField`; Lemma 7.6).
-- `FundamentalInequality/Ramification/Functorial.lean`: intermediate-field intersections and
+- `ValuationTheory/Ramification/Functorial.lean`: intermediate-field intersections and
   compositum identities for `G^d`, `G^i`, `G^r` and `Z`, `T`, `V`
   (`map_decompositionSubgroup_intermediateField`, `map_inertiaGroup_intermediateField`,
   `map_ramificationGroup_intermediateField`, `decompositionField_intermediateField_restrictScalars`,
@@ -560,14 +560,14 @@ or inseparable):
   inclusions (`map_restrictNormalHom_inertiaGroup_le`,
   `map_restrictNormalHom_ramificationGroup_le`, `lift_inertiaField_le_inf`,
   `lift_ramificationField_le_inf`; Corollary 7.8).
-- `FundamentalInequality/Ramification/ResidueSurjective.lean`: surjectivity of the reduction
+- `ValuationTheory/Ramification/ResidueSurjective.lean`: surjectivity of the reduction
   homomorphism onto `𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L]` (`ValuativeExtension.residueAutHom_surjective`) and the
   quotient isomorphism `decompositionQuotientInertiaEquiv : G^d / G^i ≃* (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L])`
   (Theorem 7.13), plus exact restriction to normal subextensions
   (`ValuationSubring.map_restrictNormalHom_inertiaGroup`, `inertiaField_inf_eq_lift`,
   `ValuativeRel.inertiaField_inf_eq_lift`; Lemma 7.14).
-- `FundamentalInequality/Ramification/InertiaField.lean` and
-  `FundamentalInequality/Ramification/InertiaDegree.lean`: `inertiaFieldGalEquiv : (T ≃ₐ[Z] T) ≃*
+- `ValuationTheory/Ramification/InertiaField.lean` and
+  `ValuationTheory/Ramification/InertiaDegree.lean`: `inertiaFieldGalEquiv : (T ≃ₐ[Z] T) ≃*
   (𝓀[L] ≃ₐ[𝓀[K]] 𝓀[L])`, pure inseparability of `𝓀[L]/𝓀[T]`
   (`isPurelyInseparable_residueField_inertiaField`), equality of value groups `vT = vK`
   (`mapValueGroupWithZero_inertiaField_surjective`), identification of `𝓀[T]` with the relative
@@ -582,30 +582,30 @@ Stage 7B (§7.5, the ramification field) is complete in full arbitrary-degree (n
 arbitrary-rank, arbitrary-characteristic generality (with finite-degree specializations where
 stated):
 
-- `FundamentalInequality/Ramification/ProPGroup.lean` and `ValueGroupPGroup.lean`: `IsPPrimeGroup`,
+- `ValuationTheory/Ramification/ProPGroup.lean` and `ValueGroupPGroup.lean`: `IsPPrimeGroup`,
   `pPrimeDivisibleClosure`, `IsProPGroup`, `IsProPPrimeGroup` (defined via finite quotients by open
   normal subgroups), `isProPGroup_gal_iff_forall_finiteGalois`, and **Kuhlmann, Lemma 7.15**
   (`isPGroup_valueGroupQuotient_of_isProPGroup`,
   `isPGroup_valueGroupQuotient_of_isPurelyInseparable_residueExpChar`; arbitrary-degree Galois
   pro-`p` or purely inseparable extensions).
-- `FundamentalInequality/Ramification/RamificationGroupP.lean` and `RamificationFieldP.lean`:
+- `ValuationTheory/Ramification/RamificationGroupP.lean` and `RamificationFieldP.lean`:
   **Kuhlmann, Theorem 7.16**
   (`isProPGroup_ramificationGroup`, `isProPGroup_gal_separableClosure_over_ramificationField`,
   `isPGroup_valueGroupQuotient_ramificationField`,
   `isPurelyInseparable_residueField_ramificationField` for arbitrary normal algebraic `L/K`;
   `isPGroup_ramificationGroup`, `exists_finrank_ramificationField_eq_pow` for finite normal `L/K`;
   `ramificationGroup_eq_bot_of_charZero`, `ramificationField_eq_top_of_charZero` for `[CharZero 𝓀[K]]`).
-- `FundamentalInequality/Ramification/RamificationTower.lean`: **Kuhlmann, Corollary 7.17**
+- `ValuationTheory/Ramification/RamificationTower.lean`: **Kuhlmann, Corollary 7.17**
   (`exists_tower_normal_finrank_eq_residueExpChar`,
   `exists_tower_artinSchreier_or_purelyInseparable` for finite subextensions `V ≤ K₀ ≤ K₁ ≤ L`).
-- `FundamentalInequality/Ramification/InertiaPairing.lean`, `RamificationPairing.lean` and
+- `ValuationTheory/Ramification/InertiaPairing.lean`, `RamificationPairing.lean` and
   `RamificationSylow.lean`:
   ramification character pairing `inertiaPairingHom`, `ramificationPairingVHom`, commutativity of
   `Gal(V/T) ≃* G^i/G^r` (`isMulCommutative_gal_ramificationField_over_inertiaField`), pro-`p'`
   property (`isProPPrimeGroup_gal_ramificationField_over_inertiaField`), and **Kuhlmann,
   Lemma 7.18** (`sylow_eq_ramificationGroup_of_finite` for finite normal `L/K`;
   `le_ramificationGroup_of_isProPGroup` for arbitrary normal algebraic `L/K`).
-- `FundamentalInequality/Ramification/TameFinite.lean`, `TameAbelian.lean`, `TameCore.lean` and
+- `ValuationTheory/Ramification/TameFinite.lean`, `TameAbelian.lean`, `TameCore.lean` and
   `TameQuotient.lean`: **Kuhlmann,
   Theorem 7.19** (`residueField_ramificationField_surjective`, `residueFieldInertiaEquivRamification`,
   `isPPrimeGroup_valueGroupQuotient_ramificationField_over_inertiaField`,
@@ -615,7 +615,7 @@ stated):
   `finrank_eq_ramificationIdx_and_inertiaDeg_eq_one_of_subextension`,
   `mem_fixingSubgroup_iff_ramificationPairingVHom_eq_one` for arbitrary normal algebraic `L/K`,
   plus `gal_ramificationField_over_inertiaField_mulEquiv_valueGroupQuotient` when `V/T` is finite).
-- `FundamentalInequality/Ramification/RamificationRestrict.lean`, `RamificationProPPrime.lean` and
+- `ValuationTheory/Ramification/RamificationRestrict.lean`, `RamificationProPPrime.lean` and
   `RamificationSynopsis.lean`:
   **Kuhlmann, Lemma 7.20** (`ValuationSubring.map_restrictNormalHom_ramificationGroup`,
   `ValuationSubring.ramificationField_inf_eq_lift`, `ValuativeRel.ramificationField_inf_eq_lift`,
@@ -624,7 +624,7 @@ stated):
   `finrank_eq_ramificationIdx_mul_inertiaDeg_mul_natCard_of_le_ramificationField`,
   `isDefectlessIn_of_le_ramificationField`,
   `natCard_extensions_eq_one_of_decompositionField_le`).
-- `FundamentalInequality/Ramification/Characters.lean` and `RestrictNormal.lean`: **Kuhlmann,
+- `ValuationTheory/Ramification/Characters.lean` and `RestrictNormal.lean`: **Kuhlmann,
   Lemma 7.24** (`ramificationPairingLeftHom`, `ramificationPairingLeftHom_injective`),
   **Corollary 7.25** (`ramificationPairing_faithful_right`, `ramificationPairing_faithful_left`),
   and **Lemma 7.26** (`ValuationSubring.restrictToNormalSubfield`,
@@ -636,7 +636,7 @@ stated):
 
 - §7.7 Absolute ramification theory (complete: Theorem 7.27, Lemmas 7.28–7.32), for a henselian
   valued field `K` with the unique extension of the valuation to `AlgebraicClosure K`:
-  - `FundamentalInequality/Ramification/Absolute.lean`: `absoluteInertiaField`,
+  - `ValuationTheory/Ramification/Absolute.lean`: `absoluteInertiaField`,
     `absoluteRamificationField` (inertia and ramification field of `AlgebraicClosure K / K`),
     **Kuhlmann, Theorem 7.27** a)–d) (`isGalois_absoluteInertiaField`,
     `isGalois_absoluteRamificationField`, `mapValueGroupWithZero_absoluteInertiaField_surjective`,
@@ -682,41 +682,41 @@ stated):
   `Mathlib/FieldTheory/Galois/`.
 - **Difficulty.** L for Stage 7A (done); XL for Stage 7B (§7.5 done; §7.7 M–L).
 
-## Stage 8: tame and purely wild extensions, tame fields (8A partial: §13.1–13.5, §13.6 pt 1, Lemmas 9.35–9.37, one direction of Lemma 13.5)
+## Stage 8: tame and purely wild extensions, tame fields, and Chapter 14 (Ch. 13 largely in place; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, and §14.8)
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
-`FundamentalInequality/Tame/TameFields.lean`; algebraically maximal fields, Lemma 13.37
+`ValuationTheory/Tame/TameFields.lean`; algebraically maximal fields, Lemma 13.37
 1)⇒2)⇒3)⇒4) and the forward half of Corollary 13.38 (tame ⇒ algebraically maximal and perfect)
-are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37 4)⇒1) (full 4-way TFAE) and Corollary 13.38 (full iff, defectlessness equivalence,
+are in `ValuationTheory/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37 4)⇒1) (full 4-way TFAE) and Corollary 13.38 (full iff, defectlessness equivalence,
 and maximal immediate algebraic extensions of `K^{1/p^∞}`) are now in
-`FundamentalInequality/Tame/TameCharacterization.lean`, and Corollary 13.39 (existence of tame
+`ValuationTheory/Tame/TameCharacterization.lean`, and Corollary 13.39 (existence of tame
 fields with prescribed `p`-divisible value group, perfect residue field, and cardinality
 `max #Γ #k`; valuation-transcendence-basis clause awaits Chapter 6) is in
-`FundamentalInequality/Tame/TameFieldExists.lean`. Remaining §13.9 items are
+`ValuationTheory/Tame/TameFieldExists.lean`. Remaining §13.9 items are
 Lemma 13.40 (needs Lemma 9.26) and Corollaries 13.41–13.42 (need Chapter 6). Kuhlmann §13.10
 ("Separably tame fields": definitions, Lemmas 13.43–13.44, Corollary 13.45, Lemma 13.46) and
-Lemma 13.6 are in `FundamentalInequality/Tame/ArtinSchreierPurelyWild.lean` and
-`FundamentalInequality/Tame/SeparablyTame.lean`.
+Lemma 13.6 are in `ValuationTheory/Tame/ArtinSchreierPurelyWild.lean` and
+`ValuationTheory/Tame/SeparablyTame.lean`.
 
-- `FundamentalInequality/Tame/Defs.lean` (**Kuhlmann, §13.1**): `ValuativeRel.IsTame` via
+- `ValuationTheory/Tame/Defs.lean` (**Kuhlmann, §13.1**): `ValuativeRel.IsTame` via
   (TE1)–(TE3) on finite subextensions, `ValuativeRel.IsPurelyWild` via (PW1)–(PW2), and
   `ValuativeRel.IsUnramified` (`vL = vK`). Subextensions of tame extensions are tame; the trivial
   extension is tame, unramified, and purely wild; in residue characteristic zero every algebraic
   extension is tame (using Theorem 11.23). The characteristic exponent is `ringExpChar 𝓀[K]`,
   the residue characteristic exponent (the book's wording "of `K`" is read this way, matching
   Lemma 7.29).
-- `FundamentalInequality/Tame/Maximal.lean` (**Kuhlmann, Theorem 13.2**):
+- `ValuationTheory/Tame/Maximal.lean` (**Kuhlmann, Theorem 13.2**):
   `isTame_absoluteRamificationField`, `le_absoluteRamificationField_of_isTame`,
   `isTame_iff_le_absoluteRamificationField`, and `IsTame.sup` (composita of tame extensions are
   tame). `K^r` is the unique maximal tame extension.
-- `FundamentalInequality/Tame/Unramified.lean` (**Kuhlmann, Theorem 13.3**):
+- `ValuationTheory/Tame/Unramified.lean` (**Kuhlmann, Theorem 13.3**):
   `isUnramified_absoluteInertiaField`, `isTame_absoluteInertiaField`,
   `le_absoluteInertiaField_of_isTame_of_isUnramified`,
   `isTame_and_isUnramified_iff_le_absoluteInertiaField`, and `IsUnramified.sup_of_isTame`.
   `K^i` is the maximal tame unramified extension, and the compositum of two tame unramified
   extensions is again tame and unramified.
-- `FundamentalInequality/Tame/PurelyWild.lean` (**Kuhlmann, Lemma 13.5**, one direction):
+- `ValuationTheory/Tame/PurelyWild.lean` (**Kuhlmann, Lemma 13.5**, one direction):
   `inf_absoluteRamificationField_eq_bot_of_isPurelyWild` (purely wild ⇒ `L ∩ K^r = K`) and
   `inf_absoluteRamificationField_eq_bot_of_linearDisjoint` (linear disjointness from `K^r` ⇒
   the same intersection).
@@ -737,20 +737,20 @@ Lemma 13.6 are in `FundamentalInequality/Tame/ArtinSchreierPurelyWild.lean` and
 
 ### Stage 8B, part 1: Kuhlmann Lemma 11.78 (shifting the defect)
 
-- `FundamentalInequality/Defect/ShiftingDefect.lean` (**Kuhlmann, Lemma 11.78**):
+- `ValuationTheory/Defect/ShiftingDefect.lean` (**Kuhlmann, Lemma 11.78**):
   `finrank_div_ramificationIdx_mul_inertiaDeg_sup_eq`, `isDefectlessIn_sup_iff` and `defect_sup_eq`:
   for `L ≤ K^r` and finite `E / K`, `d(E ⊔ L / L) = d(E / K)`. Helpers: `ShiftingDefectBasic`
   (linear disjointness, index and degree lemmas), `ShiftingDefectTower`, `ShiftingDefectAux`,
   `ShiftingDefectReduced` (the reduced case and the tower steps).
 - **Deviation.** Henselian base and `Ω = K̃` only (the book allows any normal `Ω / K` over any
   valued field); see the file docstring.
-- Part 2: `FundamentalInequality/Defect/ShiftingDefectless.lean` (**Kuhlmann, Theorem 11.79**):
+- Part 2: `ValuationTheory/Defect/ShiftingDefectless.lean` (**Kuhlmann, Theorem 11.79**):
   `isDefectless_iff_of_le_absoluteRamificationField` — for `L ≤ K^r`, `IsDefectless L ↔ IsDefectless K`.
   Same henselian / `Ω = K̃` setting as 11.78.
-- Part 3: `FundamentalInequality/Tame/DefectShift.lean` (**Kuhlmann, Lemma 13.4**): the 11.78 and
+- Part 3: `ValuationTheory/Tame/DefectShift.lean` (**Kuhlmann, Lemma 13.4**): the 11.78 and
   11.79 statements for a tame `F` (`defect_sup_eq_of_isTame`, `isDefectlessIn_sup_iff_of_isTame`,
   `isDefectless_iff_of_isTame`, ...) via Theorem 13.2. The second sentence is read for `F`.
-- Part 4: `FundamentalInequality/Tame/PurelyWildConverse.lean` (**Kuhlmann, Lemma 13.5**,
+- Part 4: `ValuationTheory/Tame/PurelyWildConverse.lean` (**Kuhlmann, Lemma 13.5**,
   converse): `isPurelyWild_of_inf_absoluteRamificationField_eq_bot`,
   `isPurelyWild_iff_inf_absoluteRamificationField_eq_bot`, `isPurelyWild_iff_linearDisjoint`
   (finite `L`), `linearDisjoint_of_isGalois_of_inf_eq_bot_of_isAlgebraic`, and
@@ -761,16 +761,16 @@ Lemma 13.6 are in `FundamentalInequality/Tame/ArtinSchreierPurelyWild.lean` and
 ## Stage 8 remainder: tame fields (planned)
 
 The linear-disjointness form of Lemma 13.5 for arbitrary algebraic `L` is now proved
-(`isPurelyWild_iff_linearDisjoint'` in `FundamentalInequality/Tame/PurelyWildConverse.lean`).
+(`isPurelyWild_iff_linearDisjoint'` in `ValuationTheory/Tame/PurelyWildConverse.lean`).
 The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35
-and Corollary 13.36 are in `FundamentalInequality/Tame/TameFields.lean`; algebraically maximal
+and Corollary 13.36 are in `ValuationTheory/Tame/TameFields.lean`; algebraically maximal
 fields, Lemma 13.37 1)⇒2)⇒3)⇒4) and the forward half of Corollary 13.38 (tame ⇒ algebraically
-maximal and perfect) are in `FundamentalInequality/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37 4)⇒1) (full 4-way TFAE) and Corollary 13.38 (full iff, defectlessness equivalence,
+maximal and perfect) are in `ValuationTheory/Tame/AlgebraicallyMaximal.lean`. Lemma 13.37 4)⇒1) (full 4-way TFAE) and Corollary 13.38 (full iff, defectlessness equivalence,
 and maximal immediate algebraic extensions of `K^{1/p^∞}`) are now in
-`FundamentalInequality/Tame/TameCharacterization.lean`, and Corollary 13.39 (existence of tame
+`ValuationTheory/Tame/TameCharacterization.lean`, and Corollary 13.39 (existence of tame
 fields with prescribed `p`-divisible value group, perfect residue field, and cardinality
-`max #Γ #k`) is in `FundamentalInequality/Tame/TameFieldExists.lean`. The field-theoretic and Zorn parts of Lemma 13.30 and Theorem 13.31 are now in
-`FundamentalInequality/Tame/FieldComplements.lean` (`exists_maximal_isPurelyWild`,
+`max #Γ #k`) is in `ValuationTheory/Tame/TameFieldExists.lean`. The field-theoretic and Zorn parts of Lemma 13.30 and Theorem 13.31 are now in
+`ValuationTheory/Tame/FieldComplements.lean` (`exists_maximal_isPurelyWild`,
 `exists_maximal_isPurelyWild_le_separableClosure`, `perfectHull`, `isPurelyWild_perfectHull`,
 `perfectHull_eq_self_of_maximal_isPurelyWild`, `perfectHull_sup_absoluteRamificationField_eq_top`,
 `isComplement_separableClosure_iff_perfectHull_isComplement`,
@@ -781,7 +781,7 @@ complete.
 
 The coincidence statement of Lemma 13.30—that the perfect hulls of the maximal separable purely
 wild extensions coincide with the maximal purely wild extensions—is now proved in
-`FundamentalInequality/Tame/PerfectHullMaximal.lean` (`le_perfectHull_inf_separableClosure`,
+`ValuationTheory/Tame/PerfectHullMaximal.lean` (`le_perfectHull_inf_separableClosure`,
 `perfectHull_perfectHull`, `perfectHull_inf_separableClosure`,
 `perfectHull_inf_separableClosure_eq_self`, `isPurelyWild_of_le`,
 `maximal_isPurelyWild_perfectHull`, `perfectHull_inf_separableClosure_eq_of_maximal_isPurelyWild`,
@@ -789,7 +789,7 @@ wild extensions coincide with the maximal purely wild extensions—is now proved
 while the existence of field complements remains open.
 
 Kuhlmann §13.2 (valuation independence of Galois groups, Lemma 13.7, and Theorem 13.8) is now
-proved in `FundamentalInequality/Tame/ValuationIndependence.lean` (`IsValuationIndependent`,
+proved in `ValuationTheory/Tame/ValuationIndependence.lean` (`IsValuationIndependent`,
 `valuation_algEquiv_apply`, `isValuationIndependent_iff`, `galoisValuationChar`,
 `galoisValuationChar_eq_iff`, `galoisValuationChar_injective_iff`,
 `isValuationIndependent_iff_ramificationGroup_eq_bot`, `isTame_iff_ramificationGroup_eq_bot`, and
@@ -797,7 +797,7 @@ proved in `FundamentalInequality/Tame/ValuationIndependence.lean` (`IsValuationI
 arbitrary (possibly infinite) Galois extensions of henselian valued fields.
 
 Kuhlmann §13.3 (diameter of the conjugates, Theorem 13.9, Corollary 13.10, Lemma 13.11 (Ax), and
-Corollary 13.12) is now proved in full in `FundamentalInequality/Tame/Diameter.lean` (`conjugates`,
+Corollary 13.12) is now proved in full in `ValuationTheory/Tame/Diameter.lean` (`conjugates`,
 `diameter`, `kras`, `distance`, `kras_le_diameter`, `diameter_le_valuation_sub_of_isHenselian`,
 `isHenselian_of_forall_isSeparable_kras_le`, `isHenselian_tfae`, `Iic_diameter_le_distance`,
 `valuation_sub_inv_finrank_mul_trace_le_diameter`, `distance_le_Iic_diameter`,
@@ -806,54 +806,54 @@ Corollary 13.12) is now proved in full in `FundamentalInequality/Tame/Diameter.l
 Corollary 13.12 are formalized in Mathlib's multiplicative valuation convention.
 
 Kuhlmann §13.4 (Artin–Schreier extensions, Lemmas 13.15–13.18) is now proved in full.
-`FundamentalInequality/Tame/ArtinSchreier.lean` has `artinSchreierPoly`,
+`ValuationTheory/Tame/ArtinSchreier.lean` has `artinSchreierPoly`,
 `isGalois_adjoin_artinSchreier`, `finrank_adjoin_eq_prime_of_artinSchreier`, Lemma 9.4
 (`mem_artinSchreierRange_of_valuation_lt_one`, `_le_one`), Lemma 13.15
 (`adjoin_eq_of_artinSchreier_sub_mem`), Lemma 13.16
 (`one_lt_valuation_of_irreducible_artinSchreierPoly`), Corollary 13.17
 (`adjoin_eq_of_valuation_sub_lt_one`, `_le_one`) and `isPurelyWild_of_not_isTame_artinSchreier`.
-Lemma 13.18 is split by case: `FundamentalInequality/Tame/ArtinSchreierCases.lean` has
+Lemma 13.18 is split by case: `ValuationTheory/Tame/ArtinSchreierCases.lean` has
 `artinSchreierValueSet`, `one_le_of_mem_artinSchreierValueSet` (`v(a - ℘(K)) ≤ 0`),
 `artinSchreier_case1`, `artinSchreier_case2_1`, `artinSchreier_case2_2`, `artinSchreier_case2_iff`
-and `artinSchreier_case2`; `FundamentalInequality/Tame/ArtinSchreierImmediate.lean` has
+and `artinSchreier_case2`; `ValuationTheory/Tame/ArtinSchreierImmediate.lean` has
 `artinSchreier_case3` (no maximal value: immediate and purely wild).
 
 Kuhlmann §13.5 (Kummer extensions) is complete: Lemmas 13.19–13.22 and the prerequisite
 Chapter 9 results (Lemmas 9.35–9.36, Corollary 9.37) are proved.
-`FundamentalInequality/Tame/Kummer.lean` has Lemma 13.19 (`adjoin_mul_eq_adjoin`,
+`ValuationTheory/Tame/Kummer.lean` has Lemma 13.19 (`adjoin_mul_eq_adjoin`,
 `adjoin_eq_of_kummer_mul_pow`, `_of_isPrimitiveRoot`, `finrank_adjoin_eq_prime_of_kummer`,
 `normal_adjoin_kummer_iff`; the normality part is stated for `a` not a `p`-th power, the case
-the proof treats). `FundamentalInequality/Tame/KummerValuation.lean` has Lemma 13.20 for an
+the proof treats). `ValuationTheory/Tame/KummerValuation.lean` has Lemma 13.20 for an
 arbitrary valued field (`kummer_case1`, `kummer_case2`, `kummer_case2_1`, `kummer_case2_2`)
 and, for henselian `K`, `isPurelyWild_of_kummer_case1` and `isPurelyWild_of_kummer_case2_1`.
 Lemma 13.21 (1-unit Kummer extensions in `char K = 0`, `char 𝓀[K] = p`) is split between
-`FundamentalInequality/Tame/KummerOneUnit.lean` (`kummerValueSet`, `kummerOneUnit_case2`,
+`ValuationTheory/Tame/KummerOneUnit.lean` (`kummerValueSet`, `kummerOneUnit_case2`,
 `kummerOneUnit_max_dichotomy`, `kummerOneUnit_case1_1`) and
-`FundamentalInequality/Tame/KummerOneUnitImmediate.lean` (`kummerOneUnit_case1_2`, immediate
+`ValuationTheory/Tame/KummerOneUnitImmediate.lean` (`kummerOneUnit_case1_2`, immediate
 and purely wild via Ax trace-diameter approximation). The Chapter 9 prerequisites for mixed
-characteristic are in `FundamentalInequality/Tame/KummerRoots.lean` (polynomial transformation
+characteristic are in `ValuationTheory/Tame/KummerRoots.lean` (polynomial transformation
 (9.12)–(9.15) and Lemma 9.35 `mem_bot_iff_forall_pow_eq_one`) and
-`FundamentalInequality/Tame/KummerOneUnitPowers.lean` (Lemma 9.36
+`ValuationTheory/Tame/KummerOneUnitPowers.lean` (Lemma 9.36
 `exists_pow_eq_one_add_of_pow_sub_one_eq_neg_natCast`, `exists_pow_eq_one_add`, and
 Corollary 9.37 a–d `exists_one_add_eq_mul_pow_of_valuation_lt`,
 `exists_one_add_eq_mul_pow_of_isPow`, `exists_one_add_pow_add_mul_eq_pow`,
 `exists_one_add_sub_mul_eq_mul_pow`). Lemma 13.22 (mixed characteristic `(0, p)` Kummer
 extensions with `v(a) > v(p)`) is split across
-`FundamentalInequality/Tame/KummerMixed.lean` (`kummerMixedValueSet`, `kummerMixed_le_bound`),
-`FundamentalInequality/Tame/KummerMixedCase1.lean` (`kummerMixed_case1`, tame unramified
+`ValuationTheory/Tame/KummerMixed.lean` (`kummerMixedValueSet`, `kummerMixed_le_bound`),
+`ValuationTheory/Tame/KummerMixedCase1.lean` (`kummerMixed_case1`, tame unramified
 Artin–Schreier residue extension),
-`FundamentalInequality/Tame/KummerMixedValuation.lean` (additivity (13.8) and
+`ValuationTheory/Tame/KummerMixedValuation.lean` (additivity (13.8) and
 `valuation_mixed_sub_one_sub_pow_sub_lt`, `valuation_mixed_sub_one_sub_pow_eq`,
 `ne_zero_of_prime_pow_lt`),
-`FundamentalInequality/Tame/KummerMixedCase2.lean` (`kummerMixed_case2_1`,
+`ValuationTheory/Tame/KummerMixedCase2.lean` (`kummerMixed_case2_1`,
 `kummerMixed_case2_2`, `kummerMixed_case2_iff`, `kummerMixed_case2`), and
-`FundamentalInequality/Tame/KummerMixedImmediate.lean` (`kummerMixed_case3`, immediate and
+`ValuationTheory/Tame/KummerMixedImmediate.lean` (`kummerMixed_case3`, immediate and
 purely wild).
 
 Kuhlmann §13.6 (Minimal purely wild extensions) — Lemma 13.23 and Theorem 13.24 (Part 1) are
 proved; Part 2 (constructing the additive polynomial `A(X) ∈ O_K[X]`) remains parked pending
 Chapter 12 (Lemmas 12.28, 12.30).
-`FundamentalInequality/Tame/ProfiniteMaximalSubgroup.lean` has the finite-group Frattini helper
+`ValuationTheory/Tame/ProfiniteMaximalSubgroup.lean` has the finite-group Frattini helper
 (`sup_eq_top_of_isCoatom_of_not_le`, `eq_inf_or_eq_of_isCoatom_of_conj_mem`,
 `commutator_and_pow_mem_frattini_of_isPGroup`, `frattini_le_subgroupOf_inf_of_isCoatom`,
 `normal_inf_of_isCoatom_of_isPGroup`,
@@ -863,55 +863,55 @@ Chapter 12 (Lemmas 12.28, 12.30).
 `normal_inf_of_isCoatom_of_isProPGroup`,
 `structure_quotient_inf_of_isCoatom_of_isProPGroup`,
 `not_exists_closedNormal_between_inf_of_isCoatom`).
-`FundamentalInequality/Tame/MinimalPurelyWild.lean` has `IsMinimalPurelyWild` and Theorem 13.24
+`ValuationTheory/Tame/MinimalPurelyWild.lean` has `IsMinimalPurelyWild` and Theorem 13.24
 (Part 1) (`minimalPurelyWild_ramification_structure`: `L ⊔ Kʳ / K` is Galois, `L ⊔ Kʳ / Kʳ` is
 a finite Galois extension, and `Gal(L ⊔ Kʳ / Kʳ)` is a finite elementary abelian `p`-group).
 
 Kuhlmann §13.7–13.8 (profinite complements and field complements of the ramification field) is
 formalized: Theorems 13.25, 13.26, Corollary 13.27, Theorem 13.28, Lemma 13.29, Lemma 13.30,
 Theorem 13.31, and Theorem 13.32 are proved.
-`FundamentalInequality/Ramification/Gaschutz.lean` has Gaschütz's Theorem (Theorem 13.25, finite
+`ValuationTheory/Ramification/Gaschutz.lean` has Gaschütz's Theorem (Theorem 13.25, finite
 and profinite cases: `exists_complement_of_finite_abelian_normal_of_coprime_index`,
 `exists_open_complement_of_profinite_finite_abelian_normal`).
-`FundamentalInequality/Ramification/FiniteSchurZassenhaus.lean` has finite Schur–Zassenhaus
+`ValuationTheory/Ramification/FiniteSchurZassenhaus.lean` has finite Schur–Zassenhaus
 conjugacy for solvable normal subgroups (`exists_conj_complement_of_finite_solvable`) and
 Corollary 13.27 (`exists_and_conj_complement_of_finite_pGroup_pPrimeQuotient`).
-`FundamentalInequality/Ramification/ProfiniteComplements.lean` has Profinite Schur–Zassenhaus
+`ValuationTheory/Ramification/ProfiniteComplements.lean` has Profinite Schur–Zassenhaus
 (Theorem 13.26, Parts II and III:
 `exists_and_conj_complement_of_profinite_finite_solvable`,
 `exists_and_conj_closedComplement_of_isProPGroup_isProPPrimeQuotient`).
 Theorem 13.32 (uniqueness of maximal purely wild extensions when `𝓀[K]` has prime characteristic
 `p` and admits no finite separable extension of degree divisible by `p`) is split across
-`FundamentalInequality/Tame/RamificationGalProPPrime.lean`
+`ValuationTheory/Tame/RamificationGalProPPrime.lean`
 (`isProPPrimeGroup_gal_absoluteRamificationField`),
-`FundamentalInequality/Tame/RamificationFieldComplements.lean`
+`ValuationTheory/Tame/RamificationFieldComplements.lean`
 (`exists_fieldComplement_absoluteRamificationField_separableClosure`,
 `exists_fieldComplement_absoluteRamificationField`), and
-`FundamentalInequality/Tame/UniquePurelyWild.lean`
+`ValuationTheory/Tame/UniquePurelyWild.lean`
 (`exists_algEquiv_of_maximal_isPurelyWild_le_separableClosure`,
 `exists_algEquiv_of_maximal_isPurelyWild`).
 Profinite Sylow theory and Theorem 13.28 are formalized across
-`FundamentalInequality/Ramification/ProfiniteSylow.lean` (`IsProfiniteSylow`,
+`ValuationTheory/Ramification/ProfiniteSylow.lean` (`IsProfiniteSylow`,
 `isProfiniteSylow_iff_forall_openNormal`, `exists_isProfiniteSylow_ge`,
 `exists_isProfiniteSylow`, `exists_conj_eq_of_isProfiniteSylow`,
 `IsProfiniteSylow.map_of_surjective`),
-`FundamentalInequality/Ramification/ProfiniteProjective.lean` (`IsProjectiveProP`,
+`ValuationTheory/Ramification/ProfiniteProjective.lean` (`IsProjectiveProP`,
 `exists_closedComplement_of_finite_normal_of_isProjectiveProP`,
 `exists_open_complement_of_finite_abelian_proP_of_sylow_isProjectiveProP`), and
-`FundamentalInequality/Ramification/ProfiniteProjectiveComplement.lean`
+`ValuationTheory/Ramification/ProfiniteProjectiveComplement.lean`
 (`exists_closedNormal_lt_finite_abelian_quotient`,
 `exists_closedComplement_of_isProPGroup_of_sylow_isProjectiveProP`).
 Artin–Schreier `cd_p(Gal(k)) ≤ 1`, Lemma 13.29, and Theorem 13.31 (including assertions (G) and
 (F)) are formalized across
-`FundamentalInequality/Ramification/ArtinSchreierProjective.lean`
+`ValuationTheory/Ramification/ArtinSchreierProjective.lean`
 (`exists_continuous_lift_of_isPGroup_gal`, `isProjectiveProP_gal_of_isProPGroup`,
 `isProjectiveProP_of_closedSubgroup_gal`, `isProjectiveProP_of_closedSubgroup_gal_algClosed`),
-`FundamentalInequality/Tame/InertiaGalContinuous.lean`
+`ValuationTheory/Tame/InertiaGalContinuous.lean`
 (`continuous_absoluteInertiaFieldGalEquiv`, `absoluteInertiaFieldGalContinuousMulEquiv`),
-`FundamentalInequality/Tame/RamificationSylowProjective.lean`
+`ValuationTheory/Tame/RamificationSylowProjective.lean`
 (`isProjectiveProP_of_isProfiniteSylow_gal_absoluteRamificationField`,
 `isProjectiveProP_of_isProfiniteSylow_gal_quotient_ramFieldInSep`), and
-`FundamentalInequality/Tame/RamificationFieldComplementExists.lean`
+`ValuationTheory/Tame/RamificationFieldComplementExists.lean`
 (`exists_closedComplement_fixingSubgroup_ramFieldInSep`,
 `exists_closedComplement_le_of_mul_eq_top`,
 `exists_fieldComplement_separableClosure_ge_of_isPurelyWild`,
@@ -923,7 +923,7 @@ Artin–Schreier `cd_p(Gal(k)) ≤ 1`, Lemma 13.29, and Theorem 13.31 (including
 Kuhlmann §13.9 characterizations and existence (Lemma 13.37 4⇒1 + full TFAE, Corollary 13.38
 full iff + defectless equivalence + maximal immediate algebraic extensions of `K^{1/p^∞}`, and
 Corollary 13.39 existence + cardinality) are formalized in
-`FundamentalInequality/Tame/TameCharacterization.lean`
+`ValuationTheory/Tame/TameCharacterization.lean`
 (`IsClosedUnderPurelyWildPthRoots.perfectField_residueField`,
 `isTameField_of_isAlgebraicallyMaximal_of_divisible_of_perfectField`, `isTameField_tfae`,
 `isTameField_of_isAlgebraicallyMaximal_of_perfectField`,
@@ -932,7 +932,7 @@ Corollary 13.39 existence + cardinality) are formalized in
 `isAlgebraicallyMaximal_iff_isDefectless_of_perfectField`, `exists_maximal_isImmediate`,
 `isAlgebraicallyMaximal_of_maximal_isImmediate`,
 `isTameField_of_maximal_isImmediate_perfectHull`) and
-`FundamentalInequality/Tame/TameFieldExists.lean`
+`ValuationTheory/Tame/TameFieldExists.lean`
 (`exists_isTameField_with_valueGroup_residueField_card`,
 `exists_isTameField_with_addValueGroup_residueField_card`; the valuation-transcendence-basis
 clause of Corollary 13.39, as well as Corollaries 13.41–13.42, await Chapter 6, and Lemma 13.40
@@ -941,10 +941,10 @@ awaits Lemma 9.26).
 Kuhlmann Lemma 13.6 and §13.10 (separably defectless and separable-algebraically maximal fields,
 Lemma 13.43, Lemma 13.44 4-way TFAE in char `p > 0` and 3-way TFAE in general, Corollary 13.45
 uniqueness of `K^{1/p^∞}` and density, and Lemma 13.46 equivalence with tameness of `K^{1/p^∞}`)
-are formalized in `FundamentalInequality/Tame/ArtinSchreierPurelyWild.lean`
+are formalized in `ValuationTheory/Tame/ArtinSchreierPurelyWild.lean`
 (`IsClosedUnderPurelyWildArtinSchreier`, `exists_pow_eq`, `perfectField_residueField`,
 `exists_valuation_sub_lt_of_pow_mem`, `dense_in_perfectHull`) and
-`FundamentalInequality/Tame/SeparablyTame.lean` (`IsSeparablyDefectless`,
+`ValuationTheory/Tame/SeparablyTame.lean` (`IsSeparablyDefectless`,
 `IsSeparableAlgebraicallyMaximal`, `isDefectless_iff_forall_finiteDimensional_isPurelyWild`,
 `isSeparablyDefectless_iff_forall_finiteDimensional_isPurelyWild`,
 `isSeparablyTameField_tfae_of_charP`, `isSeparablyTameField_tfae`,
@@ -957,14 +957,14 @@ coarsening preservation of algebraic maximality, Lemma 13.48 awaits Lemma 13.40,
 awaits approximation-type infrastructure).
 
 Kuhlmann §14.1–14.2 (extremality and inseparably defectless fields) is begun in
-`FundamentalInequality/Tame/Extremal.lean` (`IsKExtremal`, `IsOExtremal`, `IsExtremal`),
-`FundamentalInequality/Tame/PthPowers.lean` (`pthPowers`, `pthRootField`),
-`FundamentalInequality/Tame/FrobeniusTransport.lean` (`pthRootFieldEquiv`),
-`FundamentalInequality/Tame/ValuationBasis.lean` (Lemma 6.17 for unique defectless extensions),
-`FundamentalInequality/Tame/DegreePrimeDefect.lean` and
-`FundamentalInequality/Tame/DegreePrimeBasis.lean` (degree-`p` unique extensions:
+`ValuationTheory/Tame/Extremal.lean` (`IsKExtremal`, `IsOExtremal`, `IsExtremal`),
+`ValuationTheory/Tame/PthPowers.lean` (`pthPowers`, `pthRootField`),
+`ValuationTheory/Tame/FrobeniusTransport.lean` (`pthRootFieldEquiv`),
+`ValuationTheory/Tame/ValuationBasis.lean` (Lemma 6.17 for unique defectless extensions),
+`ValuationTheory/Tame/DegreePrimeDefect.lean` and
+`ValuationTheory/Tame/DegreePrimeBasis.lean` (degree-`p` unique extensions:
 defectless iff a generator has a best approximation from the base), and
-`FundamentalInequality/Tame/InseparablyDefectless.lean` (`IsInseparablyDefectless`).
+`ValuationTheory/Tame/InseparablyDefectless.lean` (`IsInseparablyDefectless`).
 Frobenius transport for Lemma 14.1 is partly in place:
 `PthRootValuation.lean` (chosen valuation on `AlgebraicClosure K`, residue characteristic `p`),
 `FrobeniusImage.lean` (finite subextensions of `K^{1/p}/K` correspond to finite
@@ -1036,7 +1036,7 @@ Corollary 14.4 (elementarity), Corollary 14.6, and Theorem 14.10 (needs Theorem 
 and valuation transcendence bases).
 
 Kuhlmann §14.3 (classification of Artin–Schreier defect extensions) is formalized in
-`FundamentalInequality/Tame/ArtinSchreierDefect.lean`: generator classification (14.4)
+`ValuationTheory/Tame/ArtinSchreierDefect.lean`: generator classification (14.4)
 (`artinSchreier_generator_eq_mul_add`), Lemma 14.14 (`distance_eq_of_artinSchreier_adjoin_eq`),
 the degree-`p` purely inseparable immediate criterion
 (`finrank_adjoin_eq_prime_of_pow_mem`, `isImmediate_adjoin_of_pow_mem_of_no_least`),
@@ -1047,7 +1047,7 @@ dependent/independent Artin–Schreier defect extensions and idempotent distance
 (`isIndependentArtinSchreierDefect_of_no_proper_immediate_purelyInseparable`).
 
 Kuhlmann §14.3 (Propositions 14.17–14.18) and §14.4 (Theorem 14.19 and (14.17)) are
-formalized in `FundamentalInequality/Tame/ArtinSchreierCompletion.lean` (`InCompletion`,
+formalized in `ValuationTheory/Tame/ArtinSchreierCompletion.lean` (`InCompletion`,
 `approxEquiv_valuation_sub_eq`, `approxEquiv_distance_eq`, `approxEquiv_symm`,
 `approxEquiv_mul_left_iff`, `no_least_valuation_sub_of_isImmediate`,
 `artinSchreier_root_of_purelyInseparable`, `not_approxEquiv_of_not_cond14_6`,
@@ -1056,14 +1056,14 @@ formalized in `FundamentalInequality/Tame/ArtinSchreierCompletion.lean` (`InComp
 `exists_valuation_sub_lt_of_finrank_lt`, `approxEquiv_aeval_of_natDegree_lt`,
 `not_approxEquiv_purelyInseparable_of_isIndependentArtinSchreierDefect`,
 `distance_eq_distance_perfectHull_of_isIndependentArtinSchreierDefect`) and
-`FundamentalInequality/Tame/ArtinSchreierDeformation.lean` (`deformPoly`, `deformASPoly`,
+`ValuationTheory/Tame/ArtinSchreierDeformation.lean` (`deformPoly`, `deformASPoly`,
 `aeval_deformPoly_mul_eq_zero_iff`, `theorem14_19_a_defectless`, `theorem14_19_a_mem_bot`,
 `theorem14_19_b`, `theorem14_19_b_not_approxEquiv`, `theorem14_19_c_approxEquiv_iff`,
 `theorem14_19_c`, `distance_pow_iff`).
 
 Kuhlmann §14.5 (fields without dependent Artin–Schreier defect extensions) and §14.6
 (persistence of independent Artin–Schreier defect extensions) are formalized in
-`FundamentalInequality/Tame/ArtinSchreierNoDependent.lean`
+`ValuationTheory/Tame/ArtinSchreierNoDependent.lean`
 (`HasNoDependentArtinSchreierDefect`, `HasNoIndependentArtinSchreierDefect`,
 `IsDenseIn`, `IsCompleteInAlgClosure`,
 `exists_artinSchreier_root_lt_one_of_valuation_lt_one`, **Corollary 14.20**
@@ -1076,14 +1076,14 @@ and `HasNoIndependentArtinSchreierDefect.of_isDenseIn`, **Corollary 14.22**
 `eq_bot_of_isPurelyInseparable_of_isImmediate_of_isDenseIn`, and
 `IsSeparableAlgebraicallyMaximal.eq_bot_of_isPurelyInseparable_of_isImmediate_of_isDenseIn`,
 and the end-of-§14.5 theorem `IsArtinSchreierClosed.perfectField_of_isDenseIn`) and
-`FundamentalInequality/Tame/ArtinSchreierPersistence.lean` (**Lemma 14.23**
+`ValuationTheory/Tame/ArtinSchreierPersistence.lean` (**Lemma 14.23**
 `exists_independentArtinSchreierDefect_in_algebraicallyMaximal`, **Corollary 14.24**
 `not_independentArtinSchreierDefect_distance_one_of_exists_sepAlgClosed`, coarsening by
 a convex subgroup `IsCoarsening`, `IsConvexSubgroup`, `coarseningByConvexSubgroup`,
 `isCoarsening_coarseningByConvexSubgroup`, `isHenselian_coarseningByConvexSubgroup`,
 and **Lemma 14.25** `hasNoIndependentArtinSchreierDefect_of_forall_coarsening`).
 Maximal immediate extensions (Kuhlmann, §8.5, Theorem 8.22) are constructed in
-`FundamentalInequality/Tame/GravettBound.lean` (**Lemma 8.21**
+`ValuationTheory/Tame/GravettBound.lean` (**Lemma 8.21**
 `card_le_residue_pow_valueGroup`), the power-set ambient files `MaxAmbient.lean`
 through `MaxZorn.lean`, and `MaxMaximal.lean`
 (`exists_maximal_immediate_extension`, `IsMaximalField`). Maximal fields are
@@ -1092,31 +1092,31 @@ completeness implies maximality (`SphericalImpliesMaximal.lean`, one direction o
 **Theorem 8.28**). Nested-ball lemmas toward the converse are in
 `BallStability.lean`, `PolyBall.lean`, and `AlgClosureBall.lean`.
 The converse of **Theorem 8.28** is `IsMaximalField.isSphericallyComplete`
-in `FundamentalInequality/Tame/MaximalSphericallyComplete.lean`. **Theorem 11.27**,
+in `ValuationTheory/Tame/MaximalSphericallyComplete.lean`. **Theorem 11.27**,
 that a finite extension of a spherically complete field is spherically complete,
 and the consequence that finite extensions of maximal fields are maximal, are
 `IsSphericallyComplete.of_finiteDimensional` and
 `IsMaximalField.of_finiteDimensional` in
-`FundamentalInequality/Tame/FiniteExtensionMaximal.lean`.
+`ValuationTheory/Tame/FiniteExtensionMaximal.lean`.
 **Lemma 14.26** is `lemma14_26` in
-`FundamentalInequality/Tame/Lemma14_26Packaged.lean`: the compositum of a maximal
+`ValuationTheory/Tame/Lemma14_26Packaged.lean`: the compositum of a maximal
 immediate extension with a finite defectless extension is maximal and immediate,
 and the finite extension is separable-algebraically closed in the compositum.
 **Proposition 14.27** is
 `hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal` in
-`FundamentalInequality/Tame/Proposition14_27.lean`.
+`ValuationTheory/Tame/Proposition14_27.lean`.
 **§14.8** (printed Theorem 15.38) is
 `isDefectless_iff_isSeparableAlgebraicallyMaximal_and_isInseparablyDefectless`
-in `FundamentalInequality/Tame/Section14_8.lean`: in characteristic `p > 0`, a
+in `ValuationTheory/Tame/Section14_8.lean`: in characteristic `p > 0`, a
 henselian valued field is defectless if and only if it is
 separable-algebraically maximal and inseparably defectless.
 
 Kuhlmann §14.7 (finite extensions of inseparably defectless fields) is formalized in
-`FundamentalInequality/Tame/ArtinSchreierPurelyInseparable.lean` (**Lemma 14.28**
+`ValuationTheory/Tame/ArtinSchreierPurelyInseparable.lean` (**Lemma 14.28**
 `lemma14_28`, `artinSchreier_pow_prime_pow`, `exists_pow_prime_pow_mem_range`,
 `exists_artinSchreier_of_isPurelyInseparable`,
 `isIndependentArtinSchreierDefect_of_isPurelyInseparable`),
-`FundamentalInequality/Tame/InseparablyDefectlessTransfer.lean` (inseparably defectless
+`ValuationTheory/Tame/InseparablyDefectlessTransfer.lean` (inseparably defectless
 variants of **Corollary 11.9** `IsInseparablyDefectless.of_isPurelyInseparable`,
 `IsInseparablyDefectless.of_ringEquiv`, `isInseparablyDefectless_congr_ringEquiv`,
 `perfectHull_eq_perfectHull_bot_sup_of_isSeparable`,
@@ -1124,9 +1124,9 @@ variants of **Corollary 11.9** `IsInseparablyDefectless.of_isPurelyInseparable`,
 `isInseparablyDefectless_iff_isInseparablyDefectless_henselization`, and
 **Theorem 11.79 / Lemma 13.4**
 `isInseparablyDefectless_iff_of_le_absoluteRamificationField`),
-`FundamentalInequality/Tame/InseparablyDefectlessArtinSchreier.lean` (Artin–Schreier
+`ValuationTheory/Tame/InseparablyDefectlessArtinSchreier.lean` (Artin–Schreier
 step `IsInseparablyDefectless.of_artinSchreier`), and
-`FundamentalInequality/Tame/InseparablyDefectlessFinite.lean` (**Lemma 14.29**
+`ValuationTheory/Tame/InseparablyDefectlessFinite.lean` (**Lemma 14.29**
 `IsInseparablyDefectless.of_finiteDimensional_of_isHenselian` and
 `IsInseparablyDefectless.of_finiteDimensional_of_charP`).
 
@@ -1165,25 +1165,25 @@ Prepared here:
 
 1. `ValuativeRel.IsRankLeOne.of_finiteDimensional` and
    `ValuativeRel.IsNontrivial.of_valuativeExtension` live in
-   `FundamentalInequality/RankOne.lean` (library code, not under `Examples`).
+   `ValuationTheory/RankOne.lean` (library code, not under `Examples`).
    `of_finiteDimensional` uses `ramificationIdx_ne_zero`, so it has to follow the
    fundamental inequality; only `IsNontrivial.of_valuativeExtension` can sit in
    Mathlib's `ValuativeRel/Basic.lean` before the index is defined. Mathlib's
    existing `IsRankLeOne.of_valuativeExtension` is the opposite direction
    (rank at most one on the top field implies rank at most one on the base).
 2. The invariants `ramificationIdx`, `inertiaDeg`, `IsImmediate`, the identity
-   instance, and tower multiplicativity stay in `FundamentalInequality.lean`.
+   instance, and tower multiplicativity stay in `ValuationTheory.lean`.
    `isMulTorsion_valueGroupQuotient` records the torsion clause of Lemma 6.13.
    `IsImmediate` matches the unnumbered definition opening §6.1. The July 14, 2011
    chapter file's Lemma 6.1 is the approximation criterion, which is not formalized.
-3. Lemmas 6.12 and 6.13 stay in `FundamentalInequality.lean`
+3. Lemmas 6.12 and 6.13 stay in `ValuationTheory.lean`
    (`exists_max_val_mul`, `valuation_independence`,
    `ramificationIdx_mul_inertiaDeg_le_finrank`).
 
-`FundamentalInequality/Ramification/RamificationTower.lean` is now an import
+`ValuationTheory/Ramification/RamificationTower.lean` is now an import
 module. The proofs of Corollary 7.17 are in `RamificationTowerPGroup.lean`,
 `RamificationTowerStep.lean`, and `RamificationTowerArtinSchreier.lean`.
-`import FundamentalInequality.Ramification.RamificationTower` still exports the
+`import ValuationTheory.Ramification.RamificationTower` still exports the
 three public theorems. `exists_normal_subgroup_index_eq_prime` is no longer
 `private`; its type is unchanged.
 
@@ -1235,10 +1235,12 @@ Other work before step 2:
 
 The rule is to follow Mathlib's naming conventions
 (<https://leanprover-community.github.io/contribute/naming.html>) and Mathlib's
-existing names for the same objects. Renamed declarations keep their old name as
-a `@[deprecated (since := …)] alias`, and statements do not change.
+existing names for the same objects. Library declarations renamed in #5 keep
+their old name as a `@[deprecated (since := …)] alias` in `ValuationTheory.lean`,
+and statements do not change. The unused example-level aliases from that rename
+have been removed.
 
-**Done in #5** (`mathlib-naming`; main keeps the old names until it merges):
+**Done in #5** (`mathlib-naming`):
 
 | Old name | New name | Reason |
 | --- | --- | --- |
@@ -1269,13 +1271,13 @@ Also done in #5, following the proposals Alessandro approved:
 
 None of these names exists in Mathlib at the pin.
 
-**Agreed names for future notions** (not defined yet):
+**Names now in the library:**
 
 | Notion | Name | Reason |
 | --- | --- | --- |
-| the defect `d(L/K)` | `ValuativeExtension.defect` | `ℕ`-valued def in lowerCamelCase, like `ramificationIdx` |
-| defectless / tame / purely wild extension | `ValuativeExtension.IsDefectless`, `ValuativeExtension.IsTame`, `ValuativeExtension.IsPurelyWild` | Prop-valued: `Is` + UpperCamelCase |
-| defectless / tame / henselian field | `ValuativeRel.IsDefectless`, `ValuativeRel.IsTame`, `ValuativeRel.IsHenselian` (classes) | parallels `ValuativeRel.IsDiscrete`, `ValuativeRel.IsRankLeOne` |
+| the defect `d(L/K)` | `ValuativeRel.defect` | rational-valued defect of an intermediate field, Kuhlmann (11.1) |
+| defectless / tame / purely wild extension | `ValuativeRel.IsDefectlessIn`, `ValuativeRel.IsTame`, `ValuativeRel.IsPurelyWild` | Prop-valued: `Is` + UpperCamelCase |
+| defectless / tame / henselian field | `ValuativeRel.IsDefectless`, `ValuativeRel.IsTameField`, `ValuativeRel.IsHenselian` | parallels `ValuativeRel.IsDiscrete`, `ValuativeRel.IsRankLeOne` |
 
 **Notation.** Lean code uses Mathlib's notation only: `𝒪[K]`, `𝓀[K]`,
 `ValueGroupWithZero K`, `valuation K`, `Module.finrank K L`; no new notation is
@@ -1287,7 +1289,7 @@ introduced.
 ## References
 
 - Franz-Viktor Kuhlmann, *Valuation Theory*, book in preparation, Chapters 6,
-  7, 9, 11, 13 (`kuhlmannValuation`). Guiding reference from Stage 4 on.
+  7, 9, 11, 13, and 14 (`kuhlmannValuation`). Guiding reference from Stage 4 on.
 - N. Bourbaki, *Commutative Algebra*, Chapter VI (`bourbaki1989b`).
 - J.-P. Serre, *Local Fields*, Chapter II, §2 (`serreLocalFields`).
 - A. J. Engler and A. Prestel, *Valued Fields* (`englerPrestel2005`), for an

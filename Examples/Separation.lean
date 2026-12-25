@@ -5,7 +5,7 @@ Authors: Demetrios Chiuratto Agourakis
 -/
 module
 
-import FundamentalInequality.Separation
+import ValuationTheory.Separation
 
 /-! # Separating extensions by strict valuation inequalities -/
 

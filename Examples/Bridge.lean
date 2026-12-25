@@ -5,7 +5,7 @@ Authors: Demetrios Chiuratto Agourakis
 -/
 module
 
-public import FundamentalInequality
+public import ValuationTheory
 
 /-!
 # Compatibility of local residue-field maps with Linzi's residue degree
@@ -75,14 +75,5 @@ theorem inertiaDeg_eq_of_local_map (ι : 𝒪[K] →+* 𝒪[L])
   change IsLocalRing.ResidueField.map (algebraMap 𝒪[K] 𝒪[L])
       (IsLocalRing.residue 𝒪[K] r) * IsLocalRing.residue 𝒪[L] x = _
   rw [IsLocalRing.ResidueField.map_residue, ← map_mul]
-
-/-! ### Deprecated aliases
-
-Names used before the rename to Mathlib's `ramificationIdx` / `inertiaDeg`
-conventions. -/
-
-@[deprecated (since := "2026-11-16")] alias localResidueDegree := localInertiaDeg
-@[deprecated (since := "2026-11-16")]
-alias residueDegree_eq_of_local_map := inertiaDeg_eq_of_local_map
 
 end ArtinSchreierBridge

@@ -6,8 +6,8 @@ Authors: Demetrios Chiuratto Agourakis
 module
 
 public import Examples.Bridge
-public import FundamentalInequality.RankOne
-public import FundamentalInequality.ValuationSubring
+public import ValuationTheory.RankOne
+public import ValuationTheory.ValuationSubring
 public import Mathlib.Algebra.Group.Int.Units
 public import Mathlib.Analysis.AbsoluteValue.Equivalence
 public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
@@ -18,7 +18,7 @@ public import Mathlib.Topology.Algebra.Valued.NormedValued
 /-!
 # Completeness uniqueness and the Ostrowski sum
 
-Rank at most one and nontriviality lift in `FundamentalInequality.RankOne`.
+Rank at most one and nontriviality lift in `ValuationTheory.RankOne`.
 Over a complete nonarchimedean base, a compatible rank-at-most-one valuative
 relation is represented by the spectral norm. The Ostrowski sum then reduces
 to a single term when uniqueness is known.
@@ -113,11 +113,6 @@ theorem unique_valuativeRel_of_complete
   have hy : g y = spectralNorm K L y := spectralNorm_unique_field_norm_ext hg_ext y
   rw [hf_vle, ← Real.rpow_le_rpow_iff (f.nonneg x) (f.nonneg y) hc, ← hx, ← hy]
   simp [g, absoluteValue_rpow_apply]
-
-@[deprecated (since := "2026-11-16")]
-alias isRankLeOne_of_finite := ValuativeRel.IsRankLeOne.of_finiteDimensional
-@[deprecated (since := "2026-11-16")]
-alias isNontrivial_of_valuativeExtension := ValuativeRel.IsNontrivial.of_valuativeExtension
 
 end ArtinSchreierBridge
 

@@ -5,7 +5,7 @@ Authors: Demetrios Chiuratto Agourakis
 -/
 module
 
-import FundamentalInequality.Henselian.ExtensionCount
+import ValuationTheory.Henselian.ExtensionCount
 
 /-! # Counting valuation extensions in small and prime degrees -/
 

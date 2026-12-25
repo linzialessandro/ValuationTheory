@@ -5,14 +5,14 @@ Authors: Alessandro Linzi
 -/
 module
 
-import FundamentalInequality.Henselian.UniqueExtension
+import ValuationTheory.Henselian.UniqueExtension
 import Mathlib.NumberTheory.Padics.LocalField
 
 /-!
 # Examples of henselian valued fields and unique valuation extensions
 
-Worked checks exercising `FundamentalInequality.Henselian.Decomposition` and
-`FundamentalInequality.Henselian.UniqueExtension`:
+Worked checks exercising `ValuationTheory.Henselian.Decomposition` and
+`ValuationTheory.Henselian.UniqueExtension`:
 * decomposition-group criterion for normal extensions (Kuhlmann, Theorem 6.52 and §7.1, (7.1)),
 * `AlgebraicClosure K` (and any separably closed valued field) has unique extensions and is
   henselian (Kuhlmann, Lemma 7.33 and Theorem 9.1),

@@ -6,7 +6,7 @@ Authors: Demetrios Chiuratto Agourakis
 module
 
 public import Examples.PadicSqrtP.Valuation
-public import FundamentalInequality.DiscreteComplete
+public import ValuationTheory.DiscreteComplete
 
 /-!
 # Recovering the `ℚ_p(√p)` equality from Stage 3

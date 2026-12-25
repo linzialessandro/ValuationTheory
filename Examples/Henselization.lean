@@ -5,7 +5,7 @@ Authors: Alessandro Linzi
 -/
 module
 
-import FundamentalInequality.Henselian.Immediate
+import ValuationTheory.Henselian.Immediate
 import Mathlib.NumberTheory.Padics.LocalField
 
 /-!

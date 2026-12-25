@@ -5,8 +5,8 @@ Authors: Demetrios Chiuratto Agourakis
 -/
 module
 
-import FundamentalInequality.ExtensionExistence
-import FundamentalInequality.ExtensionDictionary
+import ValuationTheory.ExtensionExistence
+import ValuationTheory.ExtensionDictionary
 import Examples.Bridge.Completeness
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 

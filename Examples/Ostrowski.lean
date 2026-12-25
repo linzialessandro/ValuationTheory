@@ -7,13 +7,13 @@ module
 
 import Examples.ArtinSchreierDefect.ResidueGeneral
 import Examples.PadicSqrtP.Stage3
-import FundamentalInequality.Ostrowski.Equality
+import ValuationTheory.Ostrowski.Equality
 import Mathlib.NumberTheory.Padics.LocalField
 
 /-!
 # Examples of Ostrowski's fundamental inequality (Stage 5)
 
-Worked checks exercising Stage 5 (`FundamentalInequality.Ostrowski.Finite`, `Invariants`,
+Worked checks exercising Stage 5 (`ValuationTheory.Ostrowski.Finite`, `Invariants`,
 `DoubleCoset`, `LocalDegree`, `Sum`, `IdealBridge`, and `Equality`):
 
 * Finiteness of `extensions K L`, `Nat.card (extensions K L) ≤ [L : K]`, Ostrowski's fundamental

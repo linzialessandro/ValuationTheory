@@ -1,7 +1,8 @@
 # Roadmap: the fundamental inequality for valuative extensions
 
-This node is Stage 1 of the repository plan in [`ROADMAP.md`](ROADMAP.md).
-Later stages are outside this node's scope.
+This archived node is Stage 1 of the `ValuationTheory` repository plan in
+[`ROADMAP.md`](ROADMAP.md). Later stages of the repository are outside this
+node's scope.
 
 This roadmap owns the ramification index and the residue degree of a general
 valuative field extension, their finiteness for a finite extension,
