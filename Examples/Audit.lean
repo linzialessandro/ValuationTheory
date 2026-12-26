@@ -82,6 +82,7 @@ public import ValuationTheory.PurelyInseparable
 public import ValuationTheory.Tame.Lemma14_26Packaged
 public import ValuationTheory.Tame.Proposition14_27
 public import ValuationTheory.Tame.Section14_8
+public import ValuationTheory.Tame.Section14_10
 public import ValuationTheory.Tame.MaximalSphericallyComplete
 public import ValuationTheory.Tame.FiniteExtensionMaximal
 
@@ -1071,3 +1072,17 @@ open ValuativeExtension in
 #print axioms ValuativeRel.IsMaximalField.isSphericallyComplete
 #print axioms ValuativeRel.IsSphericallyComplete.of_finiteDimensional
 #print axioms ValuativeRel.IsMaximalField.of_finiteDimensional
+
+-- Stage 8: Kuhlmann §14.10 Theorems 14.36 and 14.37
+#print axioms ValuativeRel.isImmediate_completion
+#print axioms ValuativeRel.isHenselian_completion
+#print axioms ValuativeRel.mem_adjoin_simple_of_valuation_sub_lt
+#print axioms ValuativeRel.exists_stability_splittingField
+#print axioms ValuativeRel.exists_approx_polynomial_same_splittingField
+#print axioms ValuativeRel.isSeparablyDefectless_of_isDefectless_completion
+#print axioms ValuativeRel.hasSeparableCompletion_completion
+#print axioms ValuativeRel.isDefectless_of_isSeparablyDefectless_of_hasSeparableCompletion
+#print axioms ValuativeRel.isDefectless_completion_of_isSeparablyDefectless_completion
+#print axioms ValuativeRel.isSeparablyDefectless_completion_of_isSeparablyDefectless
+#print axioms ValuativeRel.isDefectless_completion_of_isSeparablyDefectless
+#print axioms ValuativeRel.isSeparablyDefectless_iff_isDefectless_completion

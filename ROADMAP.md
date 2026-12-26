@@ -3,8 +3,8 @@
 This file records the `ValuationTheory` development and the remaining gaps on
 the way to a Mathlib submission. Stages 1–7 are in place, and Stage 8 now
 covers Kuhlmann Chapters 13 and 14 through §14.6 Lemma 14.26, Proposition 14.27,
-and §14.8, following Kuhlmann's book. Remaining Chapter 13–14 items are listed
-under Stage 8.
+§14.8, and §14.10 Theorems 14.36 and 14.37, following Kuhlmann's book. Remaining
+Chapter 13–14 items are listed under Stage 8.
 
 Two rules hold for every stage.
 
@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.9–13.11 gaps; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, and §14.8 | XL |
+| 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.9–13.11 gaps; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, §14.8, and §14.10 Theorems 14.36 and 14.37 | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -682,7 +682,7 @@ stated):
   `Mathlib/FieldTheory/Galois/`.
 - **Difficulty.** L for Stage 7A (done); XL for Stage 7B (§7.5 done; §7.7 M–L).
 
-## Stage 8: tame and purely wild extensions, tame fields, and Chapter 14 (Ch. 13 largely in place; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, and §14.8)
+## Stage 8: tame and purely wild extensions, tame fields, and Chapter 14 (Ch. 13 largely in place; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, §14.8, and §14.10 Theorems 14.36 and 14.37)
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
@@ -1129,6 +1129,25 @@ step `IsInseparablyDefectless.of_artinSchreier`), and
 `ValuationTheory/Tame/InseparablyDefectlessFinite.lean` (**Lemma 14.29**
 `IsInseparablyDefectless.of_finiteDimensional_of_isHenselian` and
 `IsInseparablyDefectless.of_finiteDimensional_of_charP`).
+
+Kuhlmann §14.10 (separably defectless fields and the completion) is formalized in
+`ValuationTheory/Tame/CompletionBasic.lean`, `CompletionHenselian.lean` and
+`CompletionExtension.lean` (the completion `K^c` is immediate over `K`, henselian when `K`
+is, and `e`, `f` and degrees of simple extensions are compared with those over `K^c`),
+`ValuationTheory/Tame/KrasnerSplitting.lean` (Krasner's lemma and the stability of splitting
+fields under coefficient approximation, `exists_approx_polynomial_same_splittingField`),
+`ValuationTheory/Tame/Theorem14_37.lean`, `Theorem14_36.lean` with
+`Theorem14_36Helpers.lean`, and `Section14_10.lean`. **Theorem 14.36** is
+`isDefectless_of_isSeparablyDefectless_of_hasSeparableCompletion`: a henselian separably
+defectless field of characteristic `p > 0` with `HasSeparableCompletion K p` is defectless.
+`HasSeparableCompletion` packages the finite-defectless consequence of the book's hypothesis
+"`K^c | K` is separable" used in the proof; the converse implication has not been checked, and
+the Lean statement assumes `[IsHenselian K]`, which the book statement does not mention.
+`hasSeparableCompletion_completion` shows that `Completion K` satisfies it.
+**Theorem 14.37** is `isSeparablyDefectless_iff_isDefectless_completion`: for a henselian
+field of characteristic `p > 0`, `K` is separably defectless if and only if `Completion K`
+is defectless (forward direction `isSeparablyDefectless_of_isDefectless_completion`, reverse
+direction `isDefectless_completion_of_isSeparablyDefectless`).
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
