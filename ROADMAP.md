@@ -44,7 +44,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.9–13.11 gaps; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, §14.8, and §14.10 Theorems 14.36 and 14.37 | XL |
+| 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.9–13.10 gaps; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, §14.8, and §14.10 Theorems 14.36 and 14.37 | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -1148,6 +1148,23 @@ the Lean statement assumes `[IsHenselian K]`, which the book statement does not 
 field of characteristic `p > 0`, `K` is separably defectless if and only if `Completion K`
 is defectless (forward direction `isSeparablyDefectless_of_isDefectless_completion`, reverse
 direction `isDefectless_completion_of_isSeparablyDefectless`).
+
+Kuhlmann §13.11 (Kaplansky fields) is formalized in
+`ValuationTheory/Tame/AdditivePolynomial.lean` (additive and `p`-polynomials, `p`-closed
+fields), `Theorem13_51.lean`, `Kaplansky.lean`, `KaplanskyAlgebraic.lean`,
+`Theorem13_52.lean` and `Section13_11.lean`. **Theorem 13.51** is
+`isPClosed_iff_forall_not_dvd_finrank`: a field of prime characteristic `p` is `p`-closed if
+and only if it admits no finite extension of degree divisible by `p`. `IsKaplanskyField`
+((KAP1)–(KAP3)) and `SatisfiesHypothesisA` are equivalent
+(`isKaplanskyField_iff_satisfiesHypothesisA`). Every algebraic extension of a Kaplansky field is
+a Kaplansky field (`IsKaplanskyField.of_isAlgebraic`). The remark that a field with no extension
+of degree `p` is Kaplansky is formalized only under the stronger hypothesis that there is no
+finite extension of degree divisible by `p`
+(`isKaplanskyField_of_forall_not_dvd_finrank`); the literal statement is open.
+**Theorem 13.52** is `theorem13_52`: a henselian valued field of characteristic `p > 0` is
+`p`-closed if and only if it is an algebraically maximal Kaplansky field. **Theorem 13.53** is
+`theorem13_53`: a henselian Kaplansky field is algebraically maximal if and only if it is a tame
+field. **Exercise 13.1** is `exercise13_1`.
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely

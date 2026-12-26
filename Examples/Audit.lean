@@ -85,6 +85,7 @@ public import ValuationTheory.Tame.Section14_8
 public import ValuationTheory.Tame.Section14_10
 public import ValuationTheory.Tame.MaximalSphericallyComplete
 public import ValuationTheory.Tame.FiniteExtensionMaximal
+public import ValuationTheory.Tame.Section13_11
 
 /-!
 # Axiom audit for the worked examples
@@ -1086,3 +1087,14 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isSeparablyDefectless_completion_of_isSeparablyDefectless
 #print axioms ValuativeRel.isDefectless_completion_of_isSeparablyDefectless
 #print axioms ValuativeRel.isSeparablyDefectless_iff_isDefectless_completion
+
+-- Stage 8: Kuhlmann §13.11 Kaplansky fields
+#print axioms ValuativeRel.isPClosed_iff_forall_not_dvd_finrank
+#print axioms ValuativeRel.isKaplanskyField_iff_satisfiesHypothesisA
+#print axioms ValuativeRel.isPClosed_iff_perfectField_and_forall_separable
+#print axioms ValuativeRel.IsKaplanskyField.of_isAlgebraic
+#print axioms ValuativeRel.isKaplanskyField_of_forall_not_dvd_finrank
+#print axioms ValuativeRel.theorem13_52
+#print axioms ValuativeRel.theorem13_53
+#print axioms ValuativeRel.isPClosed_iff_isTameField_and_isKaplanskyField
+#print axioms ValuativeRel.exercise13_1
