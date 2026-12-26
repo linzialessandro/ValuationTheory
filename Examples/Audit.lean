@@ -86,6 +86,13 @@ public import ValuationTheory.Tame.Section14_10
 public import ValuationTheory.Tame.MaximalSphericallyComplete
 public import ValuationTheory.Tame.FiniteExtensionMaximal
 public import ValuationTheory.Tame.Section13_11
+public import ValuationTheory.Tame.MaximalDefectless
+public import ValuationTheory.Tame.Corollary14_6
+public import ValuationTheory.Tame.StandardValuationTranscendence
+public import ValuationTheory.Tame.StandardValuationGroup
+public import ValuationTheory.Tame.PthRootContainer
+public import ValuationTheory.Tame.StandardPthRoots
+public import ValuationTheory.Tame.Theorem14_10
 
 /-!
 # Axiom audit for the worked examples
@@ -1098,3 +1105,40 @@ open ValuativeExtension in
 #print axioms ValuativeRel.theorem13_53
 #print axioms ValuativeRel.isPClosed_iff_isTameField_and_isKaplanskyField
 #print axioms ValuativeRel.exercise13_1
+
+-- Stage 8: Kuhlmann §14.2 (Corollary 11.29, Corollary 14.6, finite Lemmas 6.30/6.35, finite Theorem 14.10)
+#print axioms ValuativeRel.exists_isValuationBasis_of_isSphericallyComplete
+#print axioms ValuativeRel.IsSphericallyComplete.isDefectless
+#print axioms ValuativeRel.IsMaximalField.isDefectless
+#print axioms ValuativeRel.IsMaximalField.isInseparablyDefectless
+#print axioms ValuativeRel.pow_index_eq_of_isImmediate
+#print axioms ValuativeRel.finrank_pthPowers_residueField_eq_of_isImmediate
+#print axioms ValuativeRel.finiteDimensional_pthPowers_of_isMaximalField_of_isImmediate
+#print axioms ValuativeRel.finrank_pthPowers_eq_pow_index_mul_residue_of_isMaximalField_of_isImmediate
+#print axioms ValuativeRel.corollary14_6
+#print axioms ValuativeRel.ValuesRationallyIndependent
+#print axioms ValuativeRel.IsStandardValuationIndependent
+#print axioms ValuativeRel.IsStandardValuationTranscendenceBasis
+#print axioms ValuativeRel.ValuesRationallyIndependent.ne_zero
+#print axioms ValuativeRel.ValuesRationallyIndependent.eq_zero_of_prod_mem
+#print axioms ValuativeRel.ValuesRationallyIndependent.val_mul_prod_ne
+#print axioms ValuativeRel.mvPolynomial_support_nonempty
+#print axioms ValuativeRel.exists_max_val_aeval
+#print axioms ValuativeRel.valuation_aeval_eq_sup'
+#print axioms ValuativeRel.algebraicIndependent_sum_elim
+#print axioms ValuativeRel.linearIndependent_monomials
+#print axioms ValuativeRel.exists_val_eq_mul_zpow_of_mem_adjoin
+#print axioms ValuativeRel.eq_of_val_mul_zpow_eq
+#print axioms ValuativeRel.val_mem_sup_closure_of_mem_adjoin
+#print axioms ValuativeRel.mem_sup_closure_iff_exists_mem_adjoin
+#print axioms ValuativeRel.residueOfValOne_mem_adjoin_of_mem_adjoin
+#print axioms ValuativeRel.residue_mem_adjoin_of_mem_adjoin
+#print axioms ValuativeRel.mem_adjoin_residue_iff_exists_mem_adjoin
+#print axioms ValuativeRel.finset_sum_pow_char
+#print axioms ValuativeRel.exists_pthRoot_container
+#print axioms ValuativeRel.finiteDimensional_and_finrank_le
+#print axioms ValuativeRel.isStandardValuationIndependent_pthRoots
+#print axioms ValuativeRel.ramificationIdx_mul_pow_le
+#print axioms ValuativeRel.inertiaDeg_mul_pow_le
+#print axioms ValuativeRel.isInseparablyDefectless_of_adjoin_eq_top
+#print axioms ValuativeRel.isInseparablyDefectless_henselization_of_adjoin_eq_top
