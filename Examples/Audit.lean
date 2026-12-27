@@ -100,6 +100,9 @@ public import ValuationTheory.Tame.SeparablePerfectHullEquiv
 public import ValuationTheory.Tame.PseudoCauchy
 public import ValuationTheory.Tame.Lemma14_38
 public import ValuationTheory.Tame.Section14_11
+public import ValuationTheory.Tame.RatFuncTAdic
+public import ValuationTheory.Tame.Corollary14_11
+public import ValuationTheory.Tame.Corollary14_11PBasis
 
 /-!
 # Axiom audit for the worked examples
@@ -1212,3 +1215,32 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isHenselian_of_forall_separable_isOExtremalPoly
 #print axioms ValuativeRel.IsExtremal.isHenselian
 #print axioms ValuativeRel.IsExtremal.isAlgebraicallyMaximal
+
+-- Stage 8: Kuhlmann §14.2 Corollary 14.11 (partial) and t-adic infrastructure
+#print axioms ValuativeRel.trivialValuativeRel
+#print axioms ValuativeRel.trivialValuation_compatible
+#print axioms ValuativeRel.trivialValuation_eq_one
+#print axioms ValuativeRel.valuation_eq_one_of_trivial
+#print axioms ValuativeRel.ratFuncValuativeRel
+#print axioms ValuativeRel.laurentSeriesValuativeRel
+#print axioms ValuativeRel.ratFuncValuation_compatible
+#print axioms ValuativeRel.laurentSeriesValuation_compatible
+#print axioms ValuativeRel.valued_ratFunc_X
+#print axioms ValuativeRel.valued_ratFunc_C
+#print axioms ValuativeRel.valuation_ratFunc_eq_one_iff
+#print axioms ValuativeRel.valuativeExtension_ratFunc
+#print axioms ValuativeRel.isStandardValuationIndependent_ratFuncX
+#print axioms ValuativeRel.adjoin_ratFuncX_eq_top
+#print axioms ValuativeRel.PerfectField.isInseparablyDefectless
+#print axioms ValuativeRel.isValuativeTopology_laurentSeries
+#print axioms ValuativeRel.isDiscrete_laurentSeries
+#print axioms ValuativeRel.isRankLeOne_laurentSeries
+#print axioms ValuativeRel.isDefectless_laurentSeries
+#print axioms ValuativeRel.isInseparablyDefectless_zmod
+#print axioms ValuativeRel.isInseparablyDefectless_ratFunc_zmod
+#print axioms ValuativeRel.isInseparablyDefectless_henselization_ratFunc_zmod
+#print axioms ValuativeRel.isInseparablyDefectless_laurentSeries_zmod
+#print axioms ValuativeRel.ratFuncPBasis
+#print axioms ValuativeRel.ratFuncPBasis_ne_zero
+#print axioms ValuativeRel.valued_ratFunc_X_pow
+#print axioms ValuativeRel.eq_of_valued_pthPower_mul_ratFuncPBasis_eq
