@@ -97,6 +97,9 @@ public import ValuationTheory.Tame.Theorem14_10
 public import ValuationTheory.Tame.Theorem14_5
 public import ValuationTheory.Tame.SeparablePerfectHull
 public import ValuationTheory.Tame.SeparablePerfectHullEquiv
+public import ValuationTheory.Tame.PseudoCauchy
+public import ValuationTheory.Tame.Lemma14_38
+public import ValuationTheory.Tame.Section14_11
 
 /-!
 # Axiom audit for the worked examples
@@ -1175,3 +1178,37 @@ open ValuativeExtension in
 #print axioms ValuativeRel.linearDisjoint_perfectClosure_of_forall_pthRootLevel
 #print axioms ValuativeRel.isSeparableExtension_iff_linearDisjoint_perfectClosure
 #print axioms ValuativeRel.isSeparableExtension_iff_linearDisjoint_perfectClosure_algebraicClosure
+
+-- Stage 8: Kuhlmann §14.11 (algebraically maximal fields and extremality)
+#print axioms ValuativeRel.IsPseudoCauchy
+#print axioms ValuativeRel.IsPseudoLimit
+#print axioms ValuativeRel.IsPseudoLimitIn
+#print axioms ValuativeRel.isPseudoLimit_self_iff
+#print axioms ValuativeRel.IsAlgebraicType
+#print axioms ValuativeRel.IsPseudoCauchy.val_sub_eq_of_lt
+#print axioms ValuativeRel.IsPseudoLimit.val_sub_eq
+#print axioms ValuativeRel.IsPseudoLimit.isPseudoCauchy
+#print axioms ValuativeRel.IsPseudoLimitIn.val_sub_eq
+#print axioms ValuativeRel.IsPseudoLimitIn.isPseudoCauchy
+#print axioms ValuativeRel.IsPseudoCauchy.mem_closedBall_of_isPseudoLimit
+#print axioms ValuativeRel.IsPseudoCauchy.exists_not_mem_closedBall_of_not_isPseudoLimit
+#print axioms ValuativeRel.IsPseudoCauchy.eventually_val_le
+#print axioms ValuativeRel.IsPseudoCauchy.mem_valuationSubring_of_isPseudoLimit
+#print axioms ValuativeRel.IsPseudoCauchy.closedBall_subset_of_le
+#print axioms ValuativeRel.IsPseudoLimit.mem_algClosedBall
+#print axioms ValuativeRel.not_isAlgebraicallyMaximal_of_isPseudoCauchy_algLimit
+#print axioms ValuativeRel.IsKExtremalPoly
+#print axioms ValuativeRel.IsOExtremalPoly
+#print axioms ValuativeRel.isKExtremalPoly_iff_isKExtremal
+#print axioms ValuativeRel.isOExtremalPoly_iff_isOExtremal
+#print axioms ValuativeRel.IsExtremal.isOExtremalPoly
+#print axioms ValuativeRel.lemma14_38_K
+#print axioms ValuativeRel.lemma14_38_O
+#print axioms ValuativeRel.not_isOExtremalPoly_comp_inv_mul_X
+#print axioms ValuativeRel.isKExtremalPoly_of_forall_isOExtremalPoly
+#print axioms ValuativeRel.isKExtremalPoly_of_forall_separable_isOExtremalPoly
+#print axioms ValuativeRel.isAlgebraicallyMaximal_iff_forall_isKExtremalPoly
+#print axioms ValuativeRel.isAlgebraicallyMaximal_iff_forall_isOExtremalPoly
+#print axioms ValuativeRel.isHenselian_of_forall_separable_isOExtremalPoly
+#print axioms ValuativeRel.IsExtremal.isHenselian
+#print axioms ValuativeRel.IsExtremal.isAlgebraicallyMaximal
