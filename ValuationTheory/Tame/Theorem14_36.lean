@@ -44,18 +44,18 @@ theorem hasSeparableCompletion_completion {p : ℕ} [hp : Fact p.Prime] [CharP K
     letI : CharP (Completion K) p :=
       charP_of_injective_algebraMap (algebraMap K (Completion K)).injective p
     HasSeparableCompletion (Completion K) p := by
-  haveI : CharP Kc p := charP_of_injective_algebraMap (algebraMap K Kc).injective p
+  have : CharP Kc p := charP_of_injective_algebraMap (algebraMap K Kc).injective p
   change HasSeparableCompletion Kc p; intro L _ hdefL d η hη hmem hinc
-  letI := absoluteValuativeRel Kc; haveI := absoluteValuativeExtension Kc
-  letI := ValuativeRel.comap (algebraMap L (AlgebraicClosure Kc))
-  haveI : ValuativeExtension Kc L := valuativeExtension_of_intermediateField L
-  haveI : ValuativeExtension L (AlgebraicClosure Kc) := of_comap L _
-  haveI : IsHenselian L := .of_algebraic (K := Kc) (L := L); haveI : ExpChar L p := .prime hp.out
-  haveI : Subsingleton (extensions Kc L) := IsHenselian.subsingleton_extensions
-  haveI : CharP L p := charP_of_injective_algebraMap (algebraMap Kc L).injective p
-  haveI : CharP (AlgebraicClosure Kc) p := charP_algebraicClosure
-  haveI : CharP (AlgebraicClosure L) p := charP_algebraicClosure
-  letI := absoluteValuativeRel L; haveI := absoluteValuativeExtension L
+  let := absoluteValuativeRel Kc; have := absoluteValuativeExtension Kc
+  let := ValuativeRel.comap (algebraMap L (AlgebraicClosure Kc))
+  have : ValuativeExtension Kc L := valuativeExtension_of_intermediateField L
+  have : ValuativeExtension L (AlgebraicClosure Kc) := of_comap L _
+  have : IsHenselian L := .of_algebraic (K := Kc) (L := L); have : ExpChar L p := .prime hp.out
+  have : Subsingleton (extensions Kc L) := IsHenselian.subsingleton_extensions
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap Kc L).injective p
+  have : CharP (AlgebraicClosure Kc) p := charP_algebraicClosure
+  have : CharP (AlgebraicClosure L) p := charP_algebraicClosure
+  let := absoluteValuativeRel L; have := absoluteValuativeExtension L
   obtain ⟨eL, heL_c⟩ : ∃ eL : AlgebraicClosure Kc ≃ₐ[L] AlgebraicClosure L,
       @ValuativeRel.comap _ _ _ _ (absoluteValuativeRel L) eL.toRingHom =
         absoluteValuativeRel Kc :=
@@ -90,41 +90,41 @@ field `(K, v)` of char `p > 0` with `HasSeparableCompletion K p` is defectless. 
 statement assumes `[IsHenselian K]`, whereas the book statement does not mention henselianity. -/
 theorem isDefectless_of_isSeparablyDefectless_of_hasSeparableCompletion
     (hsep : HasSeparableCompletion K p) (h : IsSeparablyDefectless K) : IsDefectless K := by
-  by_contra hnd; letI := absoluteValuativeRel K; haveI := absoluteValuativeExtension K
+  by_contra hnd; let := absoluteValuativeRel K; have := absoluteValuativeExtension K
   have hex : ∃ n : ℕ, ∃ F : IntermediateField K K̃,
       FiniteDimensional K F ∧ ¬ IsDefectlessIn K F ∧ Field.finInsepDegree K F = n := by
     by_contra hall; push Not at hall
     exact hnd ⟨fun F _ ↦ by_contra fun hF ↦ hall (Field.finInsepDegree K F) F inferInstance hF rfl⟩
   classical
-  let n := Nat.find hex; obtain ⟨F, hFfin, hFnd, hFn⟩ := Nat.find_spec hex; haveI := hFfin
+  let n := Nat.find hex; obtain ⟨F, hFfin, hFnd, hFn⟩ := Nat.find_spec hex; have := hFfin
   have hmin : ∀ (M : IntermediateField K K̃) [FiniteDimensional K M],
       Field.finInsepDegree K M < n → IsDefectlessIn K M := fun M _ hlt ↦
     by_contra fun hMnd ↦ Nat.find_min hex hlt ⟨M, inferInstance, hMnd, rfl⟩
   let EF : IntermediateField K F := separableClosure K F; let E : IntermediateField K K̃ := lift EF
   have hEF : E ≤ F := IntermediateField.lift_le EF
-  haveI : FiniteDimensional K E := FiniteDimensional.of_injective
+  have : FiniteDimensional K E := FiniteDimensional.of_injective
     (IntermediateField.inclusion hEF).toLinearMap (IntermediateField.inclusion hEF).injective
   have hEsep : E ≤ separableClosure K K̃ := fun x hx ↦
     (map_mem_separableClosure_iff F.val).mpr ((IntermediateField.mem_lift ⟨x, hEF hx⟩).mp hx)
-  haveI : CharP E p := charP_of_injective_algebraMap (algebraMap K E).injective p
-  haveI : ExpChar E p := .prime hp.out
-  haveI : ExpChar EF p := expChar_of_injective_algebraMap (algebraMap K EF).injective p
+  have : CharP E p := charP_of_injective_algebraMap (algebraMap K E).injective p
+  have : ExpChar E p := .prime hp.out
+  have : ExpChar EF p := expChar_of_injective_algebraMap (algebraMap K EF).injective p
   have hpiEF := (isPurelyInseparable_iff_pow_mem E p).mpr fun x : extendScalars hEF ↦
     let ⟨k, c, hc⟩ := (isPurelyInseparable_iff_pow_mem EF p).mp
       (separableClosure.isPurelyInseparable K F) (extendScalarsEquiv hEF x)
     ⟨k, ⟨c.1.1, (mem_lift c.1).mpr c.2⟩,
       (extendScalarsEquiv hEF).injective (by rw [map_pow, ← hc]; exact Subtype.ext rfl)⟩
-  letI := ValuativeRel.comap (algebraMap E K̃)
-  haveI hE_ext : ValuativeExtension K E := valuativeExtension_of_intermediateField E
-  haveI : Subsingleton (extensions K E) := IsHenselian.subsingleton_extensions
-  haveI := (extendScalarsEquiv hEF).symm.toLinearEquiv.finiteDimensional
+  let := ValuativeRel.comap (algebraMap E K̃)
+  have hE_ext : ValuativeExtension K E := valuativeExtension_of_intermediateField E
+  have : Subsingleton (extensions K E) := IsHenselian.subsingleton_extensions
+  have := (extendScalarsEquiv hEF).symm.toLinearEquiv.finiteDimensional
   have hndEF : NotDefectlessExtend hEF := fun hdef ↦
     hFnd ((isDefectlessIn_congr (extendScalarsEquiv hEF)).mp
       (IsDefectlessIn.trans K E (extendScalars hEF) (h.isDefectlessIn_intermediateField E hEsep)
         fun w ↦ by rw [Subsingleton.elim w ⟨_, hE_ext⟩]; exact hdef))
   obtain ⟨L, η, hEL, hLF, hηF, hηL, hηp, himmLη⟩ :=
     exists_immediate_pthRoot_of_not_isDefectlessIn hEF hpiEF hndEF
-  haveI : FiniteDimensional K L := FiniteDimensional.of_injective
+  have : FiniteDimensional K L := FiniteDimensional.of_injective
     (IntermediateField.inclusion hLF).toLinearMap (IntermediateField.inclusion hLF).injective
   have hL_insep_lt : Field.finInsepDegree K L < n :=
     Nat.lt_of_lt_of_eq
@@ -136,7 +136,7 @@ end Theorem14_36
 theorem isDefectless_completion_of_isSeparablyDefectless_completion
     {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K] {p : ℕ} [Fact p.Prime] [CharP K p]
     (h : IsSeparablyDefectless (Completion K)) : IsDefectless (Completion K) := by
-  haveI : CharP (Completion K) p :=
+  have : CharP (Completion K) p :=
     charP_of_injective_algebraMap (algebraMap K (Completion K)).injective p
   exact isDefectless_of_isSeparablyDefectless_of_hasSeparableCompletion (p := p)
     hasSeparableCompletion_completion h

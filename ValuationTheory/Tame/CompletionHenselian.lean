@@ -235,7 +235,7 @@ instance isHenselian_completion {K : Type u} [Field K] [ValuativeRel K] [IsHense
       let γ₃ : (ValueGroupWithZero K)ˣ :=
         if (γ₁ : ValueGroupWithZero K) ≤ γ₂ then γ₁ else γ₂
       have h1 : (γ₃ : ValueGroupWithZero K) ≤ γ₁ := by
-        dsimp [γ₃]; split_ifs with h; exact le_rfl; exact le_of_not_ge h
+        dsimp [γ₃]; split_ifs with h <;> first | exact le_rfl | exact le_of_not_ge h
       have h2 : (γ₃ : ValueGroupWithZero K) ≤ γ₂ := by
         dsimp [γ₃]; split_ifs with h <;> simp [h]
       exact ⟨γ₃,
@@ -252,7 +252,7 @@ instance isHenselian_completion {K : Type u} [Field K] [ValuativeRel K] [IsHense
     obtain ⟨γ, hγ⟩ := hlift δ
     refine Filter.mem_of_superset (Filter.prod_mem_prod (hF_mem γ) (hF_mem γ)) ?_
     rintro ⟨_, _⟩ ⟨⟨r₁, rfl, hr₁m, hr₁v⟩, ⟨r₂, rfl, hr₂m, hr₂v⟩⟩
-    apply hVU; apply hδV; simp only [Set.mem_setOf_eq, sub_zero]
+    apply hVU; apply hδV; simp only [Set.mem_ofPred_eq, sub_zero]
     have hmul' := hmul (ι r₂) (ι r₁); rw [hι, hι] at hmul'
     change vC (((r₂ : K) : Completion K) - ((r₁ : K) : Completion K)) < δ
     have hveq : vC (((r₂ : K) : Completion K) - ((r₁ : K) : Completion K)) =
@@ -305,7 +305,7 @@ private theorem exists_mapValueGroupWithZero_le_of_ne_zero [ValuativeRel K] [Val
   have hz : z ≠ 0 := fun h0 ↦ hδ (by simp [h0])
   by_cases h1 : 1 ≤ valuation K̃ z
   · exact ⟨1, by simpa using h1⟩
-  · push_neg at h1
+  · push Not at h1
     have hint : IsIntegral K z := (Algebra.IsAlgebraic.isAlgebraic z).isIntegral
     let p : K[X] := minpoly K z; have hp_monic : p.Monic := minpoly.monic hint
     have hp_pos : 0 < p.natDegree := minpoly.natDegree_pos hint
@@ -353,9 +353,9 @@ private theorem exists_mapValueGroupWithZero_le_of_ne_zero [ValuativeRel K] [Val
 /-- `K` is separable-algebraically closed in `Completion K` (Kuhlmann, Theorem 14.37). -/
 theorem mem_range_of_isSeparable_of_mem_completion [ValuativeRel K] [IsHenselian K]
     {x : Completion K} (hx : IsSeparable K x) : x ∈ (algebraMap K (Completion K)).range := by
-  letI := absoluteValuativeRel K; haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
+  let := absoluteValuativeRel K; have : ValuativeExtension K K̃ := absoluteValuativeExtension K
   let L : IntermediateField K (Completion K) := K⟮x⟯
-  haveI : FiniteDimensional K L := IntermediateField.adjoin.finiteDimensional hx.isIntegral
+  have : FiniteDimensional K L := IntermediateField.adjoin.finiteDimensional hx.isIntegral
   let xL : L := ⟨x, IntermediateField.mem_adjoin_simple_self K x⟩
   let φ : L →ₐ[K] K̃ := IsAlgClosed.lift; let a : K̃ := φ xL
   have ha_sep : IsSeparable K a := by
@@ -376,7 +376,7 @@ theorem mem_range_of_isSeparable_of_mem_completion [ValuativeRel K] [IsHenselian
       change (φ (algebraMap K L u) ≤ᵥ φ (algebraMap K L v)) ↔ u ≤ᵥ v
       rw [AlgHom.commutes, AlgHom.commutes]; exact ValuativeExtension.vle_iff_vle u v
   have hvL_eq : vL₁ = vL₂ := by
-    haveI := IsHenselian.subsingleton_extensions (K := K) (L := L)
+    have := IsHenselian.subsingleton_extensions (K := K) (L := L)
     exact congrArg Subtype.val (Subsingleton.elim
       (⟨vL₁, hvL₁⟩ : extensions K L) (⟨vL₂, hvL₂⟩ : extensions K L))
   have hdiam_lt (γ : (ValueGroupWithZero K)ˣ) :

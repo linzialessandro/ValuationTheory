@@ -68,8 +68,7 @@ private theorem mapValueGroupWithZero_unit_pos {K : Type u} [Field K] [Valuative
 theorem valuation_completion_coe {K : Type u} [Field K] [ValuativeRel K] (x : K) :
     valuation (Completion K) (x : Completion K) =
       ValuativeExtension.mapValueGroupWithZero K (Completion K) (valuation K x) := by
-  simpa [UniformSpace.Completion.algebraMap_def] using
-    (ValuativeExtension.mapValueGroupWithZero_valuation (A := K) (B := Completion K) x).symm
+  simp [UniformSpace.Completion.algebraMap_def]
 
 /-- Every nonzero element of `Completion K` has the same valuation as some nonzero element of `K`
 (Kuhlmann, §14.10). -/
@@ -179,7 +178,7 @@ noncomputable def residueFieldCompletionEquiv (K : Type u) [Field K] [ValuativeR
 (Kuhlmann, §14.10). -/
 theorem ringExpChar_residueField_completion (K : Type u) [Field K] [ValuativeRel K] :
     ringExpChar 𝓀[Completion K] = ringExpChar 𝓀[K] := by
-  haveI : ExpChar 𝓀[Completion K] (ringExpChar 𝓀[K]) :=
+  have : ExpChar 𝓀[Completion K] (ringExpChar 𝓀[K]) :=
     expChar_of_injective_ringHom
       (algebraMap 𝓀[K] 𝓀[Completion K]).injective (ringExpChar 𝓀[K])
   exact ringExpChar.eq 𝓀[Completion K] (ringExpChar 𝓀[K])

@@ -68,7 +68,7 @@ private theorem exists_mapValueGroupWithZero_le_of_ne_zero {F : Type u} [Field F
   have hz : z ≠ 0 := fun h0 ↦ hδ (by simp [h0])
   by_cases h1 : 1 ≤ valuation (AlgebraicClosure F) z
   · exact ⟨1, by simpa using h1⟩
-  · push_neg at h1
+  · push Not at h1
     have hint : IsIntegral F z := (Algebra.IsAlgebraic.isAlgebraic z).isIntegral
     let p : F[X] := minpoly F z
     have hp_monic : p.Monic := minpoly.monic hint
@@ -130,7 +130,7 @@ theorem isSeparablyDefectless_of_isDefectless_completion
     {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
     (h : IsDefectless (Completion K)) : IsSeparablyDefectless K := by
   refine ⟨fun L _ hLsep ↦ ?_⟩
-  haveI : Algebra.IsSeparable K L := ⟨fun x ↦ by
+  have : Algebra.IsSeparable K L := ⟨fun x ↦ by
     have hx : IsSeparable K (x : AlgebraicClosure K) :=
       mem_separableClosure_iff.mp (hLsep x.2)
     rw [IsSeparable, ← minpoly.algHom_eq L.val Subtype.val_injective x]
@@ -160,7 +160,7 @@ theorem isSeparablyDefectless_of_isDefectless_completion
   let M : IntermediateField (Completion K) E := (Completion K)⟮β⟯
   have hβ_int : IsIntegral (Completion K) β :=
     (Algebra.IsAlgebraic.isAlgebraic (R := Completion K) β).isIntegral
-  haveI : FiniteDimensional (Completion K) M :=
+  have : FiniteDimensional (Completion K) M :=
     IntermediateField.adjoin.finiteDimensional hβ_int
   let eL : K⟮α⟯ ≃ₐ[K] L :=
     (IntermediateField.equivOfEq hα_top).trans IntermediateField.topEquiv
@@ -190,22 +190,22 @@ theorem isSeparablyDefectless_of_isDefectless_completion
       rfl)
     change (pbL.lift βM (hpbL_min.symm ▸ hβM_aeval)) (eL.symm α) = βM
     rw [heL, PowerBasis.lift_gen]
-  haveI : IsHenselian (Completion K) := isHenselian_completion
-  letI : ValuativeRel E := absoluteValuativeRel (Completion K)
-  haveI : ValuativeExtension (Completion K) E := absoluteValuativeExtension (Completion K)
-  letI : ValuativeRel M := ValuativeRel.comap (algebraMap M E)
-  haveI : ValuativeExtension M E :=
+  have : IsHenselian (Completion K) := isHenselian_completion
+  let : ValuativeRel E := absoluteValuativeRel (Completion K)
+  have : ValuativeExtension (Completion K) E := absoluteValuativeExtension (Completion K)
+  let : ValuativeRel M := ValuativeRel.comap (algebraMap M E)
+  have : ValuativeExtension M E :=
     ⟨fun _ _ ↦ (ValuativeRel.comap_vle_iff (f := algebraMap M E)).symm⟩
-  haveI : ValuativeExtension (Completion K) M :=
+  have : ValuativeExtension (Completion K) M :=
     ValuativeExtension.valuativeExtension_of_intermediateField M
-  haveI : ValuativeExtension K M :=
+  have : ValuativeExtension K M :=
     ValuativeExtension.comp (K := K) (F := Completion K) (L := M)
-  letI : Algebra L M := ι.toRingHom.toAlgebra
-  haveI : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq fun x ↦ (ι.commutes x).symm
-  letI : ValuativeRel L := ValuativeRel.comap (algebraMap L M)
-  haveI : ValuativeExtension L M :=
+  let : Algebra L M := ι.toRingHom.toAlgebra
+  have : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq fun x ↦ (ι.commutes x).symm
+  let : ValuativeRel L := ValuativeRel.comap (algebraMap L M)
+  have : ValuativeExtension L M :=
     ⟨fun _ _ ↦ (ValuativeRel.comap_vle_iff (f := algebraMap L M)).symm⟩
-  haveI : ValuativeExtension K L := ⟨fun a b ↦ by
+  have : ValuativeExtension K L := ⟨fun a b ↦ by
     rw [ValuativeRel.comap_vle_iff (f := algebraMap L M),
       ← IsScalarTower.algebraMap_apply K L M, ← IsScalarTower.algebraMap_apply K L M]
     exact ValuativeExtension.vle_iff_vle (A := K) (B := M) a b⟩
@@ -290,12 +290,12 @@ theorem isSeparablyDefectless_of_isDefectless_completion
   have hf : ValuativeExtension.inertiaDeg (Completion K) M =
       ValuativeExtension.inertiaDeg K L :=
     inertiaDeg_completion_eq_of_isImmediate (K := K) (M := M) (L := L) hLM_imm
-  haveI : IsDefectless (Completion K) := h
+  have : IsDefectless (Completion K) := h
   have hdefM : IsDefectlessIn (Completion K) M :=
     IsDefectless.isDefectlessIn (K := Completion K) M
-  haveI : Subsingleton (extensions (Completion K) M) :=
+  have : Subsingleton (extensions (Completion K) M) :=
     IsHenselian.subsingleton_extensions (K := Completion K) (L := M)
-  haveI : Subsingleton (extensions K L) :=
+  have : Subsingleton (extensions K L) :=
     IsHenselian.subsingleton_extensions (K := K) (L := L)
   have hmulM : ValuativeExtension.ramificationIdx (Completion K) M *
       ValuativeExtension.inertiaDeg (Completion K) M = Module.finrank (Completion K) M :=

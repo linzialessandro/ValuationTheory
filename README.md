@@ -9,11 +9,14 @@ API. The Lean package and library root are `ValuationTheory`. The development
 covers the fundamental inequality, defectless equality over complete discretely
 valued fields, henselian fields and henselization, Ostrowski's sum, defect
 theory, absolute ramification theory, tame and purely wild extensions, and
-Kuhlmann Chapter 14 through §14.6 Lemma 14.26, Proposition 14.27, and §14.8.
+Kuhlmann Chapter 14 through §14.12, including Corollary 14.11, Corollary 14.12,
+and Example 14.13.
 
 The staged progress, open gaps, and Mathlib upstreaming plan live in
-[`ROADMAP.md`](ROADMAP.md). Nothing in this repository is a pull request against
-Mathlib or Tau Ceti (an earlier draft Tau Ceti roadmap node is archived in
+[`ROADMAP.md`](ROADMAP.md). Numbered Kuhlmann results formalized here are listed
+in [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md). Nothing in this
+repository is a pull request against Mathlib or Tau Ceti (an earlier draft Tau
+Ceti roadmap node is archived in
 [`docs/ROADMAP_NODE.md`](docs/ROADMAP_NODE.md)).
 
 ## Main results
@@ -37,12 +40,13 @@ is the subgroup index of the image of `(ValueGroupWithZero K)ˣ` under
 | Ostrowski's sum | `sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank` (`∑ w, e(w) f(w) ≤ [L:K]`) | §7.9, Thm 7.49, Cor 7.50 |
 | Defect & Lemma of Ostrowski | `ValuativeRel.defect`, `exists_finrank_eq_pow_mul_of_isHenselian`, `exists_defect_eq_pow`, `IsDefectless.of_charZero_residueField` | Ch. 11, Lemmas 11.1–11.25, Thm 11.23 |
 | Ramification theory | Inertia/ramification groups and fields `Z, T, V`; `absoluteInertiaField` (`K^i`), `absoluteRamificationField` (`K^r`) | §7.1–7.5, §7.7, Thms 7.13, 7.16, 7.19, 7.27 |
-| Tame & purely wild extensions | `isTame_iff_le_absoluteRamificationField`, `isPurelyWild_iff_linearDisjoint'`, `IsTameField`, `artinSchreier_case3`, `kummerOneUnit_case1_2`, `exists_pow_eq_one_add` | §13.1–13.5, §13.9, Lemmas 9.35–9.37 |
-| Defectless, maximal, and inseparably defectless fields | `lemma14_26`, `hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal`, `isDefectless_iff_isSeparableAlgebraicallyMaximal_and_isInseparablyDefectless` | Ch. 14, §14.6 Lemma 14.26, Prop. 14.27, §14.8 |
+| Tame & purely wild extensions | `isTame_iff_le_absoluteRamificationField`, `isPurelyWild_iff_linearDisjoint'`, `IsTameField`, `artinSchreier_case3`, `kummerOneUnit_case1_2`, `exists_pow_eq_one_add` | §13.1–13.11, Lemmas 9.35–9.37 |
+| Defectless, maximal, and inseparably defectless fields | `lemma14_26`, `hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal`, `isDefectless_iff_isSeparableAlgebraicallyMaximal_and_isInseparablyDefectless`, `corollary14_12` | Ch. 14, §§14.2, 14.6–14.8, 14.10–14.12 |
 
 ## Scope by stage
 
 Full file-by-file details and remaining gaps are tracked in [`ROADMAP.md`](ROADMAP.md).
+The numbered-result index is [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
 
 - **Stages 1–3 (`ValuationTheory.lean`, `DiscreteComplete.lean`, `RankOne.lean`):**
   `ramificationIdx`, `inertiaDeg`, tower multiplicativity, immediate extensions,
@@ -75,12 +79,13 @@ Full file-by-file details and remaining gaps are tracked in [`ROADMAP.md`](ROADM
   algebraic linear disjointness in `PurelyWildConverse.lean`), valuation
   independence and Ax's trace-diameter theorem (§13.2–13.3), Artin–Schreier
   extensions (§13.4, Lemmas 13.15–13.18), Kummer extensions (§13.5, Lemmas
-  13.19–13.21 plus Chapter 9 prerequisites Lemmas 9.35–9.36 and Corollary 9.37),
-  Lemma 13.30 (`FieldComplements.lean`), tame / algebraically maximal fields
-  (§13.9–13.10), and Kuhlmann Chapter 14 through §14.6 Lemma 14.26
-  (`Lemma14_26Packaged.lean`), Proposition 14.27 (`Proposition14_27.lean`),
-  §14.7 finite extensions of inseparably defectless fields, and §14.8
-  (`Section14_8.lean`).
+  13.19–13.22 plus Chapter 9 prerequisites Lemmas 9.35–9.36 and Corollary 9.37),
+  field complements and uniqueness of maximal purely wild extensions
+  (§13.6–13.8), tame / algebraically maximal / separably tame fields
+  (§13.9–13.10), Kaplansky fields (§13.11), and Kuhlmann Chapter 14 through
+  §14.12: Lemma 14.26 (`Lemma14_26Packaged.lean`), Proposition 14.27
+  (`Proposition14_27.lean`), §14.7–§14.8, Theorems 14.36–14.37,
+  Corollary 14.11, Corollary 14.12, Example 14.13, §14.11, and §14.12.
 - **Stage 9 (Mathlib upstreaming):**
   steps 1–3 prepared in-repo (`RankOne.lean`, invariants, fundamental
   inequality); a scratch bump assessment is in `docs/mathlib-bump-assessment.md`.

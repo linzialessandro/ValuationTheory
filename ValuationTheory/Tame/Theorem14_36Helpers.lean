@@ -37,7 +37,7 @@ private theorem exists_pthRoot_of_coeff_pow_sum_eq
     (d : L) (y : Fin n → F)
     (hrel : ∀ j : Fin n, ∑ i : Fin n, y i ^ p * B.repr (b i ^ p) j = B.repr d j) :
     ∃ w : L, w ^ p = d := by
-  haveI : ExpChar L p := .prime hp.out
+  have : ExpChar L p := .prime hp.out
   have hsm (j : Fin n) (c : F) : c • B j = algebraMap F L c * b j := by
     rw [Algebra.smul_def, hBi]
   let a (i j : Fin n) : F := B.repr (b i ^ p) j
@@ -79,8 +79,8 @@ private theorem coeff_pow_sum_eq_of_tendsto
     (y : Fin n → Completion K)
     (hy : ∀ i : Fin n, Filter.Tendsto (fun x : L ↦ B.repr x i) F_L (𝓝 (y i))) :
     ∀ j : Fin n, ∑ i : Fin n, y i ^ p * B.repr (b i ^ p) j = B.repr d j := by
-  haveI : ExpChar L p := .prime hp.out
-  haveI : ExpChar M p := .prime hp.out
+  have : ExpChar L p := .prime hp.out
+  have : ExpChar M p := .prime hp.out
   have hsm (j : Fin n) (c : Completion K) : c • B j = algebraMap (Completion K) L c * b j := by
     rw [Algebra.smul_def, hBi]
   let a (i j : Fin n) : Completion K := B.repr (b i ^ p) j
@@ -91,7 +91,7 @@ private theorem coeff_pow_sum_eq_of_tendsto
     suffices ∀ s : Finset (Fin n), Filter.Tendsto (fun x : L ↦ ∑ i ∈ s, B.repr x i ^ p * a i j)
         F_L (𝓝 (∑ i ∈ s, y i ^ p * a i j)) from this Finset.univ
     intro s; induction s using Finset.induction_on with
-    | empty => simpa using tendsto_const_nhds
+    | empty => simp
     | @insert i s hi ih =>
       simpa [Finset.sum_insert hi] using (((hy i).pow p).mul tendsto_const_nhds).add ih
   refine tendsto_nhds_unique hsum ?_
@@ -113,9 +113,11 @@ private theorem coeff_pow_sum_eq_of_tendsto
       if (γ₁ : ValueGroupWithZero (Completion K)) ≤ γ then γ₁ else γ
     exact ⟨γ', (mul_le_mul_of_nonneg_right
       ((mapValueGroupWithZero_strictMono (A := Completion K) (B := L)).monotone
-        (by dsimp [γ']; split_ifs with h; exact le_rfl; exact le_of_not_ge h)) zero_le).trans hγ₁,
+        (by dsimp [γ']; split_ifs with h
+            · exact le_rfl
+            · exact le_of_not_ge h)) zero_le).trans hγ₁,
       by dsimp [γ']; split_ifs with h <;> simp [h]⟩
-  refine Filter.mem_of_superset (hF_mem γ') fun x hx ↦ hγU ?_; simp only [Set.mem_setOf_eq]
+  refine Filter.mem_of_superset (hF_mem γ') fun x hx ↦ hγU ?_; simp only [Set.mem_ofPred_eq]
   have hx_sum : x = ∑ i : Fin n, algebraMap (Completion K) L (B.repr x i) * b i :=
     (B.sum_repr x).symm.trans (Finset.sum_congr rfl fun i _ ↦ hsm i _)
   have hxp : x ^ p = ∑ i : Fin n, (B.repr x i ^ p) • (b i ^ p) :=
@@ -149,7 +151,7 @@ theorem exists_pthRoot_of_approx_of_isDefectlessIn
     (happrox : ∀ δ : (ValueGroupWithZero L)ˣ, ∃ x : L,
       valuation M (η₀ - algebraMap L M x) < mapValueGroupWithZero L M δ.1) :
     ∃ w : L, w ^ p = d := by
-  haveI : Subsingleton (extensions (Completion K) L) := IsHenselian.subsingleton_extensions
+  have : Subsingleton (extensions (Completion K) L) := IsHenselian.subsingleton_extensions
   obtain ⟨b, hb⟩ :=
     exists_isValuationBasis_of_isDefectlessIn (K := Completion K) (L := L) hdefL
   let n := Module.finrank (Completion K) L
@@ -173,7 +175,9 @@ theorem exists_pthRoot_of_approx_of_isDefectlessIn
       have hmo := (mapValueGroupWithZero_strictMono (A := L) (B := M)).monotone
       have hmoK := (mapValueGroupWithZero_strictMono (A := Completion K) (B := L)).monotone
       exact ⟨γ₃, fun _ hx ↦ hx.trans_le (hmo (mul_le_mul_of_nonneg_right (hmoK (by
-          dsimp [γ₃]; split_ifs with h; exact le_rfl; exact le_of_not_ge h)) zero_le)),
+          dsimp [γ₃]; split_ifs with h
+          · exact le_rfl
+          · exact le_of_not_ge h)) zero_le)),
         fun _ hx ↦ hx.trans_le (hmo (mul_le_mul_of_nonneg_right (hmoK (by
           dsimp [γ₃]; split_ifs with h <;> simp [h])) zero_le))⟩
     refine ⟨F_L, fun γ ↦ hF_basis.mem_iff.mpr ⟨γ, trivial, Set.Subset.rfl⟩,
@@ -181,8 +185,7 @@ theorem exists_pthRoot_of_approx_of_isDefectlessIn
     obtain ⟨γ, -, hγ⟩ := hF_basis.mem_iff.mp (hbot ▸ (Filter.mem_bot : (∅ : Set _) ∈ ⊥))
     let δ : (ValueGroupWithZero L)ˣ := Units.mk0
       (mapValueGroupWithZero (Completion K) L (γ : ValueGroupWithZero (Completion K)) * m_b)
-      (mul_ne_zero (by simpa [map_zero] using (mapValueGroupWithZero_strictMono
-        (A := Completion K) (B := L) (zero_lt_iff.mpr γ.ne_zero)).ne') hm_b_pos.ne')
+      (mul_ne_zero (by simp) hm_b_pos.ne')
     obtain ⟨x, hx⟩ := happrox δ
     exact Set.notMem_empty x (hγ hx)
   have hcoord_lt (γ : (ValueGroupWithZero (Completion K))ˣ) {z : L}
@@ -200,7 +203,7 @@ theorem exists_pthRoot_of_approx_of_isDefectlessIn
     refine (mapValueGroupWithZero_strictMono (A := Completion K) (B := L)).lt_iff_lt.mp ?_
     rw [mapValueGroupWithZero_valuation]
     exact lt_of_not_ge fun hge ↦ not_lt_of_ge (mul_le_mul_of_nonneg_right hge zero_le) hlt1
-  haveI : F_L.NeBot := hF_neBot
+  have : F_L.NeBot := hF_neBot
   have hy_ex : ∀ i : Fin n,
       ∃ yi : Completion K, Filter.Tendsto (fun x : L ↦ B.repr x i) F_L (𝓝 yi) :=
     fun i ↦ CompleteSpace.complete ⟨hF_neBot.map _, fun U hU ↦ by
@@ -208,7 +211,7 @@ theorem exists_pthRoot_of_approx_of_isDefectlessIn
       obtain ⟨V, hV, hVU⟩ := hU; obtain ⟨γ, hγV⟩ := IsValuativeTopology.mem_nhds_iff'.mp hV
       rw [Filter.prod_map_map_eq, Filter.mem_map]
       refine Filter.mem_of_superset (Filter.prod_mem_prod (hF_mem γ) (hF_mem γ)) ?_
-      rintro ⟨x₁, x₂⟩ ⟨hx₁, hx₂⟩; apply hVU; apply hγV; simp only [Set.mem_setOf_eq, sub_zero]
+      rintro ⟨x₁, x₂⟩ ⟨hx₁, hx₂⟩; apply hVU; apply hγV; simp only [Set.mem_ofPred_eq, sub_zero]
       rw [← Finsupp.sub_apply, ← map_sub]; refine hcoord_lt γ ?_ i
       refine (mapValueGroupWithZero_strictMono (A := L) (B := M)).lt_iff_lt.mp ?_
       have hsub : algebraMap L M x₂ - algebraMap L M x₁ =
@@ -245,17 +248,17 @@ theorem isImmediateIn_of_algClosureEquiv (L : IntermediateField K K̃) (η : K̃
     haveI : ValuativeExtension K L := valuativeExtension_of_intermediateField L
     haveI : IsHenselian L := .of_algebraic (K := K) (L := L)
     IsImmediateIn L L⟮algClosureEquiv L η⟯ := by
-  letI := absoluteValuativeRel K; haveI := absoluteValuativeExtension K
-  letI := ValuativeRel.comap (algebraMap L K̃); haveI := valuativeExtension_of_intermediateField L
-  haveI : IsHenselian L := .of_algebraic (K := K) (L := L); let eL := algClosureEquiv L
-  letI := absoluteValuativeRel L; haveI := absoluteValuativeExtension L
-  letI := ValuativeRel.comap (algebraMap L⟮η⟯ K̃)
-  letI := ValuativeRel.comap (algebraMap L⟮eL η⟯ (AlgebraicClosure L))
-  haveI : ValuativeExtension L L⟮η⟯ := ⟨fun _ _ ↦ by rw [comap_vle_iff, comap_vle_iff]; rfl⟩
-  haveI : ValuativeExtension L L⟮eL η⟯ := valuativeExtension_of_intermediateField L⟮eL η⟯
-  haveI : FiniteDimensional L L⟮eL η⟯ :=
+  let := absoluteValuativeRel K; have := absoluteValuativeExtension K
+  let := ValuativeRel.comap (algebraMap L K̃); have := valuativeExtension_of_intermediateField L
+  have : IsHenselian L := .of_algebraic (K := K) (L := L); let eL := algClosureEquiv L
+  let := absoluteValuativeRel L; have := absoluteValuativeExtension L
+  let := ValuativeRel.comap (algebraMap L⟮η⟯ K̃)
+  let := ValuativeRel.comap (algebraMap L⟮eL η⟯ (AlgebraicClosure L))
+  have : ValuativeExtension L L⟮η⟯ := ⟨fun _ _ ↦ by rw [comap_vle_iff, comap_vle_iff]; rfl⟩
+  have : ValuativeExtension L L⟮eL η⟯ := valuativeExtension_of_intermediateField L⟮eL η⟯
+  have : FiniteDimensional L L⟮eL η⟯ :=
     adjoin.finiteDimensional (Algebra.IsAlgebraic.isAlgebraic (R := L) (eL η)).isIntegral
-  haveI : Algebra.IsAlgebraic L L⟮eL η⟯ := Algebra.IsAlgebraic.of_finite L L⟮eL η⟯
+  have : Algebra.IsAlgebraic L L⟮eL η⟯ := Algebra.IsAlgebraic.of_finite L L⟮eL η⟯
   let eη : L⟮η⟯ ≃ₐ[L] L⟮eL η⟯ := (L⟮η⟯.equivMap eL.toAlgHom).trans (IntermediateField.equivOfEq
     (by rw [IntermediateField.adjoin_map, Set.image_singleton]; rfl))
   have ⟨he, hf⟩ := ramIdx_inertiaDeg_eq_of_isHenselian (F := L) eη
@@ -268,17 +271,17 @@ theorem exists_immediate_pthRoot_of_not_isDefectlessIn
     (hpi : IsPurelyInseparable E (extendScalars hEF)) (hnd : NotDefectlessExtend hEF) :
     ∃ (L : IntermediateField K K̃) (η : K̃), E ≤ L ∧ L ≤ F ∧ η ∈ F ∧ η ∉ L ∧ η ^ p ∈ L ∧
       IsImmediateInAlgClosure L η := by
-  letI := absoluteValuativeRel K; haveI := absoluteValuativeExtension K
+  let := absoluteValuativeRel K; have := absoluteValuativeExtension K
   generalize hn : Module.finrank E (extendScalars hEF) = n
   induction n using Nat.strongRecOn generalizing E with
   | ind n ih =>
-    haveI : FiniteDimensional K E := FiniteDimensional.of_injective
+    have : FiniteDimensional K E := FiniteDimensional.of_injective
       (IntermediateField.inclusion hEF).toLinearMap (IntermediateField.inclusion hEF).injective
-    letI := ValuativeRel.comap (algebraMap E K̃); haveI := valuativeExtension_of_intermediateField E
-    haveI : IsHenselian E := .of_algebraic (K := K) (L := E); haveI : ExpChar E p := .prime hp.out
-    haveI : CharP E p := charP_of_injective_algebraMap (algebraMap K E).injective p
-    haveI := (extendScalarsEquiv hEF).symm.toLinearEquiv.finiteDimensional
-    haveI : FiniteDimensional E (extendScalars hEF) := FiniteDimensional.right K E _
+    let := ValuativeRel.comap (algebraMap E K̃); have := valuativeExtension_of_intermediateField E
+    have : IsHenselian E := .of_algebraic (K := K) (L := E); have : ExpChar E p := .prime hp.out
+    have : CharP E p := charP_of_injective_algebraMap (algebraMap K E).injective p
+    have := (extendScalarsEquiv hEF).symm.toLinearEquiv.finiteDimensional
+    have : FiniteDimensional E (extendScalars hEF) := FiniteDimensional.right K E _
     obtain ⟨x, hxF, hxE⟩ : ∃ x ∈ F, x ∉ E := by_contra fun hall ↦ by
       push Not at hall
       let e1 : E ≃ₐ[E] extendScalars hEF :=
@@ -298,9 +301,9 @@ theorem exists_immediate_pthRoot_of_not_isDefectlessIn
     have hypE : y ^ p ∈ E := by
       change (x ^ (p ^ (m - 1))) ^ p ∈ E; rw [← pow_mul, ← pow_succ,
         Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hm0)]; exact Nat.find_spec hexk
-    let M : IntermediateField E K̃ := E⟮y⟯; haveI : IsPurelyInseparable E (extendScalars hEF) := hpi
+    let M : IntermediateField E K̃ := E⟮y⟯; have : IsPurelyInseparable E (extendScalars hEF) := hpi
     have hy_int : IsIntegral E y := (Algebra.IsAlgebraic.isAlgebraic y).isIntegral
-    haveI : FiniteDimensional E M := IntermediateField.adjoin.finiteDimensional hy_int
+    have : FiniteDimensional E M := IntermediateField.adjoin.finiteDimensional hy_int
     have hdegM : Module.finrank E M = p := by
       let yF : extendScalars hEF := ⟨y, hyF⟩
       obtain ⟨r, c, hr⟩ := IsPurelyInseparable.minpoly_eq_X_pow_sub_C E p yF
@@ -317,40 +320,40 @@ theorem exists_immediate_pthRoot_of_not_isDefectlessIn
       rw [IntermediateField.adjoin.finrank hy_int, hmin, Polynomial.natDegree_X_pow_sub_C]
       exact le_antisymm hle
         (by simpa using Nat.pow_le_pow_right hp.out.pos (Nat.one_le_iff_ne_zero.mpr hr0))
-    letI := ValuativeRel.comap (algebraMap M K̃)
-    haveI : ValuativeExtension E M := ⟨fun _ _ ↦ by rw [comap_vle_iff, comap_vle_iff]; rfl⟩
-    haveI : Subsingleton (extensions E M) := IsHenselian.subsingleton_extensions
+    let := ValuativeRel.comap (algebraMap M K̃)
+    have : ValuativeExtension E M := ⟨fun _ _ ↦ by rw [comap_vle_iff, comap_vle_iff]; rfl⟩
+    have : Subsingleton (extensions E M) := IsHenselian.subsingleton_extensions
     by_cases hdefM : IsDefectlessIn E M
     · let L₁ : IntermediateField K K̃ := M.restrictScalars K
       have hEL₁ : E ≤ L₁ := fun z hz ↦ M.algebraMap_mem ⟨z, hz⟩
       have hL₁F : L₁ ≤ F := fun _ hz ↦ (adjoin_simple_le_iff.mpr hyF : M ≤ extendScalars hEF) hz
-      letI : Algebra E L₁ := (IntermediateField.inclusion hEL₁).toRingHom.toAlgebra
-      haveI : IsScalarTower E L₁ K̃ := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-      haveI : IsScalarTower E L₁ (extendScalars hL₁F) := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+      let : Algebra E L₁ := (IntermediateField.inclusion hEL₁).toRingHom.toAlgebra
+      have : IsScalarTower E L₁ K̃ := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+      have : IsScalarTower E L₁ (extendScalars hL₁F) := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
       let eML₁ : M ≃ₐ[E] L₁ := ⟨⟨fun z ↦ ⟨z.1, z.2⟩, fun z ↦ ⟨z.1, z.2⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩,
         fun _ _ ↦ rfl, fun _ _ ↦ rfl, fun _ ↦ rfl⟩
       let eFF : extendScalars hL₁F ≃ₐ[E] extendScalars hEF := ⟨⟨fun z ↦ ⟨z.1, z.2⟩,
         fun z ↦ ⟨z.1, z.2⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩, fun _ _ ↦ rfl, fun _ _ ↦ rfl, fun _ ↦ rfl⟩
-      haveI : FiniteDimensional E L₁ := eML₁.toLinearEquiv.finiteDimensional
-      haveI : FiniteDimensional E (extendScalars hL₁F) := eFF.symm.toLinearEquiv.finiteDimensional
-      haveI : FiniteDimensional L₁ (extendScalars hL₁F) := FiniteDimensional.right E L₁ _
-      letI := ValuativeRel.comap (algebraMap L₁ K̃)
-      haveI hEL₁_ext : ValuativeExtension E L₁ :=
+      have : FiniteDimensional E L₁ := eML₁.toLinearEquiv.finiteDimensional
+      have : FiniteDimensional E (extendScalars hL₁F) := eFF.symm.toLinearEquiv.finiteDimensional
+      have : FiniteDimensional L₁ (extendScalars hL₁F) := FiniteDimensional.right E L₁ _
+      let := ValuativeRel.comap (algebraMap L₁ K̃)
+      have hEL₁_ext : ValuativeExtension E L₁ :=
         ⟨fun _ _ ↦ by rw [comap_vle_iff, comap_vle_iff]; rfl⟩
-      haveI : Subsingleton (extensions E L₁) := IsHenselian.subsingleton_extensions
+      have : Subsingleton (extensions E L₁) := IsHenselian.subsingleton_extensions
       have hndL₁F : NotDefectlessExtend hL₁F := fun h ↦
         hnd ((isDefectlessIn_congr eFF).mp (IsDefectlessIn.trans E L₁ (extendScalars hL₁F)
           ((isDefectlessIn_congr eML₁).mp hdefM) fun w ↦ by
             rw [Subsingleton.elim w ⟨_, hEL₁_ext⟩]; exact h))
       have hlt : Module.finrank L₁ (extendScalars hL₁F) < n := by
-        haveI : Module.Free E L₁ := Module.Free.of_divisionRing E L₁
-        haveI : Module.Free L₁ (extendScalars hL₁F) := Module.Free.of_divisionRing L₁ _
-        haveI : Module.Free E (extendScalars hL₁F) := Module.Free.of_divisionRing E _
+        have : Module.Free E L₁ := Module.Free.of_divisionRing E L₁
+        have : Module.Free L₁ (extendScalars hL₁F) := Module.Free.of_divisionRing L₁ _
+        have : Module.Free E (extendScalars hL₁F) := Module.Free.of_divisionRing E _
         have hmul := Module.finrank_mul_finrank E L₁ (extendScalars hL₁F)
         rw [eFF.toLinearEquiv.finrank_eq, hn, ← eML₁.toLinearEquiv.finrank_eq, hdegM] at hmul
         rw [← hmul]; exact lt_mul_of_one_lt_left Module.finrank_pos hp.out.one_lt
-      haveI : CharP L₁ p := charP_of_injective_algebraMap (algebraMap K L₁).injective p
-      haveI : ExpChar L₁ p := .prime hp.out
+      have : CharP L₁ p := charP_of_injective_algebraMap (algebraMap K L₁).injective p
+      have : ExpChar L₁ p := .prime hp.out
       have hpiL₁ := (isPurelyInseparable_iff_pow_mem L₁ p).mpr fun z : extendScalars hL₁F ↦
         let ⟨k, c, hc⟩ := (isPurelyInseparable_iff_pow_mem E p).mp hpi (eFF z)
         ⟨k, algebraMap E L₁ c, eFF.injective (by
@@ -367,14 +370,14 @@ theorem finInsepDegree_lt_of_sub {F E L : IntermediateField K K̃} [FiniteDimens
     [FiniteDimensional K (extendScalars hEF)] (hpiEF : IsPurelyInseparable E (extendScalars hEF))
     (hfinEF : Module.finrank E (extendScalars hEF) = Field.finInsepDegree K F)
     {η : K̃} (hηF : η ∈ F) (hηL : η ∉ L) : Field.finInsepDegree K L < Field.finInsepDegree K F := by
-  haveI := (extendScalarsEquiv hEL).symm.toLinearEquiv.finiteDimensional
-  haveI : FiniteDimensional E (extendScalars hEL) := FiniteDimensional.right K E _
-  haveI : FiniteDimensional E (extendScalars hEF) := FiniteDimensional.right K E _
-  haveI hpiEL := (isPurelyInseparable_iff_pow_mem E p).mpr fun x : extendScalars hEL ↦
+  have := (extendScalarsEquiv hEL).symm.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional E (extendScalars hEL) := FiniteDimensional.right K E _
+  have : FiniteDimensional E (extendScalars hEF) := FiniteDimensional.right K E _
+  have hpiEL := (isPurelyInseparable_iff_pow_mem E p).mpr fun x : extendScalars hEL ↦
     let ι : extendScalars hEL →ₐ[E] extendScalars hEF := inclusion fun _ hx ↦ hLF hx
     let ⟨k, c, hc⟩ := (isPurelyInseparable_iff_pow_mem E p).mp hpiEF (ι x)
     ⟨k, c, ι.injective (((ι.commutes c).trans hc).trans (map_pow ι x (p ^ k)).symm)⟩
-  haveI : Algebra.IsSeparable K E := ⟨fun x ↦ by
+  have : Algebra.IsSeparable K E := ⟨fun x ↦ by
     have hx := mem_separableClosure_iff.mp (hEsep x.2)
     rwa [IsSeparable, ← minpoly.algHom_eq E.val Subtype.val_injective x]⟩
   have hsepL : Field.finSepDegree K (extendScalars hEL) = Module.finrank K E := by
@@ -451,11 +454,11 @@ theorem false_of_immediate_pthRoot_of_minimal
       ∀ (d : L) (η' : AlgebraicClosure L), η' ^ p = algebraMap L (AlgebraicClosure L) d →
         η' ∉ (⊥ : IntermediateField L (AlgebraicClosure L)) → ¬ InCompletion L η') :
     False := by
-  letI := absoluteValuativeRel K; haveI := absoluteValuativeExtension K
-  letI := ValuativeRel.comap (algebraMap L K̃); haveI := valuativeExtension_of_intermediateField L
-  haveI : IsHenselian L := .of_algebraic (K := K) (L := L)
-  haveI : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
-  let eL := algClosureEquiv L; letI := absoluteValuativeRel L; haveI := absoluteValuativeExtension L
+  let := absoluteValuativeRel K; have := absoluteValuativeExtension K
+  let := ValuativeRel.comap (algebraMap L K̃); have := valuativeExtension_of_intermediateField L
+  have : IsHenselian L := .of_algebraic (K := K) (L := L)
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
+  let eL := algClosureEquiv L; let := absoluteValuativeRel L; have := absoluteValuativeExtension L
   let ηL := eL η; have hηL_imm := isImmediateIn_of_algClosureEquiv L η himmLη
   have hηL_p : ηL ^ p = algebraMap L (AlgebraicClosure L) ⟨η ^ p, hηp⟩ :=
     (map_pow eL η p).symm.trans (eL.commutes ⟨η ^ p, hηp⟩)
@@ -469,23 +472,23 @@ theorem false_of_immediate_pthRoot_of_minimal
   have hLF' : L ≤ F' := fun z hz ↦ L⟮eL.symm ϑL⟯.algebraMap_mem ⟨z, hz⟩
   let eF' : L⟮ϑL⟯ ≃ₐ[L] extendScalars hLF' := (L⟮ϑL⟯.equivMap eL.symm.toAlgHom).trans
     (equivOfEq (by rw [adjoin_map, Set.image_singleton]; ext x; exact Iff.rfl))
-  haveI : FiniteDimensional L L⟮ϑL⟯ :=
+  have : FiniteDimensional L L⟮ϑL⟯ :=
     adjoin.finiteDimensional (Algebra.IsAlgebraic.isAlgebraic (R := L) ϑL).isIntegral
-  haveI : Algebra.IsAlgebraic L L⟮ϑL⟯ := Algebra.IsAlgebraic.of_finite L L⟮ϑL⟯
-  haveI : FiniteDimensional L (extendScalars hLF') := eF'.toLinearEquiv.finiteDimensional
-  haveI : FiniteDimensional K (extendScalars hLF') := FiniteDimensional.trans K L _
-  haveI : FiniteDimensional K F' := (extendScalarsEquiv hLF').toLinearEquiv.finiteDimensional
+  have : Algebra.IsAlgebraic L L⟮ϑL⟯ := Algebra.IsAlgebraic.of_finite L L⟮ϑL⟯
+  have : FiniteDimensional L (extendScalars hLF') := eF'.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional K (extendScalars hLF') := FiniteDimensional.trans K L _
+  have : FiniteDimensional K F' := (extendScalarsEquiv hLF').toLinearEquiv.finiteDimensional
   have hdegϑ := (finrank_adjoin_eq_prime_of_artinSchreier hϑL hϑL_mem).1
   have hndF' : ¬ IsDefectlessIn K F' := fun hdef ↦ by
-    letI := ValuativeRel.comap (algebraMap L⟮ϑL⟯ (AlgebraicClosure L))
-    haveI := valuativeExtension_of_intermediateField L⟮ϑL⟯
-    haveI : Subsingleton (extensions L L⟮ϑL⟯) := IsHenselian.subsingleton_extensions
+    let := ValuativeRel.comap (algebraMap L⟮ϑL⟯ (AlgebraicClosure L))
+    have := valuativeExtension_of_intermediateField L⟮ϑL⟯
+    have : Subsingleton (extensions L L⟮ϑL⟯) := IsHenselian.subsingleton_extensions
     exact hp.out.ne_one (hdegϑ.symm.trans (finrank_eq_one_of_isImmediate_of_isDefectlessIn L L⟮ϑL⟯
       hϑL_imm ((isDefectlessIn_congr eF').mpr (IsDefectlessIn.tower_top K L (extendScalars hLF')
         ((isDefectlessIn_congr (extendScalarsEquiv hLF')).mpr hdef)
         ⟨ValuativeRel.comap (algebraMap L K̃), valuativeExtension_of_intermediateField L⟩))))
-  haveI : IsGalois L L⟮ϑL⟯ := isGalois_adjoin_artinSchreier hϑL
-  haveI : Algebra.IsSeparable L (extendScalars hLF') := AlgEquiv.Algebra.isSeparable eF'
+  have : IsGalois L L⟮ϑL⟯ := isGalois_adjoin_artinSchreier hϑL
+  have : Algebra.IsSeparable L (extendScalars hLF') := AlgEquiv.Algebra.isSeparable eF'
   exact hndF' (hmin F' ((finInsepDegree_eq_of_isSeparable hLF').le.trans_lt hL_insep_lt))
 
 end Theorem14_36Helpers

@@ -121,7 +121,7 @@ theorem mem_range_toCompositum_of_isSeparable
       IsSeparable K x) :
     x ∈ Set.range (toCompositum (K0 := K0) M K) := by
   let C := compositumInAlgClosure (K0 := K0) M K
-  letI : Algebra K C := compositumAlgebra (K0 := K0) M K
+  let : Algebra K C := compositumAlgebra (K0 := K0) M K
   obtain ⟨q, hq⟩ := ExpChar.exists K0
   have : ExpChar K0 q := hq
   have : ExpChar K q :=
@@ -192,9 +192,9 @@ theorem mem_range_toCompositum_of_isSeparable
     exact h0
   let ι : separableClosure K0 K →ₐ[K0] AlgebraicClosure M :=
     ((algClosureLift (K0 := K0) M).comp K.val).comp (separableClosure K0 K).val
-  letI : Algebra (separableClosure K0 K) (AlgebraicClosure M) :=
+  let : Algebra (separableClosure K0 K) (AlgebraicClosure M) :=
     ι.toRingHom.toAlgebra
-  haveI : IsScalarTower K0 (separableClosure K0 K) (AlgebraicClosure M) :=
+  have : IsScalarTower K0 (separableClosure K0 K) (AlgebraicClosure M) :=
     IsScalarTower.of_algebraMap_eq fun a ↦ (ι.commutes a).symm
   have hQ_eval : Polynomial.aeval ((x : AlgebraicClosure M) ^ q ^ m) Q = 0 := by
     have h1 : C.val.toRingHom (Polynomial.aeval (x ^ q ^ m) f) = 0 := by
