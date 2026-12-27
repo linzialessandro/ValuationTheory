@@ -1031,9 +1031,25 @@ induction, `isInseparablyDefectless_iff_isDefectlessInPthRootField`,
 `isInseparablyDefectless_and_finiteDimensional_pthPowers_iff` via Lemma 24.32,
 **Corollary 14.8** `isInseparablyDefectless_iff_exists_isValuationPBasis`, and
 **Lemma 14.9** `IsInseparablyDefectless.of_finiteDimensional`).
+
+Further §14.2 results and their prerequisites are formalized in
+`ValuationTheory/Tame/MaximalDefectless.lean` (**Theorem 11.27**
+`IsSphericallyComplete.isDefectless` and **Corollary 11.29** `IsMaximalField.isDefectless`,
+`IsMaximalField.isInseparablyDefectless`), `ValuationTheory/Tame/Corollary14_6.lean`
+(**Corollary 14.6** `corollary14_6`, `finiteDimensional_pthPowers_of_isMaximalField_of_isImmediate`,
+`finrank_pthPowers_eq_pow_index_mul_residue_of_isMaximalField_of_isImmediate`),
+`ValuationTheory/Tame/StandardValuationTranscendence.lean` and
+`ValuationTheory/Tame/StandardValuationGroup.lean` (finite cases of **Lemma 6.30**
+`algebraicIndependent_sum_elim` and **Lemma 6.35** `exists_max_val_aeval`,
+`valuation_aeval_eq_sup'`, `exists_val_eq_mul_zpow_of_mem_adjoin`,
+`mem_sup_closure_iff_exists_mem_adjoin`, `mem_adjoin_residue_iff_exists_mem_adjoin`), and
+`ValuationTheory/Tame/Theorem14_10.lean` (finite case of **Theorem 14.10** for a finite standard
+valuation transcendence basis with `F = K(x, y)`: `isInseparablyDefectless_of_adjoin_eq_top` and
+`isInseparablyDefectless_henselization_of_adjoin_eq_top`, using helpers in
+`ValuationTheory/Tame/PthRootContainer.lean` and `ValuationTheory/Tame/StandardPthRoots.lean`).
 Remaining deferred items in §14.2: parts (c)–(d) of Theorem 14.5 (need Theorem 8.22),
-Corollary 14.4 (elementarity), Corollary 14.6, and Theorem 14.10 (needs Theorem 11.12
-and valuation transcendence bases).
+Corollary 14.4 (elementarity), and the infinite case of Theorem 14.10 (infinite standard
+valuation transcendence basis).
 
 Kuhlmann §14.3 (classification of Artin–Schreier defect extensions) is formalized in
 `ValuationTheory/Tame/ArtinSchreierDefect.lean`: generator classification (14.4)
