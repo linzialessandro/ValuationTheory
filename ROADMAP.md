@@ -1052,7 +1052,20 @@ Parts (c) and (d) of **Theorem 14.5** are formalized in `ValuationTheory/Tame/Th
 `isInseparablyDefectless_iff_exists_maximal_immediate_separable` (d), with extensions quantified
 in the same universe as `K`. Separability of an arbitrary extension `L / K` is expressed by
 `IsSeparableExtension` as linear disjointness over `K^p` of the image of `K` in `L` and of `L^p`
-(the book's notion, Lemma 6.65). Remaining deferred items in §14.2: Corollary 14.4 (elementarity)
+(the book's notion, Lemma 6.65). **Corollary 14.11** is formalized across
+`ValuationTheory/Tame/RatFuncTAdic.lean`, `ValuationTheory/Tame/Corollary14_11.lean`,
+`ValuationTheory/Tame/Corollary14_11PBasis.lean`, `ValuationTheory/Tame/Corollary14_11Insep.lean`,
+and `ValuationTheory/Tame/Corollary14_11Laurent.lean`: for each of `(𝔽_p(t), v_t)`, its
+henselization `(𝔽_p(t), v_t)^h`, and `(𝔽_p((t)), v_t)`, they are inseparably defectless
+(`isInseparablyDefectless_ratFunc_zmod`, `isInseparablyDefectless_henselization_ratFunc_zmod`,
+`isInseparablyDefectless_laurentSeries_zmod`), have degree of inseparability `[K : K^p] = p`
+(`finrank_pthPowers_ratFunc_zmod`, `finrank_pthPowers_henselization_ratFunc_zmod`,
+`finrank_pthPowers_laurentSeries_zmod`), admit `1, t, …, t^{p-1}` as a valuation `p`-basis
+(`isValuationPBasis_ratFunc_zmod`, `isValuationPBasis_henselization_ratFunc_zmod`,
+`isValuationPBasis_laurentSeries_zmod`, with the separable transport argument for the
+henselization in `span_pthPowers_of_isSeparable`), and `𝔽_p((t))^{1/p^∞} = 𝔽_p((t))(t^{1/p^i} | i ∈ ℕ)`
+(`perfectClosure_laurentSeries_zmod_eq_adjoin`, `exists_perfectClosure_laurentSeries_zmod_eq_adjoin`).
+Remaining deferred items in §14.2: Corollary 14.4 (elementarity)
 and the infinite case of Theorem 14.10 (infinite standard valuation transcendence basis).
 In addition, `ValuationTheory/Tame/RatFuncTAdic.lean`, `Corollary14_11.lean`, and
 `Corollary14_11PBasis.lean` cover the defectless clauses of **Corollary 14.11**;
