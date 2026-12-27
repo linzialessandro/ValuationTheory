@@ -93,6 +93,7 @@ public import ValuationTheory.Tame.StandardValuationGroup
 public import ValuationTheory.Tame.PthRootContainer
 public import ValuationTheory.Tame.StandardPthRoots
 public import ValuationTheory.Tame.Theorem14_10
+public import ValuationTheory.Tame.Theorem14_5
 
 /-!
 # Axiom audit for the worked examples
@@ -1142,3 +1143,14 @@ open ValuativeExtension in
 #print axioms ValuativeRel.inertiaDeg_mul_pow_le
 #print axioms ValuativeRel.isInseparablyDefectless_of_adjoin_eq_top
 #print axioms ValuativeRel.isInseparablyDefectless_henselization_of_adjoin_eq_top
+
+-- Stage 8: Kuhlmann §14.2 Theorem 14.5(c)-(d)
+#print axioms ValuativeRel.pthPowersAlgebra
+#print axioms ValuativeRel.pthPowersAlgHom
+#print axioms ValuativeRel.pthPowersImageSubalgebra
+#print axioms ValuativeRel.pthPowersTargetSubalgebra
+#print axioms ValuativeRel.IsSeparableExtension
+#print axioms ValuativeRel.isSeparableExtension_of_isInseparablyDefectless_of_isImmediate
+#print axioms ValuativeRel.finrank_pthPowers_le_of_isSeparableExtension
+#print axioms ValuativeRel.isInseparablyDefectless_iff_exists_maximal_immediate_separable
+#print axioms ValuativeRel.isInseparablyDefectless_iff_forall_isImmediate_isSeparableExtension
