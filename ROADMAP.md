@@ -3,8 +3,8 @@
 This file records the `ValuationTheory` development and the remaining gaps on
 the way to a Mathlib submission. Stages 1–7 are in place, and Stage 8 now
 covers Kuhlmann Chapter 13 and much of Chapter 14, including §§14.1–14.8,
-§§14.10–14.12, Corollary 14.11, Corollary 14.12, Example 14.13, and Example 14.30.
-The rest of Section 14.9 (Examples 14.31–14.35) and §§14.13–14.14 (results 14.47–14.54)
+§§14.10–14.12, Corollary 14.11, Corollary 14.12, Example 14.13, and Examples 14.30 and 14.33.
+The rest of Section 14.9 (Examples 14.31–14.32, 14.34–14.35) and §§14.13–14.14 (results 14.47–14.54)
 are still open, together with the other remaining Chapter 13–14 items listed
 under Stage 8. A numbered index of formalized Kuhlmann results is in
 [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
@@ -47,7 +47,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12, 11.17–11.25, and 11.78–11.79; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.6 and §13.9–13.11 gaps; Ch. 14 includes §§14.1–14.8, Example 14.30, and §§14.10–14.12; Examples 14.31–14.35 and §§14.13–14.14 remain open | XL |
+| 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.6 and §13.9–13.11 gaps; Ch. 14 includes §§14.1–14.8, Examples 14.30 and 14.33, and §§14.10–14.12; Examples 14.31–14.32, 14.34–14.35 and §§14.13–14.14 remain open | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -649,7 +649,7 @@ stated):
   `Mathlib/FieldTheory/Galois/`.
 - **Difficulty.** L for Stage 7A (done); XL for Stage 7B (§7.5 done; §7.7 M–L).
 
-## Stage 8: tame and purely wild extensions, tame fields, and Chapter 14 (Ch. 13 largely in place; Ch. 14 includes §§14.1–14.8, Example 14.30, and §§14.10–14.12; Examples 14.31–14.35 and §§14.13–14.14 remain open)
+## Stage 8: tame and purely wild extensions, tame fields, and Chapter 14 (Ch. 13 largely in place; Ch. 14 includes §§14.1–14.8, Examples 14.30 and 14.33, and §§14.10–14.12; Examples 14.31–14.32, 14.34–14.35 and §§14.13–14.14 remain open)
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
@@ -1074,7 +1074,16 @@ In §14.9, **Example 14.30** is formalized in `ValuationTheory/Tame/Example14_30
 field, degree-`p` immediate Artin–Schreier defect extension for `X^p - X - 1/t^m` with `¬ p ∣ m`,
 partial sums `a_n`, pseudo-Cauchy / pseudo-limit, `distance ϑ = LowerSet.Iic 1` with unattained
 infimum `1 < v(ϑ - b)` encoding `0⁻`, and `IsIdempotentDistance`; the closing `Y^p - t^{n(p-1)} Y - 1/t`
-change-of-variables remark is deferred). Examples 14.31–14.35 remain open.
+change-of-variables remark is deferred). **Example 14.33** is formalized in
+`ValuationTheory/Tame/Example14_33Tower.lean`, `ValuationTheory/Tame/Example14_33Field.lean`,
+`ValuationTheory/Tame/Example14_33Eta.lean`, and `ValuationTheory/Tame/Example14_33Theta.lean`
+(separable Artin–Schreier tower `K = k(a_i | i ∈ ℕ)` with `vK = p^{-∞} ℤ` and algebraically
+closed residue field; purely inseparable defect extension `η^p = 1/t` with partial sums `c_i`,
+`distance η = LowerSet.Iic 1` with unattained infimum `1 < v(η - b)` encoding `0⁻`, `defect = p`,
+and `¬ IsInseparablyDefectless K`; dependent Artin–Schreier defect extension `X^p - X - (η/t)^p`
+proved directly without `[IsHenselian K]`, with `ApproxEquiv ϑ (η/t)`, `distance ϑ = LowerSet.Iic (v(1/t))`
+with unattained infimum `v(1/t) < v(ϑ - b)` encoding `(-1)⁻`, `¬ IsIdempotentDistance p ϑ`,
+unique extension, `IsImmediate`, and `defect = p`). Examples 14.31–14.32 and 14.34–14.35 remain open.
 §§14.13–14.14, results 14.47–14.54, are not formalized.
 
 Kuhlmann §14.3 (classification of Artin–Schreier defect extensions) is formalized in

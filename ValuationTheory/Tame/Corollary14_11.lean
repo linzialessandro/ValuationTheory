@@ -17,19 +17,18 @@ public import Mathlib.Topology.Algebra.Valued.ValuativeRel
 
 This file formalizes the inseparably defectless conclusions of **Kuhlmann,
 Corollary 14.11** for the `t`-adic fields `𝔽_p(t)`, its henselization, and
-`𝔽_p((t))`. The remaining clauses of the corollary — degree of inseparability
-`p`, the valuation `p`-basis `1, t, …, t^{p-1}`, and
-`𝔽_p((t))^{1/p^∞} = 𝔽_p((t))(t^{1/p^i} | i ∈ ℕ)` — are deferred: they need a
-complete identification of `k(t)^p` with `k(t^p)` and of the residue fields,
-which is not yet available in this library.
+`𝔽_p((t))`.
 
-**Corollary 14.12** and **Example 14.13** are deferred: they need the perfect
-hull of `𝔽_p((t))` as a valued field, the Artin–Schreier root of `X^p - X - t^{-1}`
-or `X^p - X - t`, and a distance computation. **Examples 14.30–14.35** are
-deferred: they need the perfect hull of `k(t)`, composed valuations, iterated
-Artin–Schreier towers, and the Zorn construction of Example 14.34. The library's
-Artin–Schreier defect predicates also require a henselian base, while several of
-these examples are stated over non-henselian fields.
+The remaining clauses of **Corollary 14.11** (degree of inseparability `p`, the
+valuation `p`-basis `1, t, …, t^{p-1}`, and
+`𝔽_p((t))^{1/p^∞} = 𝔽_p((t))(t^{1/p^i} | i ∈ ℕ)`) are formalized in
+`Corollary14_11PBasis.lean`, `Corollary14_11Insep.lean`, and
+`Corollary14_11Laurent.lean`. **Corollary 14.12** is in `Corollary14_12.lean`,
+**Example 14.13** is in `Example14_13.lean`, `Example14_13Immediate.lean`, and
+`Example14_13Approx.lean`, **Example 14.30** is in `Example14_30Setup.lean`,
+`Example14_30Immediate.lean`, and `Example14_30Approx.lean`, and
+**Example 14.33** is in `Example14_33Tower.lean`, `Example14_33Field.lean`,
+`Example14_33Eta.lean`, and `Example14_33Theta.lean`.
 
 ## References
 
