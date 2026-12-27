@@ -1169,6 +1169,26 @@ field of characteristic `p > 0`, `K` is separably defectless if and only if `Com
 is defectless (forward direction `isSeparablyDefectless_of_isDefectless_completion`, reverse
 direction `isDefectless_completion_of_isSeparablyDefectless`).
 
+Kuhlmann §14.11 (algebraically maximal fields and extremality) is formalized in
+`ValuationTheory/Tame/PseudoCauchy.lean` (pseudo-Cauchy sequences `IsPseudoCauchy`,
+pseudo-limits `IsPseudoLimit` / `IsPseudoLimitIn`, algebraic type `IsAlgebraicType`,
+indexed over a general `[LinearOrder ι] [Nonempty ι] [NoMaxOrder ι]`, and the Kaplansky
+Theorem 3 bridge `not_isAlgebraicallyMaximal_of_isPseudoCauchy_algLimit`),
+`ValuationTheory/Tame/Lemma14_38.lean` (univariate extremality predicates
+`IsKExtremalPoly` and `IsOExtremalPoly`, bridges to `Extremal.lean`, **Lemma 14.38(1)–(2)**
+`lemma14_38_K` and `lemma14_38_O`, and **Corollary 14.39**
+`not_isOExtremalPoly_comp_inv_mul_X`, `isKExtremalPoly_of_forall_isOExtremalPoly`,
+`isKExtremalPoly_of_forall_separable_isOExtremalPoly`), and
+`ValuationTheory/Tame/Section14_11.lean`: **Proposition 14.40**
+`isAlgebraicallyMaximal_iff_forall_isKExtremalPoly` and
+`isAlgebraicallyMaximal_iff_forall_isOExtremalPoly` (stated under `[IsHenselian K]`
+because `IsAlgebraicallyMaximal` requires `[IsHenselian K]`), **Proposition 14.41**
+(`𝒪`-extremal direction `isHenselian_of_forall_separable_isOExtremalPoly`), and
+**Corollary 14.43** (`IsExtremal.isHenselian` and `IsExtremal.isAlgebraicallyMaximal`).
+Deferred in §14.11: **Corollary 14.42** (elementarity of algebraically maximal valued
+fields, deferred like Corollary 14.4) and the `K`-extremal half of **Proposition 14.41**
+(which in Kuhlmann uses finite-rank valuation decompositions and Warner, Theorem 32.15).
+
 Kuhlmann §13.11 (Kaplansky fields) is formalized in
 `ValuationTheory/Tame/AdditivePolynomial.lean` (additive and `p`-polynomials, `p`-closed
 fields), `Theorem13_51.lean`, `Kaplansky.lean`, `KaplanskyAlgebraic.lean`,
