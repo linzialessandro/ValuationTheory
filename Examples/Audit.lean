@@ -95,6 +95,8 @@ public import ValuationTheory.Tame.PthRootContainer
 public import ValuationTheory.Tame.StandardPthRoots
 public import ValuationTheory.Tame.Theorem14_10
 public import ValuationTheory.Tame.Theorem14_5
+public import ValuationTheory.Tame.SeparablePerfectHull
+public import ValuationTheory.Tame.SeparablePerfectHullEquiv
 
 /-!
 # Axiom audit for the worked examples
@@ -1157,3 +1159,19 @@ open ValuativeExtension in
 #print axioms ValuativeRel.finrank_pthPowers_le_of_isSeparableExtension
 #print axioms ValuativeRel.isInseparablyDefectless_iff_exists_maximal_immediate_separable
 #print axioms ValuativeRel.isInseparablyDefectless_iff_forall_isImmediate_isSeparableExtension
+
+-- Stage 8: Mac Lane separability and the perfect hull (Kuhlmann, §6.7)
+#print axioms ValuativeRel.extensionImage
+#print axioms ValuativeRel.pthRootLevel
+#print axioms ValuativeRel.mem_pthRootLevel
+#print axioms ValuativeRel.pthRootLevel_zero
+#print axioms ValuativeRel.pthRootLevel_mono
+#print axioms ValuativeRel.pthRootLevel_le_perfectClosure
+#print axioms ValuativeRel.exists_mem_pthRootLevel_of_mem_perfectClosure
+#print axioms ValuativeRel.isIntegral_of_mem_pthRootLevel
+#print axioms ValuativeRel.isAlgebraic_pthRootLevel
+#print axioms ValuativeRel.isSeparableExtension_iff_linearDisjoint_pthRootLevel_one
+#print axioms ValuativeRel.linearDisjoint_pthRootLevel_of_isSeparableExtension
+#print axioms ValuativeRel.linearDisjoint_perfectClosure_of_forall_pthRootLevel
+#print axioms ValuativeRel.isSeparableExtension_iff_linearDisjoint_perfectClosure
+#print axioms ValuativeRel.isSeparableExtension_iff_linearDisjoint_perfectClosure_algebraicClosure

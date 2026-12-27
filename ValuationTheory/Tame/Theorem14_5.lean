@@ -15,9 +15,10 @@ public import Mathlib.RingTheory.LinearDisjoint
 This file formalizes **Kuhlmann, Theorem 14.5(c)–(d)** for valued fields `(K, v)`
 of characteristic `p > 0` and finite degree of inseparability `[K : K^p]`:
 * `ValuativeRel.IsSeparableExtension`: separability of an arbitrary extension
-  `L / K` in characteristic `p > 0` (Kuhlmann, §6.6, Lemma 6.65: linear
-  disjointness from `K^{1/p^∞} / K`), stated intrinsically as linear
-  disjointness of the image of `K` in `L` and `L^p` over `K^p`.
+  `L / K` in characteristic `p > 0` (Kuhlmann, §6.7, p. 168, paragraph
+  preceding Lemma 6.65: linear disjointness from `K^{1/p^∞} / K`), stated
+  intrinsically as linear disjointness of the image of `K` in `L` and `L^p`
+  over `K^p`.
 * `ValuativeRel.isSeparableExtension_of_isInseparablyDefectless_of_isImmediate`:
   every immediate extension of an inseparably defectless valued field is
   separable (Kuhlmann, §14.2, via Lemma 6.8).
@@ -34,8 +35,8 @@ of characteristic `p > 0` and finite degree of inseparability `[K : K^p]`:
 ## References
 
 * [F.-V. Kuhlmann, *Valuation Theory*][kuhlmannValuation], §6.1 Lemma 6.8,
-  §6.6 Lemma 6.65, §8.5 Theorem 8.22, §11.4 Corollary 11.29, §14.2 Theorem 14.5,
-  §24 Corollary 24.42.
+  §6.7 p. 168 (paragraph preceding Lemma 6.65), §8.5 Theorem 8.22,
+  §11.4 Corollary 11.29, §14.2 Theorem 14.5, §24 Corollary 24.42.
 -/
 
 @[expose] public section
@@ -90,9 +91,12 @@ def pthPowersTargetSubalgebra (K : Type u) (L : Type v) [Field K] [Field L]
       rw [← map_pow, hy]⟩
 
 /-- An extension `L / K` of fields of characteristic `p > 0` is **separable**
-(Kuhlmann, §6.6, Lemma 6.65: linearly disjoint from `K^{1/p^∞} / K`), stated
-intrinsically as linear disjointness of the image of `K` in `L` and the
-subfield `L^p` over `K^p`. -/
+(Kuhlmann, §6.7, p. 168, paragraph preceding Lemma 6.65: linearly disjoint
+from `K^{1/p^∞} / K`), stated intrinsically as linear disjointness of the
+image of `K` in `L` and the subfield `L^p` over `K^p`. The equivalence with
+linear disjointness from the perfect hull is
+`isSeparableExtension_iff_linearDisjoint_perfectClosure`. Lemma 6.65 itself
+characterizes valuation separability. -/
 def IsSeparableExtension (K : Type u) (L : Type v) [Field K] [Field L]
     [Algebra K L] (p : ℕ) [Fact p.Prime] [CharP K p] : Prop :=
   letI := pthPowersAlgebra K L p
