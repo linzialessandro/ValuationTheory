@@ -108,6 +108,10 @@ public import ValuationTheory.Tame.Corollary14_45
 public import ValuationTheory.Tame.Section14_12
 public import ValuationTheory.Tame.Corollary14_11Insep
 public import ValuationTheory.Tame.Corollary14_11Laurent
+public import ValuationTheory.Tame.Corollary14_12
+public import ValuationTheory.Tame.Example14_13
+public import ValuationTheory.Tame.Example14_13Immediate
+public import ValuationTheory.Tame.Example14_13Approx
 
 /-!
 # Axiom audit for the worked examples
@@ -1289,3 +1293,37 @@ open ValuativeExtension in
 #print axioms ValuativeRel.finrank_pthPowers_laurentSeries_zmod
 #print axioms ValuativeRel.perfectClosure_laurentSeries_zmod_eq_adjoin
 #print axioms ValuativeRel.exists_perfectClosure_laurentSeries_zmod_eq_adjoin
+
+-- Stage 8: Kuhlmann §14.2 Corollary 14.12 and Example 14.13
+#print axioms ValuativeRel.isHenselian_laurentSeries
+#print axioms ValuativeRel.laurentSeriesPerfectHull
+#print axioms ValuativeRel.laurentSeriesPerfectHullValuativeRel
+#print axioms ValuativeRel.valuativeExtension_laurentSeriesPerfectHull
+#print axioms ValuativeRel.isHenselian_laurentSeriesPerfectHull
+#print axioms ValuativeRel.charP_laurentSeriesPerfectHull
+#print axioms ValuativeRel.one_lt_valuation_sub_of_artinSchreier_inv_X
+#print axioms ValuativeRel.not_mem_perfectClosure_laurentSeries_of_artinSchreier_inv_X
+#print axioms ValuativeRel.isImmediate_and_isPurelyWild_laurentSeriesPerfectHull_artinSchreier
+#print axioms ValuativeRel.distance_laurentSeriesPerfectHull_artinSchreier
+#print axioms ValuativeRel.corollary14_12
+#print axioms ValuativeRel.not_mem_perfectClosure_ratFunc_of_artinSchreier_X
+#print axioms ValuativeRel.irreducible_artinSchreierPoly_ratFunc_X
+#print axioms ValuativeRel.finrank_adjoin_artinSchreier_ratFunc_X
+#print axioms ValuativeRel.finrank_adjoin_artinSchreier_perfectClosure_ratFunc_X
+#print axioms ValuativeRel.valuation_ratFunc_X_lt_one_algClosure
+#print axioms ValuativeRel.valuation_ratFunc_C_eq_one
+#print axioms ValuativeRel.valuation_le_one_of_artinSchreier_ratFunc_X
+#print axioms ValuativeRel.existsUnique_add_zmod_valuation_lt_one_of_artinSchreier_ratFunc_X
+#print axioms ValuativeRel.exists_add_zmod_valuation_lt_one_of_artinSchreier_ratFunc_X
+#print axioms ValuativeRel.adjoin_artinSchreier_ratFunc_X_le_henselization
+#print axioms ValuativeRel.natCard_extensions_adjoin_artinSchreier_ratFunc_X
+#print axioms ValuativeRel.isImmediate_adjoin_artinSchreier_ratFunc_X
+#print axioms ValuativeRel.natCard_extensions_adjoin_artinSchreier_perfectClosure_ratFunc_X
+#print axioms ValuativeRel.isImmediate_adjoin_artinSchreier_perfectClosure_ratFunc_X
+#print axioms ValuativeRel.isInseparablyDefectless_perfectClosure_ratFunc_zmod
+#print axioms ValuativeRel.not_isHenselian_perfectClosure_ratFunc_zmod
+#print axioms ValuativeRel.artinSchreier_ratFunc_X_approx_pow_sub
+#print axioms ValuativeRel.valuation_artinSchreier_ratFunc_X_approx
+#print axioms ValuativeRel.exists_valuation_sub_lt_of_artinSchreier_ratFunc_X
+#print axioms ValuativeRel.distance_eq_Iic_zero_of_forall_valuation_sub_lt
+#print axioms ValuativeRel.distance_artinSchreier_ratFunc_X_eq_Iic_zero
