@@ -115,6 +115,10 @@ public import ValuationTheory.Tame.Example14_13Approx
 public import ValuationTheory.Tame.Example14_30Setup
 public import ValuationTheory.Tame.Example14_30Immediate
 public import ValuationTheory.Tame.Example14_30Approx
+public import ValuationTheory.Tame.Example14_33Tower
+public import ValuationTheory.Tame.Example14_33Field
+public import ValuationTheory.Tame.Example14_33Eta
+public import ValuationTheory.Tame.Example14_33Theta
 
 /-!
 # Axiom audit for the worked examples
@@ -1366,3 +1370,46 @@ open ValuativeExtension in
 #print axioms ValuativeRel.one_lt_valuation_sub_example14_30
 #print axioms ValuativeRel.distance_example14_30
 #print axioms ValuativeRel.isIdempotentDistance_example14_30
+
+-- Stage 8: Kuhlmann §14.9 Example 14.33
+#print axioms ValuativeRel.example14_33Seq
+#print axioms ValuativeRel.example14_33Level
+#print axioms ValuativeRel.example14_33Field
+#print axioms ValuativeRel.charP_example14_33Field
+#print axioms ValuativeRel.isSeparable_example14_33Field
+#print axioms ValuativeRel.artinSchreier_step_props
+#print axioms ValuativeRel.valuation_example14_33Seq_pow
+#print axioms ValuativeRel.valuation_pow_mem_ratFunc_of_mem_level
+#print axioms ValuativeRel.subsingleton_extensions_example14_33Field
+#print axioms ValuativeRel.example14_33FieldValuativeRel
+#print axioms ValuativeRel.valuativeExtension_example14_33Field
+#print axioms ValuativeRel.valueGroup_example14_33Field_p_divisible_hull
+#print axioms ValuativeRel.valueGroup_example14_33Field_p_divisible
+#print axioms ValuativeRel.isAlgClosed_residueField_example14_33Field
+#print axioms ValuativeRel.valuation_seq_not_mem_level
+#print axioms ValuativeRel.example14_33PartialSum
+#print axioms ValuativeRel.example14_33PartialSum_mem_level
+#print axioms ValuativeRel.example14_33PartialSum_succ_pow
+#print axioms ValuativeRel.not_mem_example14_33Field_of_pow_eq_inv_X
+#print axioms ValuativeRel.isPurelyInseparable_example14_33Field_eta
+#print axioms ValuativeRel.finrank_example14_33Field_eta
+#print axioms ValuativeRel.subsingleton_extensions_example14_33Field_eta
+#print axioms ValuativeRel.isImmediate_example14_33Field_eta
+#print axioms ValuativeRel.defect_example14_33Field_eta
+#print axioms ValuativeRel.eta_sub_partialSum_succ_pow
+#print axioms ValuativeRel.valuation_eta_sub_partialSum_succ_pow
+#print axioms ValuativeRel.one_lt_valuation_sub_example14_33Eta
+#print axioms ValuativeRel.distance_example14_33Eta
+#print axioms ValuativeRel.not_isInseparablyDefectless_example14_33Field
+#print axioms ValuativeRel.example14_33Theta_rhs_eq
+#print axioms ValuativeRel.valuation_theta_sub_eta_div_X_lt_inv_X
+#print axioms ValuativeRel.valuation_sub_example14_33Theta_eq
+#print axioms ValuativeRel.inv_X_lt_valuation_sub_example14_33Theta
+#print axioms ValuativeRel.not_mem_example14_33Field_theta
+#print axioms ValuativeRel.finrank_example14_33Field_theta
+#print axioms ValuativeRel.distance_example14_33Theta
+#print axioms ValuativeRel.approxEquiv_example14_33Theta
+#print axioms ValuativeRel.not_isIdempotentDistance_example14_33Theta
+#print axioms ValuativeRel.subsingleton_extensions_example14_33Field_theta
+#print axioms ValuativeRel.isImmediate_example14_33Field_theta
+#print axioms ValuativeRel.defect_example14_33Field_theta
