@@ -1047,9 +1047,13 @@ Further §14.2 results and their prerequisites are formalized in
 valuation transcendence basis with `F = K(x, y)`: `isInseparablyDefectless_of_adjoin_eq_top` and
 `isInseparablyDefectless_henselization_of_adjoin_eq_top`, using helpers in
 `ValuationTheory/Tame/PthRootContainer.lean` and `ValuationTheory/Tame/StandardPthRoots.lean`).
-Remaining deferred items in §14.2: parts (c)–(d) of Theorem 14.5 (need Theorem 8.22),
-Corollary 14.4 (elementarity), and the infinite case of Theorem 14.10 (infinite standard
-valuation transcendence basis).
+Parts (c) and (d) of **Theorem 14.5** are formalized in `ValuationTheory/Tame/Theorem14_5.lean`:
+`isInseparablyDefectless_iff_forall_isImmediate_isSeparableExtension` (c) and
+`isInseparablyDefectless_iff_exists_maximal_immediate_separable` (d), with extensions quantified
+in the same universe as `K`. Separability of an arbitrary extension `L / K` is expressed by
+`IsSeparableExtension` as linear disjointness over `K^p` of the image of `K` in `L` and of `L^p`
+(the book's notion, Lemma 6.65). Remaining deferred items in §14.2: Corollary 14.4 (elementarity)
+and the infinite case of Theorem 14.10 (infinite standard valuation transcendence basis).
 
 Kuhlmann §14.3 (classification of Artin–Schreier defect extensions) is formalized in
 `ValuationTheory/Tame/ArtinSchreierDefect.lean`: generator classification (14.4)
