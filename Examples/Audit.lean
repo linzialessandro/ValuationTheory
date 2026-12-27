@@ -112,6 +112,9 @@ public import ValuationTheory.Tame.Corollary14_12
 public import ValuationTheory.Tame.Example14_13
 public import ValuationTheory.Tame.Example14_13Immediate
 public import ValuationTheory.Tame.Example14_13Approx
+public import ValuationTheory.Tame.Example14_30Setup
+public import ValuationTheory.Tame.Example14_30Immediate
+public import ValuationTheory.Tame.Example14_30Approx
 
 /-!
 # Axiom audit for the worked examples
@@ -1327,3 +1330,39 @@ open ValuativeExtension in
 #print axioms ValuativeRel.exists_valuation_sub_lt_of_artinSchreier_ratFunc_X
 #print axioms ValuativeRel.distance_eq_Iic_zero_of_forall_valuation_sub_lt
 #print axioms ValuativeRel.distance_artinSchreier_ratFunc_X_eq_Iic_zero
+
+-- Stage 8: Kuhlmann §14.9 Example 14.30
+#print axioms ValuativeRel.charP_ratFunc
+#print axioms ValuativeRel.ratFuncPerfectHull
+#print axioms ValuativeRel.instFieldRatFuncPerfectHull
+#print axioms ValuativeRel.instAlgebraRatFuncPerfectHull
+#print axioms ValuativeRel.instIsPurelyInseparableRatFuncPerfectHull
+#print axioms ValuativeRel.instPerfectFieldRatFuncPerfectHull
+#print axioms ValuativeRel.subsingleton_extensions_ratFuncPerfectHull
+#print axioms ValuativeRel.ratFuncPerfectHullValuativeRel
+#print axioms ValuativeRel.valuativeExtension_ratFuncPerfectHull
+#print axioms ValuativeRel.charP_ratFuncPerfectHull
+#print axioms ValuativeRel.perfectField_ratFuncPerfectHull
+#print axioms ValuativeRel.valueGroup_p_divisible_of_perfectField
+#print axioms ValuativeRel.valueGroup_ratFuncPerfectHull_p_divisible
+#print axioms ValuativeRel.isAlgClosed_residueField_ratFunc
+#print axioms ValuativeRel.isAlgClosed_residueField_ratFuncPerfectHull
+#print axioms ValuativeRel.finrank_and_ramificationIdx_ratFunc_artinSchreier_inv_pow
+#print axioms ValuativeRel.not_mem_ratFuncPerfectHull_of_artinSchreier_inv_pow
+#print axioms ValuativeRel.finrank_ratFuncPerfectHull_artinSchreier_inv_pow
+#print axioms ValuativeRel.subsingleton_extensions_ratFuncPerfectHull_artinSchreier_inv_pow
+#print axioms ValuativeRel.isImmediate_ratFuncPerfectHull_artinSchreier_inv_pow
+#print axioms ValuativeRel.defect_ratFuncPerfectHull_artinSchreier_inv_pow
+#print axioms ValuativeRel.not_exists_purelyInseparable_ratFuncPerfectHull
+#print axioms ValuativeRel.exists_pow_p_ratFuncPerfectHull
+#print axioms ValuativeRel.invTRoot
+#print axioms ValuativeRel.invTRoot_pow_p
+#print axioms ValuativeRel.invTRoot_pow_p_pow
+#print axioms ValuativeRel.example14_30PartialSum
+#print axioms ValuativeRel.example14_30PartialSum_artinSchreier
+#print axioms ValuativeRel.valuation_sub_example14_30PartialSum_pow
+#print axioms ValuativeRel.isPseudoCauchy_example14_30PartialSum
+#print axioms ValuativeRel.isPseudoLimit_example14_30PartialSum
+#print axioms ValuativeRel.one_lt_valuation_sub_example14_30
+#print axioms ValuativeRel.distance_example14_30
+#print axioms ValuativeRel.isIdempotentDistance_example14_30

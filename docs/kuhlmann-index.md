@@ -52,7 +52,7 @@ Lemma 5.6(d):
 ### Lemma 6.13
 
 - `ramificationIdx_mul_inertiaDeg_le_finrank`, `finite_residueField_extension`, `finite_valueGroup_quotient`, `inertiaDeg_pos`, `isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one`, `isMulTorsion_valueGroupQuotient`, `ramificationIdx_ne_zero` (`ValuationTheory.lean`)
-- `_root_.ValuativeRel.IsRankLeOne.of_finiteDimensional` (`ValuationTheory/RankOne.lean`)
+- `ValuativeRel.IsRankLeOne.of_finiteDimensional` (`ValuationTheory/RankOne.lean`)
 
 ### Corollary 6.15
 
@@ -466,15 +466,6 @@ Partial: Parts (a) and (c) for separable extensions. Part (b) with general insep
 
 - `ramificationPairingLeftHom` (`ValuationTheory/Ramification/Characters.lean`)
 
-#### (7.25)
-
-- `one_le_defect` (`ValuationTheory/Defect/Basic.lean`)
-- `extensionRamificationIdx_mul_extensionInertiaDeg_le_localDegree` (`ValuationTheory/Ostrowski/Sum.lean`)
-
-#### (7.26)
-
-- `IsDefectlessIn` (`ValuationTheory/Defect/Defectless.lean`)
-
 #### (7.22)
 
 - `sum_finrank_compositum_eq_of_isSeparable_right` (`ValuationTheory/Ostrowski/LocalDegree.lean`)
@@ -488,6 +479,15 @@ Partial: Separable `K'/K` (`q_i = 1`).
 #### (7.24)
 
 - `sum_localDegree_eq_finrank` (`ValuationTheory/Ostrowski/Sum.lean`)
+
+#### (7.25)
+
+- `one_le_defect` (`ValuationTheory/Defect/Basic.lean`)
+- `extensionRamificationIdx_mul_extensionInertiaDeg_le_localDegree` (`ValuationTheory/Ostrowski/Sum.lean`)
+
+#### (7.26)
+
+- `IsDefectlessIn` (`ValuationTheory/Defect/Defectless.lean`)
 
 #### (7.27)
 
@@ -598,6 +598,12 @@ Corollary 9.37(d):
 ### Lemma 11.1
 
 - `defect_eq_finrank_div_of_isHenselian`, `defect_eq_finrank_div_of_subsingleton`, `defect_mul_eq_finrank_of_subsingleton`, `localDegree_eq_finrank_of_subsingleton` (`ValuationTheory/Defect/Basic.lean`)
+
+### Lemma 11.2
+
+- `defect_extensionsEquivOfAlgEquiv` (`ValuationTheory/Defect/Basic.lean`)
+
+Partial: Cited as "cf." in the source docstring.
 
 ### Lemma 11.3
 
@@ -1155,6 +1161,14 @@ Theorem 14.19(c):
 - `IsInseparablyDefectless.of_artinSchreier` (`ValuationTheory/Tame/InseparablyDefectlessArtinSchreier.lean`)
 - `IsInseparablyDefectless.of_finiteDimensional_of_charP`, `IsInseparablyDefectless.of_finiteDimensional_of_isHenselian` (`ValuationTheory/Tame/InseparablyDefectlessFinite.lean`)
 
+### Example 14.30
+
+- `ratFuncPerfectHull`, `subsingleton_extensions_ratFuncPerfectHull`, `ratFuncPerfectHullValuativeRel`, `valuativeExtension_ratFuncPerfectHull`, `perfectField_ratFuncPerfectHull`, `valueGroup_ratFuncPerfectHull_p_divisible`, `isAlgClosed_residueField_ratFunc`, `isAlgClosed_residueField_ratFuncPerfectHull` (`ValuationTheory/Tame/Example14_30Setup.lean`)
+- `finrank_and_ramificationIdx_ratFunc_artinSchreier_inv_pow`, `not_mem_ratFuncPerfectHull_of_artinSchreier_inv_pow`, `finrank_ratFuncPerfectHull_artinSchreier_inv_pow`, `subsingleton_extensions_ratFuncPerfectHull_artinSchreier_inv_pow`, `isImmediate_ratFuncPerfectHull_artinSchreier_inv_pow`, `defect_ratFuncPerfectHull_artinSchreier_inv_pow`, `not_exists_purelyInseparable_ratFuncPerfectHull` (`ValuationTheory/Tame/Example14_30Immediate.lean`)
+- `invTRoot`, `invTRoot_pow_p`, `invTRoot_pow_p_pow`, `example14_30PartialSum`, `example14_30PartialSum_artinSchreier`, `valuation_sub_example14_30PartialSum_pow`, `isPseudoCauchy_example14_30PartialSum`, `isPseudoLimit_example14_30PartialSum`, `one_lt_valuation_sub_example14_30`, `distance_example14_30`, `isIdempotentDistance_example14_30` (`ValuationTheory/Tame/Example14_30Approx.lean`)
+
+Partial: Covers the generic perfect hull `K = k(t)^{1/p^∞}`, `p`-divisible value group, algebraically closed residue field, degree-`p` immediate Artin–Schreier defect extension for `X^p - X - 1/t^m` (`¬ p ∣ m`), partial sums `a_n`, pseudo-Cauchy / pseudo-limit, `distance ϑ = LowerSet.Iic 1` with unattained infimum `1 < v(ϑ - b)` encoding `0⁻`, and `IsIdempotentDistance`. The closing `Y^p - t^{n(p-1)} Y - 1/t` change-of-variables remark is deferred; the Generalized Stability Theorem remark is out of scope.
+
 ### Theorem 14.36
 
 - `isDefectless_of_isSeparablyDefectless_of_hasSeparableCompletion`, `HasSeparableCompletion`, `hasSeparableCompletion_completion` (`ValuationTheory/Tame/Theorem14_36.lean`)
@@ -1271,6 +1285,12 @@ This is the printed number cited in the Lean sources for the §14.8 characteriza
 
 - `sup_inf_eq_right_of_linearDisjoint` (`ValuationTheory/Defect/ShiftingDefectBasic.lean`)
 
+### Lemma 24.14
+
+- `finrank_sup_eq_finrank_inf_of_isGalois` (`ValuationTheory/Ramification/AbsoluteIntersectionHelpers.lean`)
+
+Partial: Cited as "cf." in the source docstring.
+
 ### Lemma 24.32
 
 - `isValuationPBasis_henselization`, `span_pthPowers_of_isSeparable` (`ValuationTheory/Tame/Corollary14_11Insep.lean`)
@@ -1286,4 +1306,4 @@ Partial: The finite-approximation fragment used in Lemma 11.11.
 
 - `finrank_pthPowers_le_of_isSeparableExtension` (`ValuationTheory/Tame/Theorem14_5.lean`)
 
-Index entries: 237.
+Index entries: 240.
