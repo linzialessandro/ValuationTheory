@@ -16,6 +16,7 @@ public import ValuationTheory.Ostrowski.Invariants
 public import ValuationTheory.Ostrowski.DoubleCoset
 public import ValuationTheory.Ostrowski.LocalDegree
 public import ValuationTheory.Ostrowski.Sum
+public import ValuationTheory.Ostrowski.MaximalCount
 public import ValuationTheory.Ostrowski.IdealBridge
 public import ValuationTheory.Ostrowski.Equality
 public import ValuationTheory.Defect.Basic
@@ -546,6 +547,8 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank
 #print axioms ValuativeRel.finsum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank
 #print axioms ValuativeRel.natCard_extensions_le_finrank
+#print axioms ValuativeRel.extensionRamificationIdx_eq_one_and_extensionInertiaDeg_eq_one_of_natCard_eq_finrank
+#print axioms ValuativeExtension.isImmediate_of_natCard_extensions_eq_finrank
 #print axioms ValuativeRel.ramificationIdx_mul_inertiaDeg_mul_natCard_le_finrank
 #print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_eq_of_subsingleton
 #print axioms ValuationSubring.natCard_lyingOver_le_finrank
