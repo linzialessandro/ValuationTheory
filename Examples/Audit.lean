@@ -103,6 +103,9 @@ public import ValuationTheory.Tame.Section14_11
 public import ValuationTheory.Tame.RatFuncTAdic
 public import ValuationTheory.Tame.Corollary14_11
 public import ValuationTheory.Tame.Corollary14_11PBasis
+public import ValuationTheory.Tame.Corollary14_44
+public import ValuationTheory.Tame.Corollary14_45
+public import ValuationTheory.Tame.Section14_12
 
 /-!
 # Axiom audit for the worked examples
@@ -1244,3 +1247,17 @@ open ValuativeExtension in
 #print axioms ValuativeRel.ratFuncPBasis_ne_zero
 #print axioms ValuativeRel.valued_ratFunc_X_pow
 #print axioms ValuativeRel.eq_of_valued_pthPower_mul_ratFuncPBasis_eq
+
+-- Stage 8: Kuhlmann §14.12 (separable-algebraically maximal fields)
+#print axioms ValuativeRel.HasTrivialBreadth
+#print axioms ValuativeRel.hasTrivialBreadth_iff_breadth_eq_zero
+#print axioms ValuativeRel.IsPseudoCauchy.eventually_val_sub_eq_of_not_isPseudoLimit
+#print axioms ValuativeRel.IsPseudoCauchy.exists_isPseudoLimit_of_isAlgebraicType
+#print axioms ValuativeRel.IsSeparableAlgebraicallyMaximal.isPurelyInseparable_of_isImmediate
+#print axioms ValuativeRel.IsSeparableAlgebraicallyMaximal.inCompletion_of_isImmediate
+#print axioms ValuativeRel.IsSeparableAlgebraicallyMaximal.hasTrivialBreadth_of_isAlgebraicType
+#print axioms ValuativeRel.IsSeparableAlgebraicallyMaximal.existsUnique_isPseudoLimit_and_isPurelyInseparable
+#print axioms ValuativeRel.IsSeparableAlgebraicallyMaximal.isAlgebraicallyMaximal_completion
+#print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_iff_forall_separable_isKExtremalPoly
+#print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_iff_forall_separable_isOExtremalPoly
+#print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_of_forall_separable_isOExtremalPoly
