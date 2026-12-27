@@ -119,6 +119,8 @@ public import ValuationTheory.Tame.Example14_33Tower
 public import ValuationTheory.Tame.Example14_33Field
 public import ValuationTheory.Tame.Example14_33Eta
 public import ValuationTheory.Tame.Example14_33Theta
+public import ValuationTheory.Tame.ComposedValuation
+public import ValuationTheory.Tame.Example14_31
 
 /-!
 # Axiom audit for the worked examples
@@ -1413,3 +1415,31 @@ open ValuativeExtension in
 #print axioms ValuativeRel.subsingleton_extensions_example14_33Field_theta
 #print axioms ValuativeRel.isImmediate_example14_33Field_theta
 #print axioms ValuativeRel.defect_example14_33Field_theta
+
+-- Stage 8: Composed valuations & Kuhlmann §14.9 Example 14.31
+#print axioms ValuativeRel.composeValuationSubring
+#print axioms ValuativeRel.composeValuativeRel
+#print axioms ValuativeRel.composeValuativeRel_vle_one_iff
+#print axioms ValuativeRel.composeValuativeRel_vle_iff
+#print axioms ValuativeRel.isCoarsening_composeValuativeRel
+#print axioms ValuativeRel.coarseningKernel_composeValuativeRel_ne_bot
+#print axioms ValuativeRel.valuativeExtension_composeValuativeRel
+#print axioms ValuativeRel.isImmediate_of_coarsening
+#print axioms ValuativeRel.convexSubgroupCutLower
+#print axioms ValuativeRel.mem_convexSubgroupCutLower_iff
+#print axioms ValuativeRel.Iic_one_lt_convexSubgroupCutLower
+#print axioms ValuativeRel.lt_of_mem_coarseningKernel_of_one_lt
+#print axioms ValuativeRel.residueEquivRatFunc
+#print axioms ValuativeRel.residueEquivRatFuncPerfectHull
+#print axioms ValuativeRel.residueEquivRatFuncPerfectHullBar
+#print axioms ValuativeRel.example14_31BaseValuativeRel
+#print axioms ValuativeRel.example14_31ValuativeRel
+#print axioms ValuativeRel.isCoarsening_example14_31
+#print axioms ValuativeRel.valuativeExtension_example14_31
+#print axioms ValuativeRel.isImmediate_example14_31
+#print axioms ValuativeRel.isConvexSubgroup_coarseningKernel_example14_31
+#print axioms ValuativeRel.coarseningKernel_example14_31_ne_bot
+#print axioms ValuativeRel.mem_coarseningKernel_lt_valuation_sub_example14_31
+#print axioms ValuativeRel.distance_example14_31
+#print axioms ValuativeRel.Iic_one_lt_distance_example14_31
+#print axioms ValuativeRel.isIdempotentDistance_example14_31

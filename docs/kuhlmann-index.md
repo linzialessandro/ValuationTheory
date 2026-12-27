@@ -1169,6 +1169,13 @@ Theorem 14.19(c):
 
 Partial: Covers the generic perfect hull `K = k(t)^{1/p^∞}`, `p`-divisible value group, algebraically closed residue field, degree-`p` immediate Artin–Schreier defect extension for `X^p - X - 1/t^m` (`¬ p ∣ m`), partial sums `a_n`, pseudo-Cauchy / pseudo-limit, `distance ϑ = LowerSet.Iic 1` with unattained infimum `1 < v(ϑ - b)` encoding `0⁻`, and `IsIdempotentDistance`. The closing `Y^p - t^{n(p-1)} Y - 1/t` change-of-variables remark is deferred; the Generalized Stability Theorem remark is out of scope.
 
+### Example 14.31
+
+- `composeValuationSubring`, `composeValuativeRel`, `composeValuativeRel_vle_one_iff`, `composeValuativeRel_vle_iff`, `isCoarsening_composeValuativeRel`, `coarseningKernel_composeValuativeRel_ne_bot`, `valuativeExtension_composeValuativeRel`, `isImmediate_of_coarsening`, `convexSubgroupCutLower`, `Iic_one_lt_convexSubgroupCutLower`, `lt_of_mem_coarseningKernel_of_one_lt` (`ValuationTheory/Tame/ComposedValuation.lean`)
+- `residueEquivRatFunc`, `residueEquivRatFuncPerfectHull`, `residueEquivRatFuncPerfectHullBar`, `example14_31BaseValuativeRel`, `example14_31ValuativeRel`, `isCoarsening_example14_31`, `valuativeExtension_example14_31`, `isImmediate_example14_31`, `isConvexSubgroup_coarseningKernel_example14_31`, `coarseningKernel_example14_31_ne_bot`, `mem_coarseningKernel_lt_valuation_sub_example14_31`, `distance_example14_31`, `Iic_one_lt_distance_example14_31`, `isIdempotentDistance_example14_31` (`ValuationTheory/Tame/Example14_31.lean`)
+
+Complete for the book's example (p. 377): general valuation composition `v ∘ v̄` on any field with a valuation `v̄` on its residue field, coarsening kernel `H`, immediacy inheritance from a coarsening, and for Example 14.30's `K = k(t)^{1/p^∞}` with `k` algebraically closed carrying a nontrivial valuation `v̄`: `(K(ϑ)/K, v')` is immediate, `H` is a nontrivial convex subgroup of `v'K̃`, `distance ϑ = convexSubgroupCutLower H` (encoding `H⁻` with unattained bound `β < v'(ϑ - b)`), `LowerSet.Iic 1 < distance ϑ` (strictly smaller than `0⁻` additively), and `IsIdempotentDistance p ϑ`.
+
 ### Example 14.33
 
 - `example14_33Seq`, `example14_33Level`, `example14_33Field`, `charP_example14_33Field`, `isSeparable_example14_33Field`, `artinSchreier_step_props`, `valuation_example14_33Seq_pow`, `valuation_pow_mem_ratFunc_of_mem_level` (`ValuationTheory/Tame/Example14_33Tower.lean`)
