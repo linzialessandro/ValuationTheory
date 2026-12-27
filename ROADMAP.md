@@ -1054,6 +1054,10 @@ in the same universe as `K`. Separability of an arbitrary extension `L / K` is e
 `IsSeparableExtension` as linear disjointness over `K^p` of the image of `K` in `L` and of `L^p`
 (the book's notion, Lemma 6.65). Remaining deferred items in §14.2: Corollary 14.4 (elementarity)
 and the infinite case of Theorem 14.10 (infinite standard valuation transcendence basis).
+In addition, `ValuationTheory/Tame/RatFuncTAdic.lean`, `Corollary14_11.lean`, and
+`Corollary14_11PBasis.lean` cover the defectless clauses of **Corollary 14.11**;
+the remaining clauses of Corollary 14.11, Corollary 14.12, Example 14.13, and §14.9
+Examples 14.30–14.35 remain open.
 
 Kuhlmann §14.3 (classification of Artin–Schreier defect extensions) is formalized in
 `ValuationTheory/Tame/ArtinSchreierDefect.lean`: generator classification (14.4)
@@ -1188,6 +1192,27 @@ because `IsAlgebraicallyMaximal` requires `[IsHenselian K]`), **Proposition 14.4
 Deferred in §14.11: **Corollary 14.42** (elementarity of algebraically maximal valued
 fields, deferred like Corollary 14.4) and the `K`-extremal half of **Proposition 14.41**
 (which in Kuhlmann uses finite-rank valuation decompositions and Warner, Theorem 32.15).
+
+Kuhlmann §14.12 (separable-algebraically maximal fields) is formalized in
+`ValuationTheory/Tame/Corollary14_44.lean` (`HasTrivialBreadth`,
+`hasTrivialBreadth_iff_breadth_eq_zero`,
+`IsPseudoCauchy.eventually_val_sub_eq_of_not_isPseudoLimit`,
+`IsPseudoCauchy.exists_isPseudoLimit_of_isAlgebraicType`, and **Corollary 14.44**:
+`IsSeparableAlgebraicallyMaximal.isPurelyInseparable_of_isImmediate`,
+`IsSeparableAlgebraicallyMaximal.inCompletion_of_isImmediate`,
+`IsSeparableAlgebraicallyMaximal.hasTrivialBreadth_of_isAlgebraicType`,
+`IsSeparableAlgebraicallyMaximal.existsUnique_isPseudoLimit_and_isPurelyInseparable`),
+`ValuationTheory/Tame/Corollary14_45.lean` (**Corollary 14.45** / Delon [D1]:
+`IsSeparableAlgebraicallyMaximal.isAlgebraicallyMaximal_completion`), and
+`ValuationTheory/Tame/Section14_12.lean` (**Theorem ??** in §14.12, matching §14.1:
+`isSeparableAlgebraicallyMaximal_iff_forall_separable_isKExtremalPoly`,
+`isSeparableAlgebraicallyMaximal_iff_forall_separable_isOExtremalPoly`, and the unassumed
+henselianity version `isSeparableAlgebraicallyMaximal_of_forall_separable_isOExtremalPoly`).
+The iff statements assume `[IsHenselian K]` because `IsSeparableAlgebraicallyMaximal` requires
+it; deriving `[IsHenselian K]` from `K`-extremality alone is deferred with the `K`-extremal
+half of Proposition 14.41. Also deferred in §14.12: **Corollary 14.46** (elementarity, deferred
+like Corollaries 14.4 and 14.42) and the closing `p`-polynomial remark (which depends on
+Theorem 13 of [Ku3]).
 
 Kuhlmann §13.11 (Kaplansky fields) is formalized in
 `ValuationTheory/Tame/AdditivePolynomial.lean` (additive and `p`-polynomials, `p`-closed
