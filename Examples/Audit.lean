@@ -106,6 +106,8 @@ public import ValuationTheory.Tame.Corollary14_11PBasis
 public import ValuationTheory.Tame.Corollary14_44
 public import ValuationTheory.Tame.Corollary14_45
 public import ValuationTheory.Tame.Section14_12
+public import ValuationTheory.Tame.Corollary14_11Insep
+public import ValuationTheory.Tame.Corollary14_11Laurent
 
 /-!
 # Axiom audit for the worked examples
@@ -1261,3 +1263,29 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_iff_forall_separable_isKExtremalPoly
 #print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_iff_forall_separable_isOExtremalPoly
 #print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_of_forall_separable_isOExtremalPoly
+-- Stage 8: Kuhlmann §14.2 Corollary 14.11 (degree of inseparability, valuation p-basis, perfect hull)
+#print axioms ValuativeRel.isValuationPBasis_of_span_of_distinct_val
+#print axioms ValuativeRel.finrank_pthPowers_eq_of_isValuationPBasis
+#print axioms ValuativeRel.finiteDimensional_pthPowers_of_isValuationPBasis
+#print axioms ValuativeRel.span_pthPowers_of_isSeparable
+#print axioms ValuativeRel.charP_ratFunc_zmod
+#print axioms ValuativeRel.span_pthPowers_ratFunc_zmod
+#print axioms ValuativeRel.isValuationPBasis_ratFunc_zmod
+#print axioms ValuativeRel.finiteDimensional_pthPowers_ratFunc_zmod
+#print axioms ValuativeRel.finrank_pthPowers_ratFunc_zmod
+#print axioms ValuativeRel.charP_henselization
+#print axioms ValuativeRel.isValuationPBasis_henselization
+#print axioms ValuativeRel.henselizationRatFuncPBasis
+#print axioms ValuativeRel.isValuationPBasis_henselization_ratFunc_zmod
+#print axioms ValuativeRel.finiteDimensional_pthPowers_henselization_ratFunc_zmod
+#print axioms ValuativeRel.finrank_pthPowers_henselization_ratFunc_zmod
+#print axioms ValuativeRel.instCharPLaurentSeriesZMod
+#print axioms ValuativeRel.laurentSeriesPBasis
+#print axioms ValuativeRel.laurentSeriesPBasis_ne_zero
+#print axioms ValuativeRel.valued_laurentSeriesPBasis
+#print axioms ValuativeRel.span_pthPowers_laurentSeries_zmod
+#print axioms ValuativeRel.isValuationPBasis_laurentSeries_zmod
+#print axioms ValuativeRel.finiteDimensional_pthPowers_laurentSeries_zmod
+#print axioms ValuativeRel.finrank_pthPowers_laurentSeries_zmod
+#print axioms ValuativeRel.perfectClosure_laurentSeries_zmod_eq_adjoin
+#print axioms ValuativeRel.exists_perfectClosure_laurentSeries_zmod_eq_adjoin
