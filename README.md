@@ -10,8 +10,8 @@ covers the fundamental inequality, defectless equality over complete discretely
 valued fields, henselian fields and henselization, Ostrowski's sum, defect
 theory, absolute ramification theory, tame and purely wild extensions, and
 much of Kuhlmann Chapter 14, including §§14.1–14.8 and §§14.10–14.12,
-Corollary 14.11, Corollary 14.12, and Example 14.13. Section 14.9
-(Examples 14.30–14.35) is still open.
+Corollary 14.11, Corollary 14.12, Example 14.13, and Example 14.30. The
+rest of Section 14.9 (Examples 14.31–14.35) is still open.
 
 The staged progress, open gaps, and Mathlib upstreaming plan live in
 [`ROADMAP.md`](ROADMAP.md). Numbered Kuhlmann results formalized here are listed
