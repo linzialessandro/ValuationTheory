@@ -2,9 +2,12 @@
 
 This file records the `ValuationTheory` development and the remaining gaps on
 the way to a Mathlib submission. Stages 1–7 are in place, and Stage 8 now
-covers Kuhlmann Chapters 13 and 14 through §14.6 Lemma 14.26, Proposition 14.27,
-§14.8, and §14.10 Theorems 14.36 and 14.37, following Kuhlmann's book. Remaining
-Chapter 13–14 items are listed under Stage 8.
+covers Kuhlmann Chapter 13 and much of Chapter 14, including §§14.1–14.8,
+§§14.10–14.12, Corollary 14.11, Corollary 14.12, and Example 14.13.
+Section 14.9 (Examples 14.30–14.35) and §§14.13–14.14 (results 14.47–14.54)
+are still open, together with the other remaining Chapter 13–14 items listed
+under Stage 8. A numbered index of formalized Kuhlmann results is in
+[`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
 
 Two rules hold for every stage.
 
@@ -42,9 +45,9 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 3 | Defectless equality `e f = [L:K]` over complete discretely valued fields | done (equality) | L |
 | 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
-| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12 and h-finite 11.17; 11.5 and 11.19 approximation types open | L–XL |
+| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12, 11.17–11.25, and 11.78–11.79; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
-| 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.9–13.10 gaps; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, §14.8, and §14.10 Theorems 14.36 and 14.37 | XL |
+| 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.6 and §13.9–13.11 gaps; Ch. 14 includes §§14.1–14.8 and §§14.10–14.12; §14.9 and §§14.13–14.14 remain open | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
 
 ## Stage 1: the fundamental inequality (done)
@@ -166,18 +169,21 @@ The long-term target is the theory of the defect and of tame extensions
 
 Chapter, section and result numbers below were checked against the chapter
 files on <https://www.fvkuhlmann.de/Fvkbook.htm> (versions of July 14, 2011,
-the ones linked there today). The author warns that numbering in the draft is
-not final, so every citation names the result as well as its number. The
-book's public table of contents (chapters used here):
+the ones linked there today). Formalized numbered results, with Lean names and
+files, are listed in [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md). The
+author warns that numbering in the draft is not final, so every citation names
+the result as well as its number. The book's public table of contents
+(chapters used here):
 
 | Chapter | Title | Used in |
 | --- | --- | --- |
-| 6 | Valued field extensions | Stage 1 (§6.3 Valuation independence) |
+| 6 | Valued field extensions | Stages 1 and 8 |
 | 7 | Ramification theory | Stages 4, 5, 7 |
-| 9 | Hensel's Lemma | Stage 4 |
-| 11 | Defect | Stage 6 |
+| 8 | Approximation types, maximal immediate extensions | Stage 8 (partial: maximal extensions, Theorem 8.28) |
+| 9 | Hensel's Lemma | Stages 4 and 8 |
+| 11 | Defect | Stages 6 and 8 |
 | 13 | The tame and the wild valuation theory | Stage 8 |
-| 14 | Extremality, maximality, and defectless fields | beyond Stage 8 |
+| 14 | Extremality, maximality, and defectless fields | Stage 8 |
 
 Kuhlmann defines the defect through the henselization (§11.1) and proves
 Ostrowski's sum by passing to henselizations (§7.9). So henselian fields come
@@ -326,7 +332,7 @@ ideal-theoretic API for the DVR equality case:
   Theorem 7.49 and remain optional; arbitrary-rank weak approximation (the alternative route
   without henselizations) is likewise not needed.
 
-## Stage 6: the defect (6A–6D done through 11.12 and h-finite 11.17)
+## Stage 6: the defect (6A–6D done through 11.12, 11.17–11.25, and 11.78–11.79)
 
 Stage 6A is complete for valuations of arbitrary rank, in all characteristics, and in full universe
 generality (`IsDefectlessIn` and `IsDefectless` for `K : Type u`, `L : Type v`; `defect` for
@@ -450,57 +456,18 @@ intermediate fields of `AlgebraicClosure K / K`):
     there is no `Supernatural` type at this Mathlib pin), and
     `exists_finrank_eq_pow_of_isImmediate_of_isHenselian_intermediate` (every finite subextension of
     an immediate algebraic extension of a henselian field has degree a power of `p`).
-- **Remaining after Stage 6D (gaps):**
-  - Lemma 11.5 (vector-space defect): out of scope.
+- **Remaining Stage 6 gaps:**
+  - Lemma 11.5 (vector-space defect): out of scope. Kuhlmann calls the proof difficult
+    ([GRE–MAT–POP1]).
   - Corollary 11.19, second sentence: the degree of an immediate algebraic approximation type.
     This needs Kuhlmann's Chapter 8 (approximation types and Theorem 8.18), which is not
     formalized. The immediate algebraic extension clause is in `OstrowskiInfinite.lean`.
   - Supernatural-number packaging of Corollary 11.18: the identity is proved on finite
     subextensions, not as one multiplication in a supernatural monoid.
   - Separably defectless and inseparably defectless fields in Theorem 11.12 are not separate
-    typeclasses.
-- **Remaining after Stage 6C (gaps):**
-  On current main, Lemma 11.5 stays out of scope. The other items in this list have
-  since been proved, as follows.
-  - General Lemma 11.4 is proved in Stage 6D
-    (`ValuationTheory/Defect/DefectTowerGeneral.lean`: `localDegree_tower`,
-    `localDegree_pos_tower_iff`, `defect_tower`, `defect_eq_one_tower_iff`, and
-    `exists_algEquiv_intermediateField_extensions`).
-  - Lemma 11.5 (vector-space defect): out of scope; Kuhlmann calls the proof difficult
-    ([GRE–MAT–POP1]).
-  - Lemma 11.11 and Theorem 11.12 are proved in Stage 6D
-    (`ValuationTheory/Defect/HenselizationDefectless.lean`, using the part of
-    Lemma 24.37 in `HenselizationFinite.lean`). The converse of Lemma 11.9(a) and
-    Lemma 11.9(b) are proved in `DefectlessExtension.lean`
-    (`isDefectless_iff_isDefectlessIn_and_forall_isDefectless`,
-    `isDefectless_iff_isDefectless_and_isDefectlessIn_of_subsingleton`, and
-    `isDefectless_iff_isDefectless_and_isDefectlessIn_of_normal`).
-    Separably defectless and inseparably defectless fields are still not separate
-    typeclasses.
-  - h-finite Lemma 11.17 is proved
-    (`ValuativeRel.exists_defect_eq_pow_of_pos_localDegree` in
-    `OstrowskiLemmaGeneral.lean`).
-  - Corollary 11.18 at arbitrary degree is proved on finite subextensions
-    (`OstrowskiInfinite.lean`: `exists_finrank_eq_pow_mul_of_subsingleton_intermediate`
-    and `exists_finrank_eq_pow_mul_natCard_of_normal_intermediate`). Packaging that
-    identity as one multiplication in a supernatural monoid is still open: this pin
-    has no `Supernatural` type.
-  - The approximation-type sentence of Corollary 11.19 is still open (it needs
-    Kuhlmann's Chapter 8, Theorem 8.18, which is not formalized). The immediate
-    algebraic extension clause is proved
-    (`exists_finrank_eq_pow_of_isImmediate_of_isHenselian_intermediate`).
-- **Remaining Stage 6B items (deferred):**
-  Historical snapshot from the end of Stage 6B. On current main, Lemmas 11.21–11.22,
-  Corollaries 11.24–11.25, h-finite Lemma 11.17, general Lemma 11.4, Lemma 11.11,
-  Theorem 11.12, and Lemma 11.9(a)–(b) are proved; see the Stage 6C and 6D notes
-  above. Lemma 11.5 stays out of scope. The bullets below record what was still open
-  when Stage 6B landed.
-  - Lemmas 11.21–11.22 (`d(L/K) = d(L/Z) = d(L/T) = d(L/V)` and h-defectlessness inside the
-    ramification field), h-finite generalization of Lemma 11.17, and Corollaries 11.24–11.25.
-  - General (non-unique-extension) Lemma 11.4 (requires transporting `henselization` across
-    `AlgebraicClosure E ≃ₐ[E] AlgebraicClosure K`), Lemma 11.5 (vector-space defect), and
-    Lemma 11.11 / Theorem 11.12 (`K` is defectless iff `K^h` is defectless, plus converse of
-    Lemma 11.9(a) and Lemma 11.9(b)).
+    typeclasses. An inseparably defectless henselization form is in
+    `ValuationTheory/Tame/InseparablyDefectlessTransfer.lean`.
+  - Lemma 11.22: the general `K ⊆ K_0 ⊆ K_1 ⊆ (Ω|K)^r` defect form is not stated.
 - **Kuhlmann.** Chapter 11: §11.1 "The (henselian) defect", §11.2 "Defectless
   extensions and defectless fields", §11.3 "The Lemma of Ostrowski", §11.4 "More about
   defectless fields", §11.5 "Examples for non-trivial defect".
@@ -510,8 +477,8 @@ intermediate fields of `AlgebraicClosure K / K`):
   `Mathlib/RingTheory/Valuation/RamificationGroup.lean`.
 - **Missing.** Any notion of defect or defectless extension or field (no match
   for `defect`, `defectless` or `henselization` in the Mathlib tree).
-- **Difficulty.** L–XL (Stages 6A–6D done through 11.12 and h-finite 11.17; Lemma 11.5 and the
-  approximation-type clause of Corollary 11.19 remain open).
+- **Difficulty.** L–XL (Stages 6A–6D done through 11.12, 11.17–11.25, and 11.78–11.79;
+  Lemma 11.5 and the approximation-type clause of Corollary 11.19 remain open).
 
 ## Stage 7: ramification theory of valued fields (7A done; 7B done)
 
@@ -682,7 +649,7 @@ stated):
   `Mathlib/FieldTheory/Galois/`.
 - **Difficulty.** L for Stage 7A (done); XL for Stage 7B (§7.5 done; §7.7 M–L).
 
-## Stage 8: tame and purely wild extensions, tame fields, and Chapter 14 (Ch. 13 largely in place; Ch. 14 through §14.6 Lemma 14.26, Prop. 14.27, §14.7, §14.8, and §14.10 Theorems 14.36 and 14.37)
+## Stage 8: tame and purely wild extensions, tame fields, and Chapter 14 (Ch. 13 largely in place; Ch. 14 includes §§14.1–14.8 and §§14.10–14.12; §14.9 and §§14.13–14.14 remain open)
 
 Stage 8A lands the definitions and the structure theorems that sit on the absolute ramification
 field. The §13.9 definitions, Lemmas 13.33, 13.34 and 13.35 and Corollary 13.36 are in
@@ -758,7 +725,7 @@ Lemma 13.6 are in `ValuationTheory/Tame/ArtinSchreierPurelyWild.lean` and
 - **Not yet.** The separably / inseparably defectless variants of 11.79 (not defined in the
   repository).
 
-## Stage 8 remainder: tame fields (planned)
+## Stage 8, continued: Chapter 13 and Chapter 14
 
 The linear-disjointness form of Lemma 13.5 for arbitrary algebraic `L` is now proved
 (`isPurelyWild_iff_linearDisjoint'` in `ValuationTheory/Tame/PurelyWildConverse.lean`).
@@ -776,8 +743,8 @@ fields with prescribed `p`-divisible value group, perfect residue field, and car
 `isComplement_separableClosure_iff_perfectHull_isComplement`,
 `perfectHull_isComplement_of_separableComplement`, `maximal_isPurelyWild_of_isComplement`, and
 `maximal_isPurelyWild_le_separableClosure_of_isComplement`). The existence of field complements of
-`K^r` in `K^sep` (via Theorem 13.28 and Lemma 13.29) is still open, so Theorem 13.31 is not yet
-complete.
+`K^r` in `K^sep` is proved later in this stage (Theorem 13.28, Lemma 13.29, and
+`RamificationFieldComplementExists.lean`), which completes Theorem 13.31.
 
 The coincidence statement of Lemma 13.30—that the perfect hulls of the maximal separable purely
 wild extensions coincide with the maximal purely wild extensions—is now proved in
@@ -786,7 +753,7 @@ wild extensions coincide with the maximal purely wild extensions—is now proved
 `perfectHull_inf_separableClosure_eq_self`, `isPurelyWild_of_le`,
 `maximal_isPurelyWild_perfectHull`, `perfectHull_inf_separableClosure_eq_of_maximal_isPurelyWild`,
 `maximal_isPurelyWild_inf_separableClosure`, and `maximal_isPurelyWild_iff_exists_perfectHull`),
-while the existence of field complements remains open.
+and the existence of field complements is recorded with Theorems 13.28–13.31 below.
 
 Kuhlmann §13.2 (valuation independence of Galois groups, Lemma 13.7, and Theorem 13.8) is now
 proved in `ValuationTheory/Tame/ValuationIndependence.lean` (`IsValuationIndependent`,
@@ -956,6 +923,23 @@ coarsening preservation of algebraic maximality, Lemma 13.48 awaits Lemma 13.40,
 13.49–13.50 await Corollaries 13.41–13.42, and the approximation-type remark in Corollary 13.45
 awaits approximation-type infrastructure).
 
+Kuhlmann §13.11 (Kaplansky fields) is formalized in
+`ValuationTheory/Tame/AdditivePolynomial.lean` (additive and `p`-polynomials, `p`-closed
+fields), `Theorem13_51.lean`, `Kaplansky.lean`, `KaplanskyAlgebraic.lean`,
+`Theorem13_52.lean` and `Section13_11.lean`. **Theorem 13.51** is
+`isPClosed_iff_forall_not_dvd_finrank`: a field of prime characteristic `p` is `p`-closed if
+and only if it admits no finite extension of degree divisible by `p`. `IsKaplanskyField`
+((KAP1)–(KAP3)) and `SatisfiesHypothesisA` are equivalent
+(`isKaplanskyField_iff_satisfiesHypothesisA`). Every algebraic extension of a Kaplansky field is
+a Kaplansky field (`IsKaplanskyField.of_isAlgebraic`). The remark that a field with no extension
+of degree `p` is Kaplansky is formalized only under the stronger hypothesis that there is no
+finite extension of degree divisible by `p`
+(`isKaplanskyField_of_forall_not_dvd_finrank`); the literal statement is open.
+**Theorem 13.52** is `theorem13_52`: a henselian valued field of characteristic `p > 0` is
+`p`-closed if and only if it is an algebraically maximal Kaplansky field. **Theorem 13.53** is
+`theorem13_53`: a henselian Kaplansky field is algebraically maximal if and only if it is a tame
+field. **Exercise 13.1** is `exercise13_1`.
+
 Kuhlmann §14.1–14.2 (extremality and inseparably defectless fields) is begun in
 `ValuationTheory/Tame/Extremal.lean` (`IsKExtremal`, `IsOExtremal`, `IsExtremal`),
 `ValuationTheory/Tame/PthPowers.lean` (`pthPowers`, `pthRootField`),
@@ -1085,6 +1069,7 @@ and for `v_t(a) < 1` the partial sums `b_i = a + ∑_{k=0}^i t^{p^k}` satisfy
 `b_i^p - b_i = t^{p^{i+1}}`, `v_t(b_i) = v_t(t)^{p^{i+1}}`, cofinality in `v_t(𝔽_p(t))`, and
 `distance a = LowerSet.Iic 0` (`distance_artinSchreier_ratFunc_X_eq_Iic_zero`).
 §14.9 Examples 14.30–14.35 remain open.
+§§14.13–14.14, results 14.47–14.54, are not formalized.
 
 Kuhlmann §14.3 (classification of Artin–Schreier defect extensions) is formalized in
 `ValuationTheory/Tame/ArtinSchreierDefect.lean`: generator classification (14.4)
@@ -1241,23 +1226,6 @@ half of Proposition 14.41. Also deferred in §14.12: **Corollary 14.46** (elemen
 like Corollaries 14.4 and 14.42) and the closing `p`-polynomial remark (which depends on
 Theorem 13 of [Ku3]).
 
-Kuhlmann §13.11 (Kaplansky fields) is formalized in
-`ValuationTheory/Tame/AdditivePolynomial.lean` (additive and `p`-polynomials, `p`-closed
-fields), `Theorem13_51.lean`, `Kaplansky.lean`, `KaplanskyAlgebraic.lean`,
-`Theorem13_52.lean` and `Section13_11.lean`. **Theorem 13.51** is
-`isPClosed_iff_forall_not_dvd_finrank`: a field of prime characteristic `p` is `p`-closed if
-and only if it admits no finite extension of degree divisible by `p`. `IsKaplanskyField`
-((KAP1)–(KAP3)) and `SatisfiesHypothesisA` are equivalent
-(`isKaplanskyField_iff_satisfiesHypothesisA`). Every algebraic extension of a Kaplansky field is
-a Kaplansky field (`IsKaplanskyField.of_isAlgebraic`). The remark that a field with no extension
-of degree `p` is Kaplansky is formalized only under the stronger hypothesis that there is no
-finite extension of degree divisible by `p`
-(`isKaplanskyField_of_forall_not_dvd_finrank`); the literal statement is open.
-**Theorem 13.52** is `theorem13_52`: a henselian valued field of characteristic `p > 0` is
-`p`-closed if and only if it is an algebraically maximal Kaplansky field. **Theorem 13.53** is
-`theorem13_53`: a henselian Kaplansky field is algebraically maximal if and only if it is a tame
-field. **Exercise 13.1** is `exercise13_1`.
-
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely
   wild* if `K̃/K` is purely wild.
@@ -1302,8 +1270,9 @@ Prepared here:
 2. The invariants `ramificationIdx`, `inertiaDeg`, `IsImmediate`, the identity
    instance, and tower multiplicativity stay in `ValuationTheory.lean`.
    `isMulTorsion_valueGroupQuotient` records the torsion clause of Lemma 6.13.
-   `IsImmediate` matches the unnumbered definition opening §6.1. The July 14, 2011
-   chapter file's Lemma 6.1 is the approximation criterion, which is not formalized.
+   `IsImmediate` matches the unnumbered definition opening §6.1. Lemma 6.1, the
+   approximation criterion, is `isImmediate_iff_forall_exists_valuation_sub_lt` in
+   `ValuationTheory/Tame/CoarseningImmediate.lean`.
 3. Lemmas 6.12 and 6.13 stay in `ValuationTheory.lean`
    (`exists_max_val_mul`, `valuation_independence`,
    `ramificationIdx_mul_inertiaDeg_le_finrank`).

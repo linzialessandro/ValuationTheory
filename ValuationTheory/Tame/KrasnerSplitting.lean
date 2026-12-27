@@ -239,7 +239,7 @@ theorem exists_root_valuation_sub_lt_of_eval_lt {f : K[X]} (hf : f.Monic)
     rw [aeval_def, eval₂_eq_eval_map,
       (IsAlgClosed.splits fKt).eval_eq_prod_roots_of_monic hfKt_monic,
       map_multiset_prod, Multiset.map_map]; rfl
-  by_contra hno; push_neg at hno
+  by_contra hno; push Not at hno
   have hle : ε ^ f.natDegree ≤ valuation K̃ (aeval β f) := by
     rw [hval_prod, ← card_roots_map_of_monic (E := K̃) hf,
       ← Multiset.card_map (fun α ↦ valuation K̃ (β - α))]

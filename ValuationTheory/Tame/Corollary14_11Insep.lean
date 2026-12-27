@@ -256,7 +256,10 @@ theorem span_pthPowers_of_isSeparable
   have hm_eq : minpoly E x = Polynomial.X + Polynomial.C ((minpoly E x).coeff 0) := by
     ext n; match n with
     | 0 => simp
-    | 1 => simp; rw [← hm_deg, ← Polynomial.leadingCoeff, (minpoly.monic hint).leadingCoeff]
+    | 1 =>
+      simp only [Polynomial.coeff_add, Polynomial.coeff_X_one, Polynomial.coeff_C_succ,
+        add_zero, OneMemClass.coe_one, OneMemClass.coe_eq_one];
+      rw [← hm_deg, ← Polynomial.leadingCoeff, (minpoly.monic hint).leadingCoeff]
     | n + 2 =>
       simp [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega : (minpoly E x).natDegree < n + 2),
         Polynomial.coeff_X_of_ne_one (by omega : n + 2 ≠ 1)]
@@ -465,7 +468,6 @@ theorem isValuationPBasis_henselization_ratFunc_zmod (p : ℕ) [Fact p.Prime]
   exact isValuationPBasis_henselization w (ratFuncPBasis_ne_zero (ZMod p))
     (span_pthPowers_ratFunc_zmod p)
     fun _ _ _ _ ha hb h ↦ eq_of_valuation_pthPower_mul_ratFuncPBasis_eq p ha hb h
-
 /-- **Kuhlmann, §14.2, Corollary 14.11**: the henselization `(𝔽_p(t), v_t)^h` has finite degree
 of inseparability. -/
 theorem finiteDimensional_pthPowers_henselization_ratFunc_zmod (p : ℕ) [Fact p.Prime]
@@ -481,7 +483,6 @@ theorem finiteDimensional_pthPowers_henselization_ratFunc_zmod (p : ℕ) [Fact p
   have : CharP (henselization w) p := charP_henselization w
   exact finiteDimensional_pthPowers_of_isValuationPBasis
     (isValuationPBasis_henselization_ratFunc_zmod p w)
-
 /-- **Kuhlmann, §14.2, Corollary 14.11**: `[(𝔽_p(t), v_t)^h : ((𝔽_p(t), v_t)^h)^p] = p`. -/
 theorem finrank_pthPowers_henselization_ratFunc_zmod (p : ℕ) [Fact p.Prime]
     (w : letI := ratFuncValuativeRel (ZMod p)
@@ -496,5 +497,4 @@ theorem finrank_pthPowers_henselization_ratFunc_zmod (p : ℕ) [Fact p.Prime]
   have : CharP (henselization w) p := charP_henselization w
   exact finrank_pthPowers_eq_of_isValuationPBasis
     (isValuationPBasis_henselization_ratFunc_zmod p w)
-
 end ValuativeRel

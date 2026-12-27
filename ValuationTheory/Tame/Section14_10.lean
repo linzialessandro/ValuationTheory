@@ -108,7 +108,7 @@ private theorem finiteDimensional_adjoin_roots {F E : Type*} [Field F] [Field E]
   have hset : {α : E | aeval α p = 0} =
       ((p.map (algebraMap F E)).roots.toFinset : Set E) := by
     ext α
-    simp only [Set.mem_setOf_eq, Finset.mem_coe, Multiset.mem_toFinset,
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe, Multiset.mem_toFinset,
       mem_roots (map_ne_zero hp.ne_zero), IsRoot.def, ← eval₂_eq_eval_map, ← aeval_def]
   rw [hset]
   refine IntermediateField.finiteDimensional_adjoin fun α hα ↦ ?_
@@ -242,7 +242,7 @@ if `(K, v)` is henselian and separably defectless, then `Completion K` is separa
 theorem isSeparablyDefectless_completion_of_isSeparablyDefectless
     (h : IsSeparablyDefectless K) : IsSeparablyDefectless (Completion K) := by
   refine ⟨fun L0 _ hL0sep ↦ ?_⟩
-  haveI : Algebra.IsSeparable Kc L0 := ⟨fun x ↦ by
+  have : Algebra.IsSeparable Kc L0 := ⟨fun x ↦ by
     have hx : IsSeparable Kc (x : Ec) := mem_separableClosure_iff.mp (hL0sep x.2)
     rw [IsSeparable, ← minpoly.algHom_eq L0.val Subtype.val_injective x]
     exact hx⟩
@@ -256,19 +256,19 @@ theorem isSeparablyDefectless_completion_of_isSeparablyDefectless
     rw [← hαL0]
     exact IntermediateField.adjoin_simple_le_iff.mpr
       (mem_splittingFieldIn_of_aeval_eq_zero (minpoly.aeval Kc α))
-  haveI : FiniteDimensional Kc M := finiteDimensional_adjoin_roots hf_monic
-  haveI : IsHenselian Kc := isHenselian_completion
-  letI : ValuativeRel Ec := absoluteValuativeRel Kc
-  haveI : ValuativeExtension Kc Ec := absoluteValuativeExtension Kc
+  have : FiniteDimensional Kc M := finiteDimensional_adjoin_roots hf_monic
+  have : IsHenselian Kc := isHenselian_completion
+  let : ValuativeRel Ec := absoluteValuativeRel Kc
+  have : ValuativeExtension Kc Ec := absoluteValuativeExtension Kc
   obtain ⟨g, hg_monic, -, hg_sep, hsf⟩ :=
     exists_approx_polynomial_same_splittingField hf_monic hf_sep
   have hsf' : M = splittingFieldIn (g.map (algebraMap K Kc)) := hsf.symm
   let L : IntermediateField K Ec := IntermediateField.adjoin K {β : Ec | aeval β g = 0}
-  haveI : FiniteDimensional K L := finiteDimensional_adjoin_roots hg_monic
+  have : FiniteDimensional K L := finiteDimensional_adjoin_roots hg_monic
   have hL_sep_closure : L ≤ separableClosure K Ec :=
     IntermediateField.adjoin_le_iff.mpr fun β hβ ↦
       mem_separableClosure_iff.mpr (hg_sep.of_dvd (minpoly.dvd K β hβ))
-  haveI : Algebra.IsSeparable K L := ⟨fun x ↦ by
+  have : Algebra.IsSeparable K L := ⟨fun x ↦ by
     have hx : IsSeparable K (x : Ec) := mem_separableClosure_iff.mp (hL_sep_closure x.2)
     rw [IsSeparable, ← minpoly.algHom_eq L.val Subtype.val_injective x]
     exact hx⟩
@@ -296,7 +296,7 @@ theorem isSeparablyDefectless_completion_of_isSeparablyDefectless
   let φ : L →ₐ[K] AlgebraicClosure K := IsAlgClosed.lift
   let L' : IntermediateField K (AlgebraicClosure K) := φ.fieldRange
   let eL : L ≃ₐ[K] L' := AlgEquiv.ofInjectiveField φ
-  haveI : FiniteDimensional K L' := eL.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional K L' := eL.toLinearEquiv.finiteDimensional
   have hL'_sep : L' ≤ separableClosure K (AlgebraicClosure K) := by
     intro x hx
     obtain ⟨y, rfl⟩ := AlgHom.mem_fieldRange.mp hx
@@ -305,12 +305,12 @@ theorem isSeparablyDefectless_completion_of_isSeparablyDefectless
     exact mem_separableClosure_iff.mp (hL_sep_closure y.2)
   have hdefL : IsDefectlessIn K L :=
     (isDefectlessIn_congr eL).mpr (h.isDefectlessIn_intermediateField L' hL'_sep)
-  letI : ValuativeRel M := ValuativeRel.comap (algebraMap M Ec)
-  haveI : ValuativeExtension M Ec :=
+  let : ValuativeRel M := ValuativeRel.comap (algebraMap M Ec)
+  have : ValuativeExtension M Ec :=
     ⟨fun _ _ ↦ (ValuativeRel.comap_vle_iff (f := algebraMap M Ec)).symm⟩
-  haveI : ValuativeExtension Kc M :=
+  have : ValuativeExtension Kc M :=
     ValuativeExtension.valuativeExtension_of_intermediateField M
-  haveI : ValuativeExtension K M :=
+  have : ValuativeExtension K M :=
     ValuativeExtension.comp (K := K) (F := Kc) (L := M)
   let ι : L →ₐ[K] M :=
     { toFun := fun x ↦ ⟨x.1, hLM x.1 x.2⟩
@@ -324,12 +324,12 @@ theorem isSeparablyDefectless_completion_of_isSeparablyDefectless
           IsScalarTower.algebraMap_apply K Kc M,
           ← IsScalarTower.algebraMap_apply Kc M Ec,
           ← IsScalarTower.algebraMap_apply K Kc Ec] }
-  letI : Algebra L M := ι.toRingHom.toAlgebra
-  haveI : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq fun x ↦ (ι.commutes x).symm
-  letI : ValuativeRel L := ValuativeRel.comap (algebraMap L M)
-  haveI : ValuativeExtension L M :=
+  let : Algebra L M := ι.toRingHom.toAlgebra
+  have : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq fun x ↦ (ι.commutes x).symm
+  let : ValuativeRel L := ValuativeRel.comap (algebraMap L M)
+  have : ValuativeExtension L M :=
     ⟨fun _ _ ↦ (ValuativeRel.comap_vle_iff (f := algebraMap L M)).symm⟩
-  haveI : ValuativeExtension K L := ⟨fun a b ↦ by
+  have : ValuativeExtension K L := ⟨fun a b ↦ by
     rw [ValuativeRel.comap_vle_iff (f := algebraMap L M),
       ← IsScalarTower.algebraMap_apply K L M, ← IsScalarTower.algebraMap_apply K L M]
     exact ValuativeExtension.vle_iff_vle (A := K) (B := M) a b⟩
@@ -341,9 +341,9 @@ theorem isSeparablyDefectless_completion_of_isSeparablyDefectless
     ramificationIdx_completion_eq_of_isImmediate (K := K) (M := M) (L := L) hLM_imm
   have hf : ValuativeExtension.inertiaDeg Kc M = ValuativeExtension.inertiaDeg K L :=
     inertiaDeg_completion_eq_of_isImmediate (K := K) (M := M) (L := L) hLM_imm
-  haveI : Subsingleton (extensions Kc M) :=
+  have : Subsingleton (extensions Kc M) :=
     IsHenselian.subsingleton_extensions (K := Kc) (L := M)
-  haveI : Subsingleton (extensions K L) :=
+  have : Subsingleton (extensions K L) :=
     IsHenselian.subsingleton_extensions (K := K) (L := L)
   have hmulL : ValuativeExtension.ramificationIdx K L *
       ValuativeExtension.inertiaDeg K L = Module.finrank K L :=
@@ -353,7 +353,7 @@ theorem isSeparablyDefectless_completion_of_isSeparablyDefectless
       (by rw [he, hf, hfin_eq]; exact hmulL)
   let M_L0 := IntermediateField.extendScalars hL0M
   let eML0 : M_L0 ≃ₐ[Kc] M := extendScalarsAlgEquiv hL0M
-  haveI : FiniteDimensional Kc M_L0 := eML0.symm.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional Kc M_L0 := eML0.symm.toLinearEquiv.finiteDimensional
   exact IsDefectlessIn.of_tower Kc L0 M_L0 ((isDefectlessIn_congr eML0).mpr hdefM)
 
 end Theorem14_37

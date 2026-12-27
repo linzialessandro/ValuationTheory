@@ -72,7 +72,7 @@ private theorem powerSeries_pow_char_coeff (p : ℕ) [Fact p.Prime]
   have h1 := congrArg (fun q : Polynomial (ZMod p) ↦ q.coeff m)
     (PowerSeries.trunc_trunc_pow g (m + 1) p)
   rw [PowerSeries.coeff_trunc, PowerSeries.coeff_trunc,
-    if_pos (Nat.lt_succ_self m), if_pos (Nat.lt_succ_self m),
+    ite_eq_left (Nat.lt_succ_self m), ite_eq_left (Nat.lt_succ_self m),
     ← Polynomial.coe_pow, Polynomial.coeff_coe] at h1
   change (P ^ p).coeff m = PowerSeries.coeff m (g ^ p) at h1
   rw [← h1]
@@ -90,7 +90,7 @@ private theorem powerSeries_pow_char_coeff (p : ℕ) [Fact p.Prime]
   rw [hP, Polynomial.finsetSum_coeff]
   simp_rw [Polynomial.coeff_C_mul_X_pow]
   by_cases hdiv : p ∣ m
-  · rw [if_pos hdiv]
+  · rw [ite_eq_left hdiv]
     obtain ⟨q, rfl⟩ := hdiv
     have hq_lt : q < p * q + 1 := by
       have : q ≤ p * q := Nat.le_mul_of_pos_left q hp_pos
@@ -98,14 +98,14 @@ private theorem powerSeries_pow_char_coeff (p : ℕ) [Fact p.Prime]
     rw [Finset.sum_eq_single q]
     · simp [Nat.mul_div_cancel_left q hp_pos, mul_comm]
     · intro k _ hkq
-      rw [if_neg]
+      rw [ite_eq_right]
       intro heq
       exact hkq (mul_right_cancel₀ hp_pos.ne' (by rw [← heq, mul_comm]))
     · intro hnot
       exact (hnot (Finset.mem_range.mpr hq_lt)).elim
-  · rw [if_neg hdiv]
+  · rw [ite_eq_right hdiv]
     refine Finset.sum_eq_zero fun k _ ↦ ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro heq
     exact hdiv ⟨k, by rw [heq, mul_comm]⟩
 
@@ -121,19 +121,19 @@ private theorem exists_powerSeries_decomp (p : ℕ) [Fact p.Prime]
   rw [Finset.sum_eq_single r0]
   · rw [PowerSeries.coeff_mul_X_pow']
     have hr0_le : (r0 : ℕ) ≤ m := Nat.mod_le m p
-    rw [if_pos hr0_le, powerSeries_pow_char_coeff]
+    rw [ite_eq_left hr0_le, powerSeries_pow_char_coeff]
     have hsub : m - (r0 : ℕ) = p * (m / p) := by
       have hdm := Nat.div_add_mod m p
       change m - m % p = p * (m / p)
       omega
-    rw [if_pos (by rw [hsub]; exact dvd_mul_right p (m / p)), hsub,
+    rw [ite_eq_left (by rw [hsub]; exact dvd_mul_right p (m / p)), hsub,
       Nat.mul_div_cancel_left (m / p) hp_pos, PowerSeries.coeff_mk]
     change PowerSeries.coeff m h = PowerSeries.coeff (p * (m / p) + m % p) h
     rw [Nat.div_add_mod m p]
   · intro r _ hne
     rw [PowerSeries.coeff_mul_X_pow']
     split_ifs with hle
-    · rw [powerSeries_pow_char_coeff, if_neg]
+    · rw [powerSeries_pow_char_coeff, ite_eq_right]
       intro hdvd
       apply hne
       apply Fin.ext

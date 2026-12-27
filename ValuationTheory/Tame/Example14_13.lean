@@ -78,7 +78,8 @@ private theorem single_neg_one_pow (p : ℕ) [Fact p.Prime] (k : ℕ) :
     exact (single_zero_one_eq_one p).symm
   | succ k ih =>
     rw [pow_succ, ih, HahnSeries.single_mul_single, mul_one]
-    congr 1; push_cast; ring
+    congr 1
+    simp [Nat.cast_succ, add_comm]
 
 private theorem eval₂_inv_X_injective (p : ℕ) [Fact p.Prime] :
     Function.Injective (Polynomial.eval₂RingHom

@@ -47,13 +47,13 @@ theorem mem_range_of_isSeparable_of_isImmediate
   have : FiniteDimensional K0 E :=
     IntermediateField.adjoin.finiteDimensional hsep.isIntegral
   let vE : ValuativeRel E := ValuativeRel.comap (algebraMap E M)
-  letI := vE
-  haveI : ValuativeExtension K0 E := ⟨fun a b ↦ by
+  let := vE
+  have : ValuativeExtension K0 E := ⟨fun a b ↦ by
     rw [ValuativeRel.comap_vle_iff (f := algebraMap E M),
       ← IsScalarTower.algebraMap_apply K0 E M,
       ← IsScalarTower.algebraMap_apply K0 E M]
     exact ValuativeExtension.vle_iff_vle (A := K0) (B := M) a b⟩
-  haveI : ValuativeExtension E M := ⟨fun a b ↦
+  have : ValuativeExtension E M := ⟨fun a b ↦
     (ValuativeRel.comap_vle_iff (f := algebraMap E M)).symm⟩
   have himmE : IsImmediate K0 E := by
     have happ :=
@@ -124,12 +124,12 @@ theorem mem_range_of_isSeparable_of_isImmediate
     hF_le_adjoin.trans
       (adjoin_simple_le_iff.mpr (mem_separableClosure_iff.mpr hsep_φy))
   have himmF : IsImmediateIntermediate (K := K0) F := by
-    letI := absoluteValuativeRel K0
-    haveI := absoluteValuativeExtension K0
+    let := absoluteValuativeRel K0
+    have := absoluteValuativeExtension K0
     let wφ : ValuativeRel E := ValuativeRel.comap φ.toRingHom
     have hwφ_ext :
         @ValuativeExtension K0 E _ _ (inferInstance : ValuativeRel K0) wφ _ := by
-      letI := wφ
+      let := wφ
       refine ⟨fun a b ↦ ?_⟩
       rw [ValuativeRel.comap_vle_iff (f := φ.toRingHom)]
       change φ (algebraMap K0 E a) ≤ᵥ φ (algebraMap K0 E b) ↔ a ≤ᵥ b
@@ -148,10 +148,10 @@ theorem mem_range_of_isSeparable_of_isImmediate
     have hφ_vle : ∀ a b : E, φ a ≤ᵥ φ b ↔ @ValuativeRel.vle E _ vE a b := by
       intro a b
       rw [← hwφ_eq]
-      letI := wφ
+      let := wφ
       exact (ValuativeRel.comap_vle_iff (f := φ.toRingHom)).symm
-    letI := ValuativeRel.comap (algebraMap F (AlgebraicClosure K0))
-    haveI := valuativeExtension_of_intermediateField F
+    let := ValuativeRel.comap (algebraMap F (AlgebraicClosure K0))
+    have := valuativeExtension_of_intermediateField F
     refine (isImmediate_iff_forall_exists_valuation_sub_lt
       (K := K0) (L := F)).mpr fun z hz ↦ ?_
     obtain ⟨a, ha⟩ := z.2
@@ -161,7 +161,7 @@ theorem mem_range_of_isSeparable_of_isImmediate
       apply Subtype.ext
       rw [← ha, h0, map_zero]
       rfl
-    letI := vE
+    let := vE
     have happE :=
       (isImmediate_iff_forall_exists_valuation_sub_lt
         (K := K0) (L := E)).mp himmE
@@ -235,16 +235,16 @@ theorem hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal
   have hVA : @ValuativeExtension K0 (AlgebraicClosure K0) _ _ v0 vA _ :=
     absoluteValuativeExtension K0
   have hVK : @ValuativeExtension K0 K _ _ v0 vK _ := by
-    letI := vA; haveI := hVA; letI := vK
+    let := vA; have := hVA; let := vK
     exact valuativeExtension_of_intermediateField K
   have hvK : @IsHenselian K _ vK := by
-    letI := vK; haveI := hVK
+    let := vK; have := hVK
     exact IsHenselian.of_algebraic (K := K0) (L := K)
   have hcharK : CharP K p :=
     charP_of_injective_algebraMap (algebraMap K0 K).injective p
-  letI := vK
-  haveI := hvK
-  haveI := hcharK
+  let := vK
+  have := hvK
+  have := hcharK
   refine hasNoIndependentArtinSchreierDefect_of_forall_coarsening
     fun w hcw _hwK ↦ ?_
   let w0 : ValuativeRel K0 :=
@@ -252,7 +252,7 @@ theorem hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal
   have hcw0 : IsCoarsening v0 w0 := by
     intro x y hxy
     have h1 : vK.vle (algebraMap K0 K x) (algebraMap K0 K y) := by
-      letI := v0; letI := vK; haveI := hVK
+      let := v0; let := vK; have := hVK
       exact (ValuativeExtension.vle_iff_vle (A := K0) (B := K) x y).mpr hxy
     change (@ValuativeRel.comap K0 K _ _ w (algebraMap K0 K)).vle x y
     rw [@ValuativeRel.comap_vle_iff K0 K _ _ w]
@@ -266,18 +266,18 @@ theorem hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal
       (algebraMap K (AlgebraicClosure K0))
   have hwK_eq : wK_abs = w := by
     have hW1 : @ValuativeExtension K0 K _ _ w0 wK_abs _ := by
-      letI := w0; haveI := hw0; letI := wA
-      haveI := absoluteValuativeExtension K0
-      letI := wK_abs
+      let := w0; have := hw0; let := wA
+      have := absoluteValuativeExtension K0
+      let := wK_abs
       exact valuativeExtension_of_intermediateField K
     have hW2 : @ValuativeExtension K0 K _ _ w0 w _ := by
-      letI := w0; letI := w
+      let := w0; let := w
       refine ⟨fun a b ↦ ?_⟩
       symm
       change (@ValuativeRel.comap K0 K _ _ w (algebraMap K0 K)).vle a b ↔ _
       rw [@ValuativeRel.comap_vle_iff K0 K _ _ w]
     have hsub : @Subsingleton (@extensions K0 K _ _ _ w0) := by
-      letI := w0; haveI := hw0
+      let := w0; have := hw0
       exact IsHenselian.subsingleton_extensions
     exact congrArg Subtype.val
       (@Subsingleton.elim _ hsub ⟨wK_abs, hW1⟩ ⟨w, hW2⟩)
@@ -293,24 +293,24 @@ theorem hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal
   obtain ⟨M, hFieldM, hAlgM, wM, hExtM, himmM, hMaxM⟩ :=
     @exists_maximal_immediate_extension K0 _ w0
   refine exists_witness_of_val_eq hwK_eq ?_
-  letI := w0
-  haveI := hw0
-  letI := hFieldM
-  letI := hAlgM
-  letI := wM
-  haveI := hExtM
-  haveI : IsHenselian M := hMaxM.isHenselian
+  let := w0
+  have := hw0
+  let := hFieldM
+  let := hAlgM
+  let := wM
+  have := hExtM
+  have : IsHenselian M := hMaxM.isHenselian
   have hclosedM :
       ∀ y : M, IsSeparable K0 y → y ∈ Set.range (algebraMap K0 M) :=
     fun y hy ↦ mem_range_of_isSeparable_of_isImmediate hmax_w0 himmM hy
   obtain ⟨hC_max, hC_imm, hC_sep⟩ :=
     lemma14_26 (K0 := K0) M hMaxM himmM hclosedM K hdef_w0
   let C := compositumInAlgClosure (K0 := K0) M K
-  letI := absoluteValuativeRel M
+  let := absoluteValuativeRel M
   let wC : ValuativeRel C :=
     ValuativeRel.comap (algebraMap C (AlgebraicClosure M))
-  letI := wC
-  letI := compositumAlgebra (K0 := K0) M K
+  let := wC
+  let := compositumAlgebra (K0 := K0) M K
   have hKC :
       @ValuativeExtension K C _ _ wK_abs wC
         (compositumAlgebra (K0 := K0) M K) :=
