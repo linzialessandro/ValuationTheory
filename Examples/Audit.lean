@@ -139,6 +139,11 @@ public import ValuationTheory.Tame.Example14_34Immediate
 public import ValuationTheory.Tame.Example14_34Dependent
 public import ValuationTheory.Tame.Example14_34ThetaDefect
 public import ValuationTheory.Tame.Example14_34PerfectHull
+public import ValuationTheory.Tame.Example14_35General
+public import ValuationTheory.Tame.Example14_35Base
+public import ValuationTheory.Tame.Example14_35Tower
+public import ValuationTheory.Tame.Example14_35Field
+public import ValuationTheory.Tame.Example14_35Eta
 
 /-!
 # Axiom audit for the worked examples
@@ -1548,3 +1553,31 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isIndependent_example14_34PerfectHull_theta
 #print axioms ValuativeRel.not_hasNoIndependent_example14_34PerfectHull
 #print axioms ValuativeRel.not_finiteDimensional_example14_34PerfectHull
+
+-- Stage 8: Kuhlmann §14.9 Example 14.35 (partial)
+#print axioms ValuativeRel.isPurelyWildField_of_divisible_of_isAlgClosed
+#print axioms ValuativeRel.isAlgClosed_of_isAlgebraicallyMaximal_of_divisible_of_isAlgClosed
+#print axioms ValuativeRel.isAlgClosed_of_isImmediate_of_isMaximalField
+#print axioms ValuativeRel.example14_35RamField
+#print axioms ValuativeRel.isHenselian_example14_35RamField
+#print axioms ValuativeRel.isSeparable_example14_35RamField
+#print axioms ValuativeRel.example14_35RamField_isPPrimeDivisible
+#print axioms ValuativeRel.isAlgClosed_residueField_example14_35RamField
+#print axioms ValuativeRel.example14_35Field
+#print axioms ValuativeRel.isHenselian_example14_35Field
+#print axioms ValuativeRel.isSeparable_example14_35Field
+#print axioms ValuativeRel.valueGroup_example14_35Field_divisible
+#print axioms ValuativeRel.isAlgClosed_residueField_example14_35Field
+#print axioms ValuativeRel.isPurelyWildField_example14_35Field
+#print axioms ValuativeRel.isRankLeOne_example14_35Field
+#print axioms ValuativeRel.example14_35Eta
+#print axioms ValuativeRel.example14_35Eta_pow
+#print axioms ValuativeRel.one_lt_valuation_sub_example14_35Eta
+#print axioms ValuativeRel.not_mem_example14_35Field_eta
+#print axioms ValuativeRel.distance_example14_35Eta
+#print axioms ValuativeRel.isPurelyInseparable_example14_35Field_eta
+#print axioms ValuativeRel.isImmediateIn_example14_35Field_eta
+#print axioms ValuativeRel.example14_35Theta
+#print axioms ValuativeRel.not_mem_example14_35Field_theta
+#print axioms ValuativeRel.approxEquiv_example14_35Theta
+#print axioms ValuativeRel.isDependent_example14_35Field_theta
