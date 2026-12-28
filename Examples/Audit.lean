@@ -119,6 +119,15 @@ public import ValuationTheory.Tame.Example14_33Tower
 public import ValuationTheory.Tame.Example14_33Field
 public import ValuationTheory.Tame.Example14_33Eta
 public import ValuationTheory.Tame.Example14_33Theta
+public import ValuationTheory.Tame.Example14_34Defect
+public import ValuationTheory.Tame.Example14_34Completion
+public import ValuationTheory.Tame.Example14_34Independence
+public import ValuationTheory.Tame.Example14_34Prop1418
+public import ValuationTheory.Tame.Example14_34Field
+public import ValuationTheory.Tame.Example14_34Prop1418Fixed
+public import ValuationTheory.Tame.Example14_34Maximal
+public import ValuationTheory.Tame.Example14_34Immediate
+public import ValuationTheory.Tame.Example14_34Dependent
 
 /-!
 # Axiom audit for the worked examples
@@ -1413,3 +1422,25 @@ open ValuativeExtension in
 #print axioms ValuativeRel.subsingleton_extensions_example14_33Field_theta
 #print axioms ValuativeRel.isImmediate_example14_33Field_theta
 #print axioms ValuativeRel.defect_example14_33Field_theta
+
+-- Stage 8: Kuhlmann §14.9 Example 14.34 (partial)
+#print axioms ValuativeRel.IsDependentArtinSchreierDefectFixed
+#print axioms ValuativeRel.IsIndependentArtinSchreierDefectFixed
+#print axioms ValuativeRel.HasNoIndependentArtinSchreierDefectFixed
+#print axioms ValuativeRel.isHenselian_completion_of_isRankLeOne
+#print axioms ValuativeRel.exists_henselization_sub_lt
+#print axioms ValuativeRel.isRankLeOne_of_algebraic
+#print axioms ValuativeRel.example14_34MaximalField
+#print axioms ValuativeRel.not_mem_example14_34MaximalField_eta
+#print axioms ValuativeRel.distanceOver_example14_34MaximalField_eta
+#print axioms ValuativeRel.isPurelyInseparable_example14_34MaximalField_eta
+#print axioms ValuativeRel.IsDependentArtinSchreierDefectFixedOver
+#print axioms ValuativeRel.IsIndependentArtinSchreierDefectFixedOver
+#print axioms ValuativeRel.HasNoIndependentArtinSchreierDefectFixedOver
+#print axioms ValuativeRel.not_approxEquivOver_purelyInseparable_of_independent
+#print axioms ValuativeRel.isHenselian_example14_34MaximalField
+#print axioms ValuativeRel.hasNoIndependent_example14_34MaximalField
+#print axioms ValuativeRel.distanceOver_example14_34MaximalField_eq_distance
+#print axioms ValuativeRel.isImmediateAdjoinFixed_example14_34MaximalField_eta
+#print axioms ValuativeRel.example14_34Theta
+#print axioms ValuativeRel.isDependent_example14_34MaximalField_theta

@@ -8,6 +8,7 @@ module
 public import ValuationTheory.Tame.ArtinSchreier
 public import ValuationTheory.Tame.Diameter
 public import ValuationTheory.Tame.IsImmediateTrans
+public import ValuationTheory.Ostrowski.Invariants
 public import ValuationTheory.Ramification.InertiaField
 public import ValuationTheory.Tame.RelativePthRoot
 public import Mathlib.Order.Zorn
@@ -62,8 +63,63 @@ noncomputable def fixedIntermediateValuativeRel (L : IntermediateField K K̃) :
 valuation on `K̃` (Kuhlmann, §6.1 and §14.3). -/
 def IsImmediateInFixed (L : IntermediateField K K̃) : Prop :=
   letI := fixedIntermediateValuativeRel (K := K) L
-  haveI : ValuativeExtension K L := valuativeExtension_of_intermediateField L
+  have : ValuativeExtension K L := valuativeExtension_of_intermediateField L
   IsImmediate K L
+
+/-- `M(η) / M` is immediate for the chosen valuation on `K̃`
+(Kuhlmann, §6.1 and §14.3). -/
+def IsImmediateAdjoinFixed (M : IntermediateField K K̃) (η : K̃) : Prop :=
+  letI := fixedIntermediateValuativeRel (K := K) M
+  let N : IntermediateField M K̃ := M⟮η⟯
+  letI := ValuativeRel.comap (algebraMap N K̃)
+  have : ValuativeExtension M K̃ :=
+    ValuativeExtension.of_comap M K̃
+  have : ValuativeExtension M N :=
+    valuativeExtension_of_intermediateField N
+  IsImmediate M N
+
+omit [ValuativeRel K] [ValuativeExtension K K̃] in
+/-- Immediacy of a simple adjunction is invariant under equality of the
+generated intermediate fields. -/
+theorem isImmediateAdjoinFixed_of_adjoin_eq
+    {M : IntermediateField K K̃} {η η' : K̃}
+    (h : (M⟮η⟯ : IntermediateField M K̃) = M⟮η'⟯)
+    (himm : IsImmediateAdjoinFixed (K := K) M η') :
+    IsImmediateAdjoinFixed (K := K) M η := by
+  let := fixedIntermediateValuativeRel (K := K) M
+  let N : IntermediateField M K̃ := M⟮η⟯
+  let N' : IntermediateField M K̃ := M⟮η'⟯
+  let vN : ValuativeRel N := ValuativeRel.comap (algebraMap N K̃)
+  let vN' : ValuativeRel N' := ValuativeRel.comap (algebraMap N' K̃)
+  let := vN
+  let := vN'
+  have : ValuativeExtension M K̃ := ValuativeExtension.of_comap M K̃
+  have : ValuativeExtension M N :=
+    valuativeExtension_of_intermediateField (K := M) (L := K̃) N
+  have : ValuativeExtension M N' :=
+    valuativeExtension_of_intermediateField (K := M) (L := K̃) N'
+  let φ : N ≃ₐ[M] N' := IntermediateField.equivOfEq h
+  have hcomap : ValuativeRel.comap φ.toRingHom = vN := by
+    refine ValuativeRel.ext (funext₂ fun x y ↦ propext ?_)
+    rw [ValuativeRel.comap_vle_iff]
+    have hx : ((φ.toRingHom x : N') : K̃) = (x : K̃) :=
+      congrArg Subtype.val (IntermediateField.equivOfEq_apply h x)
+    have hy : ((φ.toRingHom y : N') : K̃) = (y : K̃) :=
+      congrArg Subtype.val (IntermediateField.equivOfEq_apply h y)
+    have hvN (a b : N) : a ≤ᵥ b ↔ (a : K̃) ≤ᵥ (b : K̃) :=
+      ValuativeRel.comap_vle_iff (algebraMap N K̃)
+    have hvN' (a b : N') : a ≤ᵥ b ↔ (a : K̃) ≤ᵥ (b : K̃) :=
+      ValuativeRel.comap_vle_iff (algebraMap N' K̃)
+    rw [hvN' (φ.toRingHom x) (φ.toRingHom y), hvN x y]
+    rw [hx, hy]
+  have hN' : IsImmediate M N' := himm
+  obtain ⟨he, hf⟩ :=
+    (isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one
+      (K := M) (L := N')).mp hN'
+  refine (isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one
+    (K := M) (L := N)).mpr ⟨?_, ?_⟩
+  · exact (ramificationIdx_eq_of_algEquiv (K := M) φ hcomap).trans he
+  · exact (inertiaDeg_eq_of_algEquiv (K := M) φ hcomap).trans hf
 
 /-- Distance of `a` to an intermediate field `M`, as a lower set of multiplicative
 lower bounds of `{ v(a - b) | b ∈ M }` (Kuhlmann, §13.3). -/
@@ -96,6 +152,29 @@ def IsDependentArtinSchreierDefectFixed (p : ℕ) (ϑ : K̃) : Prop :=
 dependent (Kuhlmann, §14.3). -/
 def IsIndependentArtinSchreierDefectFixed (p : ℕ) (ϑ : K̃) : Prop :=
   ¬ IsDependentArtinSchreierDefectFixed p ϑ
+
+/-- A dependent Artin–Schreier defect generator over an intermediate field `M`
+for the chosen valuation on `K̃` (Kuhlmann, §14.3, (14.5)). -/
+def IsDependentArtinSchreierDefectFixedOver
+    (p : ℕ) (M : IntermediateField K K̃) (ϑ : K̃) : Prop :=
+  ∃ η : K̃, η ∉ M ∧ η ^ p ∈ M ∧
+    IsImmediateAdjoinFixed (K := K) M η ∧ ApproxEquivOver M ϑ η
+
+/-- An independent Artin–Schreier defect generator over `M`: not dependent
+(Kuhlmann, §14.3). -/
+def IsIndependentArtinSchreierDefectFixedOver
+    (p : ℕ) (M : IntermediateField K K̃) (ϑ : K̃) : Prop :=
+  ¬ IsDependentArtinSchreierDefectFixedOver (K := K) p M ϑ
+
+/-- `(M, v)` admits no independent Artin–Schreier defect extension for the
+chosen valuation on `K̃` (Kuhlmann, §14.5 and §14.9, Example 14.34). -/
+def HasNoIndependentArtinSchreierDefectFixedOver
+    (p : ℕ) (M : IntermediateField K K̃) : Prop :=
+  ∀ (a : M) (ϑ : K̃),
+    ϑ ^ p - ϑ = algebraMap M K̃ a →
+    ϑ ∉ M →
+    IsImmediateAdjoinFixed (K := K) M ϑ →
+    ¬ IsIndependentArtinSchreierDefectFixedOver (K := K) p M ϑ
 
 /-- The valued field `(K, v)`, with the chosen extension of `v` to `K̃`, admits
 no independent Artin–Schreier defect extension (Kuhlmann, §14.5 and §14.9,

@@ -1178,6 +1178,20 @@ Partial: Covers the generic perfect hull `K = k(t)^{1/p^∞}`, `p`-divisible val
 
 Complete for the book's example (p. 378): tower `K = k(a_i | i ∈ ℕ)` with `a_0^p - a_0 = 1/t` and `a_{i+1}^p - a_{i+1} = -a_i`, unique valuation extension, `vK = p^{-∞} ℤ` (`p`-divisible hull), algebraically closed residue field; purely inseparable extension `η^p = 1/t` with partial sums `c_i`, `distance η = LowerSet.Iic 1` with unattained infimum `1 < v(η - b)` encoding `0⁻`, immediate degree-`p` defect extension (`defect = p`), and `¬ IsInseparablyDefectless K`; dependent Artin–Schreier extension `X^p - X - (η/t)^p` (`1/t^{p+1}`) proved directly without `[IsHenselian K]`, with `ApproxEquiv ϑ (η/t)`, `distance ϑ = LowerSet.Iic (v(1/t))` with unattained infimum `v(1/t) < v(ϑ - b)` encoding `(-1)⁻`, `¬ IsIdempotentDistance p ϑ`, unique valuation extension, `IsImmediate`, and `defect = p`.
 
+### Example 14.34
+
+- `fixedIntermediateValuativeRel`, `IsImmediateInFixed`, `IsImmediateAdjoinFixed`, `distanceOver`, `ApproxEquivOver`, `IsDependentArtinSchreierDefectFixed`, `IsIndependentArtinSchreierDefectFixed`, `IsDependentArtinSchreierDefectFixedOver`, `IsIndependentArtinSchreierDefectFixedOver`, `HasNoIndependentArtinSchreierDefectFixedOver`, `HasNoIndependentArtinSchreierDefectFixed`, `distanceOver_bot_eq_distance`, `approxEquivOver_bot_iff`, `no_least_valuation_sub_of_isImmediateFixed` (`ValuationTheory/Tame/Example14_34Defect.lean`)
+- `isRankLeOne_completion`, `isHenselian_completion_of_isRankLeOne`, `exists_henselization_algHom_completion`, `exists_henselization_sub_lt` (`ValuationTheory/Tame/Example14_34Completion.lean`)
+- `intermediateAlgClosureEquiv`, `intermediateAlgClosureValuativeRel`, `distanceOver_eq_of_dense`, `approxEquivOver_of_dense`, `isRankLeOne_of_algebraic` (`ValuationTheory/Tame/Example14_34Independence.lean`)
+- `intermediateAlgClosureValuativeRel_eq_absolute`, `approxEquiv_algClosureEquiv_iff`, `approxEquiv_iff_absolute_of_henselian` (`ValuationTheory/Tame/Example14_34Prop1418.lean`)
+- `not_approxEquivOver_purelyInseparable_of_independent` (`ValuationTheory/Tame/Example14_34Prop1418Fixed.lean`)
+- `isRankLeOne_example14_33Field`, `example14_34Extension`, `example14_34Henselization`, `example14_34Eta`, `example14_34Admissible`, `exists_maximal_example14_34Admissible`, `example14_34MaximalField`, `not_mem_example14_34MaximalField_eta`, `distanceOver_example14_34MaximalField_eta`, `isPurelyInseparable_example14_34MaximalField_eta` (`ValuationTheory/Tame/Example14_34Field.lean`)
+- `isHenselian_example14_34MaximalField`, `hasNoIndependent_example14_34MaximalField` (`ValuationTheory/Tame/Example14_34Maximal.lean`)
+- `distanceOver_example14_34MaximalField_eq_distance`, `isImmediateAdjoinFixed_example14_34MaximalField_eta` (`ValuationTheory/Tame/Example14_34Immediate.lean`)
+- `example14_34Theta`, `isDependent_example14_34MaximalField_theta` (`ValuationTheory/Tame/Example14_34Dependent.lean`)
+
+Partial: Fixed-valuation dependence and independence, a Zorn field `L` over the henselization of Example 14.33 with no independent Artin–Schreier defect extension, `η ∉ L`, `distanceOver L η = dist(η, K) = LowerSet.Iic 1`, `L(η) / L` purely inseparable and immediate, and a dependent generator `ϑ`. Not yet proved: immediacy of `L(ϑ) / L` and `defect = p`. The perfect-hull paragraph is deferred. Printed citations Corollary 15.27, Lemma 15.29 and Corollary 15.23 are Proposition 14.17, Lemma 14.28 and Corollary 14.16.
+
 ### Theorem 14.36
 
 - `isDefectless_of_isSeparablyDefectless_of_hasSeparableCompletion`, `HasSeparableCompletion`, `hasSeparableCompletion_completion` (`ValuationTheory/Tame/Theorem14_36.lean`)
