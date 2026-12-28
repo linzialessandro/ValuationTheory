@@ -137,6 +137,8 @@ public import ValuationTheory.Tame.Example14_34Prop1418Fixed
 public import ValuationTheory.Tame.Example14_34Maximal
 public import ValuationTheory.Tame.Example14_34Immediate
 public import ValuationTheory.Tame.Example14_34Dependent
+public import ValuationTheory.Tame.Example14_34ThetaDefect
+public import ValuationTheory.Tame.Example14_34PerfectHull
 
 /-!
 # Axiom audit for the worked examples
@@ -1506,7 +1508,7 @@ open ValuativeExtension in
 #print axioms ValuativeRel.defect_example14_32_theta
 #print axioms ValuativeRel.example14_32ThetaCut_iff_cutLower_on_base
 
--- Stage 8: Kuhlmann §14.9 Example 14.34 (partial)
+-- Stage 8: Kuhlmann §14.9 Example 14.34
 #print axioms ValuativeRel.IsDependentArtinSchreierDefectFixed
 #print axioms ValuativeRel.IsIndependentArtinSchreierDefectFixed
 #print axioms ValuativeRel.HasNoIndependentArtinSchreierDefectFixed
@@ -1527,3 +1529,20 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isImmediateAdjoinFixed_example14_34MaximalField_eta
 #print axioms ValuativeRel.example14_34Theta
 #print axioms ValuativeRel.isDependent_example14_34MaximalField_theta
+#print axioms ValuativeRel.example14_34_isImmediate_of_finrank_eq_prime_of_isHenselian
+#print axioms ValuativeRel.finrank_example14_34MaximalField_theta
+#print axioms ValuativeRel.subsingleton_extensions_example14_34MaximalField_theta
+#print axioms ValuativeRel.isImmediateAdjoinFixed_example14_34MaximalField_theta
+#print axioms ValuativeRel.defect_example14_34MaximalField_theta
+#print axioms ValuativeRel.example14_34PerfectHull
+#print axioms ValuativeRel.example14_34MaximalField_le_perfectHull
+#print axioms ValuativeRel.isPerfect_example14_34PerfectHull
+#print axioms ValuativeRel.isHenselian_example14_34PerfectHull
+#print axioms ValuativeRel.not_mem_example14_34PerfectHull_theta
+#print axioms ValuativeRel.finrank_example14_34PerfectHull_theta
+#print axioms ValuativeRel.subsingleton_extensions_example14_34PerfectHull_theta
+#print axioms ValuativeRel.isImmediateAdjoinFixed_example14_34PerfectHull_theta
+#print axioms ValuativeRel.defect_example14_34PerfectHull_theta
+#print axioms ValuativeRel.isIndependent_example14_34PerfectHull_theta
+#print axioms ValuativeRel.not_hasNoIndependent_example14_34PerfectHull
+#print axioms ValuativeRel.not_finiteDimensional_example14_34PerfectHull

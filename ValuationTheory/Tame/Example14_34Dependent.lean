@@ -16,9 +16,10 @@ The same generator `ϑ` as in Example 14.33, with
 generator over the maximal field `L`. The printed citation
 Corollary 15.27 is Proposition 14.17.
 
-Not yet formalized: immediacy of `L(ϑ) / L` and `defect = p`. The
-closing paragraph on the perfect hull `L^{1/p^∞}` and Lemma 15.29
-(Lemma 14.28 in the current numbering) is deferred.
+Immediacy and `defect = p` of `L(ϑ) / L` are proved in
+`Example14_34ThetaDefect.lean`; the closing paragraph on the perfect hull
+`L^{1/p^∞}` and Lemma 14.28 (printed as Lemma 15.29) is in
+`Example14_34PerfectHull.lean`.
 
 ## References
 

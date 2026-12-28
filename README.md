@@ -10,8 +10,8 @@ covers the fundamental inequality, defectless equality over complete discretely
 valued fields, henselian fields and henselization, Ostrowski's sum, defect
 theory, absolute ramification theory, tame and purely wild extensions, and
 much of Kuhlmann Chapter 14, including §§14.1–14.8 and §§14.10–14.12,
-Corollary 14.11, Corollary 14.12, Example 14.13, and Examples 14.30–14.33.
-Example 14.34 is partial. The rest of Section 14.9 (Example 14.35) is still open.
+Corollary 14.11, Corollary 14.12, Example 14.13, and Examples 14.30–14.34. The
+rest of Section 14.9 (Example 14.35) is still open.
 
 The staged progress, open gaps, and Mathlib upstreaming plan live in
 [`ROADMAP.md`](ROADMAP.md). Numbered Kuhlmann results formalized here are listed
@@ -42,7 +42,7 @@ is the subgroup index of the image of `(ValueGroupWithZero K)ˣ` under
 | Defect & Lemma of Ostrowski | `ValuativeRel.defect`, `exists_finrank_eq_pow_mul_of_isHenselian`, `exists_defect_eq_pow`, `IsDefectless.of_charZero_residueField` | Ch. 11, Lemmas 11.1–11.25, Thm 11.23 |
 | Ramification theory | Inertia/ramification groups and fields `Z, T, V`; `absoluteInertiaField` (`K^i`), `absoluteRamificationField` (`K^r`) | §7.1–7.5, §7.7, Thms 7.13, 7.16, 7.19, 7.27 |
 | Tame & purely wild extensions | `isTame_iff_le_absoluteRamificationField`, `isPurelyWild_iff_linearDisjoint'`, `IsTameField`, `artinSchreier_case3`, `kummerOneUnit_case1_2`, `exists_pow_eq_one_add` | §13.1–13.11, Lemmas 9.35–9.37 |
-| Defectless, maximal, and inseparably defectless fields | `lemma14_26`, `hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal`, `isDefectless_iff_isSeparableAlgebraicallyMaximal_and_isInseparablyDefectless`, `corollary14_12` | Ch. 14, §§14.2, 14.6–14.8, 14.10–14.12; Examples 14.30–14.33 done; 14.34 partial; 14.35 open |
+| Defectless, maximal, and inseparably defectless fields | `lemma14_26`, `hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal`, `isDefectless_iff_isSeparableAlgebraicallyMaximal_and_isInseparablyDefectless`, `corollary14_12` | Ch. 14, §§14.2, 14.6–14.8, 14.10–14.12; Examples 14.30–14.34 done; 14.35 open |
 
 ## Scope by stage
 
@@ -86,8 +86,8 @@ The numbered-result index is [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
   (§13.9–13.10), Kaplansky fields (§13.11), and much of Kuhlmann Chapter 14:
   Lemma 14.26 (`Lemma14_26Packaged.lean`), Proposition 14.27
   (`Proposition14_27.lean`), §§14.1–14.8, Theorems 14.36–14.37,
-  Corollary 14.11, Corollary 14.12, Example 14.13, Examples 14.30–14.33, §14.11, and §14.12.
-  Example 14.34 in §14.9 is partial; Example 14.35 remains open.
+  Corollary 14.11, Corollary 14.12, Example 14.13, Examples 14.30–14.34, §14.11, and §14.12.
+  Example 14.35 in §14.9 remains open.
 - **Stage 9 (Mathlib upstreaming):**
   steps 1–3 prepared in-repo (`RankOne.lean`, invariants, fundamental
   inequality); a scratch bump assessment is in `docs/mathlib-bump-assessment.md`.
