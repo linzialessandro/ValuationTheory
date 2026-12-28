@@ -10,7 +10,7 @@ covers the fundamental inequality, defectless equality over complete discretely
 valued fields, henselian fields and henselization, Ostrowski's sum, defect
 theory, absolute ramification theory, tame and purely wild extensions, and
 much of Kuhlmann Chapter 14, including §§14.1–14.8 and §§14.10–14.12,
-Corollary 14.11, Corollary 14.12, Example 14.13, and Section 14.9 (Examples 14.30–14.35).
+Corollary 14.11, Corollary 14.12, Example 14.13, Section 14.9 (Examples 14.30–14.35), and the first part of Example 14.54 (partial).
 
 The staged progress, open gaps, and Mathlib upstreaming plan live in
 [`ROADMAP.md`](ROADMAP.md). Numbered Kuhlmann results formalized here are listed
@@ -41,7 +41,7 @@ is the subgroup index of the image of `(ValueGroupWithZero K)ˣ` under
 | Defect & Lemma of Ostrowski | `ValuativeRel.defect`, `exists_finrank_eq_pow_mul_of_isHenselian`, `exists_defect_eq_pow`, `IsDefectless.of_charZero_residueField` | Ch. 11, Lemmas 11.1–11.25, Thm 11.23 |
 | Ramification theory | Inertia/ramification groups and fields `Z, T, V`; `absoluteInertiaField` (`K^i`), `absoluteRamificationField` (`K^r`) | §7.1–7.5, §7.7, Thms 7.13, 7.16, 7.19, 7.27 |
 | Tame & purely wild extensions | `isTame_iff_le_absoluteRamificationField`, `isPurelyWild_iff_linearDisjoint'`, `IsTameField`, `artinSchreier_case3`, `kummerOneUnit_case1_2`, `exists_pow_eq_one_add` | §13.1–13.11, Lemmas 9.35–9.37 |
-| Defectless, maximal, and inseparably defectless fields | `lemma14_26`, `hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal`, `isDefectless_iff_isSeparableAlgebraicallyMaximal_and_isInseparablyDefectless`, `corollary14_12` | Ch. 14, §§14.2, 14.6–14.12 (Examples 14.30–14.35 complete) |
+| Defectless, maximal, and inseparably defectless fields | `lemma14_26`, `hasNoIndependentArtinSchreierDefect_of_isSeparableAlgebraicallyMaximal`, `isDefectless_iff_isSeparableAlgebraicallyMaximal_and_isInseparablyDefectless`, `corollary14_12` | Ch. 14, §§14.2, 14.6–14.12 (Examples 14.30–14.35 complete), Example 14.54 (partial) |
 
 ## Scope by stage
 
@@ -86,6 +86,7 @@ The numbered-result index is [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
   Lemma 14.26 (`Lemma14_26Packaged.lean`), Proposition 14.27
   (`Proposition14_27.lean`), §§14.1–14.8, Theorems 14.36–14.37,
   Corollary 14.11, Corollary 14.12, Example 14.13, §14.9 (Examples 14.30–14.35),
+  Example 14.54 (partial),
   §14.11, and §14.12.
 - **Stage 9 (Mathlib upstreaming):**
   steps 1–3 prepared in-repo (`RankOne.lean`, invariants, fundamental

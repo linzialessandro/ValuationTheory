@@ -1281,6 +1281,13 @@ Partial: `𝒪`-extremal direction only. The `K`-extremal half is not formalized
 
 - `IsSeparableAlgebraicallyMaximal.isAlgebraicallyMaximal_completion` (`ValuationTheory/Tame/Corollary14_45.lean`)
 
+### Example 14.54
+
+- `example14_54CoeffField`, `instCharPExample14_54CoeffField`, `example14_54Var`, `linearIndependent_example14_54Var`, `not_finiteDimensional_pthPowers_example14_54CoeffField`, `isSphericallyComplete_laurentSeries`, `isMaximalField_laurentSeries` (`ValuationTheory/Tame/Example14_54Base.lean`)
+- `instCharPLaurentSeries`, `example14_54BaseSub`, `mem_example14_54BaseSub_iff`, `isPurelyInseparable_laurentSeries_over_baseSub`, `isDenseIn_baseSub_laurentSeries`, `isImmediate_laurentSeries_over_baseSub`, `example14_54BaseSub_ne_top` (`ValuationTheory/Tame/Example14_54Subfield.lean`)
+
+Partial: first part (p. 389), up to the subfield `k^p((t)).k`. The coefficient field `k = 𝔽_p(t_i | i ∈ ℕ)` has characteristic `p` and infinite degree of inseparability `[k : k^p]`; for any field `k`, `k((t))` is spherically complete and hence maximally valued. A Laurent series lies in `k^p((t)).k` iff its coefficients generate a finite extension of `k^p`, and `k((t)) / k^p((t)).k` is purely inseparable, dense, and immediate, and nontrivial for this `k`. Remaining: the `p`-independent generating set `X`, the field `K = k^p((t)).k(X \ {x})`, and `k((t))` as the degree-`p` completion of the discretely valued field `K`. The paragraph after the ♦ is out of scope.
+
 ### Equations
 
 #### (14.1)
