@@ -1516,6 +1516,8 @@ open ValuativeExtension in
 #print axioms ValuativeRel.exists_henselization_sub_lt
 #print axioms ValuativeRel.isRankLeOne_of_algebraic
 #print axioms ValuativeRel.example14_34MaximalField
+#print axioms ValuativeRel.isSeparable_example14_34MaximalField
+#print axioms ValuativeRel.example14_34MaximalField_maximal
 #print axioms ValuativeRel.not_mem_example14_34MaximalField_eta
 #print axioms ValuativeRel.distanceOver_example14_34MaximalField_eta
 #print axioms ValuativeRel.isPurelyInseparable_example14_34MaximalField_eta

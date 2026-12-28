@@ -110,7 +110,7 @@ variable {k : Type u} [Field k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 local notation "K₀" => example14_33Field k p
 local notation "Kbar" => AlgebraicClosure (example14_33Field k p)
 
-private theorem example14_34_thetaRhs_mem_maximalField :
+theorem example14_34_thetaRhs_mem_maximalField :
     example14_34ThetaRhs (k := k) (p := p) ∈ example14_34MaximalField k p := by
   change (example14_34Eta k p /
     algebraMap K₀ Kbar (algebraMap (RatFunc k) K₀ RatFunc.X)) ^ p ∈

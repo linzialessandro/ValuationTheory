@@ -68,28 +68,6 @@ theorem artinSchreier_symm_algClosureEquiv
   apply (intermediateAlgClosureEquiv (K := K) M).injective
   simp [map_sub, map_pow, AlgEquiv.apply_symm_apply, AlgEquiv.commutes, hϑ]
 
-omit [ValuativeRel K] [ValuativeRel K̃] [ValuativeExtension K K̃]
-  [Fact p.Prime] [CharP K p] in
-theorem pow_mem_algClosureEquiv_iff
-    (M : IntermediateField K K̃) {η : K̃} :
-    η ^ p ∈ M ↔
-      (intermediateAlgClosureEquiv (K := K) M).symm η ^ p ∈
-        (⊥ : IntermediateField M (AlgebraicClosure M)) := by
-  let e := intermediateAlgClosureEquiv (K := K) M
-  constructor
-  · intro h
-    refine mem_bot.mpr ⟨⟨η ^ p, h⟩, ?_⟩
-    apply e.injective
-    rw [map_pow, e.apply_symm_apply, e.commutes]
-    rfl
-  · intro h
-    obtain ⟨c, hc⟩ := mem_bot.mp h
-    have hmap : e (algebraMap M (AlgebraicClosure M) c) = algebraMap M K̃ c :=
-      e.commutes c
-    have : η ^ p = algebraMap M K̃ c := by
-      rw [← e.apply_symm_apply (η ^ p), map_pow, ← hmap, hc]
-    exact this ▸ c.2
-
 omit [ValuativeRel K] [ValuativeExtension K K̃] in
 /-- Reverse immediacy transport: henselian `IsImmediateIn` implies fixed
 immediacy of the image generator. -/

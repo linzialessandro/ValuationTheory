@@ -44,16 +44,6 @@ variable {k : Type u} [Field k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 local notation "K₀" => example14_33Field k p
 local notation "Kbar" => AlgebraicClosure (example14_33Field k p)
 
-/-- The restricted valuation on the henselization agrees with
-`henselizationValuativeRel`. -/
-theorem henselizationValuativeRel_eq_fixed :
-    letI := example14_33FieldValuativeRel k p
-    letI := (example14_34Extension k p).1
-    henselizationValuativeRel (example14_34Extension k p) =
-      fixedIntermediateValuativeRel (K := K₀)
-        (example14_34Henselization k p) :=
-  rfl
-
 /-- The maximal admissible field is henselian, because it is algebraic over a
 henselization (Kuhlmann, Lemma 7.33). -/
 theorem isHenselian_example14_34MaximalField :

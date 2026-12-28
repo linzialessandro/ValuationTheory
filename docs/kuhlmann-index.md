@@ -1199,7 +1199,7 @@ Complete for the book's example (p. 378): tower `K = k(a_i | i ∈ ℕ)` with `a
 
 ### Example 14.34
 
-- `fixedIntermediateValuativeRel`, `IsImmediateInFixed`, `IsImmediateAdjoinFixed`, `distanceOver`, `ApproxEquivOver`, `IsDependentArtinSchreierDefectFixed`, `IsIndependentArtinSchreierDefectFixed`, `IsDependentArtinSchreierDefectFixedOver`, `IsIndependentArtinSchreierDefectFixedOver`, `HasNoIndependentArtinSchreierDefectFixedOver`, `HasNoIndependentArtinSchreierDefectFixed`, `distanceOver_bot_eq_distance`, `approxEquivOver_bot_iff`, `no_least_valuation_sub_of_isImmediateFixed` (`ValuationTheory/Tame/Example14_34Defect.lean`)
+- `fixedIntermediateValuativeRel`, `IsImmediateInFixed`, `IsImmediateAdjoinFixed`, `distanceOver`, `ApproxEquivOver`, `IsDependentArtinSchreierDefectFixed`, `IsIndependentArtinSchreierDefectFixed`, `IsDependentArtinSchreierDefectFixedOver`, `IsIndependentArtinSchreierDefectFixedOver`, `HasNoIndependentArtinSchreierDefectFixedOver`, `HasNoIndependentArtinSchreierDefectFixed`, `distanceOver_bot_eq_distance` (`ValuationTheory/Tame/Example14_34Defect.lean`)
 - `isRankLeOne_completion`, `isHenselian_completion_of_isRankLeOne`, `exists_henselization_algHom_completion`, `exists_henselization_sub_lt` (`ValuationTheory/Tame/Example14_34Completion.lean`)
 - `intermediateAlgClosureEquiv`, `intermediateAlgClosureValuativeRel`, `distanceOver_eq_of_dense`, `approxEquivOver_of_dense`, `isRankLeOne_of_algebraic` (`ValuationTheory/Tame/Example14_34Independence.lean`)
 - `intermediateAlgClosureValuativeRel_eq_absolute`, `approxEquiv_algClosureEquiv_iff`, `approxEquiv_iff_absolute_of_henselian` (`ValuationTheory/Tame/Example14_34Prop1418.lean`)

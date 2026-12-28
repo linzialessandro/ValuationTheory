@@ -138,14 +138,6 @@ theorem isHenselian_example14_34PerfectHull :
     Algebra.IsAlgebraic.tower_top (K := K₀) (L := H) (A := P)
   exact IsHenselian.of_algebraic (K := H) (L := P)
 
-private theorem example14_34_thetaRhs_mem_maximalField :
-    example14_34ThetaRhs (k := k) (p := p) ∈ example14_34MaximalField k p := by
-  change (example14_34Eta k p /
-    algebraMap K₀ Kbar (algebraMap (RatFunc k) K₀ RatFunc.X)) ^ p ∈
-      example14_34MaximalField k p
-  rw [example14_33Theta_rhs_eq example14_34Eta_pow]
-  exact (example14_34MaximalField k p).algebraMap_mem _
-
 private theorem example14_34_thetaRhs_mem_perfectHull :
     example14_34ThetaRhs (k := k) (p := p) ∈ example14_34PerfectHull k p :=
   example14_34MaximalField_le_perfectHull

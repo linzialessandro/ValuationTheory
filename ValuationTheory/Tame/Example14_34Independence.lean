@@ -89,25 +89,6 @@ theorem intermediateAlgClosure_valuativeExtension
 
 end AlgClosureTransport
 
-section HenselianCompare
-
-variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
-  [ValuativeRel (AlgebraicClosure K)] [ValuativeExtension K (AlgebraicClosure K)]
-
-local notation "K̃" => AlgebraicClosure K
-
-/-- On a henselian field, any extension of the valuation to `K̃` is the unique
-absolute extension (Kuhlmann, Theorem 9.1). -/
-theorem valuativeRel_eq_absoluteValuativeRel_of_isHenselian :
-    (inferInstance : ValuativeRel K̃) = absoluteValuativeRel K := by
-  have hVE : ValuativeExtension K K̃ := inferInstance
-  let w : extensions K K̃ := ⟨(inferInstance : ValuativeRel K̃), hVE⟩
-  exact congrArg Subtype.val
-    ((IsHenselian.subsingleton_extensions (K := K) (L := K̃)).elim w
-      (defaultExtension K))
-
-end HenselianCompare
-
 section DensityDistance
 
 variable {K : Type u} [Field K]

@@ -111,7 +111,7 @@ theorem example14_34Eta_pow :
     (algebraMap K₀ Kbar (algebraMap (RatFunc k) K₀ RatFunc.X⁻¹)) hp.out.pos
 
 /-- Intermediate fields used in the Zorn construction of Example 14.34: they
-contain the henselization, are separable over `K`, and no element is closer to
+contain the henselization, are separable over `K₀`, and no element is closer to
 `η` than `0⁻`. -/
 def example14_34Admissible (M : IntermediateField K₀ Kbar) : Prop :=
   letI := example14_33FieldValuativeRel k p
