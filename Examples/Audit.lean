@@ -121,6 +121,13 @@ public import ValuationTheory.Tame.Example14_33Eta
 public import ValuationTheory.Tame.Example14_33Theta
 public import ValuationTheory.Tame.ComposedValuation
 public import ValuationTheory.Tame.Example14_31
+public import ValuationTheory.Tame.Example14_32Setup
+public import ValuationTheory.Tame.Example14_32Field
+public import ValuationTheory.Tame.Example14_32Eta
+public import ValuationTheory.Tame.Example14_32Theta
+public import ValuationTheory.Tame.Example14_32Defect
+public import ValuationTheory.Tame.Example14_32Composite
+public import ValuationTheory.Tame.Example14_32Immediate
 
 /-!
 # Axiom audit for the worked examples
@@ -1443,3 +1450,49 @@ open ValuativeExtension in
 #print axioms ValuativeRel.distance_example14_31
 #print axioms ValuativeRel.Iic_one_lt_distance_example14_31
 #print axioms ValuativeRel.isIdempotentDistance_example14_31
+
+-- Stage 8: Kuhlmann §14.9 Example 14.32
+#print axioms ValuativeRel.example14_32Base
+#print axioms ValuativeRel.charP_example14_32Base
+#print axioms ValuativeRel.isSeparable_example14_32Base
+#print axioms ValuativeRel.isSepClosed_example14_32Base
+#print axioms ValuativeRel.example14_32BaseValuativeRel
+#print axioms ValuativeRel.valuativeExtension_example14_32Base
+#print axioms ValuativeRel.isHenselian_example14_32Base
+#print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_example14_32Base
+#print axioms ValuativeRel.valueGroup_example14_32Base_divisible
+#print axioms ValuativeRel.isAlgClosed_residueField_example14_32Base
+#print axioms ValuativeRel.not_mem_example14_32Base_of_pow_eq_inv_X
+#print axioms ValuativeRel.isImmediateIntermediate_example14_32Base_eta
+#print axioms ValuativeRel.inCompletion_example14_32Base_eta
+#print axioms ValuativeRel.example14_32ValuativeRel
+#print axioms ValuativeRel.isCoarsening_example14_32
+#print axioms ValuativeRel.valuativeExtension_example14_32Base_ratFunc
+#print axioms ValuativeRel.valuation_ratFunc_X_lt_of_mem_base
+#print axioms ValuativeRel.coarseningKernel_example14_32_eq_range
+#print axioms ValuativeRel.convexSubgroupCutUpper
+#print axioms ValuativeRel.example14_32BaseSubgroup
+#print axioms ValuativeRel.isConvexSubgroup_example14_32BaseSubgroup
+#print axioms ValuativeRel.valuation_eta_sub_gt_of_mem_cutUpper
+#print axioms ValuativeRel.exists_valuation_eta_sub_lt_of_mem_baseSubgroup
+#print axioms ValuativeRel.distance_example14_32Eta
+#print axioms ValuativeRel.not_inCompletion_example14_32Eta
+#print axioms ValuativeRel.example14_32Theta_rhs_eq
+#print axioms ValuativeRel.valuation_theta_sub_eta_div_X_lt
+#print axioms ValuativeRel.valuation_sub_example14_32Theta_eq
+#print axioms ValuativeRel.not_mem_example14_32_theta
+#print axioms ValuativeRel.finrank_example14_32_theta
+#print axioms ValuativeRel.example14_32ThetaCut
+#print axioms ValuativeRel.distance_example14_32Theta
+#print axioms ValuativeRel.approxEquiv_example14_32Theta
+#print axioms ValuativeRel.not_isIdempotentDistance_example14_32Theta
+#print axioms ValuativeRel.distance_example14_32Theta_ne_cutLower
+#print axioms ValuativeRel.distance_example14_32Theta_ne_cutUpper
+#print axioms ValuativeRel.example14_32_xadic_inertiaDeg_eq
+#print axioms ValuativeRel.example14_32_xadic_ramificationIdx_eq_one
+#print axioms ValuativeRel.example14_32_xadic_subsingleton_extensions
+#print axioms ValuativeRel.example14_32_xadic_residue_isPurelyInseparable
+#print axioms ValuativeRel.subsingleton_extensions_example14_32_theta
+#print axioms ValuativeRel.isImmediate_example14_32_theta
+#print axioms ValuativeRel.defect_example14_32_theta
+#print axioms ValuativeRel.example14_32ThetaCut_iff_cutLower_on_base
