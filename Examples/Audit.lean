@@ -148,6 +148,7 @@ public import ValuationTheory.Tame.Example14_35Maximal
 public import ValuationTheory.Tame.Example14_35L0
 public import ValuationTheory.Tame.Example14_35PurelyWildCompletion
 public import ValuationTheory.Tame.Example14_35Completion
+public import ValuationTheory.Tame.Example14_35ThetaDefect
 
 /-!
 # Axiom audit for the worked examples
@@ -1622,3 +1623,9 @@ open ValuativeExtension in
 #print axioms ValuativeRel.not_mem_completion_example14_35ThetaComp
 #print axioms ValuativeRel.exists_algHom_example14_35L0Comp_of_isMaximalField
 #print axioms ValuativeRel.not_separablyClosed_in_maximalImmediate_completion_example14_35
+
+-- Stage 8: Kuhlmann §14.9 Example 14.35, K(ϑ) / K
+#print axioms ValuativeRel.finrank_example14_35Field_theta
+#print axioms ValuativeRel.subsingleton_extensions_example14_35Field_theta
+#print axioms ValuativeRel.isImmediate_example14_35Field_theta
+#print axioms ValuativeRel.defect_example14_35Field_theta
