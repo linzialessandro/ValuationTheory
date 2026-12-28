@@ -149,6 +149,8 @@ public import ValuationTheory.Tame.Example14_35L0
 public import ValuationTheory.Tame.Example14_35PurelyWildCompletion
 public import ValuationTheory.Tame.Example14_35Completion
 public import ValuationTheory.Tame.Example14_35ThetaDefect
+public import ValuationTheory.Tame.Example14_54Base
+public import ValuationTheory.Tame.Example14_54Subfield
 
 /-!
 # Axiom audit for the worked examples
@@ -1629,3 +1631,19 @@ open ValuativeExtension in
 #print axioms ValuativeRel.subsingleton_extensions_example14_35Field_theta
 #print axioms ValuativeRel.isImmediate_example14_35Field_theta
 #print axioms ValuativeRel.defect_example14_35Field_theta
+
+-- Stage 8: Kuhlmann §14.14 Example 14.54, first part (partial)
+#print axioms ValuativeRel.example14_54CoeffField
+#print axioms ValuativeRel.instCharPExample14_54CoeffField
+#print axioms ValuativeRel.example14_54Var
+#print axioms ValuativeRel.linearIndependent_example14_54Var
+#print axioms ValuativeRel.not_finiteDimensional_pthPowers_example14_54CoeffField
+#print axioms ValuativeRel.isSphericallyComplete_laurentSeries
+#print axioms ValuativeRel.isMaximalField_laurentSeries
+#print axioms ValuativeRel.instCharPLaurentSeries
+#print axioms ValuativeRel.example14_54BaseSub
+#print axioms ValuativeRel.mem_example14_54BaseSub_iff
+#print axioms ValuativeRel.isPurelyInseparable_laurentSeries_over_baseSub
+#print axioms ValuativeRel.isDenseIn_baseSub_laurentSeries
+#print axioms ValuativeRel.isImmediate_laurentSeries_over_baseSub
+#print axioms ValuativeRel.example14_54BaseSub_ne_top
