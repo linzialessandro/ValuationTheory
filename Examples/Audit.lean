@@ -144,6 +144,10 @@ public import ValuationTheory.Tame.Example14_35Base
 public import ValuationTheory.Tame.Example14_35Tower
 public import ValuationTheory.Tame.Example14_35Field
 public import ValuationTheory.Tame.Example14_35Eta
+public import ValuationTheory.Tame.Example14_35Maximal
+public import ValuationTheory.Tame.Example14_35L0
+public import ValuationTheory.Tame.Example14_35PurelyWildCompletion
+public import ValuationTheory.Tame.Example14_35Completion
 
 /-!
 # Axiom audit for the worked examples
@@ -1554,7 +1558,7 @@ open ValuativeExtension in
 #print axioms ValuativeRel.not_hasNoIndependent_example14_34PerfectHull
 #print axioms ValuativeRel.not_finiteDimensional_example14_34PerfectHull
 
--- Stage 8: Kuhlmann §14.9 Example 14.35 (partial)
+-- Stage 8: Kuhlmann §14.9 Example 14.35
 #print axioms ValuativeRel.isPurelyWildField_of_divisible_of_isAlgClosed
 #print axioms ValuativeRel.isAlgClosed_of_isAlgebraicallyMaximal_of_divisible_of_isAlgClosed
 #print axioms ValuativeRel.isAlgClosed_of_isImmediate_of_isMaximalField
@@ -1581,3 +1585,40 @@ open ValuativeExtension in
 #print axioms ValuativeRel.not_mem_example14_35Field_theta
 #print axioms ValuativeRel.approxEquiv_example14_35Theta
 #print axioms ValuativeRel.isDependent_example14_35Field_theta
+#print axioms ValuativeRel.example14_35MaximalField
+#print axioms ValuativeRel.isSeparable_example14_35MaximalField
+#print axioms ValuativeRel.not_mem_example14_35MaximalField_eta
+#print axioms ValuativeRel.distanceOver_example14_35MaximalField_eta
+#print axioms ValuativeRel.isPurelyInseparable_example14_35MaximalField_eta
+#print axioms ValuativeRel.isHenselian_example14_35MaximalField
+#print axioms ValuativeRel.valueGroup_example14_35MaximalField_divisible
+#print axioms ValuativeRel.isAlgClosed_residueField_example14_35MaximalField
+#print axioms ValuativeRel.isPurelyWildField_example14_35MaximalField
+#print axioms ValuativeRel.hasNoIndependentFixed_example14_35MaximalField
+#print axioms ValuativeRel.hasNoIndependent_example14_35MaximalField
+#print axioms ValuativeRel.example14_35L0
+#print axioms ValuativeRel.isHenselian_example14_35L0
+#print axioms ValuativeRel.valueGroup_example14_35L0_divisible
+#print axioms ValuativeRel.isAlgClosed_residueField_example14_35L0
+#print axioms ValuativeRel.isPurelyWildField_example14_35L0
+#print axioms ValuativeRel.not_mem_example14_35MaximalField_theta
+#print axioms ValuativeRel.approxEquivOver_example14_35MaximalField_theta
+#print axioms ValuativeRel.isImmediateAdjoinFixed_example14_35MaximalField_eta
+#print axioms ValuativeRel.isDependent_example14_35MaximalField_theta
+#print axioms ValuativeRel.finrank_example14_35MaximalField_theta
+#print axioms ValuativeRel.isImmediateAdjoinFixed_example14_35MaximalField_theta
+#print axioms ValuativeRel.defect_example14_35MaximalField_theta
+#print axioms ValuativeRel.isAlgClosed_of_isImmediate_isMaximalField_example14_35MaximalField
+#print axioms ValuativeRel.exists_algHom_example14_35L0_of_isMaximalField
+#print axioms ValuativeRel.not_separablyClosed_in_maximalImmediate_example14_35MaximalField
+#print axioms ValuativeRel.isPurelyWildField_completion
+#print axioms ValuativeRel.linearDisjoint_example14_35L0_completion
+#print axioms ValuativeRel.hasNoIndependent_completion_example14_35MaximalField
+#print axioms ValuativeRel.valueGroup_completion_example14_35MaximalField_divisible
+#print axioms ValuativeRel.isAlgClosed_residueField_completion_example14_35MaximalField
+#print axioms ValuativeRel.isPurelyWildField_completion_example14_35MaximalField
+#print axioms ValuativeRel.example14_35L0Comp
+#print axioms ValuativeRel.finrank_example14_35L0Comp
+#print axioms ValuativeRel.not_mem_completion_example14_35ThetaComp
+#print axioms ValuativeRel.exists_algHom_example14_35L0Comp_of_isMaximalField
+#print axioms ValuativeRel.not_separablyClosed_in_maximalImmediate_completion_example14_35
