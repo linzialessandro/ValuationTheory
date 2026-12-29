@@ -1069,12 +1069,14 @@ and for `v_t(a) < 1` the partial sums `b_i = a + ∑_{k=0}^i t^{p^k}` satisfy
 `b_i^p - b_i = t^{p^{i+1}}`, `v_t(b_i) = v_t(t)^{p^{i+1}}`, cofinality in `v_t(𝔽_p(t))`, and
 `distance a = LowerSet.Iic 0` (`distance_artinSchreier_ratFunc_X_eq_Iic_zero`).
 In §14.9, **Example 14.30** is formalized in `ValuationTheory/Tame/Example14_30Setup.lean`,
-`ValuationTheory/Tame/Example14_30Immediate.lean`, and `ValuationTheory/Tame/Example14_30Approx.lean`
+`ValuationTheory/Tame/Example14_30Immediate.lean`, `ValuationTheory/Tame/Example14_30Approx.lean`,
+and `ValuationTheory/Tame/Example14_30Remark.lean`
 (generic perfect hull `K = k(t)^{1/p^∞}`, `p`-divisible value group, algebraically closed residue
 field, degree-`p` immediate Artin–Schreier defect extension for `X^p - X - 1/t^m` with `¬ p ∣ m`,
 partial sums `a_n`, pseudo-Cauchy / pseudo-limit, `distance ϑ = LowerSet.Iic 1` with unattained
-infimum `1 < v(ϑ - b)` encoding `0⁻`, and `IsIdempotentDistance`; the closing `Y^p - t^{n(p-1)} Y - 1/t`
-change-of-variables remark is deferred). **Example 14.33** is formalized in
+infimum `1 < v(ϑ - b)` encoding `0⁻`, `IsIdempotentDistance`, and the closing remark: for every
+`n`, roots of `X^p - X - 1/t^{p^{n+1}}` and of `Y^p - t^{n(p-1)} Y - 1/t` generate nontrivial
+immediate extensions of `K`, while the limit polynomial `Y^p - 1/t` has its root already in `K`). **Example 14.33** is formalized in
 `ValuationTheory/Tame/Example14_33Tower.lean`, `ValuationTheory/Tame/Example14_33Field.lean`,
 `ValuationTheory/Tame/Example14_33Eta.lean`, and `ValuationTheory/Tame/Example14_33Theta.lean`
 (separable Artin–Schreier tower `K = k(a_i | i ∈ ℕ)` with `vK = p^{-∞} ℤ` and algebraically

@@ -151,6 +151,7 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
 local notation "Kc" => Completion K
 local notation "Ec" => AlgebraicClosure (Completion K)
 
+omit [IsHenselian K] in
 private theorem isImmediate_of_adjoin_simple_completion
     [ValuativeRel Ec] [ValuativeExtension Kc Ec]
     (M : IntermediateField Kc Ec) [ValuativeRel M] [ValuativeExtension M Ec]
