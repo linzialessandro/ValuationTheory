@@ -935,6 +935,11 @@ a Kaplansky field (`IsKaplanskyField.of_isAlgebraic`). The remark that a field w
 of degree `p` is Kaplansky is formalized only under the stronger hypothesis that there is no
 finite extension of degree divisible by `p`
 (`isKaplanskyField_of_forall_not_dvd_finrank`); the literal statement is open.
+The defectless form of **Corollary 6.10** for finite extensions is in
+`ValuationTheory/Tame/Corollary6_10.lean`: if `L/K` has a valuation basis (or
+`e(L/K) f(L/K) = [L : K]`, or `L/K` is defectless with a unique valuation extension) and
+`(L, v)` is maximal, then `(K, v)` is maximal. Without uniqueness the defectless form fails,
+and the arbitrary-degree vs-defectless statement is not formalized.
 **Theorem 13.52** is `theorem13_52`: a henselian valued field of characteristic `p > 0` is
 `p`-closed if and only if it is an algebraically maximal Kaplansky field. **Theorem 13.53** is
 `theorem13_53`: a henselian Kaplansky field is algebraically maximal if and only if it is a tame

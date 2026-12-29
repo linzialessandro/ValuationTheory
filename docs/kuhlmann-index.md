@@ -45,6 +45,12 @@ Lemma 5.6(d):
 - `lifted_valuationBasis_independent`, `linearIndependent_lifted_valuationBasis` (`ValuationTheory/Tame/Lemma14_26.lean`)
 - `isImmediate_compositum_of_isImmediate_of_isDefectlessIn` (`ValuationTheory/Tame/Lemma14_26Immediacy.lean`)
 
+### Corollary 6.10
+
+- `exists_isValuationBasis_of_isDefectlessIn_of_valuativeExtension`, `isSphericallyComplete_of_isValuationBasis_of_isSphericallyComplete`, `isMaximalField_of_isValuationBasis_of_isMaximalField`, `corollary6_10_of_mul_eq_finrank`, `corollary6_10_of_isDefectlessIn` (`ValuationTheory/Tame/Corollary6_10.lean`)
+
+Partial: Finite extensions. Proved when `L/K` has a valuation basis, when `e(L/K) f(L/K) = [L : K]`, and when `L/K` is defectless with a unique extension of the valuation. The vs-defectless statement for extensions of arbitrary degree is not formalized, and the defectless statement without uniqueness of the extension is false.
+
 ### Lemma 6.12
 
 - `valuation_independence`, `exists_max_val_mul`, `linearIndependent_of_val_distinct_coset` (`ValuationTheory.lean`)
