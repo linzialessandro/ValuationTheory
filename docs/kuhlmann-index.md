@@ -1295,6 +1295,13 @@ Lemma 14.38(2):
 
 - `vfBezoutFormula`, `sepKExtremalSentence`, `sepAlgMaximalTheory`, `models_sepAlgMaximalTheory_iff` (`ValuationTheory/Tame/Elementarity14_12.lean`)
 
+### Prerequisite for Theorems 14.47 and 14.51 (Artin–Schreier theorem on real closed fields)
+
+General field-theoretic results (Mathlib-upstream candidates) used in §§14.13–14.14:
+
+- `not_charP_dvd_finrank_of_isSepClosed`, `not_odd_prime_dvd_finrank_of_isSepClosed`, `not_isSquare_neg_one_of_finrank_two_of_isSepClosed` (`ValuationTheory/FieldTheory/ArtinSchreierCyclic.lean`)
+- `finrank_eq_two_of_isGalois_of_isSepClosed`, `isSemireal_of_isGalois_of_isSepClosed`, `isRealClosed_of_isGalois_of_isSepClosed`, `charZero_of_isSepClosed`, `isRealClosed_of_isSepClosed`, `isAlgClosed_of_isSepClosed_of_finiteDimensional`, `finrank_eq_two_of_isSepClosed`, `exists_sq_eq_neg_one_adjoin_eq_top_of_isSepClosed`, `artinSchreier_of_isSepClosed`, `not_isSepClosed_of_isAlgClosed_of_one_lt_finrank`, `artinSchreier_of_isAlgClosed`, `isRealClosed_of_isAlgClosed`, `finrank_eq_two_of_isAlgClosed`, `artinSchreier_algebraicClosure` (`ValuationTheory/FieldTheory/ArtinSchreierRealClosed.lean`)
+
 ### Example 14.54
 
 - `example14_54CoeffField`, `instCharPExample14_54CoeffField`, `example14_54Var`, `linearIndependent_example14_54Var`, `not_finiteDimensional_pthPowers_example14_54CoeffField`, `isSphericallyComplete_laurentSeries`, `isMaximalField_laurentSeries` (`ValuationTheory/Tame/Example14_54Base.lean`)
