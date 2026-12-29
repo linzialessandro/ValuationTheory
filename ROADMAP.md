@@ -660,9 +660,9 @@ and maximal immediate algebraic extensions of `K^{1/p^∞}`) are now in
 `ValuationTheory/Tame/TameCharacterization.lean`, and Corollary 13.39 (existence of tame
 fields with prescribed `p`-divisible value group, perfect residue field, and cardinality
 `max #Γ #k`; valuation-transcendence-basis clause awaits Chapter 6) is in
-`ValuationTheory/Tame/TameFieldExists.lean`. Remaining §13.9 items are
-Lemma 13.40 (needs Lemma 9.26) and Corollaries 13.41–13.42 (need Chapter 6). Kuhlmann §13.10
-("Separably tame fields": definitions, Lemmas 13.43–13.44, Corollary 13.45, Lemma 13.46) and
+`ValuationTheory/Tame/TameFieldExists.lean`. Lemma 13.40 is in `ValuationTheory/Tame/Lemma13_40.lean` (building on Lemma 9.26 in `ValuationTheory/Henselian/Lemma9_26.lean`); remaining §13.9 items are
+Corollaries 13.41–13.42 (need Chapter 6). Kuhlmann §13.10
+("Separably tame fields": definitions, Lemmas 13.43–13.44, Corollary 13.45, Lemma 13.46, and Lemma 13.48 in `ValuationTheory/Tame/Lemma13_48.lean`) and
 Lemma 13.6 are in `ValuationTheory/Tame/ArtinSchreierPurelyWild.lean` and
 `ValuationTheory/Tame/SeparablyTame.lean`.
 
@@ -902,8 +902,8 @@ Corollary 13.39 existence + cardinality) are formalized in
 `ValuationTheory/Tame/TameFieldExists.lean`
 (`exists_isTameField_with_valueGroup_residueField_card`,
 `exists_isTameField_with_addValueGroup_residueField_card`; the valuation-transcendence-basis
-clause of Corollary 13.39, as well as Corollaries 13.41–13.42, await Chapter 6, and Lemma 13.40
-awaits Lemma 9.26).
+clause of Corollary 13.39, as well as Corollaries 13.41–13.42, await Chapter 6; Lemma 13.40 is
+formalized in `ValuationTheory/Tame/Lemma13_40.lean` with helpers in `ValuationTheory/Tame/Lemma13_40Helpers.lean`, building on Lemma 9.26 in `ValuationTheory/Henselian/Lemma9_26.lean`).
 
 Kuhlmann Lemma 13.6 and §13.10 (separably defectless and separable-algebraically maximal fields,
 Lemma 13.43, Lemma 13.44 4-way TFAE in char `p > 0` and 3-way TFAE in general, Corollary 13.45
@@ -919,7 +919,7 @@ are formalized in `ValuationTheory/Tame/ArtinSchreierPurelyWild.lean`
 `IsSeparablyTameField.eq_perfectHull_bot_of_maximal_isPurelyWild`,
 `IsSeparablyTameField.dense_in_perfectHull`, `isSeparablyTameField_iff_isTameField_perfectHull_bot`,
 `dense_in_perfectHull_of_isTameField_perfectHull_bot`; Lemma 13.47 awaits place-decomposition /
-coarsening preservation of algebraic maximality, Lemma 13.48 awaits Lemma 13.40, Corollaries
+coarsening preservation of algebraic maximality, Lemma 13.48 is formalized in `ValuationTheory/Tame/Lemma13_48.lean`, Corollaries
 13.49–13.50 await Corollaries 13.41–13.42, and the approximation-type remark in Corollary 13.45
 awaits approximation-type infrastructure).
 
