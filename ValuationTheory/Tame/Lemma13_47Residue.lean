@@ -20,9 +20,7 @@ open scoped Polynomial ValuativeRel
 open Polynomial IntermediateField ValuativeExtension
 
 universe u
-
 namespace ValuativeRel
-
 local notation "K̃" => AlgebraicClosure
 
 private lemma perfectField_of_ringEquiv {R S : Type*} [Field R] [Field S]
@@ -233,7 +231,7 @@ theorem isTameField_residueValuativeRelOfCoarsening {K : Type u} [Field K] [v : 
     exact not_congr hvle_iff
   obtain ⟨hv2_hens, ⟨eRes⟩⟩ :=
     @isHenselian_and_residueEquiv_of_surj K Kw _ _ v v2 hv ψ hψ_surj hψ_max_iff
-  refine ⟨hv2_hens, fun _ ↦ ?_⟩
+  refine ⟨hv2_hens, ?_⟩
   have htfae := ((isSeparablyTameField_tfae (K := K)).out 1 3).mp hK
   have hv2_perf : PerfectField (letI := v2; 𝓀[Kw]) :=
     @perfectField_of_ringEquiv 𝓀[K] (letI := v2; 𝓀[Kw]) _ _ eRes htfae.2.2
@@ -303,22 +301,20 @@ theorem isTameField_residueValuativeRelOfCoarsening {K : Type u} [Field K] [v : 
         have hlt := inv_lt_one_of_one_lt (g := Units.mk0 _ hpos.ne') hgt
         rw [Units.val_inv_eq_inv_val, Units.val_mk0] at hlt; exact hlt.le
     let fbar : Polynomial Kw := minpoly Kw (α : K̃ Kw)
-    have hfbar_monic : fbar.Monic :=
-      minpoly.monic (Algebra.IsAlgebraic.isAlgebraic (α : K̃ Kw)).isIntegral
-    have hfbar_irr : Irreducible fbar :=
-      minpoly.irreducible (Algebra.IsAlgebraic.isAlgebraic (α : K̃ Kw)).isIntegral
+    have hα_int := (Algebra.IsAlgebraic.isAlgebraic (R := Kw) (α : K̃ Kw)).isIntegral
+    have hfbar_monic : fbar.Monic := minpoly.monic hα_int
+    have hfbar_irr : Irreducible fbar := minpoly.irreducible hα_int
     have hfbar_deg2 : 2 ≤ fbar.natDegree := by
-      by_contra hlt; have hpos : 0 < fbar.natDegree :=
-        minpoly.natDegree_pos (Algebra.IsAlgebraic.isAlgebraic (α : K̃ Kw)).isIntegral
+      by_contra hlt; have hpos : 0 < fbar.natDegree := minpoly.natDegree_pos hα_int
       have hd1 : fbar.natDegree = 1 := by omega
       have hX : fbar = Polynomial.X - Polynomial.C (-fbar.coeff 0) := by
         ext n; rcases n with _ | _ | n
         · simp
-        · simp only [Polynomial.coeff_sub, Polynomial.coeff_X, Polynomial.coeff_C, sub_zero,
-            ↓reduceIte, Nat.one_ne_zero]
+        · simp only [Nat.zero_add, Polynomial.coeff_sub, Polynomial.coeff_X, Polynomial.coeff_C,
+            ↓reduceIte, Nat.one_ne_zero, sub_zero]
           have := hfbar_monic.leadingCoeff; rwa [Polynomial.leadingCoeff, hd1] at this
         · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega : fbar.natDegree < n + 2)]
-          simp [Polynomial.coeff_X, show n + 2 ≠ 1 by omega]
+          simp [Polynomial.coeff_X]
       have h0 := minpoly.aeval Kw (α : K̃ Kw)
       rw [show minpoly Kw (α : K̃ Kw) = fbar from rfl, hX, map_sub, Polynomial.aeval_X,
         Polynomial.aeval_C] at h0
@@ -448,8 +444,7 @@ theorem isTameField_residueValuativeRelOfCoarsening {K : Type u} [Field K] [v : 
               have h1_le : (1 : (ValueGroupWithZero K)ˣ) ≤ g₀⁻¹ :=
                 Left.one_le_inv_iff.mpr hg₀_lt.le
               exact hg₀_mem (H.inv_mem_iff.mp (hH h hh g₀⁻¹ h1_le hinv_le))
-            let := w
-            exact lt_of_not_ge fun hle ↦
+            let := w; exact lt_of_not_ge fun hle ↦
               hnw (((valuation K).vle_iff_le).mpr (by rw [map_one]; exact hle))
           let f : Polynomial K := fO.map (@algebraMap (letI := v; 𝒪[K]) K _ _ _)
           let f_c : Polynomial K := f + Polynomial.C c * Polynomial.X
@@ -495,7 +490,7 @@ theorem isTameField_residueValuativeRelOfCoarsening {K : Type u} [Field K] [v : 
       exact (@residueValuativeRelOfCoarsening_vle_iff K _ v H hH (φ (fO.eval a)) (φ (fO.eval b))
         (by rw [hres_eq b]; exact hfbar_ne (ψ b).1)).mpr hv_le
     exact ((valuation Kw).vle_iff_le).mp hv2_le
-  exact (@isTameField_of_isAlgebraicallyMaximal_of_divisible_of_perfectField
-    Kw _ v2 hv2_hens hv2_max hv2_div hv2_perf).isTame _
+  exact fun _ ↦ @isTameField_of_isAlgebraicallyMaximal_of_divisible_of_perfectField
+    Kw _ v2 hv2_hens hv2_max hv2_div hv2_perf
 
 end ValuativeRel

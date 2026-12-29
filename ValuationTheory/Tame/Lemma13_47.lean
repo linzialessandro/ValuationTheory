@@ -35,7 +35,7 @@ private lemma isHenselian_and_isSeparablyTameField_of_ringEquiv {K L : Type u} [
     exact he x 1
   let eO : 𝒪[K] ≃+* 𝒪[L] :=
     { toFun := fun x ↦ ⟨e x.1, (hmem x.1).mpr x.2⟩
-      invFun := fun y ↦ ⟨e.symm y.1, (hmem _).mp (by simpa using y.2)⟩
+      invFun := fun y ↦ ⟨e.symm y.1, (hmem _).mp (by simp)⟩
       left_inv := fun x ↦ Subtype.ext (e.symm_apply_apply x.1)
       right_inv := fun y ↦ Subtype.ext (e.apply_symm_apply y.1)
       map_mul' := fun _ _ ↦ Subtype.ext (map_mul e _ _)
@@ -46,16 +46,20 @@ private lemma isHenselian_and_isSeparablyTameField_of_ringEquiv {K L : Type u} [
       ← not_le, ← map_one (valuation L), ← (valuation L).vle_iff_le, ← map_one (valuation K),
       ← (valuation K).vle_iff_le, ← map_one e]
     exact not_congr (he 1 x.1)
-  obtain ⟨hL_hens, ⟨eRes⟩⟩ := isHenselian_and_residueEquiv_of_surj eO.toRingHom eO.surjective hmax_iff
-  refine ⟨hL_hens, fun _ ↦ ?_⟩
+  obtain ⟨hL_hens, ⟨eRes⟩⟩ :=
+    isHenselian_and_residueEquiv_of_surj eO.toRingHom eO.surjective hmax_iff
+  refine ⟨hL_hens, ?_⟩
+  intro _
   have htfae := ((isSeparablyTameField_tfae (K := K)).out 1 3).mp hK
   have hL_perf : PerfectField 𝓀[L] := @PerfectField.of_ringEquiv 𝓀[K] 𝓀[L] _ _ eRes htfae.2.2
   have hL_div : ∀ γ : (ValueGroupWithZero L)ˣ,
       ∃ δ : (ValueGroupWithZero L)ˣ, δ ^ ringExpChar 𝓀[L] = γ := by
     rw [ringExpChar_eq_of_ringEquiv eRes]; intro γ
     obtain ⟨y, hy⟩ := valuation_surjective (K := L) γ.1
-    have hx0 : e.symm y ≠ 0 := fun h0 ↦ γ.ne_zero (by rw [← hy, show y = 0 by simpa using congrArg e h0, map_zero])
-    obtain ⟨δK, hδK⟩ := htfae.2.1 (Units.mk0 (valuation K (e.symm y)) ((Valuation.ne_zero_iff _).mpr hx0))
+    have hx0 : e.symm y ≠ 0 := fun h0 ↦ γ.ne_zero
+      (by rw [← hy, show y = 0 by simpa using congrArg e h0, map_zero])
+    obtain ⟨δK, hδK⟩ := htfae.2.1
+      (Units.mk0 (valuation K (e.symm y)) ((Valuation.ne_zero_iff _).mpr hx0))
     obtain ⟨z, hz⟩ := valuation_surjective (K := K) δK.1
     have hz0 : z ≠ 0 := fun h0 ↦ δK.ne_zero (by rw [← hz, h0, map_zero])
     have hvK : valuation K (z ^ ringExpChar 𝓀[K]) = valuation K (e.symm y) := by
@@ -77,9 +81,15 @@ private lemma isHenselian_and_isSeparablyTameField_of_ringEquiv {K L : Type u} [
           congrArg (Polynomial.map e.symm.toRingHom) huq
       obtain ⟨a, ha⟩ := isSeparableAlgebraicallyMaximal_iff_forall_separable_isOExtremalPoly.mp
         htfae.1 _ hg_sep
+      have hcomp : e.toRingHom.comp e.symm.toRingHom = RingHom.id L :=
+        RingHom.ext e.apply_symm_apply
+      have heval (x : K) : e ((f.map e.symm.toRingHom).eval x) = f.eval (e x) := by
+        change e.toRingHom ((f.map e.symm.toRingHom).eval x) = f.eval (e.toRingHom x)
+        rw [← Polynomial.eval_map_apply, Polynomial.map_map, hcomp, Polynomial.map_id]
       refine ⟨eO a, fun b ↦ ((valuation L).vle_iff_le).mp ?_⟩
       have h1 := (he _ _).mpr (((valuation K).vle_iff_le).mpr (ha (eO.symm b)))
-      simpa [Polynomial.eval_map_apply, eO] using h1
+      rw [heval, heval, show e (eO.symm b).1 = b.1 from e.apply_symm_apply b.1] at h1
+      exact h1
   exact isSeparablyTameField_of_isSeparableAlgebraicallyMaximal_of_divisible_of_perfectField
     hL_sam hL_div hL_perf
 
@@ -101,9 +111,10 @@ theorem lemma13_47 {K : Type u} [Field K] [v : ValuativeRel K]
   have hw₁₂_nt : letI := w₁₂; Nontrivial (ValueGroupWithZero K)ˣ := by
     by_contra h; rw [not_nontrivial_iff_subsingleton] at h
     exact hH_ne_bot (eq_bot_iff.mpr fun g _ ↦ Subgroup.mem_bot.mpr (Subsingleton.elim g 1))
-  have hw₁₂_hens : @IsHenselian K _ w₁₂ := isHenselian_of_isCoarsening hvw₁₂
+  have hv : @IsHenselian K _ v := inferInstance
+  have hw₁₂_hens : @IsHenselian K _ w₁₂ := @isHenselian_of_isCoarsening K _ v hv w₁₂ hvw₁₂
   have hw₁₂_st : @IsSeparablyTameField K _ w₁₂ hw₁₂_hens :=
-    isSeparablyTameField_of_coarsening hK hvw₁₂ hw₁₂_nt
+    @isSeparablyTameField_of_coarsening K _ v hv hK w₁₂ hvw₁₂ hw₁₂_nt
   by_cases hH_top : H = ⊤
   · subst hH_top
     let w₁ := @coarseningByConvexSubgroup K _ w₁₂ ⊤
@@ -120,8 +131,10 @@ theorem lemma13_47 {K : Type u} [Field K] [v : ValuativeRel K]
         (by simpa using ((valuation K).vle_iff_le).mp hw1)
     let f : K →+* Kw₁ :=
       { toFun := fun x ↦ res₁ ⟨x, hmem x⟩
-        map_one' := map_one res₁, map_mul' := fun _ _ ↦ map_mul res₁ _ _
-        map_zero' := map_zero res₁, map_add' := fun _ _ ↦ map_add res₁ _ _ }
+        map_one' := map_one res₁
+        map_mul' := fun x y ↦ map_mul res₁ ⟨x, hmem x⟩ ⟨y, hmem y⟩
+        map_zero' := map_zero res₁
+        map_add' := fun x y ↦ map_add res₁ ⟨x, hmem x⟩ ⟨y, hmem y⟩ }
     let e : K ≃+* Kw₁ := RingEquiv.ofBijective f ⟨f.injective, fun y ↦ by
       obtain ⟨a, rfl⟩ := @IsLocalRing.residue_surjective Ow₁ _ _ y; exact ⟨a.1, rfl⟩⟩
     have he : ∀ x y : K, v₂.vle (e x) (e y) ↔ w₁₂.vle x y := fun x y ↦ by
@@ -135,6 +148,10 @@ theorem lemma13_47 {K : Type u} [Field K] [v : ValuativeRel K]
     exact ⟨h1, h2, fun h ↦ (h rfl).elim⟩
   · obtain ⟨h1, h2⟩ := @isTameField_residueValuativeRelOfCoarsening K _ w₁₂ hw₁₂_hens hw₁₂_st
       H hH hH_ne_bot hH_top
-    exact ⟨h1, fun _ ↦ (h2).isTame (separableClosure _ _), fun _ _ ↦ h2⟩
+    let := @coarseningByConvexSubgroup K _ w₁₂ H
+    let : ValuativeRel 𝓀[K] := @residueValuativeRelOfCoarsening K _ w₁₂ H hH
+    refine ⟨h1, ?_, fun _ ↦ h2⟩
+    intro _
+    exact fun E _ hfd ↦ h2 E le_top hfd
 
 end ValuativeRel
