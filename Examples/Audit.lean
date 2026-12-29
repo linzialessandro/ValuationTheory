@@ -166,6 +166,7 @@ public import ValuationTheory.Tame.Theorem14_10Helpers
 public import ValuationTheory.Tame.Theorem14_10Infinite
 public import ValuationTheory.FieldTheory.ArtinSchreierCyclic
 public import ValuationTheory.FieldTheory.ArtinSchreierRealClosed
+public import ValuationTheory.Tame.Theorem14_51
 
 /-!
 # Axiom audit for the worked examples
@@ -1793,3 +1794,11 @@ open ValuativeExtension in
 #print axioms ArtinSchreierRealClosed.isRealClosed_of_isAlgClosed
 #print axioms ArtinSchreierRealClosed.finrank_eq_two_of_isAlgClosed
 #print axioms ArtinSchreierRealClosed.artinSchreier_algebraicClosure
+#print axioms ValuativeRel.charZero_residueField_of_isSemireal
+#print axioms ValuativeRel.isTameField_of_finiteDimensional_isTameField
+#print axioms ValuativeRel.theorem14_51
+#print axioms ValuativeRel.perfectField_of_finiteDimensional
+#print axioms ValuativeRel.corollary14_52_of_perfectField
+#print axioms ValuativeRel.corollary14_52_of_isKaplanskyField
+#print axioms ValuativeRel.corollary14_53
+#print axioms ValuativeRel.corollary14_53_not_perfectField
