@@ -817,9 +817,11 @@ Artin–Schreier residue extension),
 `ValuationTheory/Tame/KummerMixedImmediate.lean` (`kummerMixed_case3`, immediate and
 purely wild).
 
-Kuhlmann §13.6 (Minimal purely wild extensions) — Lemma 13.23 and Theorem 13.24 (Part 1) are
-proved; Part 2 (constructing the additive polynomial `A(X) ∈ O_K[X]`) remains parked pending
-Chapter 12 (Lemmas 12.28, 12.30).
+Kuhlmann §13.6 (Minimal purely wild extensions) — Lemma 13.23 and Theorem 13.24 (Parts 1 and 2)
+are complete, together with the Chapter 12 pure field theory prerequisites (Lemma 12.3(a),
+Condition (12.9), Lemmas 12.25–12.26, Theorem 12.28, Lemmas 12.30–12.31 in
+`ValuationTheory/FieldTheory/AdditivePolynomialRoots.lean`, `Lemma12_26.lean`, and
+`Theorem12_28.lean`, free of `ValuativeRel` for Mathlib upstreaming).
 `ValuationTheory/Tame/ProfiniteMaximalSubgroup.lean` has the finite-group Frattini helper
 (`sup_eq_top_of_isCoatom_of_not_le`, `eq_inf_or_eq_of_isCoatom_of_conj_mem`,
 `commutator_and_pow_mem_frattini_of_isPGroup`, `frattini_le_subgroupOf_inf_of_isCoatom`,
@@ -833,6 +835,11 @@ Chapter 12 (Lemmas 12.28, 12.30).
 `ValuationTheory/Tame/MinimalPurelyWild.lean` has `IsMinimalPurelyWild` and Theorem 13.24
 (Part 1) (`minimalPurelyWild_ramification_structure`: `L ⊔ Kʳ / K` is Galois, `L ⊔ Kʳ / Kʳ` is
 a finite Galois extension, and `Gal(L ⊔ Kʳ / Kʳ)` is a finite elementary abelian `p`-group).
+`ValuationTheory/Tame/Theorem13_24.lean` and `Theorem13_24Immediate.lean` (with
+`Theorem13_24ImmediateAux.lean`) prove Theorem 13.24 (Part 2):
+`minimalPurelyWild_condition12_9`, `theorem13_24_exists_additivePoly` (`A(X) ∈ O_K[X]`), and
+`theorem13_24_exists_additivePoly_of_isImmediate` (`A(X) ∈ O_k[X]` when `(K | k, v)` is
+immediate for a henselian subfield `k`).
 
 Kuhlmann §13.7–13.8 (profinite complements and field complements of the ramification field) is
 formalized: Theorems 13.25, 13.26, Corollary 13.27, Theorem 13.28, Lemma 13.29, Lemma 13.30,

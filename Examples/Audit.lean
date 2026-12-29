@@ -172,6 +172,12 @@ public import ValuationTheory.Tame.Lemma13_40Helpers
 public import ValuationTheory.Tame.Lemma13_40
 public import ValuationTheory.Tame.Lemma13_48
 public import ValuationTheory.Tame.Corollary6_10
+public import ValuationTheory.FieldTheory.AdditivePolynomialRoots
+public import ValuationTheory.FieldTheory.Lemma12_26
+public import ValuationTheory.FieldTheory.Theorem12_28
+public import ValuationTheory.Tame.Theorem13_24
+public import ValuationTheory.Tame.Theorem13_24ImmediateAux
+public import ValuationTheory.Tame.Theorem13_24Immediate
 
 /-!
 # Axiom audit for the worked examples
@@ -1824,3 +1830,29 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isMaximalField_of_isValuationBasis_of_isMaximalField
 #print axioms ValuativeRel.corollary6_10_of_mul_eq_finrank
 #print axioms ValuativeRel.corollary6_10_of_isDefectlessIn
+
+-- Stage 8: Kuhlmann Chapter 12 (12.3(a), 12.25, 12.26, 12.28, 12.30–12.31) & Theorem 13.24 Part 2
+#print axioms FieldTheory.prod_X_sub_C_isAdditivePoly
+#print axioms FieldTheory.lemma12_25
+#print axioms FieldTheory.IsMonicAdditivePoly
+#print axioms FieldTheory.IsMonicAdditivePoly.aeval_add
+#print axioms FieldTheory.mem_sup_iff_mul_of_normal_left
+#print axioms FieldTheory.cond12_9_subgroup_props
+#print axioms FieldTheory.lemma12_26_core
+#print axioms FieldTheory.resHToK0
+#print axioms FieldTheory.resHToK0_apply
+#print axioms FieldTheory.resHToK0_injective
+#print axioms FieldTheory.theorem12_28
+#print axioms FieldTheory.lemma12_30_31
+#print axioms ValuativeRel.minimalPurelyWild_condition12_9
+#print axioms ValuativeRel.theorem13_24_charP_residueField
+#print axioms ValuativeRel.mem_integer_of_algebraMap_mem
+#print axioms ValuativeRel.exists_nonzero_mul_mem_integer
+#print axioms ValuativeRel.mem_integer_algEquiv_of_isHenselian
+#print axioms ValuativeRel.theorem13_24_exists_additivePoly
+#print axioms ValuativeRel.exists_finset_adjoin_le
+#print axioms ValuativeRel.exists_eq_apply_of_normal
+#print axioms ValuativeRel.adjoin_image_le_span
+#print axioms ValuativeRel.condition12_9_of_le
+#print axioms ValuativeRel.mem_bot_of_φ_mem_K
+#print axioms ValuativeRel.theorem13_24_exists_additivePoly_of_isImmediate
