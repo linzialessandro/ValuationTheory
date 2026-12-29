@@ -158,6 +158,10 @@ public import ValuationTheory.Tame.Proposition14_41KHelpers
 public import ValuationTheory.Tame.Proposition14_41K
 public import ValuationTheory.Tame.ValuedFieldLanguage
 public import ValuationTheory.Tame.Elementarity14_12
+public import ValuationTheory.Tame.Corollary14_4Basis
+public import ValuationTheory.Tame.Corollary14_4
+public import ValuationTheory.Tame.Theorem14_10Helpers
+public import ValuationTheory.Tame.Theorem14_10Infinite
 
 /-!
 # Axiom audit for the worked examples
@@ -1724,3 +1728,31 @@ open ValuativeExtension in
 #print axioms ValuativeRel.sepAlgMaximalTheory
 #print axioms ValuativeRel.models_algMaximalTheory_iff
 #print axioms ValuativeRel.models_sepAlgMaximalTheory_iff
+#print axioms ValuativeRel.pBasisMonom
+#print axioms ValuativeRel.pBasisMonom_snoc
+#print axioms ValuativeRel.pBasisMonom_indep_iff
+#print axioms ValuativeRel.pBasisMonom_adjoin_basis
+#print axioms ValuativeRel.exists_pBasisMonom_basis
+#print axioms ValuativeRel.vfSub
+#print axioms ValuativeRel.realize_vfSub
+#print axioms ValuativeRel.vfAllN
+#print axioms ValuativeRel.realize_vfAllN
+#print axioms ValuativeRel.vfProd
+#print axioms ValuativeRel.realize_vfProd
+#print axioms ValuativeRel.vfBigAnd
+#print axioms ValuativeRel.realize_vfBigAnd
+#print axioms ValuativeRel.vfMonomialTerm
+#print axioms ValuativeRel.realize_vfMonomialTerm
+#print axioms ValuativeRel.vfPIndepFormula
+#print axioms ValuativeRel.realize_vfPIndepFormula
+#print axioms ValuativeRel.vfPPolyKExtremalFormula
+#print axioms ValuativeRel.realize_vfPPolyKExtremalFormula
+#print axioms ValuativeRel.insepDefectlessSentence
+#print axioms ValuativeRel.realize_insepDefectlessSentence
+#print axioms ValuativeRel.inseparablyDefectlessTheory
+#print axioms ValuativeRel.models_inseparablyDefectlessTheory_iff
+#print axioms ValuativeRel.exists_finset_adjoin_of_adjoin_eq_top
+#print axioms ValuativeRel.isStandardValuationIndependent_finset_and_compl
+#print axioms ValuativeRel.val_mem_range_of_pow_mem_range_finset_adjoin
+#print axioms ValuativeRel.isInseparablyDefectless_of_adjoin_eq_top_general
+#print axioms ValuativeRel.isInseparablyDefectless_henselization_of_adjoin_eq_top_general
