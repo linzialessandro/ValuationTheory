@@ -1266,8 +1266,12 @@ Lemma 14.38(2):
 ### Proposition 14.41
 
 - `isHenselian_of_forall_separable_isOExtremalPoly` (`ValuationTheory/Tame/Section14_11.lean`)
+- `isHenselian_of_forall_separable_isKExtremalPoly`, `isAlgebraicallyMaximal_of_forall_isKExtremalPoly`, `isSeparableAlgebraicallyMaximal_of_forall_separable_isKExtremalPoly` (`ValuationTheory/Tame/Proposition14_41K.lean`, with support in `ValuationTheory/Tame/FiniteRankConvex.lean`, `ValuationTheory/Tame/CoarseningHenselian.lean`, and `ValuationTheory/Tame/Proposition14_41KHelpers.lean`)
 
-Partial: `𝒪`-extremal direction only. The `K`-extremal half is not formalized.
+### Corollary 14.42
+
+- `valuedFieldLanguage`, `valuedFieldStructure`, `kExtremalSentence` (`ValuationTheory/Tame/ValuedFieldLanguage.lean`)
+- `algMaximalTheory`, `models_algMaximalTheory_iff` (`ValuationTheory/Tame/Elementarity14_12.lean`)
 
 ### Corollary 14.43
 
@@ -1280,6 +1284,10 @@ Partial: `𝒪`-extremal direction only. The `K`-extremal half is not formalized
 ### Corollary 14.45
 
 - `IsSeparableAlgebraicallyMaximal.isAlgebraicallyMaximal_completion` (`ValuationTheory/Tame/Corollary14_45.lean`)
+
+### Corollary 14.46
+
+- `vfBezoutFormula`, `sepKExtremalSentence`, `sepAlgMaximalTheory`, `models_sepAlgMaximalTheory_iff` (`ValuationTheory/Tame/Elementarity14_12.lean`)
 
 ### Example 14.54
 

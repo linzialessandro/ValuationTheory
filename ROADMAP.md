@@ -1216,9 +1216,16 @@ Theorem 3 bridge `not_isAlgebraicallyMaximal_of_isPseudoCauchy_algLimit`),
 because `IsAlgebraicallyMaximal` requires `[IsHenselian K]`), **Proposition 14.41**
 (`𝒪`-extremal direction `isHenselian_of_forall_separable_isOExtremalPoly`), and
 **Corollary 14.43** (`IsExtremal.isHenselian` and `IsExtremal.isAlgebraicallyMaximal`).
-Deferred in §14.11: **Corollary 14.42** (elementarity of algebraically maximal valued
-fields, deferred like Corollary 14.4) and the `K`-extremal half of **Proposition 14.41**
-(which in Kuhlmann uses finite-rank valuation decompositions and Warner, Theorem 32.15).
+The `K`-extremal half of **Proposition 14.41** is formalized in
+`ValuationTheory/Tame/Proposition14_41K.lean` (`isHenselian_of_forall_separable_isKExtremalPoly`,
+`isAlgebraicallyMaximal_of_forall_isKExtremalPoly`, and
+`isSeparableAlgebraicallyMaximal_of_forall_separable_isKExtremalPoly`, with finite-rank
+convex-subgroup finiteness in `FiniteRankConvex.lean`, coarsening/residue henselianity in
+`CoarseningHenselian.lean`, and Newton-iteration helpers in `Proposition14_41KHelpers.lean`).
+**Corollary 14.42** (elementarity of algebraically maximal valued fields in the first-order
+language `(0, 1, +, -, ·, 𝒪)`) is formalized in `ValuationTheory/Tame/ValuedFieldLanguage.lean`
+and `ValuationTheory/Tame/Elementarity14_12.lean` (`algMaximalTheory`,
+`models_algMaximalTheory_iff`).
 
 Kuhlmann §14.12 (separable-algebraically maximal fields) is formalized in
 `ValuationTheory/Tame/Corollary14_44.lean` (`HasTrivialBreadth`,
@@ -1230,16 +1237,16 @@ Kuhlmann §14.12 (separable-algebraically maximal fields) is formalized in
 `IsSeparableAlgebraicallyMaximal.hasTrivialBreadth_of_isAlgebraicType`,
 `IsSeparableAlgebraicallyMaximal.existsUnique_isPseudoLimit_and_isPurelyInseparable`),
 `ValuationTheory/Tame/Corollary14_45.lean` (**Corollary 14.45** / Delon [D1]:
-`IsSeparableAlgebraicallyMaximal.isAlgebraicallyMaximal_completion`), and
+`IsSeparableAlgebraicallyMaximal.isAlgebraicallyMaximal_completion`),
 `ValuationTheory/Tame/Section14_12.lean` (**Theorem ??** in §14.12, matching §14.1:
 `isSeparableAlgebraicallyMaximal_iff_forall_separable_isKExtremalPoly`,
 `isSeparableAlgebraicallyMaximal_iff_forall_separable_isOExtremalPoly`, and the unassumed
-henselianity version `isSeparableAlgebraicallyMaximal_of_forall_separable_isOExtremalPoly`).
-The iff statements assume `[IsHenselian K]` because `IsSeparableAlgebraicallyMaximal` requires
-it; deriving `[IsHenselian K]` from `K`-extremality alone is deferred with the `K`-extremal
-half of Proposition 14.41. Also deferred in §14.12: **Corollary 14.46** (elementarity, deferred
-like Corollaries 14.4 and 14.42) and the closing `p`-polynomial remark (which depends on
-Theorem 13 of [Ku3]).
+henselianity version `isSeparableAlgebraicallyMaximal_of_forall_separable_isOExtremalPoly`),
+`ValuationTheory/Tame/Proposition14_41K.lean` (unassumed-henselianity `K`-extremal sufficiency
+`isSeparableAlgebraicallyMaximal_of_forall_separable_isKExtremalPoly`), and
+`ValuationTheory/Tame/Elementarity14_12.lean` (**Corollary 14.46**: `sepAlgMaximalTheory`,
+`models_sepAlgMaximalTheory_iff`). Remaining deferred in §14.12: the closing `p`-polynomial
+remark (which depends on Theorem 13 of [Ku3]).
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely

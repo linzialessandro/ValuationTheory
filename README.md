@@ -87,7 +87,8 @@ The numbered-result index is [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
   (`Proposition14_27.lean`), §§14.1–14.8, Theorems 14.36–14.37,
   Corollary 14.11, Corollary 14.12, Example 14.13, §14.9 (Examples 14.30–14.35),
   Example 14.54,
-  §14.11, and §14.12.
+  §14.11 (including Proposition 14.41 and Corollary 14.42), and §14.12
+  (including Corollary 14.46).
 - **Stage 9 (Mathlib upstreaming):**
   steps 1–3 prepared in-repo (`RankOne.lean`, invariants, fundamental
   inequality); a scratch bump assessment is in `docs/mathlib-bump-assessment.md`.

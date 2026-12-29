@@ -152,6 +152,12 @@ public import ValuationTheory.Tame.Example14_35ThetaDefect
 public import ValuationTheory.Tame.Example14_54Base
 public import ValuationTheory.Tame.Example14_54Subfield
 public import ValuationTheory.Tame.Example14_54Field
+public import ValuationTheory.Tame.FiniteRankConvex
+public import ValuationTheory.Tame.CoarseningHenselian
+public import ValuationTheory.Tame.Proposition14_41KHelpers
+public import ValuationTheory.Tame.Proposition14_41K
+public import ValuationTheory.Tame.ValuedFieldLanguage
+public import ValuationTheory.Tame.Elementarity14_12
 
 /-!
 # Axiom audit for the worked examples
@@ -1661,3 +1667,60 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isDiscrete_example14_54
 #print axioms ValuativeRel.completeSpace_laurentSeries_example14_54
 #print axioms ValuativeRel.isMaximalField_laurentSeries_example14_54
+
+-- Stage 8: Kuhlmann §14.11–§14.12 (Prop 14.41 K-extremal half, Corollaries 14.42 and 14.46)
+#print axioms ValuativeRel.isFinite_convexSubgroups_of_algebraic_over_finset
+#print axioms ValuativeRel.residueValuativeRelOfCoarsening
+#print axioms ValuativeRel.residueValuativeRelOfCoarsening_vle_iff
+#print axioms ValuativeRel.isHenselian_of_coarsening_and_residue
+#print axioms ValuativeRel.exists_nonHenselian_archimedean_coarsening
+#print axioms ValuativeRel.p41_exists_irreducible_separable_witness
+#print axioms ValuativeRel.p41_separable_of_residue_separable
+#print axioms ValuativeRel.p41_taylor_quad
+#print axioms ValuativeRel.p41_newton_step
+#print axioms ValuativeRel.p41_newton_seq
+#print axioms ValuativeRel.p41_relAlgClosure_finite_convex_nonHenselian
+#print axioms ValuativeRel.isHenselian_of_forall_separable_isKExtremalPoly
+#print axioms ValuativeRel.isAlgebraicallyMaximal_of_forall_isKExtremalPoly
+#print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_of_forall_separable_isKExtremalPoly
+#print axioms ValuativeRel.valuedFieldLanguage
+#print axioms ValuativeRel.valuedFieldStructure
+#print axioms ValuativeRel.vfZero
+#print axioms ValuativeRel.vfOne
+#print axioms ValuativeRel.vfAdd
+#print axioms ValuativeRel.vfNeg
+#print axioms ValuativeRel.vfMul
+#print axioms ValuativeRel.vfNatMul
+#print axioms ValuativeRel.vfPow
+#print axioms ValuativeRel.vfSum
+#print axioms ValuativeRel.realize_vfZero
+#print axioms ValuativeRel.realize_vfOne
+#print axioms ValuativeRel.realize_vfAdd
+#print axioms ValuativeRel.realize_vfNeg
+#print axioms ValuativeRel.realize_vfMul
+#print axioms ValuativeRel.realize_vfNatMul
+#print axioms ValuativeRel.realize_vfPow
+#print axioms ValuativeRel.realize_vfSum
+#print axioms ValuativeRel.vfVle
+#print axioms ValuativeRel.realize_vfVle
+#print axioms ValuativeRel.vfExN
+#print axioms ValuativeRel.realize_vfExN
+#print axioms ValuativeRel.vfPolyEval
+#print axioms ValuativeRel.vfPolyOfVec
+#print axioms ValuativeRel.coeff_vfPolyOfVec
+#print axioms ValuativeRel.natDegree_vfPolyOfVec_le
+#print axioms ValuativeRel.vfPolyOfVec_coeff
+#print axioms ValuativeRel.eval_vfPolyOfVec
+#print axioms ValuativeRel.realize_vfPolyEval
+#print axioms ValuativeRel.vfKExtremalFormula
+#print axioms ValuativeRel.realize_vfKExtremalFormula
+#print axioms ValuativeRel.kExtremalSentence
+#print axioms ValuativeRel.realize_kExtremalSentence
+#print axioms ValuativeRel.vfDerivCoeffTerm
+#print axioms ValuativeRel.vfMulCoeffTerm
+#print axioms ValuativeRel.vfBezoutFormula
+#print axioms ValuativeRel.sepKExtremalSentence
+#print axioms ValuativeRel.algMaximalTheory
+#print axioms ValuativeRel.sepAlgMaximalTheory
+#print axioms ValuativeRel.models_algMaximalTheory_iff
+#print axioms ValuativeRel.models_sepAlgMaximalTheory_iff
