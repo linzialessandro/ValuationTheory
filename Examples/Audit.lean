@@ -22,6 +22,7 @@ public import ValuationTheory.Ostrowski.Equality
 public import ValuationTheory.Defect.Basic
 public import ValuationTheory.Defect.Defectless
 public import ValuationTheory.Defect.Tower
+public import ValuationTheory.Defect.TowerCount
 public import ValuationTheory.Defect.OstrowskiLemma
 public import ValuationTheory.Defect.OstrowskiLemmaGeneral
 public import ValuationTheory.Defect.ResidueCharZero
@@ -681,6 +682,7 @@ It must not appear among the `Examples` library roots in `lakefile.toml`.
 #print axioms ValuativeRel.extensionInertiaDeg_extensionsEquivSigma_symm
 #print axioms ValuativeRel.sum_extensionRamificationIdx_mul_extensionInertiaDeg_tower
 #print axioms ValuativeRel.finsum_extensionRamificationIdx_mul_extensionInertiaDeg_tower
+#print axioms ValuativeRel.natCard_extensions_eq_finrank_tower_iff
 #print axioms ValuativeRel.isDefectlessIn_tower_iff
 #print axioms ValuativeRel.IsDefectlessIn.of_tower
 #print axioms ValuativeRel.IsDefectlessIn.tower_top
