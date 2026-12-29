@@ -167,6 +167,10 @@ public import ValuationTheory.Tame.Theorem14_10Infinite
 public import ValuationTheory.FieldTheory.ArtinSchreierCyclic
 public import ValuationTheory.FieldTheory.ArtinSchreierRealClosed
 public import ValuationTheory.Tame.Theorem14_51
+public import ValuationTheory.Henselian.Lemma9_26
+public import ValuationTheory.Tame.Lemma13_40Helpers
+public import ValuationTheory.Tame.Lemma13_40
+public import ValuationTheory.Tame.Lemma13_48
 
 /-!
 # Axiom audit for the worked examples
@@ -1802,3 +1806,15 @@ open ValuativeExtension in
 #print axioms ValuativeRel.corollary14_52_of_isKaplanskyField
 #print axioms ValuativeRel.corollary14_53
 #print axioms ValuativeRel.corollary14_53_not_perfectField
+#print axioms ValuativeRel.isHenselian_of_separableClosure_eq_bot
+#print axioms ValuativeRel.separableClosure_residueField_eq_bot
+#print axioms ValuativeRel.mem_range_valueGroup_of_pow_mem_of_coprime
+#print axioms ValuativeRel.lemma9_26
+#print axioms ValuativeRel.mem_range_valueGroup_of_pow_mem_of_isDivisible
+#print axioms ValuativeRel.separableClosure_eq_bot_of_relativelyAlgClosed
+#print axioms ValuativeRel.perfectField_of_relativelyAlgClosed
+#print axioms ValuativeRel.lem13_40_residue_separable_and_finrank
+#print axioms ValuativeRel.isTameField_of_relativelyAlgClosed
+#print axioms ValuativeRel.lemma13_40
+#print axioms ValuativeRel.isSeparablyTameField_of_relativelyAlgClosed
+#print axioms ValuativeRel.lemma13_48

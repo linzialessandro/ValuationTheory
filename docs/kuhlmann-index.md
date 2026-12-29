@@ -551,6 +551,10 @@ Theorem 9.1(7):
 
 - `IsHenselian.of_completeSpace_of_isDiscrete` (`ValuationTheory/Henselian/Complete.lean`)
 
+### Lemma 9.26
+
+- `isHenselian_of_separableClosure_eq_bot`, `separableClosure_residueField_eq_bot`, `mem_range_valueGroup_of_pow_mem_of_coprime`, `lemma9_26`, `mem_range_valueGroup_of_pow_mem_of_isDivisible` (`ValuationTheory/Henselian/Lemma9_26.lean`)
+
 ### Lemma 9.35
 
 - `mem_bot_iff_forall_pow_eq_one` (`ValuationTheory/Tame/KummerRoots.lean`)
@@ -952,6 +956,10 @@ Partial: Part 1 only. Construction of the additive polynomial `A(X)` is not form
 
 Partial: Existence and cardinality. The valuation-transcendence-basis clause is not formalized.
 
+### Lemma 13.40
+
+- `isTameField_of_relativelyAlgClosed`, `lemma13_40` (`ValuationTheory/Tame/Lemma13_40.lean`)
+
 ### Lemma 13.43
 
 - `isDefectless_iff_forall_finiteDimensional_isPurelyWild`, `isSeparablyDefectless_iff_forall_finiteDimensional_isPurelyWild` (`ValuationTheory/Tame/SeparablyTame.lean`)
@@ -970,6 +978,10 @@ Partial: Uniqueness of the perfect hull, containment of immediate algebraic exte
 ### Lemma 13.46
 
 - `dense_in_perfectHull_of_isTameField_perfectHull_bot`, `isSeparablyTameField_iff_isTameField_perfectHull_bot` (`ValuationTheory/Tame/SeparablyTame.lean`)
+
+### Lemma 13.48
+
+- `isSeparablyTameField_of_relativelyAlgClosed`, `lemma13_48` (`ValuationTheory/Tame/Lemma13_48.lean`)
 
 ### Theorem 13.51
 
