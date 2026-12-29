@@ -364,6 +364,7 @@ theorem exists_immediate_pthRoot_of_not_isDefectlessIn
         ((isDefectlessIn_iff_not_isImmediate_of_prime_finrank (p := p)
           (ringExpChar_residueField (K := E) (p := p)) hdegM).not.mp hdefM)⟩
 
+omit [ValuativeRel K] [IsHenselian K] hp [CharP K p] in
 theorem finInsepDegree_lt_of_sub {F E L : IntermediateField K K̃} [FiniteDimensional K F]
     [FiniteDimensional K E] [FiniteDimensional K L] [CharP E p] [ExpChar E p] (hEF : E ≤ F)
     (hEL : E ≤ L) (hLF : L ≤ F) (hEsep : E ≤ separableClosure K K̃)
@@ -399,6 +400,7 @@ theorem finInsepDegree_lt_of_sub {F E L : IntermediateField K K̃} [FiniteDimens
     rw [Module.finrank_mul_finrank, (extendScalarsEquiv hEL).toLinearEquiv.finrank_eq,
       Module.finrank_mul_finrank, (extendScalarsEquiv hEF).toLinearEquiv.finrank_eq]; exact hlt_K)
 
+omit [ValuativeRel K] [IsHenselian K] hp [CharP K p] in
 theorem finInsepDegree_lt_of_lift_separableClosure {F L : IntermediateField K K̃}
     [FiniteDimensional K F] [FiniteDimensional K L]
     [FiniteDimensional K (lift (separableClosure K F))]
@@ -422,6 +424,7 @@ theorem finInsepDegree_lt_of_lift_separableClosure {F L : IntermediateField K K�
     exact Nat.eq_of_mul_eq_mul_left (Module.finrank_pos (R := K) (M := E)) h1
   exact finInsepDegree_lt_of_sub (p := p) hEF hEL hLF hEsep hpiEF hfinEF hηF hηL
 
+omit [ValuativeRel K] [IsHenselian K] in
 theorem finInsepDegree_eq_of_isSeparable {L F' : IntermediateField K K̃}
     [FiniteDimensional K L] [FiniteDimensional K F'] (hLF' : L ≤ F')
     [FiniteDimensional K (extendScalars hLF')] [FiniteDimensional L (extendScalars hLF')]

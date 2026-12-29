@@ -180,7 +180,7 @@ theorem mvPolynomial_support_nonempty {σ R : Type*} [CommSemiring R] {f : MvPol
     have hd : d ∉ f.support := fun hmem ↦ h ⟨d, hmem⟩
     simpa [MvPolynomial.notMem_support_iff] using hd)
 
-/-- Monomials in an algebraically independent finite family are linearly independent. -/
+/-- Monomials in an algebraically independent family are linearly independent. -/
 private lemma linearIndependent_prod_pow_of_algebraicIndependent
     {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
     {κ : Type*} [Fintype κ] {r : κ → A} (hr : AlgebraicIndependent R r) :
@@ -220,6 +220,39 @@ private lemma linearIndependent_prod_pow_of_algebraicIndependent
   rw [hsum_eq] at hcoeff
   exact hcoeff
 
+/-- Finitely supported monomials in an algebraically independent family are
+linearly independent. -/
+private lemma linearIndependent_finsupp_prod_pow_of_algebraicIndependent
+    {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
+    {κ : Type*} {r : κ → A} (hr : AlgebraicIndependent R r) :
+    LinearIndependent R (fun b : κ →₀ ℕ ↦ b.prod fun j n ↦ r j ^ n) := by
+  classical
+  rw [linearIndependent_iff']
+  intro s g hg b hb
+  let p : MvPolynomial κ R := ∑ e ∈ s, MvPolynomial.monomial e (g e)
+  have hp_eval : MvPolynomial.aeval r p = 0 := by
+    rw [map_sum]
+    have hterm (e : κ →₀ ℕ) :
+        MvPolynomial.aeval r (MvPolynomial.monomial e (g e)) =
+          g e • e.prod fun j n ↦ r j ^ n := by
+      rw [MvPolynomial.aeval_monomial, Algebra.smul_def]
+    simp_rw [hterm]
+    exact hg
+  have hp0 : p = 0 := hr.eq_zero_of_aeval_eq_zero p hp_eval
+  have hcoeff : p.coeff b = 0 := by
+    rw [hp0]
+    simp
+  rw [MvPolynomial.coeff_sum] at hcoeff
+  have hsum_eq : (∑ e ∈ s, (MvPolynomial.monomial e (g e)).coeff b) = g b := by
+    rw [Finset.sum_eq_single b]
+    · simp [MvPolynomial.coeff_monomial]
+    · intro e _ heb
+      rw [MvPolynomial.coeff_monomial, ite_eq_right heb]
+    · intro hnb
+      exact (hnb hb).elim
+  rw [hsum_eq] at hcoeff
+  exact hcoeff
+
 /-- The residue of a product of powers of valuation-one elements is the product
 of powers of their residues. -/
 private lemma residueOfValOne_prod_pow {F : Type u} [Field F] [ValuativeRel F]
@@ -235,6 +268,28 @@ private lemma residueOfValOne_prod_pow {F : Type u} [Field F] [ValuativeRel F]
     rw [map_pow, Subring.coe_subtype]
   simp only [residueOfValOne, hcoe, map_prod, map_pow]
 
+/-- The residue of a finitely supported product of powers of valuation-one
+elements is the corresponding product of residues. -/
+private lemma residueOfValOne_finsupp_prod_pow {F : Type u} [Field F] [ValuativeRel F]
+    {κ : Type*} {y : κ → F} (hy : ∀ j, valuation F (y j) = 1)
+    (b : κ →₀ ℕ) (hb : valuation F (b.prod fun j n ↦ y j ^ n) = 1) :
+    residueOfValOne hb = b.prod fun j n ↦ residueOfValOne (hy j) ^ n := by
+  have hcoe : (⟨b.prod fun j n ↦ y j ^ n, hb.le⟩ : 𝒪[F]) =
+      b.prod fun j n ↦ (⟨y j, (hy j).le⟩ : 𝒪[F]) ^ n := by
+    apply Subtype.ext
+    simp only [Finsupp.prod]
+    rw [← Subring.coe_subtype, map_prod]
+    refine Finset.prod_congr rfl fun j _ ↦ ?_
+    rw [map_pow, Subring.coe_subtype]
+  simp only [residueOfValOne]
+  rw [hcoe]
+  change IsLocalRing.residue 𝒪[F] (∏ j ∈ b.support, (⟨y j, (hy j).le⟩ : 𝒪[F]) ^ b j) =
+    ∏ j ∈ b.support, residueOfValOne (hy j) ^ b j
+  rw [map_prod]
+  refine Finset.prod_congr rfl fun j _ ↦ ?_
+  rw [map_pow]
+  rfl
+
 variable {K F : Type u} [Field K] [Field F] [Algebra K F]
   [ValuativeRel K] [ValuativeRel F] [ValuativeExtension K F]
 
@@ -243,7 +298,7 @@ standard algebraically valuation independent pair `(x, y)` and a nonzero
 polynomial `f : MvPolynomial (ι ⊕ κ) K`, the valuation of
 `MvPolynomial.aeval (Sum.elim x y) f` is attained at a monomial term of maximal
 value in `f.support`. -/
-theorem exists_max_val_aeval {ι κ : Type*} [Fintype ι] [Fintype κ]
+theorem exists_max_val_aeval {ι κ : Type*} [Fintype ι]
     {x : ι → F} {y : κ → F} (hstd : IsStandardValuationIndependent K x y)
     {f : MvPolynomial (ι ⊕ κ) K} (hf : f ≠ 0) :
     ∃ d₀ ∈ f.support,
@@ -256,25 +311,39 @@ theorem exists_max_val_aeval {ι κ : Type*} [Fintype ι] [Fintype κ]
         valuation F (algebraMap K F (f.coeff d₀)) *
           ∏ i, valuation F (x i) ^ d₀ (Sum.inl i) := by
   classical
-  let sI : Finset (ι → ℕ) := f.support.image fun d i ↦ d (Sum.inl i)
-  let sJ : Finset (κ → ℕ) := f.support.image fun d j ↦ d (Sum.inr j)
+  let left (d : (ι ⊕ κ) →₀ ℕ) : ι → ℕ := fun i ↦ d (Sum.inl i)
+  let right (d : (ι ⊕ κ) →₀ ℕ) : κ →₀ ℕ :=
+    d.comapDomain Sum.inr Sum.inr_injective.injOn
+  let sI : Finset (ι → ℕ) := f.support.image left
+  let sJ : Finset (κ →₀ ℕ) := f.support.image right
+  let leftFinsupp (a : ι → ℕ) : ι →₀ ℕ :=
+    Finsupp.onFinset Finset.univ a fun _ _ ↦ Finset.mem_univ _
   let combine : sI × sJ → ((ι ⊕ κ) →₀ ℕ) := fun p ↦
-    Finsupp.onFinset Finset.univ (Sum.elim p.1.1 p.2.1) fun _ _ ↦ Finset.mem_univ _
+    (leftFinsupp p.1.1).mapDomain Sum.inl + p.2.1.mapDomain Sum.inr
+  have hcomb_inl (p : sI × sJ) (i : ι) : combine p (Sum.inl i) = p.1.1 i := by
+    simp [combine, leftFinsupp, Finsupp.mapDomain_apply_of_injective Sum.inl_injective,
+      Finsupp.mapDomain_of_notMem_range (f := Sum.inr) (x := p.2.1) (a := Sum.inl i)
+        (by rintro ⟨j, hj⟩; cases hj)]
+  have hcomb_inr (p : sI × sJ) (j : κ) : combine p (Sum.inr j) = p.2.1 j := by
+    simp [combine, leftFinsupp, Finsupp.mapDomain_apply_of_injective Sum.inr_injective,
+      Finsupp.mapDomain_of_notMem_range (f := Sum.inl) (x := leftFinsupp p.1.1)
+        (a := Sum.inr j) (by rintro ⟨i, hi⟩; cases hi)]
   have hcomb_inj : Function.Injective combine := by
-    rintro ⟨⟨a₁, _⟩, ⟨b₁, _⟩⟩ ⟨⟨a₂, _⟩, ⟨b₂, _⟩⟩ h
-    have hfun : ∀ k, Sum.elim a₁ b₁ k = Sum.elim a₂ b₂ k := fun k ↦ by
-      simpa [combine] using congrArg (fun d : (ι ⊕ κ) →₀ ℕ ↦ d k) h
-    exact Prod.ext (Subtype.ext (funext fun i ↦ hfun (Sum.inl i)))
-      (Subtype.ext (funext fun j ↦ hfun (Sum.inr j)))
+    intro p q h
+    refine Prod.ext (Subtype.ext (funext fun i ↦ ?_)) (Subtype.ext (Finsupp.ext fun j ↦ ?_))
+    · simpa [hcomb_inl] using congrArg (fun d : (ι ⊕ κ) →₀ ℕ ↦ d (Sum.inl i)) h
+    · simpa [hcomb_inr] using congrArg (fun d : (ι ⊕ κ) →₀ ℕ ↦ d (Sum.inr j)) h
   let ofMem (d : (ι ⊕ κ) →₀ ℕ) (hd : d ∈ f.support) : sI × sJ :=
-    (⟨fun i ↦ d (Sum.inl i), Finset.mem_image.mpr ⟨d, hd, rfl⟩⟩,
-     ⟨fun j ↦ d (Sum.inr j), Finset.mem_image.mpr ⟨d, hd, rfl⟩⟩)
+    (⟨left d, Finset.mem_image.mpr ⟨d, hd, rfl⟩⟩,
+     ⟨right d, Finset.mem_image.mpr ⟨d, hd, rfl⟩⟩)
   have hcomb_ofMem (d : (ι ⊕ κ) →₀ ℕ) (hd : d ∈ f.support) :
       combine (ofMem d hd) = d := by
     ext k
-    cases k <;> simp [combine, ofMem]
+    cases k with
+    | inl i => simp [ofMem, hcomb_inl, left]
+    | inr j => simp [ofMem, hcomb_inr, right]
   let z : sI → F := fun a ↦ ∏ i, x i ^ a.1 i
-  let u : sJ → F := fun b ↦ ∏ j, y j ^ b.1 j
+  let u : sJ → F := fun b ↦ b.1.prod fun j n ↦ y j ^ n
   let c : sI × sJ → K := fun p ↦ f.coeff (combine p)
   have hz_nz : ∀ a : sI, z a ≠ 0 := fun a ↦
     Finset.prod_ne_zero_iff.mpr fun i _ ↦ pow_ne_zero (a.1 i) (hstd.values_indep.ne_zero i)
@@ -283,15 +352,16 @@ theorem exists_max_val_aeval {ι κ : Type*} [Fintype ι] [Fintype κ]
     intro a a' haa' r s hr _
     exact hstd.values_indep.val_mul_prod_ne (fun h ↦ haa' (Subtype.ext h)) hr
   have hu : ∀ b : sJ, valuation F (u b) = 1 := fun b ↦ by
-    simp only [u, map_prod, map_pow, hstd.val_eq_one, one_pow, Finset.prod_const_one]
+    simp only [u, Finsupp.prod, map_prod, map_pow, hstd.val_eq_one, one_pow,
+      Finset.prod_const_one]
   have hindep : LinearIndependent 𝓀[K] (fun b : sJ ↦ residueOfValOne (hu b)) := by
-    have hli := (linearIndependent_prod_pow_of_algebraicIndependent
-      hstd.residues_indep).comp (Subtype.val : sJ → κ → ℕ) Subtype.val_injective
+    have hli := (linearIndependent_finsupp_prod_pow_of_algebraicIndependent
+      hstd.residues_indep).comp (Subtype.val : sJ → κ →₀ ℕ) Subtype.val_injective
     have heq : (fun b : sJ ↦ residueOfValOne (hu b)) =
-        (fun b : κ → ℕ ↦ ∏ j, residueOfValOne (hstd.val_eq_one j) ^ b j) ∘
-          (Subtype.val : sJ → κ → ℕ) := by
+        (fun b : κ →₀ ℕ ↦ b.prod fun j n ↦ residueOfValOne (hstd.val_eq_one j) ^ n) ∘
+          (Subtype.val : sJ → κ →₀ ℕ) := by
       funext b
-      exact residueOfValOne_prod_pow hstd.val_eq_one b.1 (hu b)
+      exact residueOfValOne_finsupp_prod_pow hstd.val_eq_one b.1 (hu b)
     rwa [heq]
   obtain ⟨d₁, hd₁⟩ := mvPolynomial_support_nonempty hf
   have hc : ∃ p : sI × sJ, c p ≠ 0 := by
@@ -300,35 +370,71 @@ theorem exists_max_val_aeval {ι κ : Type*} [Fintype ι] [Fintype κ]
     exact MvPolynomial.mem_support_iff.mp hd₁
   obtain ⟨p₀, hp₀_nz, hp₀_eq, hp₀_le⟩ :=
     exists_max_val_mul z u hz_nz hz_dist hu hindep c hc
+  have hprod (d : (ι ⊕ κ) →₀ ℕ) :
+      d.prod (fun k n ↦ Sum.elim x y k ^ n) =
+        (∏ i, x i ^ d (Sum.inl i)) * (right d).prod fun j n ↦ y j ^ n := by
+    have hd : d = (leftFinsupp (left d)).mapDomain Sum.inl +
+        (right d).mapDomain Sum.inr := by
+      ext k
+      cases k with
+      | inl i =>
+        simp [left, leftFinsupp, Finsupp.mapDomain_apply_of_injective Sum.inl_injective,
+          Finsupp.mapDomain_of_notMem_range (f := Sum.inr) (x := right d) (a := Sum.inl i)
+            (by rintro ⟨j, hj⟩; cases hj)]
+      | inr j =>
+        simp [right, Finsupp.mapDomain_apply_of_injective Sum.inr_injective,
+          Finsupp.mapDomain_of_notMem_range (f := Sum.inl) (x := leftFinsupp (left d))
+            (a := Sum.inr j) (by rintro ⟨i, hi⟩; cases hi)]
+    conv_lhs => rw [hd]
+    rw [Finsupp.prod_add_index' (fun _ ↦ pow_zero _) (fun _ _ _ ↦ pow_add _ _ _),
+      Finsupp.prod_mapDomain_index_inj Sum.inl_injective,
+      Finsupp.prod_mapDomain_index_inj Sum.inr_injective, Finsupp.prod_fintype]
+    · simp [left, leftFinsupp]
+    · intro; exact pow_zero _
   have hsum : (∑ p : sI × sJ, algebraMap K F (c p) * (z p.1 * u p.2)) =
       MvPolynomial.aeval (Sum.elim x y) f := by
-    rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
+    rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq]
     have hsub : f.support ⊆ Finset.univ.image combine := fun d hd ↦
       Finset.mem_image.mpr ⟨ofMem d hd, Finset.mem_univ _, hcomb_ofMem d hd⟩
     have hterm (p : sI × sJ) :
         algebraMap K F (c p) * (z p.1 * u p.2) =
           algebraMap K F (f.coeff (combine p)) *
-            ∏ k, Sum.elim x y k ^ (combine p) k := by
-      rw [Fintype.prod_sum_type]
-      simp [c, z, u, combine]
+            (combine p).prod fun k n ↦ Sum.elim x y k ^ n := by
+      have hz : z p.1 = ∏ i, x i ^ (combine p) (Sum.inl i) := by
+        simp [z, hcomb_inl]
+      have hu' : u p.2 = (right (combine p)).prod fun j n ↦ y j ^ n := by
+        have hre : p.2.1 = right (combine p) := by
+          ext j
+          simp [right, hcomb_inr]
+        change p.2.1.prod (fun j n ↦ y j ^ n) = _
+        rw [hre]
+      rw [hz, hu', hprod]
+    have hsupp_prod (d : (ι ⊕ κ) →₀ ℕ) :
+        (∏ i ∈ d.support, Sum.elim x y i ^ d i) =
+          d.prod fun k n ↦ Sum.elim x y k ^ n :=
+      rfl
     calc (∑ p : sI × sJ, algebraMap K F (c p) * (z p.1 * u p.2))
         _ = ∑ p : sI × sJ, algebraMap K F (f.coeff (combine p)) *
-              ∏ k, Sum.elim x y k ^ (combine p) k :=
+              (combine p).prod fun k n ↦ Sum.elim x y k ^ n :=
             Finset.sum_congr rfl fun p _ ↦ hterm p
         _ = ∑ d ∈ Finset.univ.image combine,
-              algebraMap K F (f.coeff d) * ∏ k, Sum.elim x y k ^ d k := by
+              algebraMap K F (f.coeff d) * d.prod fun k n ↦ Sum.elim x y k ^ n := by
             rw [Finset.sum_image fun p₁ _ p₂ _ h ↦ hcomb_inj h]
         _ = ∑ d ∈ f.support,
-              algebraMap K F (f.coeff d) * ∏ k, Sum.elim x y k ^ d k := by
+              algebraMap K F (f.coeff d) * d.prod fun k n ↦ Sum.elim x y k ^ n := by
             symm
             refine Finset.sum_subset hsub fun d _ hd ↦ ?_
             rw [MvPolynomial.notMem_support_iff.mp hd, map_zero, zero_mul]
+        _ = ∑ d ∈ f.support,
+              algebraMap K F (f.coeff d) * ∏ i ∈ d.support, Sum.elim x y i ^ d i := by
+            refine Finset.sum_congr rfl fun d _ ↦ ?_
+            rw [hsupp_prod]
   have hval_term (p : sI × sJ) :
       valuation F (algebraMap K F (c p) * (z p.1 * u p.2)) =
         valuation F (algebraMap K F (f.coeff (combine p))) *
           ∏ i, valuation F (x i) ^ (combine p) (Sum.inl i) := by
     rw [map_mul, map_mul, hu p.2, mul_one]
-    simp [c, z, combine, map_prod, map_pow]
+    simp [c, z, map_prod, map_pow, hcomb_inl]
   refine ⟨combine p₀, MvPolynomial.mem_support_iff.mpr hp₀_nz, ?_, ?_⟩
   · rw [← hsum, hp₀_eq, hval_term p₀]
   · intro d hd
@@ -338,7 +444,7 @@ theorem exists_max_val_aeval {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 /-- Finite case of **Kuhlmann, Lemma 6.35** (first displayed formula), stated
 using `Finset.sup'` over `f.support`. -/
-theorem valuation_aeval_eq_sup' {ι κ : Type*} [Fintype ι] [Fintype κ]
+theorem valuation_aeval_eq_sup' {ι κ : Type*} [Fintype ι]
     {x : ι → F} {y : κ → F} (hstd : IsStandardValuationIndependent K x y)
     {f : MvPolynomial (ι ⊕ κ) K} (hf : f ≠ 0) :
     valuation F (MvPolynomial.aeval (Sum.elim x y) f) =
@@ -355,21 +461,94 @@ theorem valuation_aeval_eq_sup' {ι κ : Type*} [Fintype ι] [Fintype κ]
 /-- Finite case of **Kuhlmann, Lemma 6.30**: if `(x, y)` is a standard
 algebraically valuation independent pair over `K`, then `Sum.elim x y` is
 algebraically independent over `K`. -/
-theorem algebraicIndependent_sum_elim {ι κ : Type*} [Fintype ι] [Fintype κ]
+theorem algebraicIndependent_sum_elim {ι κ : Type*}
     {x : ι → F} {y : κ → F} (hstd : IsStandardValuationIndependent K x y) :
     AlgebraicIndependent K (Sum.elim x y) := by
+  classical
   rw [algebraicIndependent_iff]
   intro f hf
   by_contra hf0
-  obtain ⟨d₀, hd₀, heq, -⟩ := exists_max_val_aeval hstd hf0
-  rw [hf, map_zero] at heq
-  have hc0 : valuation F (algebraMap K F (f.coeff d₀)) ≠ 0 :=
+  let used : Finset ι :=
+    f.support.biUnion fun d ↦ d.support.preimage Sum.inl Sum.inl_injective.injOn
+  let x' : used → F := fun i ↦ x i.1
+  let ικ : Type _ := used ⊕ κ
+  let emb : ικ → ι ⊕ κ := Sum.map Subtype.val id
+  have hemb : Function.Injective emb :=
+    Sum.map_injective.mpr ⟨Subtype.val_injective, Function.injective_id⟩
+  have hsupp (d : (ι ⊕ κ) →₀ ℕ) (hd : d ∈ f.support) :
+      ∀ k ∈ d.support, k ∈ Set.range emb := by
+    intro k hk
+    cases k with
+    | inl i =>
+      refine ⟨Sum.inl ⟨i, ?_⟩, rfl⟩
+      exact Finset.mem_biUnion.mpr ⟨d, hd, Finset.mem_preimage.mpr hk⟩
+    | inr j => exact ⟨Sum.inr j, rfl⟩
+  let restrict (d : (ι ⊕ κ) →₀ ℕ) (hd : d ∈ f.support) : ικ →₀ ℕ :=
+    d.comapDomain emb (hemb.injOn)
+  have hmap (d : (ι ⊕ κ) →₀ ℕ) (hd : d ∈ f.support) :
+      (restrict d hd).mapDomain emb = d :=
+    Finsupp.mapDomain_comapDomain emb hemb d (hsupp d hd)
+  let f' : MvPolynomial ικ K :=
+    ∑ d ∈ f.support.attach, MvPolynomial.monomial (restrict d.1 d.2) (f.coeff d.1)
+  have hf' : f' ≠ 0 := by
+    obtain ⟨d, hd⟩ := mvPolynomial_support_nonempty hf0
+    intro h0
+    have : f'.coeff (restrict d hd) = 0 := by simp [h0]
+    have hsum : f'.coeff (restrict d hd) = f.coeff d := by
+      simp only [f', MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
+      rw [Finset.sum_eq_single ⟨d, hd⟩]
+      · simp
+      · intro e _ hne
+        refine ite_eq_right fun heq ↦ hne ?_
+        apply Subtype.ext
+        have hmap_eq := congrArg (Finsupp.mapDomain emb) heq
+        simpa [hmap] using hmap_eq
+      · intro hnot
+        exact (hnot (Finset.mem_attach _ _)).elim
+    exact (MvPolynomial.mem_support_iff.mp hd) (hsum ▸ this)
+  have hstd' : IsStandardValuationIndependent K x' y :=
+    { values_indep := fun n hn ↦ by
+        let nι : ι →₀ ℤ := n.mapDomain Subtype.val
+        have : (nι.prod fun i k ↦ valuation F (x i) ^ k) =
+            n.prod fun i k ↦ valuation F (x' i) ^ k := by
+          rw [Finsupp.prod_mapDomain_index_inj Subtype.val_injective]
+        exact Finsupp.mapDomain_injective Subtype.val_injective (hstd.values_indep nι (this ▸ hn))
+      val_eq_one := hstd.val_eq_one
+      residues_indep := hstd.residues_indep }
+  have haeval : MvPolynomial.aeval (Sum.elim x' y) f' =
+      MvPolynomial.aeval (Sum.elim x y) f := by
+    simp only [f', map_sum]
+    rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq]
+    refine Finset.sum_bij (fun d _ ↦ d.1) ?_ ?_ ?_ ?_
+    · intro d _; exact d.2
+    · intro d₁ _ d₂ _ h; exact Subtype.ext h
+    · intro d hd; exact ⟨⟨d, hd⟩, Finset.mem_attach _ _, rfl⟩
+    · intro d _
+      rw [MvPolynomial.aeval_monomial]
+      congr 1
+      change (restrict d.1 d.2).prod (fun k n ↦ Sum.elim x' y k ^ n) =
+        ∏ i ∈ d.1.support, Sum.elim x y i ^ d.1 i
+      have hprod' :
+          (restrict d.1 d.2).prod (fun k n ↦ Sum.elim x' y k ^ n) =
+            ((restrict d.1 d.2).mapDomain emb).prod
+              (fun k n ↦ Sum.elim x y k ^ n) := by
+        rw [Finsupp.prod_mapDomain_index_inj hemb]
+        refine Finsupp.prod_congr fun k _ ↦ ?_
+        cases k <;> rfl
+      rw [hprod', hmap d.1 d.2]
+      rfl
+  have := exists_max_val_aeval (ι := used) hstd' hf'
+  obtain ⟨d₀, hd₀, heq, -⟩ := this
+  have h0 : MvPolynomial.aeval (Sum.elim x' y) f' = 0 := by
+    rw [haeval, hf]
+  rw [h0, map_zero] at heq
+  have hc0 : valuation F (algebraMap K F (f'.coeff d₀)) ≠ 0 :=
     (valuation F).ne_zero_iff.mpr
       ((map_ne_zero_iff _ (algebraMap K F).injective).mpr
         (MvPolynomial.mem_support_iff.mp hd₀))
-  have hx0 : (∏ i, valuation F (x i) ^ d₀ (Sum.inl i)) ≠ 0 :=
+  have hx0 : (∏ i, valuation F (x' i) ^ d₀ (Sum.inl i)) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun i _ ↦
-      pow_ne_zero _ ((valuation F).ne_zero_iff.mpr (hstd.values_indep.ne_zero i))
+      pow_ne_zero _ ((valuation F).ne_zero_iff.mpr (hstd'.values_indep.ne_zero i))
   exact mul_ne_zero hc0 hx0 heq.symm
 
 /-- The monomials `(∏ i, x i ^ a i) * (∏ j, y j ^ b j)` of a finite standard

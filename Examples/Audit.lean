@@ -115,6 +115,7 @@ public import ValuationTheory.Tame.Example14_13Approx
 public import ValuationTheory.Tame.Example14_30Setup
 public import ValuationTheory.Tame.Example14_30Immediate
 public import ValuationTheory.Tame.Example14_30Approx
+public import ValuationTheory.Tame.Example14_30Remark
 public import ValuationTheory.Tame.Example14_33Tower
 public import ValuationTheory.Tame.Example14_33Field
 public import ValuationTheory.Tame.Example14_33Eta
@@ -1409,6 +1410,21 @@ open ValuativeExtension in
 #print axioms ValuativeRel.one_lt_valuation_sub_example14_30
 #print axioms ValuativeRel.distance_example14_30
 #print axioms ValuativeRel.isIdempotentDistance_example14_30
+#print axioms ValuativeRel.ratFuncPerfectHullT
+#print axioms ValuativeRel.example14_30RemarkScaledRoot
+#print axioms ValuativeRel.example14_30RemarkScaledRoot_artinSchreier
+#print axioms ValuativeRel.exists_artinSchreier_root_of_example14_30RemarkPow
+#print axioms ValuativeRel.not_mem_ratFuncPerfectHull_of_example14_30RemarkPow
+#print axioms ValuativeRel.finrank_ratFuncPerfectHull_example14_30RemarkPow
+#print axioms ValuativeRel.subsingleton_extensions_ratFuncPerfectHull_example14_30RemarkPow
+#print axioms ValuativeRel.isImmediate_ratFuncPerfectHull_example14_30RemarkPow
+#print axioms ValuativeRel.not_mem_ratFuncPerfectHull_of_example14_30Remark
+#print axioms ValuativeRel.finrank_ratFuncPerfectHull_example14_30Remark
+#print axioms ValuativeRel.subsingleton_extensions_ratFuncPerfectHull_example14_30Remark
+#print axioms ValuativeRel.isImmediate_ratFuncPerfectHull_example14_30Remark
+#print axioms ValuativeRel.mem_ratFuncPerfectHull_of_pow_eq_inv_t
+#print axioms ValuativeRel.adjoin_eq_bot_of_pow_eq_inv_t
+#print axioms ValuativeRel.exists_mem_ratFuncPerfectHull_pow_eq_inv_t
 
 -- Stage 8: Kuhlmann §14.9 Example 14.33
 #print axioms ValuativeRel.example14_33Seq
