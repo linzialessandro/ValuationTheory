@@ -140,7 +140,7 @@ private lemma from_functionals {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω
         Finset.sum_mul, mul_assoc]
       rw [Finset.sum_comm]
       rw [← h0]; simp only [φ, phiFromFunc, Finset.mul_sum]
-      exact Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun σ _ ↦ (mul_assoc _ _ _).symm
+      exact Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun σ _ ↦ rfl
     have hcoeff0 := Fintype.linearIndependent_iff.mp
       (hb.comp (resHToK0 h) (resHToK0_injective h)) _ hsum_K₀ ⟨ρ, hρ⟩
     have hcoeff0' : ∑ j : Fin d, (ℓ j (conjH ⟨ρ, hρ⟩ (τ₁ * τ₂⁻¹))) • c j = 0 := by
@@ -246,6 +246,83 @@ theorem theorem12_28 {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
           B'.repr (Additive.ofMul τ) = 0).trans (map_zero _).symm)
   exact ⟨A, ϑ, c₀, hA_add, hadj, hϑ_A, hmin⟩
 
+private def conjKer {G A : Type*} [Group G] [AddGroup A] (H N : Subgroup G) (hN : N.Normal)
+    (ℓ₀ : N → A) (hℓ₀_mul : ∀ τ₁ τ₂, ℓ₀ (τ₁ * τ₂) = ℓ₀ τ₁ + ℓ₀ τ₂) : Subgroup G :=
+  have hℓ₀_one : ℓ₀ 1 = 0 :=
+    add_right_cancel (b := ℓ₀ 1) (by rw [zero_add, ← hℓ₀_mul, mul_one])
+  have hℓ₀_inv : ∀ τ, ℓ₀ τ⁻¹ = -ℓ₀ τ := fun τ ↦ by
+    have h1 := hℓ₀_mul τ τ⁻¹; rw [mul_inv_cancel, hℓ₀_one] at h1
+    exact eq_neg_of_add_eq_zero_right h1.symm
+  { carrier := {g | ∃ hg : g ∈ N, ∀ ρ : H,
+      ℓ₀ ⟨ρ.1⁻¹ * g * ρ.1, by simpa only [inv_inv] using hN.conj_mem g hg ρ.1⁻¹⟩ = 0}
+    one_mem' := ⟨N.one_mem, fun ρ ↦ by
+      have h1 : (⟨ρ.1⁻¹ * 1 * ρ.1,
+          by simpa only [inv_inv] using hN.conj_mem 1 N.one_mem ρ.1⁻¹⟩ : N) = 1 :=
+        Subtype.ext (by simp)
+      rw [h1, hℓ₀_one]⟩
+    mul_mem' := fun {a b} ⟨ha, hfa⟩ ⟨hb, hfb⟩ ↦ ⟨N.mul_mem ha hb, fun ρ ↦ by
+      have h1 : (⟨ρ.1⁻¹ * (a * b) * ρ.1,
+          by simpa only [inv_inv] using hN.conj_mem (a * b) (N.mul_mem ha hb) ρ.1⁻¹⟩ : N) =
+          ⟨ρ.1⁻¹ * a * ρ.1, by simpa only [inv_inv] using hN.conj_mem a ha ρ.1⁻¹⟩ *
+          ⟨ρ.1⁻¹ * b * ρ.1, by simpa only [inv_inv] using hN.conj_mem b hb ρ.1⁻¹⟩ :=
+        Subtype.ext (by
+          change ρ.1⁻¹ * (a * b) * ρ.1 = (ρ.1⁻¹ * a * ρ.1) * (ρ.1⁻¹ * b * ρ.1)
+          simp [mul_assoc])
+      rw [h1, hℓ₀_mul, hfa ρ, hfb ρ, add_zero]⟩
+    inv_mem' := fun {a} ⟨ha, hfa⟩ ↦ ⟨N.inv_mem ha, fun ρ ↦ by
+      have h1 : (⟨ρ.1⁻¹ * a⁻¹ * ρ.1,
+          by simpa only [inv_inv] using hN.conj_mem a⁻¹ (N.inv_mem ha) ρ.1⁻¹⟩ : N) =
+          (⟨ρ.1⁻¹ * a * ρ.1, by simpa only [inv_inv] using hN.conj_mem a ha ρ.1⁻¹⟩ : N)⁻¹ :=
+        Subtype.ext (by
+          change ρ.1⁻¹ * a⁻¹ * ρ.1 = (ρ.1⁻¹ * a * ρ.1)⁻¹
+          simp [mul_assoc])
+      rw [h1, hℓ₀_inv, hfa ρ, neg_zero]⟩ }
+
+private lemma conjKer_normal {G A : Type*} [Group G] [AddGroup A]
+    (H N : Subgroup G) (hN : N.Normal)
+    (hHN_top : H ⊔ N = ⊤) (hN_comm : ∀ n₁ ∈ N, ∀ n₂ ∈ N, n₁ * n₂ = n₂ * n₁)
+    (ℓ₀ : N → A) (hℓ₀_mul : ∀ τ₁ τ₂, ℓ₀ (τ₁ * τ₂) = ℓ₀ τ₁ + ℓ₀ τ₂) :
+    (conjKer H N hN ℓ₀ hℓ₀_mul).Normal := ⟨fun g ⟨hgN, hfg⟩ σ ↦ by
+  have : N.Normal := hN
+  obtain ⟨n, hn, h₀, hh₀, rfl⟩ :=
+    (mem_sup_iff_mul_of_normal_left H N σ).mp (hHN_top ▸ Subgroup.mem_top σ)
+  have hconj_eq : n * h₀ * g * (n * h₀)⁻¹ = h₀ * g * h₀⁻¹ := by
+    calc n * h₀ * g * (n * h₀)⁻¹ = n * (h₀ * g * h₀⁻¹) * n⁻¹ := by simp [mul_assoc]
+      _ = (h₀ * g * h₀⁻¹) * n * n⁻¹ := by rw [hN_comm n hn _ (hN.conj_mem g hgN h₀)]
+      _ = h₀ * g * h₀⁻¹ := by simp
+  refine ⟨hN.conj_mem g hgN (n * h₀), fun ρ ↦ ?_⟩
+  let ρ' : H := ⟨h₀⁻¹, H.inv_mem hh₀⟩ * ρ
+  have h1 : (⟨ρ.1⁻¹ * (n * h₀ * g * (n * h₀)⁻¹) * ρ.1,
+      by simpa only [inv_inv] using hN.conj_mem _ (hN.conj_mem g hgN (n * h₀)) ρ.1⁻¹⟩ : N) =
+      ⟨ρ'.1⁻¹ * g * ρ'.1, by simpa only [inv_inv] using hN.conj_mem g hgN ρ'.1⁻¹⟩ :=
+    Subtype.ext (by
+      change ρ.1⁻¹ * (n * h₀ * g * (n * h₀)⁻¹) * ρ.1 = (h₀⁻¹ * ρ.1)⁻¹ * g * (h₀⁻¹ * ρ.1)
+      rw [hconj_eq]; simp [mul_assoc])
+  rw [h1]; exact hfg ρ'⟩
+
+private lemma conjKer_sup_ne_top {G A : Type*} [Group G] [AddGroup A]
+    (H N : Subgroup G) (hN : N.Normal) (hHN_inf : H ⊓ N = ⊥)
+    (hHN_top : H ⊔ N = ⊤) (hN_comm : ∀ n₁ ∈ N, ∀ n₂ ∈ N, n₁ * n₂ = n₂ * n₁)
+    (ℓ₀ : N → A) (hℓ₀_mul : ∀ τ₁ τ₂, ℓ₀ (τ₁ * τ₂) = ℓ₀ τ₁ + ℓ₀ τ₂)
+    (τ₀ : N) (hi₀ : ℓ₀ τ₀ ≠ 0) :
+    H ⊔ conjKer H N hN ℓ₀ hℓ₀_mul ≠ ⊤ := fun htop ↦ by
+  have : (conjKer H N hN ℓ₀ hℓ₀_mul).Normal :=
+    conjKer_normal H N hN hHN_top hN_comm ℓ₀ hℓ₀_mul
+  obtain ⟨k, hk, h₀, hh₀, heq⟩ :=
+    (mem_sup_iff_mul_of_normal_left H (conjKer H N hN ℓ₀ hℓ₀_mul) τ₀.1).mp
+      (htop ▸ Subgroup.mem_top τ₀.1)
+  have hh₀_inf : h₀ ∈ H ⊓ N := ⟨hh₀, by
+    have h1 : h₀ = k⁻¹ * τ₀.1 := by rw [← heq, inv_mul_cancel_left]
+    rw [h1]; exact N.mul_mem (N.inv_mem hk.1) τ₀.2⟩
+  rw [hHN_inf, Subgroup.mem_bot] at hh₀_inf
+  rw [hh₀_inf, mul_one] at heq
+  have h0 := hk.2 1
+  have hτ0 : (⟨(1 : H).1⁻¹ * k * (1 : H).1,
+      by simpa only [inv_inv] using hN.conj_mem k hk.1 (1 : H).1⁻¹⟩ : N) = τ₀ :=
+    Subtype.ext (by simp [heq])
+  rw [hτ0] at h0
+  exact hi₀ h0
+
 private lemma ker_conj_eq_bot_of_isAtom {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     {p : ℕ} {L K₀ : IntermediateField K Ω} [FiniteDimensional K K₀]
     (h : Condition12_9 p L K₀) (hatom : IsAtom L)
@@ -263,42 +340,8 @@ private lemma ker_conj_eq_bot_of_isAtom {K Ω : Type*} [Field K] [Field Ω] [Alg
   let N := K₀_in.fixingSubgroup; let H := L_in.fixingSubgroup
   have : IsGalois K L' := h.isGalois_sup
   obtain ⟨hfinL', hN_norm, hHN_inf, hHN_top, hN_comm, _⟩ := cond12_9_subgroup_props h
-  have : FiniteDimensional K L' := hfinL'; have : N.Normal := hN_norm
-  have hℓ₀_one : ℓ₀ 1 = 0 :=
-    add_right_cancel (b := ℓ₀ 1) (by rw [zero_add, ← hℓ₀_mul, mul_one])
-  have hℓ₀_inv : ∀ τ, ℓ₀ τ⁻¹ = - ℓ₀ τ := fun τ ↦ by
-    have h1 := hℓ₀_mul τ τ⁻¹; rw [mul_inv_cancel, hℓ₀_one] at h1
-    exact eq_neg_of_add_eq_zero_right h1.symm
-  let conjN : H → ∀ g, g ∈ N → N := fun ρ g hg ↦
-    ⟨ρ.1⁻¹ * g * ρ.1, by simpa only [inv_inv] using hN_norm.conj_mem g hg ρ.1⁻¹⟩
-  let K_ker : Subgroup (L' ≃ₐ[K] L') :=
-    { carrier := {g | ∃ hg : g ∈ N, ∀ ρ : H, ℓ₀ (conjN ρ g hg) = 0}
-      one_mem' := ⟨N.one_mem, fun ρ ↦ by
-        have h1 : conjN ρ 1 N.one_mem = 1 := Subtype.ext (by change ρ.1⁻¹ * 1 * ρ.1 = 1; group)
-        rw [h1, hℓ₀_one]⟩
-      mul_mem' := fun ⟨ha, hfa⟩ ⟨hb, hfb⟩ ↦ ⟨N.mul_mem ha hb, fun ρ ↦ by
-        have h1 : conjN ρ _ (N.mul_mem ha hb) = conjN ρ _ ha * conjN ρ _ hb :=
-          Subtype.ext (by
-            change ρ.1⁻¹ * (_ * _) * ρ.1 = (ρ.1⁻¹ * _ * ρ.1) * (ρ.1⁻¹ * _ * ρ.1); group)
-        rw [h1, hℓ₀_mul, hfa ρ, hfb ρ, add_zero]⟩
-      inv_mem' := fun ⟨ha, hfa⟩ ↦ ⟨N.inv_mem ha, fun ρ ↦ by
-        have h1 : conjN ρ _ (N.inv_mem ha) = (conjN ρ _ ha)⁻¹ :=
-          Subtype.ext (by change ρ.1⁻¹ * _⁻¹ * ρ.1 = (ρ.1⁻¹ * _ * ρ.1)⁻¹; group)
-        rw [h1, hℓ₀_inv, hfa ρ, neg_zero]⟩ }
-  have : K_ker.Normal := ⟨fun g hg σ ↦ by
-    obtain ⟨hgN, hfg⟩ := hg
-    obtain ⟨n, hn, h₀, hh₀, rfl⟩ :=
-      (mem_sup_iff_mul_of_normal_left H N σ).mp (hHN_top ▸ Subgroup.mem_top σ)
-    have hconj_eq : n * h₀ * g * (n * h₀)⁻¹ = h₀ * g * h₀⁻¹ := by
-      calc n * h₀ * g * (n * h₀)⁻¹ = n * (h₀ * g * h₀⁻¹) * n⁻¹ := by group
-        _ = (h₀ * g * h₀⁻¹) * n * n⁻¹ := by rw [hN_comm n hn _ (hN_norm.conj_mem g hgN h₀)]
-        _ = h₀ * g * h₀⁻¹ := by group
-    refine ⟨hN_norm.conj_mem g hgN (n * h₀), fun ρ ↦ ?_⟩
-    have h1 : conjN ρ _ (hN_norm.conj_mem g hgN (n * h₀)) =
-        conjN (⟨h₀⁻¹, H.inv_mem hh₀⟩ * ρ) g hgN :=
-      Subtype.ext (by
-        change ρ.1⁻¹ * _ * ρ.1 = (h₀⁻¹ * ρ.1)⁻¹ * g * (h₀⁻¹ * ρ.1); rw [hconj_eq]; group)
-    rw [h1]; exact hfg (⟨h₀⁻¹, H.inv_mem hh₀⟩ * ρ)⟩
+  have : FiniteDimensional K L' := hfinL'
+  let K_ker := conjKer H N hN_norm ℓ₀ hℓ₀_mul
   have hK_bot : K_ker = ⊥ := by
     let M_in := fixedField (H ⊔ K_ker)
     have hM_le_L : M_in ≤ L_in := by
@@ -317,15 +360,7 @@ private lemma ker_conj_eq_bot_of_isAtom {K Ω : Type*} [Field K] [Field Ω] [Alg
       have htop : H ⊔ K_ker = ⊤ := by
         have h1 := fixingSubgroup_fixedField (H ⊔ K_ker); change M_in.fixingSubgroup = _ at h1
         rw [hMbot, fixingSubgroup_bot] at h1; exact h1.symm
-      obtain ⟨k, hk, h₀, hh₀, heq⟩ :=
-        (mem_sup_iff_mul_of_normal_left H K_ker τ₀.1).mp (htop ▸ Subgroup.mem_top τ₀.1)
-      have hh₀_inf : h₀ ∈ H ⊓ N := ⟨hh₀, by
-        have h1 : h₀ = k⁻¹ * τ₀.1 := by rw [← heq]; group
-        rw [h1]; exact N.mul_mem (N.inv_mem hk.1) τ₀.2⟩
-      rw [hHN_inf, Subgroup.mem_bot] at hh₀_inf; rw [hh₀_inf, mul_one] at heq
-      have h0 := hk.2 1
-      have hτ0 : conjN 1 k hk.1 = τ₀ := Subtype.ext (by simp [conjN, heq])
-      rw [hτ0] at h0; exact hi₀ h0
+      exact conjKer_sup_ne_top H N hN_norm hHN_inf hHN_top hN_comm ℓ₀ hℓ₀_mul τ₀ hi₀ htop
     · have hHK : H ⊔ K_ker = H := by
         have h1 := fixingSubgroup_fixedField (H ⊔ K_ker); change M_in.fixingSubgroup = _ at h1
         rw [hML] at h1; exact h1.symm
@@ -398,6 +433,7 @@ theorem lemma12_30_31 {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
         (fun ρ hρ hconj ↦ hτ ρ hρ hconj 0))
   exact ⟨A, ϑ, c₀, hA_add, hadj, hϑ_A, hmin,
     hA_sub (Subring.closure (Set.range (fun ρ : K₀ ≃ₐ[K] K₀ ↦ (ρ b : Ω))))
-      (fun _ ↦ by simpa using Subring.one_mem _) (fun σ ↦ Subring.subset_closure ⟨σ, rfl⟩)⟩
+      (fun _ ↦ by rw [map_one]; exact Subring.one_mem _)
+      (fun σ ↦ Subring.subset_closure ⟨σ, rfl⟩)⟩
 
 end FieldTheory
