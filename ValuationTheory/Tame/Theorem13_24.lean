@@ -52,7 +52,7 @@ theorem minimalPurelyWild_condition12_9 {K : Type u} [Field K] [ValuativeRel K] 
       isGalois_sup := hgal_sup, finiteDimensional_sup := hfin, isGalois_sup_K' := hgal_r
       comm_gal := hcomm, pow_gal := hpow }
 
-lemma charP_residueField_of_charP (K : Type*) [Field K] [ValuativeRel K]
+lemma theorem13_24_charP_residueField (K : Type*) [Field K] [ValuativeRel K]
     (p : ℕ) [hp : Fact p.Prime] [CharP K p] : CharP 𝓀[K] p := by
   have hp0 : (p : 𝓀[K]) = 0 := by
     have hO : (p : 𝒪[K]) = 0 := Subtype.ext (by simp)
@@ -221,7 +221,7 @@ theorem theorem13_24_exists_additivePoly {K : Type u} [Field K] [ValuativeRel K]
       IntermediateField.adjoin K {(ϑ : AlgebraicClosure K)} = L ∧
       Polynomial.aeval (ϑ : AlgebraicClosure K) A = algebraMap K (AlgebraicClosure K) c ∧
       minpoly K (ϑ : AlgebraicClosure K) = A - Polynomial.C c := by
-  have : CharP 𝓀[K] p := charP_residueField_of_charP K p
+  have : CharP 𝓀[K] p := theorem13_24_charP_residueField K p
   obtain ⟨K₀, _, hK₀_fin, h0⟩ :=
     FieldTheory.lemma12_25 (minimalPurelyWild_condition12_9 (p := p) hL hsep)
   have : FiniteDimensional K K₀ := hK₀_fin; have : IsGalois K K₀ := h0.isGalois_K'

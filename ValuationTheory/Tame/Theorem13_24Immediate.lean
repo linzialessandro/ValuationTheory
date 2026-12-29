@@ -41,7 +41,7 @@ theorem theorem13_24_exists_additivePoly_of_isImmediate
   classical
   have : CharP k p := ⟨fun n ↦ by
     rw [← (algebraMap k K).injective.eq_iff, map_natCast, map_zero, CharP.cast_eq_zero_iff K p]⟩
-  have : CharP 𝓀[K] p := charP_residueField_of_charP K p
+  have : CharP 𝓀[K] p := theorem13_24_charP_residueField K p
   obtain ⟨φ, hφ⟩ : ∃ φ : AlgebraicClosure k →+* AlgebraicClosure K,
       φ.comp (algebraMap k (AlgebraicClosure k)) =
         (algebraMap K (AlgebraicClosure K)).comp (algebraMap k K) := by

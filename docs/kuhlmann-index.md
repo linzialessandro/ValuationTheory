@@ -784,9 +784,29 @@ Partial: Henselian base and `Ω = K̃`. Separably / inseparably defectless varia
 
 ## Chapter 12
 
+### Lemma 12.3 (a)
+
+- `prod_X_sub_C_isAdditivePoly` (`ValuationTheory/FieldTheory/AdditivePolynomialRoots.lean`)
+
 ### Corollary 12.3
 
 - `IsAdditivePolynomial.rootAddSubgroup` (`ValuationTheory/Tame/AdditivePolynomial.lean`)
+
+### Condition (12.9) and Lemma 12.25
+
+- `Condition12_9`, `lemma12_25` (`ValuationTheory/FieldTheory/AdditivePolynomialRoots.lean`)
+
+### Lemma 12.26
+
+- `IsMonicAdditivePoly`, `IsMonicAdditivePoly.aeval_add`, `cond12_9_subgroup_props`, `lemma12_26_core`, `resHToK0`, `resHToK0_apply`, `resHToK0_injective` (`ValuationTheory/FieldTheory/Lemma12_26.lean`)
+
+### Theorem 12.28
+
+- `theorem12_28` (`ValuationTheory/FieldTheory/Theorem12_28.lean`)
+
+### Lemmas 12.30–12.31
+
+- `lemma12_30_31` (`ValuationTheory/FieldTheory/Theorem12_28.lean`)
 
 ## Chapter 13. The tame and the wild valuation theory
 
@@ -888,8 +908,8 @@ Partial: Henselian / `Ω = K̃` setting. The second sentence is read with the ta
 ### Theorem 13.24
 
 - `IsMinimalPurelyWild`, `minimalPurelyWild_ramification_structure` (`ValuationTheory/Tame/MinimalPurelyWild.lean`)
-
-Partial: Part 1 only. Construction of the additive polynomial `A(X)` is not formalized.
+- `minimalPurelyWild_condition12_9`, `theorem13_24_exists_additivePoly` (`ValuationTheory/Tame/Theorem13_24.lean`)
+- `theorem13_24_exists_additivePoly_of_isImmediate` (`ValuationTheory/Tame/Theorem13_24Immediate.lean`)
 
 ### Theorem 13.25
 

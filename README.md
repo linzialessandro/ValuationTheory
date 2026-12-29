@@ -80,8 +80,10 @@ The numbered-result index is [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
   independence and Ax's trace-diameter theorem (§13.2–13.3), the finite defectless form of Corollary 6.10 (`Corollary6_10.lean`), Artin–Schreier
   extensions (§13.4, Lemmas 13.15–13.18), Kummer extensions (§13.5, Lemmas
   13.19–13.22 plus Chapter 9 prerequisites Lemmas 9.35–9.36 and Corollary 9.37),
-  field complements and uniqueness of maximal purely wild extensions
-  (§13.6–13.8), tame / algebraically maximal / separably tame fields
+  minimal purely wild extensions and additive polynomials (Ch. 12: Lemma 12.3(a),
+  Lemmas 12.25–12.26, Theorem 12.28, Lemmas 12.30–12.31 in `ValuationTheory/FieldTheory/`;
+  §13.6 Theorem 13.24 Parts 1–2), field complements and uniqueness of maximal purely wild
+  extensions (§13.7–13.8), tame / algebraically maximal / separably tame fields
   (§13.9–13.10, including Lemmas 13.40 and 13.48 and Chapter 9 prerequisite Lemma 9.26), Kaplansky fields (§13.11), and much of Kuhlmann Chapter 14:
   Lemma 14.26 (`Lemma14_26Packaged.lean`), Proposition 14.27
   (`Proposition14_27.lean`), §§14.1–14.8, Theorems 14.36–14.37,
