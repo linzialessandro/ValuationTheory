@@ -171,6 +171,7 @@ public import ValuationTheory.Henselian.Lemma9_26
 public import ValuationTheory.Tame.Lemma13_40Helpers
 public import ValuationTheory.Tame.Lemma13_40
 public import ValuationTheory.Tame.Lemma13_48
+public import ValuationTheory.Tame.Corollary6_10
 
 /-!
 # Axiom audit for the worked examples
@@ -1818,3 +1819,8 @@ open ValuativeExtension in
 #print axioms ValuativeRel.lemma13_40
 #print axioms ValuativeRel.isSeparablyTameField_of_relativelyAlgClosed
 #print axioms ValuativeRel.lemma13_48
+#print axioms ValuativeRel.exists_isValuationBasis_of_isDefectlessIn_of_valuativeExtension
+#print axioms ValuativeRel.isSphericallyComplete_of_isValuationBasis_of_isSphericallyComplete
+#print axioms ValuativeRel.isMaximalField_of_isValuationBasis_of_isMaximalField
+#print axioms ValuativeRel.corollary6_10_of_mul_eq_finrank
+#print axioms ValuativeRel.corollary6_10_of_isDefectlessIn

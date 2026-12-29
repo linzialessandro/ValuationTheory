@@ -77,7 +77,7 @@ The numbered-result index is [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
 - **Stage 8 (`ValuationTheory/Tame/`, in progress):**
   tame, unramified, and purely wild extensions (§13.1, including arbitrary
   algebraic linear disjointness in `PurelyWildConverse.lean`), valuation
-  independence and Ax's trace-diameter theorem (§13.2–13.3), Artin–Schreier
+  independence and Ax's trace-diameter theorem (§13.2–13.3), the finite defectless form of Corollary 6.10 (`Corollary6_10.lean`), Artin–Schreier
   extensions (§13.4, Lemmas 13.15–13.18), Kummer extensions (§13.5, Lemmas
   13.19–13.22 plus Chapter 9 prerequisites Lemmas 9.35–9.36 and Corollary 9.37),
   field complements and uniqueness of maximal purely wild extensions

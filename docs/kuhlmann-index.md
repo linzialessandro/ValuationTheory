@@ -45,6 +45,12 @@ Lemma 5.6(d):
 - `lifted_valuationBasis_independent`, `linearIndependent_lifted_valuationBasis` (`ValuationTheory/Tame/Lemma14_26.lean`)
 - `isImmediate_compositum_of_isImmediate_of_isDefectlessIn` (`ValuationTheory/Tame/Lemma14_26Immediacy.lean`)
 
+### Corollary 6.10
+
+- `exists_isValuationBasis_of_isDefectlessIn_of_valuativeExtension`, `isSphericallyComplete_of_isValuationBasis_of_isSphericallyComplete`, `isMaximalField_of_isValuationBasis_of_isMaximalField`, `corollary6_10_of_mul_eq_finrank`, `corollary6_10_of_isDefectlessIn` (`ValuationTheory/Tame/Corollary6_10.lean`)
+
+Partial: Finite extensions. Proved when `L/K` has a valuation basis, when `e(L/K) f(L/K) = [L : K]`, and when `L/K` is defectless with a unique extension of the valuation. The vs-defectless statement for extensions of arbitrary degree is not formalized, and the defectless statement without uniqueness of the extension is false.
+
 ### Lemma 6.12
 
 - `valuation_independence`, `exists_max_val_mul`, `linearIndependent_of_val_distinct_coset` (`ValuationTheory.lean`)
@@ -982,6 +988,16 @@ Partial: Uniqueness of the perfect hull, containment of immediate algebraic exte
 ### Lemma 13.48
 
 - `isSeparablyTameField_of_relativelyAlgClosed`, `lemma13_48` (`ValuationTheory/Tame/Lemma13_48.lean`)
+
+### §13.11 remark (no extensions of degree `p` ⇒ Kaplansky)
+
+- Partial: `isKaplanskyField_of_forall_not_dvd_finrank` (`ValuationTheory/Tame/Theorem13_52.lean`) under the stronger hypothesis
+  "no finite extension of degree divisible by `p`"; (KAP1) and (KAP2) follow from the literal hypothesis.
+- Doubtful as printed (not machine-checked): let `K` be the maximal Galois 2-extension of the perfect hull
+  of `𝔽₂(t)`, with the trivial valuation. Then `K` is perfect and has no Galois 2-extensions, so no
+  extension of degree 2. An `A₄`-extension of `𝔽₂(t)` exists (`A₄` is solvable) and is linearly disjoint
+  from `K`, since `A₄` has no nontrivial 2-group quotient; its fixed field of `C₃` gives a separable
+  extension of `K` of degree 4, so (KAP3) fails for `Kv = K`.
 
 ### Theorem 13.51
 
