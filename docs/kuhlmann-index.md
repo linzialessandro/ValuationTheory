@@ -1020,6 +1020,11 @@ Partial: Uniqueness of the perfect hull, containment of immediate algebraic exte
 
 - `IsExtremal.isInseparablyDefectless` (`ValuationTheory/Tame/InseparablyDefectlessExtremal.lean`)
 
+### Corollary 14.4
+
+- `inseparablyDefectlessTheory`, `models_inseparablyDefectlessTheory_iff`, `insepDefectlessSentence`, `realize_insepDefectlessSentence`, `vfPIndepFormula`, `realize_vfPIndepFormula`, `vfPPolyKExtremalFormula`, `realize_vfPPolyKExtremalFormula`, `vfMonomialTerm`, `realize_vfMonomialTerm`, `vfSub`, `realize_vfSub`, `vfAllN`, `realize_vfAllN`, `vfProd`, `realize_vfProd`, `vfBigAnd`, `realize_vfBigAnd` (`ValuationTheory/Tame/Corollary14_4.lean`)
+- `pBasisMonom`, `pBasisMonom_snoc`, `pBasisMonom_indep_iff`, `pBasisMonom_adjoin_basis`, `exists_pBasisMonom_basis` (`ValuationTheory/Tame/Corollary14_4Basis.lean`)
+
 ### Theorem 14.5
 
 - `isInseparablyDefectless_iff_isDefectlessIn_pthPowers`, `isInseparablyDefectless_iff_finrank_pthPowers_eq`, `isInseparablyDefectless_iff_isDefectlessIn_pthRootField`, `finiteDimensional_pthRootField_of_finiteDimensional_pthPowers`, `inertiaDeg_pthPowers_eq_finrank_pthPowers`, `pow_range_index_eq_of_finite_index`, `ramificationIdx_pthPowers_eq_pow_index` (`ValuationTheory/Tame/FiniteInseparability.lean`)
@@ -1060,8 +1065,8 @@ Theorem 14.5(d):
 ### Theorem 14.10
 
 - `isInseparablyDefectless_of_adjoin_eq_top`, `isInseparablyDefectless_henselization_of_adjoin_eq_top` (`ValuationTheory/Tame/Theorem14_10.lean`)
-
-Partial: Finite standard valuation transcendence basis, with `F = K(x, y)`. The infinite case is not formalized.
+- `exists_finset_adjoin_of_adjoin_eq_top`, `isStandardValuationIndependent_finset_and_compl`, `val_mem_range_of_pow_mem_range_finset_adjoin` (`ValuationTheory/Tame/Theorem14_10Helpers.lean`)
+- `isInseparablyDefectless_of_adjoin_eq_top_general`, `isInseparablyDefectless_henselization_of_adjoin_eq_top_general` (`ValuationTheory/Tame/Theorem14_10Infinite.lean`)
 
 ### Corollary 14.11
 
