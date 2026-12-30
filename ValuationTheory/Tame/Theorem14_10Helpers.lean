@@ -32,7 +32,8 @@ variable {K F : Type u} [Field K] [Field F] [Algebra K F]
   [ValuativeRel K] [ValuativeRel F] [ValuativeExtension K F]
   {ι κ : Type*} {x : ι → F} {y : κ → F}
 omit [ValuativeRel K] [ValuativeRel F] [ValuativeExtension K F] in
-/-- Every finite subset of `K(x, y)` lies in `K(x|_I, y|_J)` for finite `I, J`. -/
+/-- Every finite subset of `K(x, y)` lies in `K(x|_I, y|_J)` for finite `I, J`.
+(Kuhlmann, Theorem 14.10) -/
 lemma exists_finset_adjoin_of_adjoin_eq_top
     (hgen : IntermediateField.adjoin K (Set.range (Sum.elim x y)) = ⊤) (s : Finset F) :
     ∃ (I : Finset ι) (J : Finset κ), ∀ a ∈ s,
@@ -374,7 +375,8 @@ private lemma isStandardValuationIndependent_finset_and_compl_aux
       rw [hR0, AddMonoidAlgebra.coeff_zero] at hR_coeff
       exact MvPolynomial.mem_support_iff.mp he₀ hR_coeff.symm
 /-- Restricting a standard valuation independent pair to a finite subset `(I, J)` and its
-complement over `F₀ = K(x|_I, y|_J)` preserves standard valuation independence. -/
+complement over `F₀ = K(x|_I, y|_J)` preserves standard valuation independence.
+(Kuhlmann, Theorem 14.10) -/
 lemma isStandardValuationIndependent_finset_and_compl
     (hstd : IsStandardValuationIndependent K x y) (I : Finset ι) (J : Finset κ) :
     let F₀ : IntermediateField K F :=
@@ -464,7 +466,8 @@ private lemma val_mem_range_of_pow_mem_range_finset_adjoin_aux
   refine ⟨valuation F₀ c, ?_⟩
   rw [mapValueGroupWithZero_valuation (A := F₀) (B := F), hval_a]
   simp only [hn0, zpow_zero, Finset.prod_const_one, mul_one]
-/-- `v(F) / v(F₀)` is torsion-free when `F = K(x, y)` and `F₀ = K(x|_I, y|_J)`. -/
+/-- `v(F) / v(F₀)` is torsion-free when `F = K(x, y)` and `F₀ = K(x|_I, y|_J)`.
+(Kuhlmann, Theorem 14.10) -/
 lemma val_mem_range_of_pow_mem_range_finset_adjoin
     (hstd : IsStandardValuationIndependent K x y)
     (hgen : IntermediateField.adjoin K (Set.range (Sum.elim x y)) = ⊤)

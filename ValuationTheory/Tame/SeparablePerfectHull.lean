@@ -46,11 +46,12 @@ variable {K : Type u} {L : Type v} {Ω : Type w}
   [Field K] [Field L] [Field Ω] [Algebra K L] [Algebra L Ω] [Algebra K Ω]
   [IsScalarTower K L Ω] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- The image of `L` as an intermediate field of `Ω / K`. -/
+/-- The image of `L` as an intermediate field of `Ω / K`. (Kuhlmann, Lemma 6.65) -/
 noncomputable def extensionImage : IntermediateField K Ω :=
   (IsScalarTower.toAlgHom K L Ω).fieldRange
 
-/-- The field `K^{1/p^n}` of `p^n`-th roots of elements of `K`, inside `Ω`. -/
+/-- The field `K^{1/p^n}` of `p^n`-th roots of elements of `K`, inside `Ω`.
+(Kuhlmann, Lemma 6.65) -/
 noncomputable def pthRootLevel (n : ℕ) : IntermediateField K Ω :=
   haveI : CharP Ω p :=
     charP_of_injective_algebraMap (algebraMap K Ω).injective p
@@ -85,20 +86,20 @@ noncomputable def pthRootLevel (n : ℕ) : IntermediateField K Ω :=
 
 variable {n : ℕ} {x : Ω}
 
-/-- Membership in `K^{1/p^n}`. -/
+/-- Membership in `K^{1/p^n}`. (Kuhlmann, Lemma 6.65) -/
 theorem mem_pthRootLevel :
     x ∈ pthRootLevel (K := K) (Ω := Ω) (p := p) n ↔
       x ^ p ^ n ∈ (algebraMap K Ω).range :=
   Iff.rfl
 
-/-- `K^{1/p^0}` is the image of `K` in `Ω`. -/
+/-- `K^{1/p^0}` is the image of `K` in `Ω`. (Kuhlmann, Lemma 6.65) -/
 theorem pthRootLevel_zero :
     pthRootLevel (K := K) (Ω := Ω) (p := p) 0 =
       (⊥ : IntermediateField K Ω) := by
   ext y
   simp [mem_pthRootLevel, IntermediateField.mem_bot]
 
-/-- The levels `K^{1/p^n}` increase with `n`. -/
+/-- The levels `K^{1/p^n}` increase with `n`. (Kuhlmann, Lemma 6.65) -/
 theorem pthRootLevel_mono {m : ℕ} (h : n ≤ m) :
     pthRootLevel (K := K) (Ω := Ω) (p := p) n ≤
       pthRootLevel (K := K) (Ω := Ω) (p := p) m := by
@@ -109,19 +110,21 @@ theorem pthRootLevel_mono {m : ℕ} (h : n ≤ m) :
     rw [← pow_mul, ← pow_add, Nat.add_sub_of_le h]
   rw [this, ← hk, ← map_pow]
 
-/-- Every level `K^{1/p^n}` is contained in the perfect hull of `K` in `Ω`. -/
+/-- Every level `K^{1/p^n}` is contained in the perfect hull of `K` in `Ω`.
+(Kuhlmann, Lemma 6.65) -/
 theorem pthRootLevel_le_perfectClosure (n : ℕ) :
     pthRootLevel (K := K) (Ω := Ω) (p := p) n ≤ perfectClosure K Ω := by
   intro y hy
   exact (mem_perfectClosure_iff_pow_mem p).mpr ⟨n, hy⟩
 
-/-- Every element of the perfect hull of `K` lies in some level `K^{1/p^n}`. -/
+/-- Every element of the perfect hull of `K` lies in some level `K^{1/p^n}`.
+(Kuhlmann, Lemma 6.65) -/
 theorem exists_mem_pthRootLevel_of_mem_perfectClosure
     (hx : x ∈ perfectClosure K Ω) :
     ∃ n, x ∈ pthRootLevel (K := K) (Ω := Ω) (p := p) n :=
   (mem_perfectClosure_iff_pow_mem p).mp hx
 
-/-- An element of `K^{1/p^n}` is integral over `K`. -/
+/-- An element of `K^{1/p^n}` is integral over `K`. (Kuhlmann, Lemma 6.65) -/
 theorem isIntegral_of_mem_pthRootLevel
     (hx : x ∈ pthRootLevel (K := K) (Ω := Ω) (p := p) n) :
     IsIntegral K x := by
@@ -130,7 +133,7 @@ theorem isIntegral_of_mem_pthRootLevel
     Polynomial.monic_X_pow_sub_C a (pow_ne_zero n (Nat.Prime.ne_zero Fact.out)), ?_⟩
   simp [ha]
 
-/-- `K^{1/p^n} / K` is algebraic. -/
+/-- `K^{1/p^n} / K` is algebraic. (Kuhlmann, Lemma 6.65) -/
 theorem isAlgebraic_pthRootLevel (n : ℕ) :
     Algebra.IsAlgebraic K (pthRootLevel (K := K) (Ω := Ω) (p := p) n) :=
   ⟨fun x ↦ by

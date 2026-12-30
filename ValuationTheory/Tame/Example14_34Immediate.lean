@@ -34,6 +34,7 @@ universe u
 
 namespace ValuativeRel
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem exists_units_pow_prime_pow
     {G : Type*} [CommGroup G] {p : ℕ}
     (hdiv : ∀ γ : G, ∃ δ : G, δ ^ p = γ) :
@@ -50,6 +51,7 @@ theorem exists_units_pow_prime_pow
     refine ⟨ε, ?_⟩
     rw [pow_succ, pow_mul, hε, hδ]
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem units_eq_one_of_pow_eq_one
     {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] {x : Γˣ} {n : ℕ}
     (hn : n ≠ 0) (hx : x ^ n = 1) : x = 1 := by
@@ -62,7 +64,7 @@ theorem units_eq_one_of_pow_eq_one
   · exact (ne_of_gt (one_lt_pow₀ hgt hn) hxval).elim
 
 /-- A finite extension of a field with `p`-divisible value group still has
-`p`-divisible value group. -/
+`p`-divisible value group. (Kuhlmann, Example 14.34) -/
 theorem exists_valueGroup_pth_root_of_finiteDimensional
     {K L : Type u} [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
@@ -178,7 +180,7 @@ theorem exists_valueGroup_pth_root_example14_34
   simpa [δ, Units.val_pow_eq_pow_val] using this
 
 /-- If `k` is algebraically closed, every intermediate field of the algebraic
-closure has algebraically closed residue field. -/
+closure has algebraically closed residue field. (Kuhlmann, Example 14.34) -/
 theorem isAlgClosed_residueField_intermediate_example14_34
     [IsAlgClosed k] (M : IntermediateField K₀ Kbar) :
     letI := example14_33FieldValuativeRel k p

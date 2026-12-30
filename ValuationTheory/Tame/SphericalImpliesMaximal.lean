@@ -30,6 +30,7 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma approxBall_eq_closedBall {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L]
     (himm : IsImmediate K L) (x : L) (c : K) :

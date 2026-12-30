@@ -35,7 +35,8 @@ variable {K : Type u} [Field K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- Enlarging the base can only decrease the degree of a finite compositum. -/
+/-- Enlarging the base can only decrease the degree of a finite compositum.
+(Kuhlmann, Lemma 14.1) -/
 theorem finrank_extendScalars_sup_le {E0 E1 F : IntermediateField K K̃}
     (h01 : E0 ≤ E1) [FiniteDimensional K F]
     [FiniteDimensional E0 (IntermediateField.extendScalars
@@ -87,7 +88,7 @@ theorem finrank_extendScalars_sup_le {E0 E1 F : IntermediateField K K̃}
   simpa using finrank_le_of_span_eq_top hspan
 
 /-- A finite approximation that already realises the compositum degree remains
-exact after any further enlargement of the base. -/
+exact after any further enlargement of the base. (Kuhlmann, Lemma 14.1) -/
 theorem finrank_extendScalars_sup_eq_of_le {E0 E1 E F : IntermediateField K K̃}
     (h0 : E0 ≤ E1) (h1 : E1 ≤ E) [FiniteDimensional K F]
     [FiniteDimensional E0 (IntermediateField.extendScalars

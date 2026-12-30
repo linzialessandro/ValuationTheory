@@ -35,7 +35,7 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
 local notation "K̃" => AlgebraicClosure K
 
 omit [ValuativeRel K] [IsHenselian K] in
-/-- The compositum `F ⊔ L` is finite over `F` when `L/K` is finite. -/
+/-- The compositum `F ⊔ L` is finite over `F` when `L/K` is finite. (Kuhlmann, Lemma 6.8) -/
 theorem finiteDimensional_extendScalars_sup_left_of_finite
     (L F : IntermediateField K K̃) [FiniteDimensional K L] :
     FiniteDimensional F

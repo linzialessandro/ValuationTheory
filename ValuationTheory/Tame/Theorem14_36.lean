@@ -39,7 +39,8 @@ def HasSeparableCompletion (K : Type u) [Field K] [ValuativeRel K] [IsHenselian 
 variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
 local notation "Kc" => Completion K
 /-- `Completion K` satisfies `HasSeparableCompletion` (every finite defectless `L / Completion K`
-has a valuation basis over the complete field `Completion K`, so `L` is complete). -/
+has a valuation basis over the complete field `Completion K`, so `L` is complete).
+(Kuhlmann, Theorem 14.36) -/
 theorem hasSeparableCompletion_completion {p : ℕ} [hp : Fact p.Prime] [CharP K p] :
     letI : CharP (Completion K) p :=
       charP_of_injective_algebraMap (algebraMap K (Completion K)).injective p

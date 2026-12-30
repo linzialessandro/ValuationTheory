@@ -111,7 +111,8 @@ private theorem exists_pow_pow_eq {K : Type u} {Ω : Type w} [Field K] [Field Ω
       _ = w ^ p ^ n := congrArg (· ^ p ^ n) hz
       _ = y := hw
 
-/-- Mac Lane's criterion implies linear disjointness from every level `K^{1/p^n}`. -/
+/-- Mac Lane's criterion implies linear disjointness from every level `K^{1/p^n}`.
+(Kuhlmann, Lemma 6.65) -/
 theorem linearDisjoint_pthRootLevel_of_isSeparableExtension
     (hsep : IsSeparableExtension K L p) (n : ℕ) :
     (extensionImage (K := K) (L := L) (Ω := Ω)).LinearDisjoint
@@ -223,7 +224,7 @@ theorem linearDisjoint_pthRootLevel_of_isSeparableExtension
 
 omit [PerfectField Ω] in
 /-- Linear disjointness from every finite level `K^{1/p^n}` implies linear
-disjointness from the perfect hull. -/
+disjointness from the perfect hull. (Kuhlmann, Lemma 6.65) -/
 theorem linearDisjoint_perfectClosure_of_forall_pthRootLevel
     (h : ∀ n, (extensionImage (K := K) (L := L) (Ω := Ω)).LinearDisjoint
       (pthRootLevel (K := K) (Ω := Ω) (p := p) n)) :

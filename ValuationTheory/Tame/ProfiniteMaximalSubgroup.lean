@@ -25,13 +25,14 @@ namespace ValuativeRel
 section FiniteGroupHelper
 variable {G : Type*} [Group G] {p : ℕ}
 
-/-- If `H` is a maximal proper subgroup of `G` and `¬ N ≤ H`, then `H ⊔ N = ⊤`. -/
+/-- If `H` is a maximal proper subgroup of `G` and `¬ N ≤ H`, then `H ⊔ N = ⊤`.
+(Kuhlmann, Lemma 13.23) -/
 theorem sup_eq_top_of_isCoatom_of_not_le {H N : Subgroup G}
     (hH : IsCoatom H) (hNH : ¬ N ≤ H) : H ⊔ N = ⊤ :=
   hH.2 (H ⊔ N) (lt_of_le_of_ne le_sup_left fun h ↦ hNH (h ▸ le_sup_right))
 
 /-- If `H` is maximal proper in `G` and `E ≤ N` is `H`-invariant with `N ⊓ H ≤ E`,
-then `E = N ⊓ H` or `E = N`. -/
+then `E = N ⊓ H` or `E = N`. (Kuhlmann, Lemma 13.23) -/
 theorem eq_inf_or_eq_of_isCoatom_of_conj_mem {H N E : Subgroup G}
     (hH : IsCoatom H) (hDE : N ⊓ H ≤ E) (hEN : E ≤ N)
     (hEconj : ∀ h ∈ H, ∀ e ∈ E, h * e * h⁻¹ ∈ E) : E = N ⊓ H ∨ E = N := by
@@ -49,7 +50,8 @@ theorem eq_inf_or_eq_of_isCoatom_of_conj_mem {H N E : Subgroup G}
     obtain ⟨h, hh, e, he, rfl⟩ : n ∈ HE := (hH.2 HE h) ▸ Subgroup.mem_top n
     exact E.mul_mem (hDE ⟨by simpa using N.mul_mem hn (N.inv_mem (hEN he)), hh⟩) he
 
-/-- For a finite `p`-group `G`, commutators and `p`-th powers lie in `frattini G`. -/
+/-- For a finite `p`-group `G`, commutators and `p`-th powers lie in `frattini G`.
+(Kuhlmann, Lemma 13.23) -/
 theorem commutator_and_pow_mem_frattini_of_isPGroup [Finite G] [hp : Fact p.Prime]
     (hG : IsPGroup p G) :
     (∀ x y : G, x * y * x⁻¹ * y⁻¹ ∈ frattini G) ∧ ∀ x : G, x ^ p ∈ frattini G := by
@@ -102,7 +104,7 @@ theorem commutator_and_pow_mem_frattini_of_isPGroup [Finite G] [hp : Fact p.Prim
   · exact (hco M hM).2 x
 
 /-- In a finite group `G`, if `H` is maximal proper and `N ⊴ G` with `¬ N ≤ H`,
-then `Φ(N) ≤ (N ⊓ H).subgroupOf N`. -/
+then `Φ(N) ≤ (N ⊓ H).subgroupOf N`. (Kuhlmann, Lemma 13.23) -/
 theorem frattini_le_subgroupOf_inf_of_isCoatom [Finite G]
     {H N : Subgroup G} [hNnorm : N.Normal] (hH : IsCoatom H) (hNH : ¬ N ≤ H) :
     frattini N ≤ (N ⊓ H).subgroupOf N := by
@@ -171,6 +173,7 @@ theorem isMulCommutative_and_pow_quotient_inf_of_isCoatom_of_isPGroup [Finite G]
   · obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective q
     rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff]; exact hΦ (hpow x)
 
+/-- Helper for Kuhlmann Lemma 13.23. -/
 theorem not_exists_normal_between_inf_of_isCoatom {H N : Subgroup G} (hH : IsCoatom H) :
     ¬ ∃ E : Subgroup G, E.Normal ∧ N ⊓ H < E ∧ E < N := by
   rintro ⟨E, hEnorm, hDE, hEN⟩
@@ -236,6 +239,7 @@ theorem exists_openNormalSubgroup_le_of_isCoatom {H : ClosedSubgroup G} (hH : Is
       fun hlt ↦ hxHU (by change x ∈ HU.toSubgroup; rw [hH.2 HU hlt]; trivial)
   exact ⟨U, hUnorm, hUopen, (congrArg ClosedSubgroup.toSubgroup hEq) ▸ le_sup_right⟩
 
+/-- Helper for Kuhlmann Lemma 13.23. -/
 theorem isOpen_of_isCoatom_closedSubgroup {H : ClosedSubgroup G} (hH : IsCoatom H) :
     IsOpen (H : Set G) :=
   let ⟨_, _, hUopen, hUH⟩ := exists_openNormalSubgroup_le_of_isCoatom hH

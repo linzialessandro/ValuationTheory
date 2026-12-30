@@ -29,6 +29,7 @@ universe u v
 
 namespace ValuativeRel
 
+/-- Helper for Kuhlmann Corollary 11.9. -/
 def subRingEquiv {Ω A B : Type*} [Ring Ω] [SetLike A Ω] [SetLike B Ω]
     [SubringClass A Ω] [SubringClass B Ω] {S : A} {T : B}
     (h1 : ∀ x ∈ S, x ∈ T) (h2 : ∀ x ∈ T, x ∈ S) : S ≃+* T :=
@@ -36,6 +37,7 @@ def subRingEquiv {Ω A B : Type*} [Ring Ω] [SetLike A Ω] [SetLike B Ω]
       fun _ ↦ rfl, fun _ ↦ rfl⟩,
     fun _ _ ↦ rfl, fun _ _ ↦ rfl⟩
 
+/-- Helper for Kuhlmann Corollary 11.9. -/
 theorem exists_algEquiv_pi {F M Ω : Type*} [Field F] [Field M] [Field Ω]
     [Algebra F M] [Algebra F Ω] [IsAlgClosed Ω] [FiniteDimensional F M]
     [IsPurelyInseparable F M] :
@@ -51,6 +53,7 @@ theorem exists_algEquiv_pi {F M Ω : Type*} [Field F] [Field M] [Field Ω]
       let ⟨n, y, hy⟩ := IsPurelyInseparable.pow_mem F (ringExpChar F) (e.symm x)
       ⟨n, y, e.symm.injective (by rw [e.symm.commutes, map_pow]; exact hy)⟩, ⟨e⟩⟩
 
+/-- Helper for Kuhlmann Corollary 11.9. -/
 theorem comap_algEquiv_eq_of_isHenselian {F A B : Type*} [Field F] [Field A] [Field B]
     [Algebra F A] [Algebra F B] [Algebra.IsAlgebraic F A] [ValuativeRel F] [IsHenselian F]
     [wA : ValuativeRel A] [ValuativeRel B] [hFA : ValuativeExtension F A] [ValuativeExtension F B]
@@ -63,6 +66,7 @@ theorem comap_algEquiv_eq_of_isHenselian {F A B : Type*} [Field F] [Field A] [Fi
       rw [e.commutes, e.commutes, vle_iff_vle]⟩
   exact congrArg Subtype.val (Subsingleton.elim v ⟨wA, hFA⟩)
 
+/-- Helper for Kuhlmann Corollary 11.9. -/
 theorem ramIdx_inertiaDeg_eq_of_isHenselian {F A B : Type*} [Field F] [Field A] [Field B]
     [Algebra F A] [Algebra F B] [Algebra.IsAlgebraic F B] [ValuativeRel F] [IsHenselian F]
     [wA : ValuativeRel A] [wB : ValuativeRel B] [hFA : ValuativeExtension F A]
@@ -173,6 +177,7 @@ theorem isInseparablyDefectless_congr_ringEquiv {K : Type u} {L : Type v} [Field
     rw [e.apply_symm_apply, e.apply_symm_apply]),
    fun hL ↦ hL.of_ringEquiv e he⟩
 
+/-- Helper for Kuhlmann Corollary 11.9. -/
 theorem isInsep_comap_congr {Ω A B : Type*} [Field Ω] [ValuativeRel Ω] [Field A] [Field B]
     (f : A →+* Ω) (g : B →+* Ω) (e : A ≃+* B) (he : ∀ x, g (e x) = f x) :
     (letI := ValuativeRel.comap f; IsInseparablyDefectless A) ↔
@@ -190,7 +195,8 @@ section OverAlgClosure
 variable {K : Type u} [Field K]
 local notation "K̃" => AlgebraicClosure K
 
-/-- For separable `F / K` in char `p > 0`, `perfectHull F = perfectHull ⊥ ⊔ F`. -/
+/-- For separable `F / K` in char `p > 0`, `perfectHull F = perfectHull ⊥ ⊔ F`.
+(Kuhlmann, Corollary 11.9) -/
 theorem perfectHull_eq_perfectHull_bot_sup_of_isSeparable {p : ℕ} [hp : Fact p.Prime] [CharP K p]
     (F : IntermediateField K K̃) [Algebra.IsSeparable K F] :
     perfectHull F = perfectHull (⊥ : IntermediateField K K̃) ⊔ F := by
@@ -232,7 +238,7 @@ theorem perfectHull_eq_perfectHull_bot_sup_of_isSeparable {p : ℕ} [hp : Fact p
   rwa [show f y = x from invFrobPow_pow n x] at hxT
 
 /-- Every finite purely inseparable `M / F` (`F / K` separable, char `p > 0`) lies in `E ⊔ F` for
-some finite purely inseparable `E / K`. -/
+some finite purely inseparable `E / K`. (Kuhlmann, Corollary 11.9) -/
 theorem exists_finiteDimensional_isPurelyInseparable_le_sup {p : ℕ} [hp : Fact p.Prime]
     [CharP K p] (F : IntermediateField K K̃) [Algebra.IsSeparable K F]
     (M : IntermediateField F K̃) [FiniteDimensional F M] [IsPurelyInseparable F M] :

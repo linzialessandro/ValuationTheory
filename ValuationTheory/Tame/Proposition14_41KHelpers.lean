@@ -21,6 +21,7 @@ open Polynomial
 universe u
 namespace ValuativeRel
 
+/-- Helper for Kuhlmann Proposition 14.41. -/
 lemma p41_exists_irreducible_separable_witness {L : Type u} [Field L] [ValuativeRel L]
     (hnh : ¬ IsHenselian L) :
     ∃ (g : Polynomial 𝒪[L]) (c₀ : 𝒪[L]), g.Monic ∧ Irreducible (g.map (algebraMap 𝒪[L] L)) ∧
@@ -146,6 +147,7 @@ lemma p41_exists_irreducible_separable_witness {L : Type u} [Field L] [Valuative
       · exact hstep G₁ G₂ hprod hG₁_monic (by omega) h1
       · exact hstep G₂ G₁ (mul_comm G₁ G₂ ▸ hprod) hG₂_monic (by omega) h2
 
+/-- Helper for Kuhlmann Proposition 14.41. -/
 lemma p41_separable_of_residue_separable {L : Type u} [Field L] [ValuativeRel L]
     {g : Polynomial 𝒪[L]} (hg : g.Monic)
     (hsep : (g.map (IsLocalRing.residue 𝒪[L])).Separable) :
@@ -248,6 +250,7 @@ lemma p41_separable_of_residue_separable {L : Type u} [Field L] [ValuativeRel L]
     (right_ne_zero_of_mul (by rw [← hq]; exact one_ne_zero)), hD_monic.natDegree_map res] at h0
   omega
 
+/-- Helper for Kuhlmann Proposition 14.41. -/
 lemma p41_taylor_quad {R : Type*} [CommRing R] (f : Polynomial R) (a h : R) :
     ∃ r : R, f.eval (a + h) = f.eval a + f.derivative.eval a * h + h ^ 2 * r := by
   induction f using Polynomial.induction_on' with
@@ -266,6 +269,7 @@ lemma p41_taylor_quad {R : Type*} [CommRing R] (f : Polynomial R) (a h : R) :
     obtain ⟨r, hr⟩ := hpow n
     exact ⟨c * r, by simp only [eval_monomial, derivative_monomial, hr]; ring⟩
 
+/-- Helper for Kuhlmann Proposition 14.41. -/
 lemma p41_newton_step {L : Type u} [Field L] [ValuativeRel L]
     (g : Polynomial 𝒪[L]) (c : 𝒪[L]) (hlt : valuation L (g.eval c).1 < 1)
     (hu : IsUnit (g.derivative.eval c)) :
@@ -304,6 +308,7 @@ lemma p41_newton_step {L : Type u} [Field L] [ValuativeRel L]
     exact (IsLocalRing.maximalIdeal 𝒪[L]).sub_mem hmem hd_sub
   exact ⟨c', hval_le, by rw [show c' - c = h from add_sub_cancel_left c h]; exact hh_mem, hu'⟩
 
+/-- Helper for Kuhlmann Proposition 14.41. -/
 lemma p41_newton_seq {L : Type u} [Field L] [ValuativeRel L]
     (g : Polynomial 𝒪[L]) (c₀ : 𝒪[L]) (hlt : valuation L (g.eval c₀).1 < 1)
     (hu : IsUnit (g.derivative.eval c₀)) :
@@ -326,6 +331,7 @@ lemma p41_newton_seq {L : Type u} [Field L] [ValuativeRel L]
   let seq : ∀ n, P n := Nat.rec ⟨c₀, by simp, hu⟩ hstep
   exact ⟨fun n ↦ (seq n).1, fun n ↦ (seq n).2.1⟩
 
+/-- Helper for Kuhlmann Proposition 14.41. -/
 lemma p41_relAlgClosure_finite_convex_nonHenselian {K : Type u} [Field K] [ValuativeRel K]
     (hnh : ¬ IsHenselian K) :
     ∃ (K₁ : Subfield K), (∀ x : K, IsAlgebraic K₁ x → x ∈ K₁) ∧

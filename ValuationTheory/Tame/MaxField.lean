@@ -31,11 +31,13 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
+/-- Helper for Kuhlmann Theorem 8.22. -/
 lemma card_lt_maxAmbient_of_le_gravett {α : Type u}
     (h : Cardinal.mk α ≤ Cardinal.mk (GravettAmbient K)) :
     Cardinal.mk α < Cardinal.mk (MaxAmbient K) :=
   h.trans_lt gravett_lt_maxAmbient
 
+/-- Helper for Kuhlmann Theorem 8.22. -/
 lemma card_compl_eq_of_mk_eq {α : Type u} {s t : Set α}
     (hst : Cardinal.mk s = Cardinal.mk t)
     (hs : Cardinal.mk s < Cardinal.mk α) :
@@ -47,7 +49,7 @@ lemma card_compl_eq_of_mk_eq {α : Type u} {s t : Set α}
     exact mk_compl_eq_mk_compl_finite_same hst
 
 /-- An injection of a small type into the power-set ambient can be
-chosen to extend a given injection of a subtype. -/
+chosen to extend a given injection of a subtype. (Kuhlmann, Theorem 8.22) -/
 theorem exists_embedding_extend_maxAmbient {M L : Type u}
     (hL : Cardinal.mk L ≤ Cardinal.mk (GravettAmbient K))
     (ι : M ↪ MaxAmbient K) (f : M ↪ L) :

@@ -138,13 +138,14 @@ noncomputable def example14_35MaximalField (k : Type u) [Field k] (p : ℕ)
       (AlgebraicClosure (example14_35Field k p)) :=
   Classical.choose (exists_maximal_example14_35Admissible (k := k) (p := p))
 
-/-- `example14_35MaximalField k p` is maximal among admissible extensions. -/
+/-- `example14_35MaximalField k p` is maximal among admissible extensions.
+(Kuhlmann, Example 14.35) -/
 theorem example14_35MaximalField_maximal :
     Maximal (example14_35Admissible (k := k) (p := p))
       (example14_35MaximalField k p) :=
   Classical.choose_spec (exists_maximal_example14_35Admissible (k := k) (p := p))
 
-/-- `example14_35MaximalField k p` is admissible. -/
+/-- `example14_35MaximalField k p` is admissible. (Kuhlmann, Example 14.35) -/
 theorem example14_35MaximalField_admissible :
     example14_35Admissible (k := k) (p := p) (example14_35MaximalField k p) :=
   (example14_35MaximalField_maximal (k := k) (p := p)).prop
@@ -382,7 +383,7 @@ theorem isPurelyWildField_example14_35MaximalField [IsAlgClosed k] :
   isPurelyWildField_intermediate_example14_35 (example14_35MaximalField k p)
 
 /-- Adjoin an element `ϑ ∈ Kbar` to an intermediate field `M` as an intermediate field
-of `Kbar / K₀`. -/
+of `Kbar / K₀`. (Kuhlmann, Example 14.35) -/
 noncomputable def example14_35Adjoin (M : IntermediateField K₀ Kbar) (ϑ : Kbar) :
     IntermediateField K₀ Kbar :=
   (M⟮ϑ⟯ : IntermediateField M Kbar).restrictScalars K₀

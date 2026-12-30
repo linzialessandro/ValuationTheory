@@ -30,11 +30,13 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma algebraMap_vle_iff {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L] (a b : K) :
     algebraMap K L a ≤ᵥ algebraMap K L b ↔ a ≤ᵥ b :=
   ValuativeExtension.vle_iff_vle (A := K) (B := L) a b
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma exists_radius_of_isImmediate {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L]
     (himm : IsImmediate K L) (x : L) (c : K) (hx : x ≠ algebraMap K L c) :
@@ -71,12 +73,14 @@ lemma exists_radius_of_isImmediate {L : Type u} [Field L] [Algebra K L]
         hv
     exact (valuation L).vle_iff_le.mpr this
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma valuation_sub_le_max {L : Type u} [Field L] [ValuativeRel L]
     (x y : L) :
     valuation L (x - y) ≤ max (valuation L x) (valuation L y) := by
   simpa [sub_eq_add_neg, Valuation.map_neg] using
     Valuation.map_add_le_max' (valuation L) x (-y)
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma approxBall_nested {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L] (x : L) :
     IsNestedBallFamily (approxBall (K := K) x) := by
@@ -126,6 +130,7 @@ lemma approxBall_nested {L : Type u} [Field L] [Algebra K L]
       exact max_le (ha'.trans h) hcd
     exact (valuation L).vle_iff_le.mpr this
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma approxBall_nonempty {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L] (x : L) (c : K) :
     (approxBall (K := K) x c).Nonempty :=

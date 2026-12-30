@@ -36,6 +36,8 @@ universe u
 
 namespace ValuativeRel
 
+/-- Characteristic zero of the residue field implies characteristic zero of the field
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma charZero_of_charZero_residue {K : Type u} [Field K] [v : ValuativeRel K]
     (h : CharZero (letI := v; 𝓀[K])) : CharZero K := by
   let := v
@@ -44,7 +46,8 @@ lemma charZero_of_charZero_residue {K : Type u} [Field K] [v : ValuativeRel K]
   have hm : (m : 𝒪[K]) = n := Subtype.ext (by simpa using hmn)
   simpa using congrArg (IsLocalRing.residue 𝒪[K]) hm
 
-/-- An algebraic extension of a trivial valuation is the trivial valuation. -/
+/-- An algebraic extension of a trivial valuation is the trivial valuation
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma isTrivial_of_mem_extensions_of_isTrivial {K L : Type u} [Field K] [Field L]
     [Algebra K L] [Algebra.IsAlgebraic K L] {w : ValuativeRel K} {wL : ValuativeRel L}
     (hw : IsTrivial w) (hwL : wL ∈ @extensions K L _ _ _ w) : IsTrivial wL := by
@@ -86,6 +89,8 @@ lemma isTrivial_of_mem_extensions_of_isTrivial {K L : Type u} [Field K] [Field L
       exact heval
   exact hxO
 
+/-- A field with the trivial valuation is henselian
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma isHenselian_of_isTrivial {K : Type u} [Field K] [v : ValuativeRel K]
     (hv : IsTrivial v) : IsHenselian K := by
   rw [isHenselian_iff_subsingleton_extensions_algebraicClosure]
@@ -98,10 +103,14 @@ lemma isHenselian_of_isTrivial {K : Type u} [Field K] [v : ValuativeRel K]
     ((isCoarsening_iff_integer_le _ _).mpr (h2 ▸ le_top))
     ((isCoarsening_iff_integer_le _ _).mpr (h1 ▸ le_top))
 
+/-- A non-henselian valued field has a nontrivial valuation
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma not_isTrivial_of_not_isHenselian {K : Type u} [Field K] [v : ValuativeRel K]
     (h : ¬ IsHenselian K) : ¬ IsTrivial v :=
   mt isHenselian_of_isTrivial h
 
+/-- The henselization of a henselian-by-finite field is a normal extension
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma normal_henselization_of_isHenselianByFinite {K : Type u} [Field K]
     [v : ValuativeRel K] (h : IsHenselianByFinite K) :
     Normal K (Henselization K) := by
@@ -180,6 +189,8 @@ theorem exists_independent_extension_henselization_of_isTrivial_henselianPart
                 (Henselization.inst K) _).mp hx))
   exact ⟨v', hv'_ext', hv'_ne, hind⟩
 
+/-- A second extension of `v` to the henselization is conjugate to the henselian valuation
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma exists_conjugation_of_isHenselianByFinite {K : Type u} [Field K]
     [v : ValuativeRel K] (h : IsHenselianByFinite K)
     {v' : ValuativeRel (Henselization K)}
@@ -251,6 +262,8 @@ lemma exists_conjugation_of_isHenselianByFinite {K : Type u} [Field K]
       (by simp [hσ2i])
   rw [hx, map_div₀, map_div₀, hσr, hσs]
 
+/-- The average `(x + σ x) / 2` of a henselian-by-finite conjugation lies in `K`
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma avg_mem_range_algebraMap {K : Type u} [Field K] [v : ValuativeRel K]
     (h : IsHenselianByFinite K) {σ : Henselization K ≃ₐ[K] Henselization K}
     (hσ1 : σ ≠ 1) (hσ2 : ∀ x, σ (σ x) = x) (x : Henselization K) :
@@ -295,6 +308,8 @@ lemma avg_mem_range_algebraMap {K : Type u} [Field K] [v : ValuativeRel K]
       rw [hy, map_div₀, hmap, hmap, hz]
     exact (hσ1 hσeq).elim
 
+/-- An extension of a non-henselian valuation to the henselization is nontrivial
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma not_isTrivial_extension_henselization {K : Type u} [Field K] [v : ValuativeRel K]
     (h : ¬ IsHenselian K) {w : ValuativeRel (Henselization K)}
     (hw : w ∈ extensions K (Henselization K)) : ¬ IsTrivial w := fun htr ↦

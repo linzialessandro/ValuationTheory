@@ -29,12 +29,13 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- The image in `K` of a subset of `K^{1/p}` under Frobenius. -/
+/-- The image in `K` of a subset of `K^{1/p}` under Frobenius. (Kuhlmann, Lemma 14.1) -/
 def frobeniusImageSet (L : IntermediateField K (AlgebraicClosure K))
     (_hL : L ≤ pthRootField K) : Set K :=
   { y | ∃ x : pthRootField K, (x : AlgebraicClosure K) ∈ L ∧
       pthRootFieldEquiv x = y }
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem mem_frobeniusImageSet {L : IntermediateField K (AlgebraicClosure K)}
     {hL : L ≤ pthRootField K} {y : K} :
     y ∈ frobeniusImageSet L hL ↔
@@ -43,7 +44,7 @@ theorem mem_frobeniusImageSet {L : IntermediateField K (AlgebraicClosure K)}
   Iff.rfl
 
 /-- The Frobenius image of a subextension of `K^{1/p} / K` is a subextension of
-`K / K^p`. -/
+`K / K^p`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImage
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :
@@ -70,24 +71,27 @@ noncomputable def frobeniusImage
     rintro _ ⟨x, hx, rfl⟩
     refine ⟨x⁻¹, inv_mem hx, map_inv₀ _ _⟩
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem mem_frobeniusImage {L : IntermediateField K (AlgebraicClosure K)}
     {hL : L ≤ pthRootField K} {y : K} :
     y ∈ frobeniusImage L hL ↔ y ∈ frobeniusImageSet L hL :=
   Iff.rfl
 
-/-- A chosen Frobenius preimage of an element of the image field. -/
+/-- A chosen Frobenius preimage of an element of the image field. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusPreimage
     {L : IntermediateField K (AlgebraicClosure K)}
     {hL : L ≤ pthRootField K} (y : frobeniusImage L hL) : L :=
   ⟨(Classical.choose y.2).1, (Classical.choose_spec y.2).1⟩
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem frobeniusPreimage_spec
     {L : IntermediateField K (AlgebraicClosure K)}
     {hL : L ≤ pthRootField K} (y : frobeniusImage L hL) :
     pthRootFieldEquiv (Classical.choose y.2) = y.1 :=
   (Classical.choose_spec y.2).2
 
-/-- Frobenius identifies a finite subextension of `K^{1/p}` with its image. -/
+/-- Frobenius identifies a finite subextension of `K^{1/p}` with its image.
+(Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImageEquiv
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :
@@ -109,6 +113,7 @@ noncomputable def frobeniusImageEquiv
     apply Subtype.ext
     exact frobeniusPreimage_spec y
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem frobeniusImageEquiv_apply
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) (x : L) :
@@ -116,13 +121,14 @@ theorem frobeniusImageEquiv_apply
       pthRootFieldEquiv ⟨x.1, hL x.2⟩ :=
   rfl
 
-/-- The image of a `K`-basis of `L ≤ K^{1/p}` under Frobenius. -/
+/-- The image of a `K`-basis of `L ≤ K^{1/p}` under Frobenius. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImageBasisFun
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) [FiniteDimensional K L] :
     Fin (Module.finrank K L) → frobeniusImage L hL :=
   fun i ↦ frobeniusImageEquiv L hL (Module.finBasis K L i)
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem frobenius_sum_smul
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) [FiniteDimensional K L]
@@ -148,7 +154,7 @@ theorem frobenius_sum_smul
     frobeniusImageEquiv_apply]
 
 /-- The image of a finite subextension of `K^{1/p}` is finite over `K^p`, of the
-same degree. -/
+same degree. (Kuhlmann, Lemma 14.1) -/
 theorem finrank_frobeniusImage
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) [FiniteDimensional K L] :
@@ -223,7 +229,7 @@ instance finiteDimensional_frobeniusImage
     FiniteDimensional (pthPowers K p) (frobeniusImage L hL) :=
   (finrank_frobeniusImage L hL).1
 
-/-- The preimage in `K^{1/p}` of a subextension of `K / K^p`. -/
+/-- The preimage in `K^{1/p}` of a subextension of `K / K^p`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusPreimageField
     (M : IntermediateField (pthPowers K p) K) :
     IntermediateField K (AlgebraicClosure K) where
@@ -247,6 +253,7 @@ noncomputable def frobeniusPreimageField
     rintro _ ⟨x, rfl, hx⟩
     exact ⟨x⁻¹, rfl, by simpa [map_inv₀] using inv_mem hx⟩
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem frobeniusPreimageField_le_pthRootField
     (M : IntermediateField (pthPowers K p) K) :
     frobeniusPreimageField M ≤ pthRootField K := by
@@ -254,6 +261,7 @@ theorem frobeniusPreimageField_le_pthRootField
   obtain ⟨y, rfl, _⟩ := hx
   exact y.2
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem mem_frobeniusPreimageField
     {M : IntermediateField (pthPowers K p) K} {x : AlgebraicClosure K} :
     x ∈ frobeniusPreimageField M ↔
@@ -261,7 +269,7 @@ theorem mem_frobeniusPreimageField
         pthRootFieldEquiv y ∈ M :=
   Iff.rfl
 
-/-- Frobenius sends the preimage of `M` back onto `M`. -/
+/-- Frobenius sends the preimage of `M` back onto `M`. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusImage_preimageField
     (M : IntermediateField (pthPowers K p) K) :
     frobeniusImage (frobeniusPreimageField M)
@@ -280,7 +288,7 @@ theorem frobeniusImage_preimageField
         simpa using hy⟩
     · exact pthRootFieldEquiv.apply_symm_apply y
 
-/-- The preimage of the Frobenius image of `L` is `L`. -/
+/-- The preimage of the Frobenius image of `L` is `L`. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusPreimageField_image
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :
@@ -294,7 +302,7 @@ theorem frobeniusPreimageField_image
   · intro hx
     exact ⟨⟨x, hL hx⟩, rfl, ⟨⟨x, hL hx⟩, hx, rfl⟩⟩
 
-/-- A `K^p`-basis of `M` pulls back to a spanning family of the preimage. -/
+/-- A `K^p`-basis of `M` pulls back to a spanning family of the preimage. (Kuhlmann, Lemma 14.1) -/
 theorem finiteDimensional_frobeniusPreimageField
     (M : IntermediateField (pthPowers K p) K)
     [FiniteDimensional (pthPowers K p) M] :

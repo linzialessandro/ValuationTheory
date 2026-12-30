@@ -53,7 +53,7 @@ scoped instance valuativeIsUniformAddGroup (K : Type*) [Field K] [ValuativeRel K
     IsUniformAddGroup K :=
   isUniformAddGroup_of_addCommGroup
 
-/-- The completion `K^c` of a valued field `(K, v)`. -/
+/-- The completion `K^c` of a valued field `(K, v)`. (Kuhlmann, §14.10) -/
 noncomputable abbrev Completion (K : Type u) [Field K] [ValuativeRel K] : Type u :=
   UniformSpace.Completion K
 

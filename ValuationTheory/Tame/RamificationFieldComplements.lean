@@ -35,6 +35,7 @@ local notation "Kˢᵉᵖ" => separableClosure K (AlgebraicClosure K)
 
 section Helpers
 
+/-- Helper for Kuhlmann Theorem 13.32. -/
 theorem isProPGroup_of_closedSubgroup_le {p : ℕ}
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [TotallyDisconnectedSpace G] [T2Space G]
@@ -67,6 +68,7 @@ theorem isProPGroup_of_closedSubgroup_le {p : ℕ}
   exact (hWN_p.of_injective ι hι_inj).of_surjective π fun q ↦ by
     obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective q; exact ⟨QuotientGroup.mk x, rfl⟩
 
+/-- Helper for Kuhlmann Theorem 13.32. -/
 theorem isProPPrimeGroup_quotient_of_mul_eq_top {p : ℕ}
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [T2Space G]
@@ -104,6 +106,7 @@ theorem isProPPrimeGroup_quotient_of_mul_eq_top {p : ℕ}
       continuous_toFun := eHomeo.symm.continuous
       continuous_invFun := eHomeo.continuous }
 
+/-- Helper for Kuhlmann Theorem 13.32. -/
 noncomputable def subInSep (L : IntermediateField K K̃) :
     IntermediateField K Kˢᵉᵖ where
   carrier := {x : Kˢᵉᵖ | x.1 ∈ L}
@@ -114,10 +117,12 @@ noncomputable def subInSep (L : IntermediateField K K̃) :
   inv_mem' _ hx := L.inv_mem hx
   algebraMap_mem' k := L.algebraMap_mem k
 
+/-- Helper for Kuhlmann Theorem 13.32. -/
 noncomputable def ramFieldInSep [ValuativeRel K] [IsHenselian K] :
     IntermediateField K Kˢᵉᵖ :=
   subInSep (absoluteRamificationField K)
 
+/-- Helper for Kuhlmann Theorem 13.32. -/
 noncomputable def ramFieldInSepEquiv [ValuativeRel K] [IsHenselian K] :
     ramFieldInSep (K := K) ≃ₐ[K] absoluteRamificationField K where
   toFun x := ⟨x.1.1, x.2⟩
@@ -128,6 +133,7 @@ noncomputable def ramFieldInSepEquiv [ValuativeRel K] [IsHenselian K] :
   map_add' _ _ := rfl
   commutes' _ := rfl
 
+/-- Helper for Kuhlmann Theorem 13.32. -/
 theorem isGalois_ramFieldInSep [ValuativeRel K] [IsHenselian K] :
     IsGalois K (ramFieldInSep (K := K)) :=
   { to_isSeparable :=
@@ -138,6 +144,7 @@ theorem isGalois_ramFieldInSep [ValuativeRel K] [IsHenselian K] :
               (ramFieldInSepEquiv (K := K)).injective] using h }
     to_normal := Normal.of_algEquiv (ramFieldInSepEquiv (K := K)).symm }
 
+/-- Helper for Kuhlmann Theorem 13.32. -/
 theorem fixedField_inf_ramFieldInSep_eq_bot [ValuativeRel K] [IsHenselian K]
     {H : ClosedSubgroup (Kˢᵉᵖ ≃ₐ[K] Kˢᵉᵖ)}
     (hH : Subgroup.IsComplement' (ramFieldInSep (K := K)).fixingSubgroup H.toSubgroup) :
@@ -170,7 +177,8 @@ section FieldComplements
 
 variable [ValuativeRel K] [IsHenselian K]
 
-/-- `Gal(K^sep / K) ⧸ fixingSubgroup K^r` is a pro-`p'`-group when `Gal(K^r / K)` is. -/
+/-- `Gal(K^sep / K) ⧸ fixingSubgroup K^r` is a pro-`p'`-group when `Gal(K^r / K)` is.
+(Kuhlmann, Theorem 13.32) -/
 theorem isProPPrimeGroup_gal_quotient_ramFieldInSep {p : ℕ}
     (hp' : IsProPPrimeGroup p (absoluteRamificationField K ≃ₐ[K] absoluteRamificationField K)) :
     letI : (ramFieldInSep (K := K)).fixingSubgroup.Normal :=
@@ -227,7 +235,7 @@ theorem isProPPrimeGroup_gal_quotient_ramFieldInSep {p : ℕ}
     obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective y
     exact ⟨QuotientGroup.mk g, rfl⟩
 
-/-- `(ramFieldInSep K).fixingSubgroup` is a pro-`p`-group. -/
+/-- `(ramFieldInSep K).fixingSubgroup` is a pro-`p`-group. (Kuhlmann, Theorem 13.32) -/
 theorem isProPGroup_fixingSubgroup_ramFieldInSep {p : ℕ} [hp : Fact p.Prime]
     [CharP 𝓀[K] p] :
     IsProPGroup p (ramFieldInSep (K := K)).fixingSubgroup := by

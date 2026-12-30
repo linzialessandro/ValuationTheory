@@ -167,7 +167,8 @@ theorem exists_valuation_sub_lt_of_artinSchreier_ratFunc_X (p : ℕ) [hp : Fact 
 
 /-- If `a ∈ AlgebraicClosure K` can be approximated arbitrarily closely by elements of `K`
 (for every nonzero value `γ` of `K`, there exists `c ∈ K` with `v(a - c) < γ`), then
-`distance (K := K) a = LowerSet.Iic 0` (the Dedekind cut at multiplicative `0`). -/
+`distance (K := K) a = LowerSet.Iic 0` (the Dedekind cut at multiplicative `0`).
+(Kuhlmann, Example 14.13) -/
 theorem distance_eq_Iic_zero_of_forall_valuation_sub_lt {K : Type u} [Field K] [ValuativeRel K]
     (w : extensions K (AlgebraicClosure K)) {a : AlgebraicClosure K}
     (h : ∀ γ : (ValueGroupWithZero K)ˣ, ∃ c : K,

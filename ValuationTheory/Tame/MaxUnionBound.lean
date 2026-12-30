@@ -31,11 +31,13 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K]
 variable {c : Set (MaxImm (K := K))}
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chain_mem_of_mem {A : MaxImm (K := K)} (hA : A ∈ c)
     (x : A.carrier) :
     (x : MaxAmbient K) ∈ chainCarrier c :=
   mem_chainCarrier.mpr ⟨A, hA, x.2⟩
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chain_sub_eq_of_mem (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     {A : MaxImm (K := K)} (hA : A ∈ c)
     (a : chainCarrier (K := K) c) (ha : a.1 ∈ A.carrier) (k : K) :
@@ -63,7 +65,7 @@ lemma chain_sub_eq_of_mem (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     rw [chainNeg_eq_of_mem hc hA _ hk, hk']
   rw [hneg', sub_eq_add_neg]
 
-/-- The union of a nonempty chain is an immediate extension of `K`. -/
+/-- The union of a nonempty chain is an immediate extension of `K`. (Kuhlmann, Lemma 8.20) -/
 theorem chain_isImmediate (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty) :
     letI := chainField hc hne
     letI := chainAlgebra hc hne
@@ -126,7 +128,7 @@ theorem chain_isImmediate (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty) :
     exact hvleU ((valuation (chainCarrier c)).vle_iff_le.mpr h)
   exact not_le.mp hval
 
-/-- The union realized as an ambient immediate extension. -/
+/-- The union realized as an ambient immediate extension. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainUnionImm (hc : IsChain (· ≤ ·) c)
     (hne : c.Nonempty) : MaxImm (K := K) :=
   letI := chainField hc hne
@@ -140,12 +142,13 @@ noncomputable def chainUnionImm (hc : IsChain (· ≤ ·) c)
     valuativeExt := chain_valuativeExtension hc hne
     immediate := chain_isImmediate hc hne }
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma subset_chainUnionImm (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     {A : MaxImm (K := K)} (hA : A ∈ c) :
     A.carrier ⊆ (chainUnionImm hc hne).carrier :=
   fun _ hx ↦ mem_chainCarrier.mpr ⟨A, hA, hx⟩
 
-/-- Every member of a nonempty chain is below the union. -/
+/-- Every member of a nonempty chain is below the union. (Kuhlmann, Lemma 8.20) -/
 theorem le_chainUnionImm (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     {A : MaxImm (K := K)} (hA : A ∈ c) :
     A ≤ chainUnionImm hc hne := by

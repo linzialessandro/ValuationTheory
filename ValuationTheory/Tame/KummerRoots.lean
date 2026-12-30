@@ -61,10 +61,13 @@ variable {K : Type u} [Field K] [ValuativeRel K]
 
 local notation "K̃" => AlgebraicClosure K
 
+/-- Helper for Kuhlmann Lemma 9.35. -/
 theorem valuation_natCast_prime_pos [CharZero K] : 0 < valuation K (p : K) :=
   zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr (Nat.cast_ne_zero.mpr hp.out.ne_zero))
 
 omit hp in
+
+/-- Helper for Kuhlmann Lemma 9.35. -/
 theorem valuation_natCast_prime_lt_one [CharP 𝓀[K] p] : valuation K (p : K) < 1 := by
   have hpO : (p : K) ∈ 𝒪[K] := by simp
   have hres : IsLocalRing.residue 𝒪[K] ⟨(p : K), hpO⟩ = 0 := by
@@ -88,6 +91,8 @@ theorem kummer_root_facts [CharZero K] [CharP 𝓀[K] p] {c : K} (hc : c ^ (p - 
   exact (one_le_pow₀ h).not_gt (hv ▸ valuation_natCast_prime_lt_one)
 
 omit hp in
+
+/-- Helper for Kuhlmann Lemma 9.35. -/
 theorem valuation_lt_one_of_pow_lt_one' {G : Type*} [LinearOrderedCommGroupWithZero G]
     {x : G} {n : ℕ} (h : x ^ n < 1) : x < 1 :=
   not_le.mp fun hge ↦ not_lt_of_ge (one_le_pow₀ hge) h
@@ -116,6 +121,7 @@ theorem valuation_choose_mul_pow_div_lt_one [CharZero K] {z d : K} (hz0 : z ≠ 
 noncomputable def kummerCoeff (p : ℕ) {F : Type*} [Field F] (c : F) (i : ℕ) : F :=
   (p.choose i : F) * c ^ i / c ^ p
 
+/-- Helper for Kuhlmann Lemma 9.35. -/
 theorem valuation_kummerCoeff_lt_one [CharZero K] [CharP 𝓀[K] p] {c : K}
     (hc : c ^ (p - 1) = -(p : K)) {i : ℕ} (hi1 : 1 < i) (hip : i < p) :
     valuation K (kummerCoeff p c i) < 1 := by
@@ -142,6 +148,7 @@ theorem kummerG_coeff_mem [CharZero K] [CharP 𝓀[K] p] {c : K} (hc : c ^ (p - 
       (valuation_kummerCoeff_lt_one hc (Finset.mem_Ioo.mp i.2).1 (Finset.mem_Ioo.mp i.2).2)
   · exact zero_mem _
 
+/-- Helper for Kuhlmann Lemma 9.35. -/
 theorem kummerG_map [CharZero K] [CharP 𝓀[K] p] {c : K} (hc : c ^ (p - 1) = -(p : K)) :
     (kummerG hc).map (IsLocalRing.residue 𝒪[K]) = 0 := by
   ext n
@@ -149,6 +156,8 @@ theorem kummerG_map [CharZero K] [CharP 𝓀[K] p] {c : K} (hc : c ^ (p - 1) = -
   exact kummerG_coeff_mem hc n
 
 omit hp in
+
+/-- Helper for Kuhlmann Lemma 9.35. -/
 theorem div_mem_integer_of_valuation_le {b d : K} (hb : valuation K b ≤ valuation K d) :
     b / d ∈ 𝒪[K] := by
   rw [mem_integer_iff_valuation_le_one, map_div₀]
@@ -165,6 +174,7 @@ section TransformedPoly
 variable [CharZero K] [CharP 𝓀[K] p] {c b : K} (hc : c ^ (p - 1) = -(p : K))
   (hb : valuation K b ≤ valuation K (c ^ p))
 
+/-- Helper for Kuhlmann Lemma 9.35. -/
 theorem kummerTransformedPoly_monic : (kummerTransformedPoly hc hb).Monic := by
   rw [kummerTransformedPoly]
   refine (monic_X_pow p).add_of_left ?_

@@ -115,7 +115,8 @@ private theorem glb_one_of_approx {F L Lbar : Type u} [Field F] [Field L] [Field
 
 /-! ### `p`-power roots of `1 / t` and partial sums -/
 
-/-- Every element of `ratFuncPerfectHull k` has a `p`-th root in characteristic `p`. -/
+/-- Every element of `ratFuncPerfectHull k` has a `p`-th root in characteristic `p`.
+(Kuhlmann, Example 14.30) -/
 theorem exists_pow_p_ratFuncPerfectHull (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
     [CharP k p] (x : ratFuncPerfectHull k) : ∃ y : ratFuncPerfectHull k, y ^ p = x := by
   have := charP_ratFuncPerfectHull k p

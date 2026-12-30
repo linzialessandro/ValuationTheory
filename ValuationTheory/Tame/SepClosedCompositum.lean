@@ -38,7 +38,7 @@ variable {K0 : Type u} [Field K0] [ValuativeRel K0] [IsHenselian K0]
 local notation "K̃" => AlgebraicClosure K0
 
 /-- Immediate algebraic extensions of a separable-algebraically maximal
-field are purely inseparable. -/
+field are purely inseparable. (Kuhlmann, Lemma 14.26) -/
 theorem isPurelyInseparable_of_isImmediate_of_sepMax
     (hmax : IsSeparableAlgebraicallyMaximal K0)
     {L : IntermediateField K0 K̃}
@@ -68,7 +68,7 @@ theorem isPurelyInseparable_of_isImmediate_of_sepMax
   exact hxbot (mem_bot.mpr ⟨c, Subtype.ext hc⟩)
 
 /-- A maximal immediate algebraic extension of a
-separable-algebraically maximal field is purely inseparable. -/
+separable-algebraically maximal field is purely inseparable. (Kuhlmann, Lemma 14.26) -/
 theorem isPurelyInseparable_of_maximal_isImmediate
     (hmax : IsSeparableAlgebraicallyMaximal K0)
     {N : IntermediateField K0 K̃}
@@ -78,7 +78,7 @@ theorem isPurelyInseparable_of_maximal_isImmediate
 
 omit [ValuativeRel K0] [IsHenselian K0] in
 /-- Adjoining a purely inseparable extension yields a purely
-inseparable extension of the second field. -/
+inseparable extension of the second field. (Kuhlmann, Lemma 14.26) -/
 theorem isPurelyInseparable_extendScalars_sup
     (N K : IntermediateField K0 K̃) [FiniteDimensional K0 K]
     (hN : IsPurelyInseparable K0 N) :
@@ -131,7 +131,7 @@ theorem isPurelyInseparable_extendScalars_sup
 
 omit [ValuativeRel K0] [IsHenselian K0] in
 /-- A separable element of a purely inseparable compositum already
-lies in the second field. -/
+lies in the second field. (Kuhlmann, Lemma 14.26) -/
 theorem mem_of_isSeparable_of_mem_sup_of_isPurelyInseparable
     (N K : IntermediateField K0 K̃) [FiniteDimensional K0 K]
     (hN : IsPurelyInseparable K0 N) {x : K̃}

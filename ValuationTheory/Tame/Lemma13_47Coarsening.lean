@@ -35,12 +35,14 @@ namespace ValuativeRel
 
 local notation "K̃" => AlgebraicClosure
 
+/-- Helper for Kuhlmann Lemma 13.47. -/
 lemma inv_lt_one_of_one_lt {G : Type*} [LinearOrderedCommGroupWithZero G] {g : Gˣ}
     (hg : (1 : G) < g.1) : (g⁻¹ : Gˣ).1 < 1 := by
   have hpos : (0 : G) < g.1 := zero_lt_iff.mpr g.ne_zero
   rw [Units.val_inv_eq_inv_val]
   simpa [mul_inv_cancel₀ g.ne_zero] using mul_lt_mul_of_pos_right hg (inv_pos.mpr hpos)
 
+/-- Helper for Kuhlmann Lemma 13.47. -/
 lemma exists_lt_one_of_nontrivial {K : Type u} [Field K] [ValuativeRel K]
     [Nontrivial (ValueGroupWithZero K)ˣ] : ∃ c : K, c ≠ 0 ∧ valuation K c < 1 := by
   obtain ⟨γ, hγ⟩ := exists_ne (1 : (ValueGroupWithZero K)ˣ)
@@ -50,6 +52,7 @@ lemma exists_lt_one_of_nontrivial {K : Type u} [Field K] [ValuativeRel K]
   obtain ⟨c, hc⟩ := valuation_surjective (K := K) δ.1
   exact ⟨c, fun h0 ↦ δ.ne_zero (by rw [← hc, h0, map_zero]), hc.symm ▸ hδ⟩
 
+/-- Helper for Kuhlmann Lemma 13.47. -/
 lemma ringExpChar_eq_of_ringEquiv {R S : Type*} [Field R] [Field S] (e : R ≃+* S) :
     ringExpChar S = ringExpChar R := by
   have hp_exp : ExpChar R (ringExpChar R) := inferInstance
@@ -64,12 +67,14 @@ lemma ringExpChar_eq_of_ringEquiv {R S : Type*} [Field R] [Field S] (e : R ≃+*
     have : ExpChar S p := .prime hp
     exact ringExpChar.eq S p
 
+/-- Helper for Kuhlmann Lemma 13.47. -/
 lemma val_eq_one_of_res_ne_zero {K : Type u} [Field K] [ValuativeRel K]
     {x : 𝒪[K]} (hx : IsLocalRing.residue 𝒪[K] x ≠ 0) : valuation K x.1 = 1 :=
   le_antisymm (mem_integer_iff_valuation_le_one.mp x.2) (le_of_not_gt fun hlt ↦
     hx ((IsLocalRing.residue_eq_zero_iff x).mpr
       ((mem_maximalIdeal_iff_valuation_lt_one x).mpr hlt)))
 
+/-- Helper for Kuhlmann Lemma 13.47. -/
 lemma natDegree_eq_zero_of_isUnit_poly {R : Type*} [CommRing R] [IsDomain R]
     {f : Polynomial R} (hu : IsUnit f) : f.natDegree = 0 := by
   obtain ⟨g, hg⟩ := hu.exists_right_inv
@@ -78,6 +83,7 @@ lemma natDegree_eq_zero_of_isUnit_poly {R : Type*} [CommRing R] [IsDomain R]
     (right_ne_zero_of_mul (by rw [hg]; exact one_ne_zero))] at h0
   omega
 
+/-- Helper for Kuhlmann Lemma 13.47. -/
 lemma isHenselian_and_residueEquiv_of_surj {K L : Type u} [Field K] [Field L]
     [ValuativeRel K] [ValuativeRel L] [IsHenselian K] (ψ : 𝒪[K] →+* 𝒪[L])
     (hsurj : Function.Surjective ψ)

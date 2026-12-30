@@ -237,7 +237,7 @@ private theorem valuation_ratFunc_X_lt_one (p : ℕ) [Fact p.Prime] :
   exact WithZero.exp_lt_exp.mpr (by omega : (-1 : ℤ) < 0)
 
 /-- The image of `t = RatFunc.X` in `AlgebraicClosure (𝔽_p(t))` has valuation `< 1` for any
-extension `w` of `v_t`. -/
+extension `w` of `v_t`. (Kuhlmann, Example 14.13) -/
 theorem valuation_ratFunc_X_lt_one_algClosure (p : ℕ) [Fact p.Prime]
     (w : letI := ratFuncValuativeRel (ZMod p)
       extensions (RatFunc (ZMod p)) (AlgebraicClosure (RatFunc (ZMod p)))) :
@@ -252,7 +252,7 @@ theorem valuation_ratFunc_X_lt_one_algClosure (p : ℕ) [Fact p.Prime]
   exact ValuativeExtension.mapValueGroupWithZero_strictMono (valuation_ratFunc_X_lt_one p)
 
 /-- For nonzero `j : ZMod p`, the image of `RatFunc.C j` in `AlgebraicClosure (𝔽_p(t))` has
-valuation `1` for any extension `w` of `v_t`. -/
+valuation `1` for any extension `w` of `v_t`. (Kuhlmann, Example 14.13) -/
 theorem valuation_ratFunc_C_eq_one (p : ℕ) [Fact p.Prime]
     (w : letI := ratFuncValuativeRel (ZMod p)
       extensions (RatFunc (ZMod p)) (AlgebraicClosure (RatFunc (ZMod p))))

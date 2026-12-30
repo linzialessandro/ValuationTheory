@@ -317,7 +317,7 @@ private lemma frc_card_le_of_algIndep {K : Type u} [Field K]
     _ = (S.card : Cardinal.{u}) := by simp)
 
 /-- A valued field algebraic over a finitely generated subfield has finitely many convex
-subgroups of its value group. -/
+subgroups of its value group. (Kuhlmann, Proposition 14.41) -/
 theorem isFinite_convexSubgroups_of_algebraic_over_finset
     {K : Type u} [Field K] [ValuativeRel K]
     (S : Finset K) (halg : ∀ x : K, IsAlgebraic (Subfield.closure (S : Set K)) x) :

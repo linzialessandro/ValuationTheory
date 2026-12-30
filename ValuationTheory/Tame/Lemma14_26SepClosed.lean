@@ -32,7 +32,8 @@ namespace ValuativeRel
 variable {K0 : Type u} [Field K0]
 
 /-- If `K0` is henselian and `K/K0` is a finite defectless intermediate extension of
-`AlgebraicClosure K0`, then every subextension `L ≤ K` is also defectless over `K0`. -/
+`AlgebraicClosure K0`, then every subextension `L ≤ K` is also defectless over `K0`.
+(Kuhlmann, Lemma 14.26) -/
 theorem isDefectlessIn_of_le
     [ValuativeRel K0] [IsHenselian K0]
     {L K : IntermediateField K0 (AlgebraicClosure K0)} [FiniteDimensional K0 K]

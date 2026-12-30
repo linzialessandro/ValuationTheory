@@ -158,7 +158,7 @@ section FiniteInsep
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
 /-- The ramification index of `K / K^p` equals the index `(vK : p vK)` of the
-`p`-th power subgroup in `(ValueGroupWithZero K)ˣ`. -/
+`p`-th power subgroup in `(ValueGroupWithZero K)ˣ`. (Kuhlmann, Theorem 14.5) -/
 theorem ramificationIdx_pthPowers_eq_pow_index :
     letI := pthPowersValuativeRel K p
     haveI := valuativeExtension_pthPowers (K := K) (p := p)
@@ -188,7 +188,7 @@ theorem ramificationIdx_pthPowers_eq_pow_index :
     rw [mapValueGroupWithZero_valuation (A := pthPowers K p) (B := K), ← hy, ← map_pow]
     rfl
 
-/-- The inertia degree of `K / K^p` equals `[𝓀[K] : 𝓀[K]^p]`. -/
+/-- The inertia degree of `K / K^p` equals `[𝓀[K] : 𝓀[K]^p]`. (Kuhlmann, Theorem 14.5) -/
 theorem inertiaDeg_pthPowers_eq_finrank_pthPowers :
     letI := pthPowersValuativeRel K p
     haveI := valuativeExtension_pthPowers (K := K) (p := p)
@@ -265,7 +265,8 @@ theorem isInseparablyDefectless_iff_finrank_pthPowers_eq
     inertiaDeg_pthPowers_eq_finrank_pthPowers (K := K) (p := p), eq_comm]
 
 omit [ValuativeRel K] in
-/-- When `[K : K^p] < ∞`, the `p`-th root field `K^{1/p}` is finite over `K`. -/
+/-- When `[K : K^p] < ∞`, the `p`-th root field `K^{1/p}` is finite over `K`.
+(Kuhlmann, Theorem 14.5) -/
 theorem finiteDimensional_pthRootField_of_finiteDimensional_pthPowers
     [FiniteDimensional (pthPowers K p) K] :
     FiniteDimensional K (pthRootField (K := K) (p := p)) := by
@@ -403,7 +404,7 @@ theorem finrank_pthPowers_eq_of_finiteDimensional
 
 omit [Fact (Nat.Prime p)] in
 /-- For a finite-index subgroup `H` of a torsion-free commutative group `G`,
-`[G : G^p] = [H : H^p]`. -/
+`[G : G^p] = [H : H^p]`. (Kuhlmann, Theorem 14.5) -/
 theorem pow_range_index_eq_of_finite_index
     {G : Type*} [CommGroup G] (htf : ∀ g : G, g ^ p = 1 → g = 1)
     (H : Subgroup G) (hfin : H.index ≠ 0) :

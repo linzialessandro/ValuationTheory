@@ -30,15 +30,18 @@ universe u
 
 namespace ValuativeRel
 
+/-- Helper for Kuhlmann Lemma 6.1. -/
 lemma isCoarsening_refl {K : Type u} [Field K] (v : ValuativeRel K) :
     IsCoarsening v v :=
   fun _ _ h ↦ h
 
+/-- Kuhlmann, Lemma 11.6. -/
 lemma IsCoarsening.trans {K : Type u} [Field K] {v w u : ValuativeRel K}
     (hvw : IsCoarsening v w) (hwu : IsCoarsening w u) :
     IsCoarsening v u :=
   fun x y h ↦ hwu x y (hvw x y h)
 
+/-- Helper for Kuhlmann Lemma 6.1. -/
 lemma valuation_lt_of_coarsening_lt {K : Type u} [Field K]
     {v w : ValuativeRel K} (h : IsCoarsening v w) {x y : K}
     (hlt : letI := w; valuation K x < valuation K y) :

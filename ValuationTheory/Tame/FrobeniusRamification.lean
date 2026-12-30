@@ -29,12 +29,13 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- A nonzero lift of a value-group class. -/
+/-- A nonzero lift of a value-group class. (Kuhlmann, Lemma 14.1) -/
 noncomputable def valueGroupLift
     {L : Type*} [Field L] [ValuativeRel L]
     (q : (ValueGroupWithZero L)ˣ) : L :=
   (valuation_surjective (K := L) (q : ValueGroupWithZero L)).choose
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem valueGroupLift_ne_zero
     {L : Type*} [Field L] [ValuativeRel L]
     (q : (ValueGroupWithZero L)ˣ) :
@@ -46,6 +47,7 @@ theorem valueGroupLift_ne_zero
   rw [h0, map_zero] at hspec
   exact q.ne_zero hspec.symm
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem valuation_valueGroupLift
     {L : Type*} [Field L] [ValuativeRel L]
     (q : (ValueGroupWithZero L)ˣ) :
@@ -53,7 +55,7 @@ theorem valuation_valueGroupLift
   (valuation_surjective (K := L) (q : ValueGroupWithZero L)).choose_spec
 
 /-- Send a value-group class of `L / K` to the corresponding class of the
-Frobenius image over `K^p`. -/
+Frobenius image over `K^p`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusQuotientMap
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :
@@ -87,7 +89,8 @@ noncomputable def frobeniusQuotientMap
       (Units.mk0 (valuation M (frobeniusImageEquiv L hL x))
         ((valuation M).ne_zero_iff.mpr hφ))
 
-/-- Quotient classes agree exactly when the lifted values differ by a base value. -/
+/-- Quotient classes agree exactly when the lifted values differ by a base value.
+(Kuhlmann, Lemma 14.1) -/
 theorem valueGroupQuotient_eq_iff
     {F E : Type*} [Field F] [Field E] [Algebra F E]
     [ValuativeRel F] [ValuativeRel E] [ValuativeExtension F E]
@@ -136,7 +139,7 @@ theorem valueGroupQuotient_eq_iff
       rfl
     rw [hmap, hdiv, hc, mul_div_cancel_right₀ _ hy0]
 
-/-- The Frobenius quotient map is injective. -/
+/-- The Frobenius quotient map is injective. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusQuotientMap_injective
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :
@@ -210,7 +213,7 @@ theorem frobeniusQuotientMap_injective
   rw [← h1, ← h2, ← hv1, ← hv2]
   exact hqeq
 
-/-- The Frobenius quotient map is surjective. -/
+/-- The Frobenius quotient map is surjective. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusQuotientMap_surjective
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :
@@ -306,7 +309,7 @@ theorem frobeniusQuotientMap_surjective
     simp [hφx]
   rw [this, hqy]
 
-/-- Frobenius preserves the ramification index of finite subextensions. -/
+/-- Frobenius preserves the ramification index of finite subextensions. (Kuhlmann, Lemma 14.1) -/
 theorem ramificationIdx_frobeniusImage
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) [FiniteDimensional K L] :

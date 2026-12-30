@@ -37,14 +37,15 @@ namespace ValuativeRel
 /-! ### Relatively algebraically closed subfields: basic consequences -/
 
 /-- A subfield `K` that is relatively algebraically closed in `L` is relatively separably
-algebraically closed in `L`. -/
+algebraically closed in `L`. (Kuhlmann, Lemma 13.40) -/
 theorem separableClosure_eq_bot_of_relativelyAlgClosed {K L : Type*} [Field K] [Field L]
     [Algebra K L] (hrel : ∀ x : L, IsAlgebraic K x → x ∈ Set.range (algebraMap K L)) :
     separableClosure K L = ⊥ :=
   bot_unique fun x hx ↦
     mem_bot.mpr (hrel x (mem_separableClosure_iff.mp hx).isIntegral.isAlgebraic)
 
-/-- A relatively algebraically closed subfield of a perfect field is perfect. -/
+/-- A relatively algebraically closed subfield of a perfect field is perfect.
+(Kuhlmann, Lemma 13.40) -/
 theorem perfectField_of_relativelyAlgClosed {K L : Type*} [Field K] [Field L] [Algebra K L]
     [PerfectField L] (hrel : ∀ x : L, IsAlgebraic K x → x ∈ Set.range (algebraMap K L)) :
     PerfectField K := by
@@ -65,6 +66,7 @@ theorem perfectField_of_relativelyAlgClosed {K L : Type*} [Field K] [Field L] [A
 
 /-! ### Private helpers -/
 
+/-- Helper for Kuhlmann Lemma 13.40. -/
 lemma lem13_40_isIntegral_coeff_prod_X_sub_C {K Ω : Type*} [Field K] [Field Ω]
     [Algebra K Ω] (s : Multiset Ω) (hs : ∀ r ∈ s, IsIntegral K r) :
     ∀ n : ℕ, IsIntegral K ((s.map fun r ↦ Polynomial.X - Polynomial.C r).prod.coeff n) := by
@@ -82,6 +84,7 @@ lemma lem13_40_isIntegral_coeff_prod_X_sub_C {K Ω : Type*} [Field K] [Field Ω]
     | zero => rw [Polynomial.coeff_X_mul_zero, zero_sub]; exact (ha.mul (ih ht 0)).neg
     | succ n => rw [Polynomial.coeff_X_mul]; exact (ih ht n).sub (ha.mul (ih ht (n + 1)))
 
+/-- Helper for Kuhlmann Lemma 13.40. -/
 lemma lem13_40_isIntegral_coeff_of_dvd_map {K L : Type*} [Field K] [Field L]
     [Algebra K L] {P : K[X]} (hP : P ≠ 0) {g : L[X]} (hg : g.Monic)
     (hdvd : g ∣ P.map (algebraMap K L)) (n : ℕ) : IsIntegral K (g.coeff n) := by
@@ -103,6 +106,7 @@ lemma lem13_40_isIntegral_coeff_of_dvd_map {K L : Type*} [Field K] [Field L]
   exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom K L Lbar)
     (algebraMap L Lbar).injective).mp hint
 
+/-- Helper for Kuhlmann Lemma 13.40. -/
 lemma lem13_40_exists_map_eq_of_coeff_mem_range {K L : Type*} [Field K] [Field L]
     [Algebra K L] (g : L[X]) (hg : ∀ n : ℕ, g.coeff n ∈ Set.range (algebraMap K L)) :
     ∃ g₀ : K[X], g₀.map (algebraMap K L) = g := by
@@ -123,6 +127,7 @@ lemma lem13_40_exists_map_eq_of_coeff_mem_range {K L : Type*} [Field K] [Field L
       simp [(lt_of_lt_of_le (Finset.mem_range.mp hk) (not_lt.mp hn)).ne'], map_zero]
     exact (Polynomial.coeff_eq_zero_of_natDegree_lt (Nat.lt_of_succ_le (not_lt.mp hn))).symm
 
+/-- Helper for Kuhlmann Lemma 13.40. -/
 lemma lem13_40_irreducible_map_of_relativelyAlgClosed {K L : Type*} [Field K] [Field L]
     [Algebra K L] (hrel : ∀ x : L, IsAlgebraic K x → x ∈ Set.range (algebraMap K L))
     {f : K[X]} (hf_monic : f.Monic) (hf_irred : Irreducible f) :
@@ -162,6 +167,7 @@ lemma lem13_40_irreducible_map_of_relativelyAlgClosed {K L : Type*} [Field K] [F
           (hu.map (Polynomial.mapRingHom (algebraMap K L)))
     exact (hf_irred.isUnit_or_isUnit hfab).imp (hunit ha0 ha₀) (hunit hb0 hb₀)
 
+/-- Helper for Kuhlmann Lemma 13.40. -/
 lemma lem13_40_residue_algebraMap_comp {A B C : Type*} [Field A] [Field B] [Field C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
     [ValuativeRel A] [ValuativeRel B] [ValuativeRel C]
@@ -173,6 +179,7 @@ lemma lem13_40_residue_algebraMap_comp {A B C : Type*} [Field A] [Field B] [Fiel
       (IsLocalRing.ResidueField.map (algebraMap 𝒪[A] 𝒪[B]) (IsLocalRing.residue 𝒪[A] a))
   simp [IsLocalRing.ResidueField.map_residue, ← IsScalarTower.algebraMap_apply 𝒪[A] 𝒪[B] 𝒪[C]]
 
+/-- Helper for Kuhlmann Lemma 13.40. -/
 lemma lem13_40_exists_finrank_eq_pow_of_isPurelyInseparable {F E : Type*} [Field F]
     [Field E] [Algebra F E] [FiniteDimensional F E] [IsPurelyInseparable F E] (p : ℕ)
     [ExpChar F p] : ∃ n : ℕ, Module.finrank F E = p ^ n := by
@@ -218,6 +225,7 @@ lemma lem13_40_exists_finrank_eq_pow_of_isPurelyInseparable {F E : Type*} [Field
         (Algebra.finrank_eq_of_equiv_equiv (RingEquiv.refl _) (RingEquiv.refl E) rfl)
       exact ⟨k + m, by rw [← hmul, hdegM', hm, pow_add]⟩
 
+/-- Helper for Kuhlmann Lemma 13.40. -/
 lemma lem13_40_relativelyAlgClosed_of_common_basis
     {K L K₁' M : Type*} [Field K] [Field L] [Field K₁'] [Field M]
     [Algebra K L] [Algebra K K₁'] [Algebra K₁' M] [Algebra K M] [Algebra L M]
@@ -286,6 +294,7 @@ lemma lem13_40_relativelyAlgClosed_of_common_basis
   rw [Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply K K₁' M,
     IsScalarTower.algebraMap_apply K L M, hk j, ← Algebra.smul_def, hb j]
 
+/-- Helper for Kuhlmann Lemma 13.40. -/
 lemma lem13_40_mem_adjoin_of_isSeparable_of_pow_mem {k E : Type*} [Field k] [Field E]
     [Algebra k E] (p : ℕ) [ExpChar E p] {F : IntermediateField k E} {γ : E}
     (hsep : IsSeparable k γ) {r : ℕ} (hpow : γ ^ (p ^ r) ∈ F) : γ ∈ F := by

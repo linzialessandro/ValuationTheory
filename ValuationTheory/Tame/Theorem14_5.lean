@@ -49,7 +49,8 @@ universe u v
 namespace ValuativeRel
 
 /-- The canonical `K^p`-algebra structure on an extension `L / K` of
-characteristic `p > 0`, compatible with the subtype scalar action of `K^p`. -/
+characteristic `p > 0`, compatible with the subtype scalar action of `K^p`.
+(Kuhlmann, Theorem 14.5) -/
 @[instance_reducible]
 def pthPowersAlgebra (K : Type u) (L : Type v) [Field K] [Field L]
     [Algebra K L] (p : ℕ) [Fact p.Prime] [CharP K p] :
@@ -59,7 +60,7 @@ def pthPowersAlgebra (K : Type u) (L : Type v) [Field K] [Field L]
   commutes' _ _ := mul_comm _ _
   smul_def' r x := Algebra.smul_def (r : K) x
 
-/-- The canonical `K^p`-algebra embedding `K →ₐ[K^p] L`. -/
+/-- The canonical `K^p`-algebra embedding `K →ₐ[K^p] L`. (Kuhlmann, Theorem 14.5) -/
 def pthPowersAlgHom (K : Type u) (L : Type v) [Field K] [Field L]
     [Algebra K L] (p : ℕ) [Fact p.Prime] [CharP K p] :
     letI := pthPowersAlgebra K L p
@@ -68,7 +69,7 @@ def pthPowersAlgHom (K : Type u) (L : Type v) [Field K] [Field L]
   { toRingHom := algebraMap K L
     commutes' := fun _ ↦ rfl }
 
-/-- The image of `K` as a `K^p`-subalgebra of `L`. -/
+/-- The image of `K` as a `K^p`-subalgebra of `L`. (Kuhlmann, Theorem 14.5) -/
 def pthPowersImageSubalgebra (K : Type u) (L : Type v) [Field K] [Field L]
     [Algebra K L] (p : ℕ) [Fact p.Prime] [CharP K p] :
     letI := pthPowersAlgebra K L p
@@ -76,7 +77,7 @@ def pthPowersImageSubalgebra (K : Type u) (L : Type v) [Field K] [Field L]
   letI := pthPowersAlgebra K L p
   (pthPowersAlgHom K L p).range
 
-/-- The subfield `L^p` viewed as a `K^p`-subalgebra of `L`. -/
+/-- The subfield `L^p` viewed as a `K^p`-subalgebra of `L`. (Kuhlmann, Theorem 14.5) -/
 def pthPowersTargetSubalgebra (K : Type u) (L : Type v) [Field K] [Field L]
     [Algebra K L] (p : ℕ) [Fact p.Prime] [CharP K p] :
     letI := pthPowersAlgebra K L p

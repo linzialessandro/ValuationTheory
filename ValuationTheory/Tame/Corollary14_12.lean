@@ -80,7 +80,7 @@ theorem isHenselian_laurentSeriesPerfectHull (p : ℕ) [Fact p.Prime] :
   have := valuativeExtension_laurentSeriesPerfectHull p
   exact IsHenselian.of_algebraic (K := LaurentSeries (ZMod p)) (L := laurentSeriesPerfectHull p)
 
-/-- `𝔽_p((t))^{1/p^∞}` has characteristic `p`. -/
+/-- `𝔽_p((t))^{1/p^∞}` has characteristic `p`. (Kuhlmann, Corollary 14.12) -/
 theorem charP_laurentSeriesPerfectHull (p : ℕ) [Fact p.Prime] :
     CharP (laurentSeriesPerfectHull p) p :=
   charP_of_injective_algebraMap (algebraMap (LaurentSeries (ZMod p)) _).injective p

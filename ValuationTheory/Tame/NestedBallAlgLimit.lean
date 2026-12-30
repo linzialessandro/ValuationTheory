@@ -34,17 +34,18 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- Some element of the algebraic closure lies in every extended ball. -/
+/-- Some element of the algebraic closure lies in every extended ball. (Kuhlmann, Theorem 8.28) -/
 def NestedBalls.HasAlgLimit (B : NestedBalls K) : Prop :=
   ∃ α : K̃, ∀ i, α ∈ algClosedBall (B.centre i) (B.radius i)
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma NestedBalls.not_noAlgLimit_iff (B : NestedBalls K) :
     ¬ B.NoAlgLimit ↔ B.HasAlgLimit := by
   unfold NestedBalls.NoAlgLimit NestedBalls.HasAlgLimit
   push Not
   rfl
 
-/-- Evaluation differences on an extended ball avoiding the roots. -/
+/-- Evaluation differences on an extended ball avoiding the roots. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.valuation_aeval_sub_lt_of_avoids (B : NestedBalls K) {i : K}
     {f : K[X]} (hf : f ≠ 0) (hi : B.Avoids i f) {x y : K̃}
     (hx : x ∈ algClosedBall (B.centre i) (B.radius i))
@@ -116,7 +117,7 @@ lemma NestedBalls.valuation_aeval_sub_lt_of_avoids (B : NestedBalls K) {i : K}
   simpa only [aeval_def, eval_map] using this
 
 /-- On an extended ball avoiding the roots, `v (f x)` is constant, for `x` in
-the algebraic closure. -/
+the algebraic closure. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.valuation_aeval_eq_of_avoids (B : NestedBalls K) {i : K}
     {f : K[X]} (hf : f ≠ 0) (hi : B.Avoids i f) {x : K̃}
     (hx : x ∈ algClosedBall (B.centre i) (B.radius i)) :
@@ -145,7 +146,7 @@ lemma NestedBalls.valuation_aeval_eq_of_avoids (B : NestedBalls K) {i : K}
   rw [heq, Valuation.map_add_eq_of_lt_right _ hlt, aeval_algebraMap_apply]
   rfl
 
-/-- An algebraic limit of minimal degree. -/
+/-- An algebraic limit of minimal degree. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.exists_minDegree_algLimit (B : NestedBalls K) (hB : B.HasAlgLimit) :
     ∃ α : K̃, (∀ i, α ∈ algClosedBall (B.centre i) (B.radius i)) ∧
       ∀ β : K̃, (∀ i, β ∈ algClosedBall (B.centre i) (B.radius i)) →
@@ -163,7 +164,7 @@ lemma NestedBalls.exists_minDegree_algLimit (B : NestedBalls K) (hB : B.HasAlgLi
   exact Nat.sInf_le ⟨β, hβ, rfl⟩
 
 /-- A minimal-degree algebraic limit is not in `K` when the balls of `K`
-have empty intersection. -/
+have empty intersection. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.minDegree_algLimit_not_mem (B : NestedBalls K)
     (hempty : (⋂ i, closedBall (B.centre i) (B.radius i)) = ∅)
     {α : K̃} (hα : ∀ i, α ∈ algClosedBall (B.centre i) (B.radius i))
@@ -181,7 +182,7 @@ lemma NestedBalls.minDegree_algLimit_not_mem (B : NestedBalls K)
   exact this
 
 /-- A nonzero polynomial of degree below the minimal degree has a ball
-avoiding its roots. -/
+avoiding its roots. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.exists_avoids_of_natDegree_lt (B : NestedBalls K)
     {α : K̃}
     (hmin : ∀ β : K̃, (∀ i, β ∈ algClosedBall (B.centre i) (B.radius i)) →
@@ -258,7 +259,7 @@ lemma NestedBalls.exists_avoids_of_natDegree_lt (B : NestedBalls K)
     (max_le (h1.trans hrad') hck)
 
 omit [ValuativeRel K] [IsHenselian K] in
-/-- Every element of `K⟮α⟯`, for `α` algebraic, is a polynomial in `α`. -/
+/-- Every element of `K⟮α⟯`, for `α` algebraic, is a polynomial in `α`. (Kuhlmann, Theorem 8.28) -/
 lemma exists_aeval_of_mem_adjoin_simple {α : K̃} (hα : IsAlgebraic K α)
     {x : K̃} (hx : x ∈ K⟮α⟯) : ∃ g : K[X], x = aeval α g := by
   have h := IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hα
@@ -271,7 +272,7 @@ lemma exists_aeval_of_mem_adjoin_simple {α : K̃} (hα : IsAlgebraic K α)
 
 omit [ValuativeRel K] [IsHenselian K] in
 /-- A nonzero element of `K⟮α⟯` is `aeval α g` for a nonzero `g` of degree
-below the degree of `α`. -/
+below the degree of `α`. (Kuhlmann, Theorem 8.28) -/
 lemma exists_aeval_natDegree_lt_of_mem_adjoin_simple {α : K̃}
     (hα : IsAlgebraic K α) {x : K̃} (hx : x ∈ K⟮α⟯) (hx0 : x ≠ 0) :
     ∃ g : K[X], g ≠ 0 ∧ x = aeval α g ∧
@@ -293,13 +294,13 @@ lemma exists_aeval_natDegree_lt_of_mem_adjoin_simple {α : K̃}
   have hdeg : r.degree < (minpoly K α).degree := hlt
   exact (Polynomial.natDegree_lt_natDegree_iff hr0).mpr hdeg
 
-/-- `K⟮α⟯` carries the restriction of the absolute valuation. -/
+/-- `K⟮α⟯` carries the restriction of the absolute valuation. (Kuhlmann, Theorem 8.28) -/
 @[instance_reducible]
 noncomputable def adjoinSimpleValuativeRel (α : K̃) : ValuativeRel K⟮α⟯ :=
   letI := absoluteValuativeRel K
   ValuativeRel.comap (algebraMap K⟮α⟯ K̃)
 
-/-- The restricted valuation on `K⟮α⟯` extends the valuation of `K`. -/
+/-- The restricted valuation on `K⟮α⟯` extends the valuation of `K`. (Kuhlmann, Theorem 8.28) -/
 lemma adjoinSimpleValuativeExtension (α : K̃) :
     letI := adjoinSimpleValuativeRel (K := K) α
     ValuativeExtension K K⟮α⟯ := by
@@ -311,7 +312,8 @@ lemma adjoinSimpleValuativeExtension (α : K̃) :
   change algebraMap K K̃ a ≤ᵥ algebraMap K K̃ b ↔ a ≤ᵥ b
   exact ValuativeExtension.vle_iff_vle a b
 
-/-- Strict comparison on `K⟮α⟯` is strict comparison in the algebraic closure. -/
+/-- Strict comparison on `K⟮α⟯` is strict comparison in the algebraic closure.
+(Kuhlmann, Theorem 8.28) -/
 lemma adjoinSimple_valuation_lt_iff (α : K̃) (x y : K⟮α⟯) :
     letI := absoluteValuativeRel K
     letI := adjoinSimpleValuativeRel (K := K) α
@@ -369,7 +371,7 @@ lemma NestedBalls.isImmediate_adjoin_algLimit (B : NestedBalls K)
   simpa [aeval_algebraMap_apply] using hlt
 
 /-- A minimal-degree algebraic limit generates a proper extension when the
-balls of `K` have empty intersection. -/
+balls of `K` have empty intersection. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.adjoin_algLimit_not_surjective (B : NestedBalls K)
     (hempty : (⋂ i, closedBall (B.centre i) (B.radius i)) = ∅)
     {α : K̃}

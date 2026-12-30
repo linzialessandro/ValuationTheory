@@ -30,18 +30,21 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K]
 variable {c : Set (MaxImm (K := K))}
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainZero_mem (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     {A : MaxImm (K := K)} (hA : A ∈ c) :
     (chainZero (c := c) hne).1 ∈ A.carrier := by
   rw [chainZero_eq_of_mem hc hne hA]
   exact (0 : A.carrier).2
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainOne_mem (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     {A : MaxImm (K := K)} (hA : A ∈ c) :
     (chainOne (c := c) hne).1 ∈ A.carrier := by
   rw [chainOne_eq_of_mem hc hne hA]
   exact (1 : A.carrier).2
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainInv_zero (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty) :
     chainInv (chainZero (c := c) hne) = chainZero hne := by
   apply Subtype.ext
@@ -54,6 +57,7 @@ lemma chainInv_zero (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty) :
   have hinv := chainInv_eq_of_mem hc hA (chainZero hne) h0
   rw [hinv, hz, inv_zero, chainZero_eq_of_mem hc hne hA]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chain_ne_zero_of_mem (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     {A : MaxImm (K := K)} (hA : A ∈ c)
     (x : chainCarrier (K := K) c) (hx : x.1 ∈ A.carrier)
@@ -66,6 +70,7 @@ lemma chain_ne_zero_of_mem (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     congrArg Subtype.val h
   rw [this, ← chainZero_eq_of_mem hc hne hA]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMul_inv (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     (x : chainCarrier (K := K) c) (hx0 : x ≠ chainZero hne) :
     chainMul hc x (chainInv x) = chainOne hne := by
@@ -82,21 +87,25 @@ lemma chainMul_inv (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     Subtype.ext (chainInv_eq_of_mem hc hA x hxA)
   rw [this, mul_inv_cancel₀ hxne]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainZero_add (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     (x : chainCarrier (K := K) c) :
     chainAdd hc (chainZero hne) x = x := by
   rw [chainAdd_comm hc, chainAdd_zero hc hne]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainNeg_add (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     (x : chainCarrier (K := K) c) :
     chainAdd hc (chainNeg x) x = chainZero hne := by
   rw [chainAdd_comm hc, chainAdd_neg hc hne]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainOne_mul (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     (x : chainCarrier (K := K) c) :
     chainMul hc (chainOne hne) x = x := by
   rw [chainMul_comm hc, chainMul_one hc hne]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainAdd_mul (hc : IsChain (· ≤ ·) c)
     (x y z : chainCarrier (K := K) c) :
     chainMul hc (chainAdd hc x y) z =
@@ -104,6 +113,7 @@ lemma chainAdd_mul (hc : IsChain (· ≤ ·) c)
   rw [chainMul_comm hc, chainMul_add hc, chainMul_comm hc z x,
     chainMul_comm hc z y]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainZero_mul (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     (x : chainCarrier (K := K) c) :
     chainMul hc (chainZero hne) x = chainZero hne := by
@@ -120,12 +130,13 @@ lemma chainZero_mul (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     rw [hz, zero_mul]
   exact hmul.trans (hprod.trans (chainZero_eq_of_mem hc hne hA).symm)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMul_zero (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     (x : chainCarrier (K := K) c) :
     chainMul hc x (chainZero hne) = chainZero hne := by
   rw [chainMul_comm hc, chainZero_mul hc hne]
 
-/-- Field structure on a nonempty chain union. -/
+/-- Field structure on a nonempty chain union. (Kuhlmann, Lemma 8.20) -/
 @[reducible]
 noncomputable def chainField (hc : IsChain (· ≤ ·) c)
     (hne : c.Nonempty) : Field (chainCarrier (K := K) c) := by

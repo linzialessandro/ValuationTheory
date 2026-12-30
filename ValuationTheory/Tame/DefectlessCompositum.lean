@@ -32,7 +32,8 @@ variable {K : Type u} [Field K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- A `K`-basis of a finite field `F` spans the compositum `E ⊔ F` over `E`. -/
+/-- A `K`-basis of a finite field `F` spans the compositum `E ⊔ F` over `E`.
+(Kuhlmann, Lemma 14.1) -/
 theorem exists_sum_basis_of_mem_sup
     (E F : IntermediateField K K̃) [FiniteDimensional K F]
     {x : K̃} (hx : x ∈ (E ⊔ F : IntermediateField K K̃)) :
@@ -100,7 +101,7 @@ theorem exists_sum_basis_of_mem_sup
   rfl
 
 /-- A finite set of elements of `E ⊔ F` already lies in `E₀ ⊔ F` for a finite
-intermediate field `E₀ ≤ E`. -/
+intermediate field `E₀ ≤ E`. (Kuhlmann, Lemma 14.1) -/
 theorem exists_finiteDimensional_le_sup_of_finset
     (E F : IntermediateField K K̃) [FiniteDimensional K F]
     (s : Finset (E ⊔ F : IntermediateField K K̃)) :

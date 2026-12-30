@@ -160,7 +160,7 @@ theorem distance_eq_of_artinSchreier_adjoin_eq [ValuativeRel (AlgebraicClosure K
 end Lemma14_14
 
 /-- An intermediate field `L` of `K̃ / K` is immediate over a henselian valued field `(K, v)`
-with respect to the unique extension of `v` to `K̃`. -/
+with respect to the unique extension of `v` to `K̃`. (Kuhlmann, Lemma 14.14) -/
 abbrev IsImmediateIn (K : Type u) [Field K] [ValuativeRel K] [IsHenselian K]
     (L : IntermediateField K (AlgebraicClosure K)) : Prop :=
   letI := absoluteValuativeRel K
@@ -176,7 +176,8 @@ variable {K : Type u} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- If `η ^ p = d ∈ K` and `η ∉ K` in characteristic `p`, then `[K(η) : K] = p`. -/
+/-- If `η ^ p = d ∈ K` and `η ∉ K` in characteristic `p`, then `[K(η) : K] = p`.
+(Kuhlmann, Lemma 14.14) -/
 theorem finrank_adjoin_eq_prime_of_pow_mem {d : K} {η : K̃}
     (hη : η ^ p = algebraMap K K̃ d) (hmem : η ∉ (⊥ : IntermediateField K K̃)) :
     Module.finrank K K⟮η⟯ = p := by

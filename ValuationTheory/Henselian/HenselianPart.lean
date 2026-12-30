@@ -34,7 +34,8 @@ namespace ValuativeRel
 
 /-! ### Induced residue valuation of a coarsening -/
 
-/-- The valuation subring of the residue field `𝓀[K]` of `w` induced by a refinement `v` of `w`. -/
+/-- The valuation subring of the residue field `𝓀[K]` of `w` induced by a refinement `v` of `w`.
+(Kuhlmann, Lemma 9.49) -/
 def residueValuationSubringOfIsCoarsening {K : Type u} [Field K]
     (v w : ValuativeRel K) : letI := w; ValuationSubring 𝓀[K] :=
   letI := w
@@ -68,7 +69,8 @@ def residueValuationSubringOfIsCoarsening {K : Type u} [Field K]
             mem_integer_iff_valuation_le_one.mpr mem_integer_iff_valuation_le_one.mpr
         exact htot.imp (fun hv ↦ ⟨x, hv, hxres⟩) (fun hv ↦ ⟨xinv, hv, hres_inv⟩) }
 
-/-- The valuative relation on the residue field `𝓀[K]` of `w` induced by a refinement `v` of `w`. -/
+/-- The valuative relation on the residue field `𝓀[K]` of `w` induced by a refinement `v` of `w`.
+(Kuhlmann, Lemma 9.49) -/
 @[instance_reducible]
 def residueValuativeRelOfIsCoarsening {K : Type u} [Field K]
     (v w : ValuativeRel K) (_h : v.IsCoarsening w) : letI := w; ValuativeRel 𝓀[K] :=
@@ -179,7 +181,7 @@ def uniqExtSup (K L : Type u) [Field K] [Field L] [Algebra K L] [Algebra.IsAlgeb
   coarseningSup v (uniqExtFamily K L v) (fun _ h ↦ h.1)
     ⟨_, trivialValuativeRel_mem_uniqExtFamily K L v⟩
 
-/-- `uniqExtSup K L v` is a coarsening of `v`. -/
+/-- `uniqExtSup K L v` is a coarsening of `v`. (Kuhlmann, Lemma 9.49) -/
 lemma isCoarsening_uniqExtSup (K L : Type u) [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] (v : ValuativeRel K) :
     v.IsCoarsening (uniqExtSup K L v) :=
@@ -189,7 +191,7 @@ lemma isCoarsening_uniqExtSup (K L : Type u) [Field K] [Field L] [Algebra K L]
 /-! ### Elementary coarsening-lifting lemma -/
 
 /-- Given a coarsening `w` of `u` on `K` and an extension `u'` of `u` to `L`, there exists an
-extension `w'` of `w` to `L` that is a coarsening of `u'`. -/
+extension `w'` of `w` to `L` that is a coarsening of `u'`. (Kuhlmann, Lemma 9.49) -/
 lemma exists_isCoarsening_mem_extensions {K L : Type u} [Field K] [Field L] [Algebra K L]
     {u w : ValuativeRel K} (huw : u.IsCoarsening w)
     {u' : ValuativeRel L} (hu' : u' ∈ @extensions K L _ _ _ u) :

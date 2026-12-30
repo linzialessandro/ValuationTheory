@@ -30,7 +30,7 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- Frobenius raises algebraic-closure values to the `p`-th power. -/
+/-- Frobenius raises algebraic-closure values to the `p`-th power. (Kuhlmann, Lemma 14.1) -/
 theorem valuation_pthRootFieldEquiv (x : pthRootField K) :
     letI := algebraicClosureValuativeRel K
     valuation (AlgebraicClosure K)
@@ -43,14 +43,14 @@ theorem valuation_pthRootFieldEquiv (x : pthRootField K) :
   rw [hx, map_pow]
 
 /-- `p`-th powers reflect the order on a linearly ordered commutative group with
-zero. -/
+zero. (Kuhlmann, Lemma 14.1) -/
 theorem pow_le_pow_iff_of_charP
     {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] {a b : Γ} :
     a ^ p ≤ b ^ p ↔ a ≤ b :=
   pow_le_pow_iff_left₀ zero_le zero_le
     (Nat.Prime.ne_zero (Fact.out : p.Prime))
 
-/-- Frobenius preserves and reflects valuative comparisons. -/
+/-- Frobenius preserves and reflects valuative comparisons. (Kuhlmann, Lemma 14.1) -/
 theorem pthRootFieldEquiv_valuation_le_iff (x y : pthRootField K) :
     letI := algebraicClosureValuativeRel K
     valuation (AlgebraicClosure K) (x : AlgebraicClosure K) ≤

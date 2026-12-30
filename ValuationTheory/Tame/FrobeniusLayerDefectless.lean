@@ -32,7 +32,7 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
 /-- Frobenius preserves defectlessness of a finite purely inseparable extension
-of intermediate fields. -/
+of intermediate fields. (Kuhlmann, Lemma 14.1) -/
 theorem isDefectlessIn_iff_frobeniusImageOver
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L)
     [FiniteDimensional F (IntermediateField.extendScalars hFL)]

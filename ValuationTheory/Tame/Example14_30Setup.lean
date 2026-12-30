@@ -30,7 +30,7 @@ namespace ValuativeRel
 
 /-! ### Generic perfect hull `K = k(t)^{1/p^∞}` with unique `t`-adic valuation -/
 
-/-- `k(t)` has characteristic `p` when `k` does. -/
+/-- `k(t)` has characteristic `p` when `k` does. (Kuhlmann, Example 14.30) -/
 theorem charP_ratFunc (k : Type u) [Field k] (p : ℕ) [CharP k p] : CharP (RatFunc k) p :=
   charP_of_injective_algebraMap (algebraMap k (RatFunc k)).injective p
 
@@ -77,7 +77,7 @@ theorem valuativeExtension_ratFuncPerfectHull (k : Type u) [Field k] :
   letI := ratFuncValuativeRel k
   (Classical.choice (instNonemptyExtensions (RatFunc k) (ratFuncPerfectHull k))).2
 
-/-- `k(t)^{1/p^∞}` has characteristic `p` when `k` does. -/
+/-- `k(t)^{1/p^∞}` has characteristic `p` when `k` does. (Kuhlmann, Example 14.30) -/
 theorem charP_ratFuncPerfectHull (k : Type u) [Field k] (p : ℕ) [CharP k p] :
     CharP (ratFuncPerfectHull k) p :=
   have := charP_ratFunc k p
@@ -89,7 +89,8 @@ theorem perfectField_ratFuncPerfectHull (k : Type u) [Field k] {p : ℕ} [Fact p
 
 /-! ### Value group `p`-divisibility and algebraically closed residue field -/
 
-/-- The value group of a perfect valued field of characteristic `p` is `p`-divisible. -/
+/-- The value group of a perfect valued field of characteristic `p` is `p`-divisible.
+(Kuhlmann, Example 14.30) -/
 theorem valueGroup_p_divisible_of_perfectField {F : Type*} [Field F] [ValuativeRel F]
     {p : ℕ} [Fact p.Prime] [CharP F p] [PerfectField F] (γ : (ValueGroupWithZero F)ˣ) :
     ∃ δ : (ValueGroupWithZero F)ˣ, δ ^ p = γ := by

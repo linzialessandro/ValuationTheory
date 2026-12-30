@@ -114,7 +114,7 @@ private lemma el_coeff_mul_eq_sum_fin {K : Type u} [Field K] {d : ℕ} {p q : Po
   exact h1.trans h2.symm
 
 /-- Term for the `j`-th coefficient of the formal derivative of the polynomial with coefficients
-`a`. -/
+`a`. (Kuhlmann, Corollary 14.42) -/
 def vfDerivCoeffTerm {α : Type*} (d : ℕ)
     (a : Fin (d + 1) → valuedFieldLanguage.Term α) (j : Fin (d + 1)) :
     valuedFieldLanguage.Term α :=
@@ -136,7 +136,8 @@ private lemma el_polyOfVec_derivCoeffTerm {K : Type u} [Field K] [ValuativeRel K
   · omega
   · rw [zero_mul]
 
-/-- Term for the `k`-th coefficient of the product of two degree-`≤ d` polynomials. -/
+/-- Term for the `k`-th coefficient of the product of two degree-`≤ d` polynomials.
+(Kuhlmann, Corollary 14.42) -/
 def vfMulCoeffTerm {α : Type*} (d : ℕ)
     (p q : Fin (d + 1) → valuedFieldLanguage.Term α) (k : ℕ) : valuedFieldLanguage.Term α :=
   vfSum fun i : Fin (d + 1) ↦
@@ -157,7 +158,8 @@ private lemma el_realize_mulCoeffTerm {K : Type u} [Field K] [ValuativeRel K] {�
   · rw [realize_vfZero]
 
 /-- Bounded formula in `3 * (d + 1)` bound variables `(a, u, v)` asserting that the degree-`≤ d`
-polynomials `f`, `u`, `v` satisfy the Bézout identity `u * f + v * f' = 1`. -/
+polynomials `f`, `u`, `v` satisfy the Bézout identity `u * f + v * f' = 1`.
+(Kuhlmann, Corollary 14.46) -/
 noncomputable def vfBezoutFormula (d : ℕ) :
     valuedFieldLanguage.BoundedFormula Empty ((d + 1) + (d + 1) + (d + 1)) :=
   let a : Fin (d + 1) →
@@ -221,7 +223,7 @@ private lemma el_realize_vfBezoutFormula {K : Type u} [Field K] [ValuativeRel K]
       Polynomial.coeff_one, ite_eq_right_iff.mpr fun h0 ↦ by omega]
 
 /-- First-order sentence in `valuedFieldLanguage` asserting `K`-extremality for all separable
-univariate polynomials of degree `≤ d`. -/
+univariate polynomials of degree `≤ d`. (Kuhlmann, Corollary 14.46) -/
 noncomputable def sepKExtremalSentence (d : ℕ) : valuedFieldLanguage.Sentence :=
   ((vfExN (d + 1) (vfExN (d + 1) (vfBezoutFormula d))).imp (vfKExtremalFormula d)).alls
 

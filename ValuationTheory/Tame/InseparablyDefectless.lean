@@ -47,7 +47,7 @@ theorem IsDefectless.isInseparablyDefectless [IsDefectless K] :
   fun L _ _ ↦ IsDefectless.isDefectlessIn_intermediateField L
 
 /-- Inseparably defectless fields are defectless in every finite purely inseparable
-extension, in any universe. -/
+extension, in any universe. (Kuhlmann, Lemma 14.1) -/
 theorem IsInseparablyDefectless.isDefectlessIn {L : Type*} [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsPurelyInseparable K L]
     (h : IsInseparablyDefectless K) : IsDefectlessIn K L := by
@@ -65,7 +65,7 @@ theorem IsInseparablyDefectless.isDefectlessIn {L : Type*} [Field L] [Algebra K 
   exact (isDefectlessIn_congr e).mpr (h E hpi)
 
 /-- Finite subextensions of `K^{1/p} / K` are purely inseparable, hence defectless when
-`K` is inseparably defectless. -/
+`K` is inseparably defectless. (Kuhlmann, Lemma 14.1) -/
 theorem isDefectlessIn_of_le_pthRootField {p : ℕ} [CharP K p] [Fact p.Prime]
     (h : IsInseparablyDefectless K) (L : IntermediateField K (AlgebraicClosure K))
     [FiniteDimensional K L] (hL : L ≤ pthRootField K) :

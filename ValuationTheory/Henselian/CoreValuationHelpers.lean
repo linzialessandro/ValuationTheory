@@ -58,7 +58,7 @@ lemma coreValuativeRel_isCoarsening_of_isSepClosed {K : Type u} [Field K] {v w :
 
 /-! ### Helper lemmas for Lemma 9.46 -/
 
-/-- Transfer `IsSepClosed` along a ring isomorphism of fields. -/
+/-- Transfer `IsSepClosed` along a ring isomorphism of fields. (Kuhlmann, Lemma 9.46) -/
 lemma isSepClosed_of_ringEquiv {R S : Type*} [Field R] [Field S]
     (e : R ≃+* S) [IsSepClosed R] : IsSepClosed S := by
   refine IsSepClosed.of_exists_root S fun p _ hp_irr hp_sep ↦ ?_
@@ -70,7 +70,8 @@ lemma isSepClosed_of_ringEquiv {R S : Type*} [Field R] [Field S]
   change e.symm.toRingHom (p.eval (e r)) = e.symm.toRingHom 0
   rw [map_zero, ← Polynomial.eval_map_apply]; simpa using hr
 
-/-- The residue field of a separably closed valued field is separably closed. -/
+/-- The residue field of a separably closed valued field is separably closed.
+(Kuhlmann, Lemma 9.46) -/
 lemma isSepClosed_residueField_of_isSepClosed {F : Type u} [Field F] [IsSepClosed F]
     [ValuativeRel F] : IsSepClosed 𝓀[F] := by
   classical

@@ -43,7 +43,7 @@ def IsHenselianByFinite (K : Type u) [Field K] [ValuativeRel K] : Prop :=
     FiniteDimensional K L ∧ ∃ vL : extensions K L, @IsHenselian L _ vL.1
 
 /-- If `(K, v)` is henselian-by-finite, then its henselization `Henselization K` is a finite
-extension of `K`. -/
+extension of `K`. (Kuhlmann, Theorem 14.47) -/
 theorem finiteDimensional_henselization_of_isHenselianByFinite {K : Type u} [Field K]
     [ValuativeRel K] (h : IsHenselianByFinite K) :
     FiniteDimensional K (Henselization K) := by
@@ -61,7 +61,7 @@ theorem finiteDimensional_henselization_of_isHenselianByFinite {K : Type u} [Fie
 /-! ### 2. Ordering compatibility and formal reality -/
 
 /-- A valuation `v` on an ordered field `K` is *compatible with the ordering* if the valuation
-ring `𝒪[K]` is convex with respect to the ordering. -/
+ring `𝒪[K]` is convex with respect to the ordering. (Kuhlmann, Theorem 14.47) -/
 def IsCompatibleWithOrder {K : Type u} [Field K] (v : ValuativeRel K) [LinearOrder K] : Prop :=
   ∀ x y : K, 0 ≤ x → x ≤ y → y ∈ (letI := v; 𝒪[K]) → x ∈ (letI := v; 𝒪[K])
 
@@ -76,7 +76,8 @@ private lemma exists_fin_sum_sq_of_isSumSq {R : Type*} [Semiring R] {x : R} (hx 
     rw [Fin.sum_univ_succ, Fin.cons_zero, sq, hf]
     simp only [Fin.cons_succ]
 
-/-- If the residue field `𝓀[K]` is semireal (formally real), then `K` is semireal. -/
+/-- If the residue field `𝓀[K]` is semireal (formally real), then `K` is semireal.
+(Kuhlmann, Theorem 14.47) -/
 theorem isSemireal_of_isSemireal_residueField {K : Type u} [Field K] [ValuativeRel K]
     (h : IsSemireal 𝓀[K]) : IsSemireal K := by
   have : IsSemireal 𝓀[K] := h
@@ -145,7 +146,7 @@ theorem isSemireal_of_isSemireal_residueField {K : Type u} [Field K] [ValuativeR
       rw [sq]; exact IsSumSq.mul_self _)
 
 /-- If a valuation `v` on an ordered field `K` is compatible with the ordering, then its residue
-field is semireal. -/
+field is semireal. (Kuhlmann, Theorem 14.47) -/
 theorem isSemireal_residueField_of_isCompatibleWithOrder {K : Type u} [Field K]
     (v : ValuativeRel K) [LinearOrder K] [IsStrictOrderedRing K]
     (h : IsCompatibleWithOrder v) : IsSemireal (letI := v; 𝓀[K]) := by
@@ -172,7 +173,7 @@ theorem isSemireal_residueField_of_isCompatibleWithOrder {K : Type u} [Field K]
   exact (IsLocalRing.residue_ne_zero_iff_isUnit sO).mpr hunit hsO_res
 
 /-- A valuation with algebraically closed residue field is not compatible with any ordering on `K`.
--/
+(Kuhlmann, Theorem 14.47) -/
 theorem not_isCompatibleWithOrder_of_isAlgClosed_residueField {K : Type u} [Field K]
     (v : ValuativeRel K) (h : IsAlgClosed (letI := v; 𝓀[K])) :
     ¬ ∃ (_ : LinearOrder K), IsStrictOrderedRing K ∧ IsCompatibleWithOrder v := by
@@ -186,7 +187,8 @@ theorem not_isCompatibleWithOrder_of_isAlgClosed_residueField {K : Type u} [Fiel
 
 /-! ### 3. Algebraically closed residue field -/
 
-/-- The residue field of an algebraically closed valued field is algebraically closed. -/
+/-- The residue field of an algebraically closed valued field is algebraically closed.
+(Kuhlmann, Theorem 14.47) -/
 theorem isAlgClosed_residueField_of_isAlgClosed {F : Type u} [Field F] [IsAlgClosed F]
     [ValuativeRel F] : IsAlgClosed 𝓀[F] := by
   classical
@@ -342,7 +344,7 @@ private lemma ramificationIdx_eq_finrank_of_isHenselian_of_isAlgClosed_of_charZe
   rwa [hf1, mul_one] at hef
 
 /-- A henselian valued field `(F, v)` admitting a coarsening `w` whose residue field is
-algebraically closed of characteristic zero is defectless. -/
+algebraically closed of characteristic zero is defectless. (Kuhlmann, Theorem 14.47) -/
 theorem isDefectless_of_isCoarsening_of_isAlgClosed_residueField {F : Type u} [Field F]
     [v : ValuativeRel F] [hv : IsHenselian F] (w : ValuativeRel F) (hvw : v.IsCoarsening w)
     (halg : IsAlgClosed (letI := w; 𝓀[F])) (hchar : CharZero (letI := w; 𝓀[F])) :

@@ -31,7 +31,7 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K]
 variable {c : Set (MaxImm (K := K))}
 
-/-- Inverse on the union, computed in a member containing the element. -/
+/-- Inverse on the union, computed in a member containing the element. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainInv
     (x : chainCarrier (K := K) c) : chainCarrier (K := K) c :=
   let A := chainMem (c := c) x.2
@@ -40,11 +40,13 @@ noncomputable def chainInv
     mem_chainCarrier.mpr
       ⟨A, chainMem_mem x.2, ((⟨x.1, hx⟩ : A.carrier)⁻¹).2⟩⟩
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma MaxImm.incl_injective {A B : MaxImm (K := K)}
     {h : A.carrier ⊆ B.carrier} :
     Function.Injective (MaxImm.incl h) :=
   fun _ _ hxy ↦ Subtype.ext (congrArg (fun z : B.carrier ↦ z.1) hxy)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainInv_eq_of_mem (hc : IsChain (· ≤ ·) c)
     {A : MaxImm (K := K)} (hA : A ∈ c)
     (x : chainCarrier (K := K) c) (hx : x.1 ∈ A.carrier) :

@@ -277,6 +277,7 @@ noncomputable def example14_32ThetaCut
       γ < valuation Kbar (algebraMap K₁ Kbar RatFunc.X⁻¹) * (β : ValueGroupWithZero Kbar) }
     lower' := fun _ _ hle h β hβ ↦ lt_of_le_of_lt hle (h β hβ) }
 
+/-- Helper for Kuhlmann Example 14.32. -/
 @[simp]
 theorem mem_example14_32ThetaCut_iff
     (w : letI := example14_32ValuativeRel k; extensions K₁ Kbar)

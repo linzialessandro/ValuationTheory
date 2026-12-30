@@ -59,6 +59,7 @@ def IsArtinSchreierClosed (p : ℕ) (F : Type*) [Field F] : Prop :=
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem artinSchreierPoly_monic {R : Type*} [CommRing R] [Nontrivial R] (a : R) :
     (artinSchreierPoly p a).Monic := by
   refine ((monic_X_pow p).sub_of_left (by simpa using hp.out.one_lt)).sub_of_left ?_
@@ -66,6 +67,7 @@ theorem artinSchreierPoly_monic {R : Type*} [CommRing R] [Nontrivial R] (a : R) 
     natDegree_X_pow_sub_X hp.out.one_lt]
   exact lt_of_le_of_lt degree_C_le (by exact_mod_cast hp.out.pos)
 
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem artinSchreierPoly_natDegree {R : Type*} [CommRing R] [Nontrivial R] (a : R) :
     (artinSchreierPoly p a).natDegree = p := by
   rw [artinSchreierPoly, natDegree_sub_eq_left_of_natDegree_lt]
@@ -73,11 +75,15 @@ theorem artinSchreierPoly_natDegree {R : Type*} [CommRing R] [Nontrivial R] (a :
   · rw [natDegree_C, natDegree_X_pow_sub_X hp.out.one_lt]; exact hp.out.pos
 
 omit hp in
+
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem artinSchreierPoly_derivative {R : Type*} [CommRing R] [CharP R p] (a : R) :
     derivative (artinSchreierPoly p a) = -1 := by
   simp [artinSchreierPoly, derivative_sub, derivative_X_pow]
 
 omit hp in
+
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem artinSchreierPoly_separable {R : Type*} [CommRing R] [CharP R p] (a : R) :
     (artinSchreierPoly p a).Separable := by
   rw [separable_def', artinSchreierPoly_derivative]; exact ⟨0, -1, by simp⟩
@@ -94,6 +100,7 @@ private theorem roots_artinSchreierPoly {L : Type*} [Field L] [CharP L p] {a r :
     rw [← map_pow, ZMod.pow_card]; linear_combination hr
   · simp [artinSchreierPoly_natDegree, ZMod.card]
 
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem artinSchreier_eq_add_zmod {L : Type*} [Field L] [CharP L p]
     {x y : L} (h : x ^ p - x = y ^ p - y) :
     ∃ i : ZMod p, x = y + ZMod.castHom (dvd_refl p) L i := by
@@ -156,7 +163,7 @@ theorem adjoin_eq_of_artinSchreier_sub_mem {K L : Type*} [Field K] [Field L] [Al
     exact add_mem (mem_adjoin_simple_self K ϑ) (IntermediateField.algebraMap_mem K⟮ϑ⟯ _)
 
 /-- For `ϑ ^ p - ϑ = a ∈ K` with `ϑ ∉ K`, `[K(ϑ) : K] = p` and `X ^ p - X - a` is irreducible
-(the minimal polynomial of `ϑ`). -/
+(the minimal polynomial of `ϑ`). (Kuhlmann, Lemma 13.15) -/
 theorem finrank_adjoin_eq_prime_of_artinSchreier {K L : Type*} [Field K] [Field L] [Algebra K L]
     [CharP K p] {a : K} {ϑ : L} (hϑ : ϑ ^ p - ϑ = algebraMap K L a)
     (hmem : ϑ ∉ (⊥ : IntermediateField K L)) :
@@ -217,6 +224,7 @@ omit [IsHenselian K] hp in
 private theorem charP_integer : CharP 𝒪[K] p :=
   ⟨fun n ↦ by simp [← Subtype.coe_inj, CharP.cast_eq_zero_iff K p]⟩
 
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem charP_residueField : CharP 𝓀[K] p := by
   have : CharP 𝒪[K] p := charP_integer
   have hp0 : (p : 𝓀[K]) = 0 := by
@@ -226,15 +234,19 @@ theorem charP_residueField : CharP 𝓀[K] p := by
   exact ((hp.out.eq_one_or_self_of_dvd _ (ringChar.dvd hp0)).resolve_left hne1) ▸
     ringChar.charP 𝓀[K]
 
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem ringChar_residueField : ringChar 𝓀[K] = p :=
   @ringChar.eq 𝓀[K] _ p charP_residueField
 
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem ringExpChar_residueField : ringExpChar 𝓀[K] = p := by
   rw [ringExpChar, ringChar_residueField, max_eq_left hp.out.one_le]
 
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem mem_integer_iff_valuation_le_one {F : Type*} [Field F] [ValuativeRel F] {x : F} :
     x ∈ 𝒪[F] ↔ valuation F x ≤ 1 := Iff.rfl
 
+/-- Helper for Kuhlmann Lemma 13.15. -/
 theorem mem_maximalIdeal_iff_valuation_lt_one {F : Type*} [Field F] [ValuativeRel F]
     (x : 𝒪[F]) : x ∈ IsLocalRing.maximalIdeal 𝒪[F] ↔ valuation F x.1 < 1 := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]

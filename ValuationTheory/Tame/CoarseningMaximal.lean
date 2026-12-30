@@ -33,6 +33,7 @@ variable {K : Type u} [Field K] [v : ValuativeRel K] [hv : IsHenselian K]
 
 local notation "K̃" => AlgebraicClosure K
 
+/-- Helper for Kuhlmann Proposition 14.27. -/
 lemma isCoarsening_comap_absolute
     {w : ValuativeRel K} (h : IsCoarsening v w)
     (hw : @IsHenselian K _ w) (L : IntermediateField K K̃) :
@@ -100,7 +101,7 @@ theorem IsSeparableAlgebraicallyMaximal.of_coarsening
 
 /-- If `(K, v)` is separable-algebraically maximal, then `K` is
 separable-algebraically closed in every maximal immediate algebraic
-extension. -/
+extension. (Kuhlmann, Proposition 14.27) -/
 theorem sepClosed_of_maximal_isImmediate
     (hmax : IsSeparableAlgebraicallyMaximal K)
     {W : IntermediateField K K̃}

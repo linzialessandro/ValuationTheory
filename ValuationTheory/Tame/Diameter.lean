@@ -50,7 +50,7 @@ local notation "K̃" => AlgebraicClosure K
 section Definitions
 
 /-- The set of `K`-conjugates `{ σ a | σ : K̃ ≃ₐ[K] K̃ }` of `a : K̃` is finite, as every conjugate
-is a root of `minpoly K a`. -/
+is a root of `minpoly K a`. (Kuhlmann, Theorem 13.9) -/
 theorem finite_range_conjugates (a : K̃) :
     (Set.range fun σ : K̃ ≃ₐ[K] K̃ ↦ σ a).Finite := by
   classical
@@ -68,10 +68,12 @@ variable (K) in
 noncomputable def conjugates (a : K̃) : Finset K̃ :=
   (finite_range_conjugates a).toFinset
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 @[simp]
 theorem mem_conjugates {a c : K̃} : c ∈ conjugates K a ↔ ∃ σ : K̃ ≃ₐ[K] K̃, σ a = c := by
   simp [conjugates]
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 theorem self_mem_conjugates (a : K̃) : a ∈ conjugates K a := mem_conjugates.mpr ⟨AlgEquiv.refl, rfl⟩
 
 variable [ValuativeRel (AlgebraicClosure K)]
@@ -85,10 +87,12 @@ case `diameter a = 0` (additive `∞`). -/
 noncomputable def diameter (a : K̃) : ValueGroupWithZero K̃ :=
   (conjugates K a).sup fun c ↦ valuation K̃ (a - c)
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 theorem valuation_sub_le_diameter (a : K̃) (σ : K̃ ≃ₐ[K] K̃) :
     valuation K̃ (a - σ a) ≤ diameter a :=
   Finset.le_sup (f := fun c ↦ valuation K̃ (a - c)) (mem_conjugates.mpr ⟨σ, rfl⟩)
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 theorem diameter_le_iff {a : K̃} {γ : ValueGroupWithZero K̃} :
     diameter a ≤ γ ↔ ∀ σ : K̃ ≃ₐ[K] K̃, valuation K̃ (a - σ a) ≤ γ := by
   simp [diameter, Finset.sup_le_iff]
@@ -105,6 +109,7 @@ noncomputable def kras (a : K̃) : ValueGroupWithZero K̃ := by
   else
     0
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 theorem kras_le_valuation_sub {a : K̃} {σ : K̃ ≃ₐ[K] K̃} (hσ : σ a ≠ a) :
     kras a ≤ valuation K̃ (a - σ a) := by
   classical
@@ -114,6 +119,7 @@ theorem kras_le_valuation_sub {a : K̃} {σ : K̃ ≃ₐ[K] K̃} (hσ : σ a ≠
   simp only [kras, hne, ↓reduceDIte]
   exact Finset.inf'_le (f := fun c ↦ valuation K̃ (a - c)) hmem
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 theorem le_kras_iff {a : K̃} {γ : ValueGroupWithZero K̃} (h : ∃ σ : K̃ ≃ₐ[K] K̃, σ a ≠ a) :
     γ ≤ kras a ↔ ∀ σ : K̃ ≃ₐ[K] K̃, σ a ≠ a → γ ≤ valuation K̃ (a - σ a) := by
   classical
@@ -146,19 +152,23 @@ def distance (a : K̃) : LowerSet (ValueGroupWithZero K̃) where
   carrier := {γ | ∀ b : K, γ ≤ valuation K̃ (a - algebraMap K K̃ b)}
   lower' _ _ hle h b := hle.trans (h b)
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 @[simp]
 theorem mem_distance_iff {a : K̃} {γ : ValueGroupWithZero K̃} :
     γ ∈ distance a ↔ ∀ b : K, γ ≤ valuation K̃ (a - algebraMap K K̃ b) :=
   Iff.rfl
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 theorem Iic_le_distance_iff {a : K̃} {γ : ValueGroupWithZero K̃} :
     LowerSet.Iic γ ≤ distance a ↔ ∀ b : K, γ ≤ valuation K̃ (a - algebraMap K K̃ b) :=
   ⟨fun h b ↦ h (Set.mem_Iic.mpr le_rfl) b, fun h _ hx b ↦ hx.trans (h b)⟩
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 theorem distance_le_Iic_of_exists {a : K̃} {γ : ValueGroupWithZero K̃}
     (h : ∃ b : K, valuation K̃ (a - algebraMap K K̃ b) ≤ γ) : distance a ≤ LowerSet.Iic γ :=
   let ⟨b, hb⟩ := h; fun _ hx ↦ (hx b).trans hb
 
+/-- Helper for Kuhlmann Theorem 13.9. -/
 theorem Iic_eq_distance_iff_isGLB {a : K̃} {γ : ValueGroupWithZero K̃} :
     LowerSet.Iic γ = distance a ↔
       IsGLB (Set.range fun b : K ↦ valuation K̃ (a - algebraMap K K̃ b)) γ := by

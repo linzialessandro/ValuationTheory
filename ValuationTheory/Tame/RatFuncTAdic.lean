@@ -49,7 +49,8 @@ namespace ValuativeRel
 
 /-! ### The trivial valuation on a field -/
 
-/-- The trivial valuative relation on a field, induced by the trivial valuation. -/
+/-- The trivial valuative relation on a field, induced by the trivial valuation.
+(Kuhlmann, Corollary 14.11) -/
 @[instance_reducible]
 noncomputable def trivialValuativeRel (k : Type u) [Field k] : ValuativeRel k :=
   letI := Classical.decEq k
@@ -59,7 +60,7 @@ section Trivial
 
 variable (k : Type u) [Field k]
 
-/-- The trivial valuation is compatible with `trivialValuativeRel`. -/
+/-- The trivial valuation is compatible with `trivialValuativeRel`. (Kuhlmann, Corollary 14.11) -/
 theorem trivialValuation_compatible :
     letI := Classical.decEq k
     letI := trivialValuativeRel k
@@ -68,14 +69,15 @@ theorem trivialValuation_compatible :
   letI := trivialValuativeRel k
   Valuation.Compatible.ofValuation _
 
-/-- Nonzero elements have trivial-valuation value `1`. -/
+/-- Nonzero elements have trivial-valuation value `1`. (Kuhlmann, Corollary 14.11) -/
 theorem trivialValuation_eq_one {x : k} (hx : x ≠ 0) :
     letI := Classical.decEq k
     (1 : Valuation k ℤᵐ⁰) x = 1 :=
   letI := Classical.decEq k
   Valuation.one_apply_of_ne_zero hx
 
-/-- Under the trivial valuation, the canonical valuation of a nonzero element is `1`. -/
+/-- Under the trivial valuation, the canonical valuation of a nonzero element is `1`.
+(Kuhlmann, Corollary 14.11) -/
 theorem valuation_eq_one_of_trivial {x : k} (hx : x ≠ 0) :
     letI := trivialValuativeRel k
     valuation k x = 1 := by
@@ -95,13 +97,15 @@ end Trivial
 
 /-! ### The `t`-adic valuation on `k(t)` and `k((t))` -/
 
-/-- The `t`-adic valuative relation on the rational function field `k(t)`. -/
+/-- The `t`-adic valuative relation on the rational function field `k(t)`.
+(Kuhlmann, Corollary 14.11) -/
 @[instance_reducible]
 noncomputable def ratFuncValuativeRel (k : Type u) [Field k] :
     ValuativeRel (RatFunc k) :=
   .ofValuation (Valued.v : Valuation (RatFunc k) ℤᵐ⁰)
 
-/-- The `t`-adic valuative relation on the Laurent series field `k((t))`. -/
+/-- The `t`-adic valuative relation on the Laurent series field `k((t))`.
+(Kuhlmann, Corollary 14.11) -/
 @[instance_reducible]
 noncomputable def laurentSeriesValuativeRel (k : Type u) [Field k] :
     ValuativeRel (LaurentSeries k) :=
@@ -111,7 +115,7 @@ section RatFuncTAdic
 
 variable (k : Type u) [Field k]
 
-/-- The `t`-adic valuation is compatible with `ratFuncValuativeRel`. -/
+/-- The `t`-adic valuation is compatible with `ratFuncValuativeRel`. (Kuhlmann, Corollary 14.11) -/
 theorem ratFuncValuation_compatible :
     letI := ratFuncValuativeRel k
     Valuation.Compatible (Valued.v : Valuation (RatFunc k) ℤᵐ⁰) :=
@@ -119,19 +123,19 @@ theorem ratFuncValuation_compatible :
   Valuation.Compatible.ofValuation _
 
 /-- The `t`-adic valuation on Laurent series is compatible with
-`laurentSeriesValuativeRel`. -/
+`laurentSeriesValuativeRel`. (Kuhlmann, Corollary 14.11) -/
 theorem laurentSeriesValuation_compatible :
     letI := laurentSeriesValuativeRel k
     Valuation.Compatible (Valued.v : Valuation (LaurentSeries k) ℤᵐ⁰) :=
   letI := laurentSeriesValuativeRel k
   Valuation.Compatible.ofValuation _
 
-/-- The indeterminate has `t`-adic value `exp (-1)`. -/
+/-- The indeterminate has `t`-adic value `exp (-1)`. (Kuhlmann, Corollary 14.11) -/
 theorem valued_ratFunc_X :
     (Valued.v : Valuation (RatFunc k) ℤᵐ⁰) RatFunc.X = WithZero.exp (-1 : ℤ) := by
   rw [RatFunc.v_def, Polynomial.valuation_X_eq_neg_one]
 
-/-- Nonzero constants have `t`-adic value `1` in `k(t)`. -/
+/-- Nonzero constants have `t`-adic value `1` in `k(t)`. (Kuhlmann, Corollary 14.11) -/
 theorem valued_ratFunc_C {c : k} (hc : c ≠ 0) :
     (Valued.v : Valuation (RatFunc k) ℤᵐ⁰) (RatFunc.C c) = 1 := by
   have hC : (RatFunc.C c : RatFunc k) = algebraMap k[X] (RatFunc k) (C c) := by
@@ -140,7 +144,8 @@ theorem valued_ratFunc_C {c : k} (hc : c ≠ 0) :
     intValuation_eq_one_iff, idealX_span, Ideal.mem_span_singleton, Polynomial.X_dvd_iff]
   simpa using hc
 
-/-- Comparison of the canonical valuation on `k(t)` with Mathlib's `t`-adic valuation. -/
+/-- Comparison of the canonical valuation on `k(t)` with Mathlib's `t`-adic valuation.
+(Kuhlmann, Corollary 14.11) -/
 theorem valuation_ratFunc_eq_one_iff (x : RatFunc k) :
     letI := ratFuncValuativeRel k
     valuation (RatFunc k) x = 1 ↔
@@ -169,7 +174,7 @@ theorem valuation_ratFunc_eq_one_iff (x : RatFunc k) :
       ((Valuation.vle_iff_le (v := valuation (RatFunc k))).mp hge)
 
 /-- `k(t)` with the `t`-adic valuation is a valuative extension of the
-trivially valued constant field. -/
+trivially valued constant field. (Kuhlmann, Corollary 14.11) -/
 theorem valuativeExtension_ratFunc :
     letI := trivialValuativeRel k
     letI := ratFuncValuativeRel k
@@ -243,7 +248,7 @@ theorem isStandardValuationIndependent_ratFuncX :
     fin_cases i
     exact hn0
 
-/-- `{t}` generates `k(t)` over the constant field. -/
+/-- `{t}` generates `k(t)` over the constant field. (Kuhlmann, Corollary 14.11) -/
 theorem adjoin_ratFuncX_eq_top :
     IntermediateField.adjoin k
       (Set.range (Sum.elim (fun _ : Fin 1 ↦ (RatFunc.X : RatFunc k))

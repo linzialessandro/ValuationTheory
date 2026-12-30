@@ -50,7 +50,7 @@ variable {K : Type u} [Field K] [ValuativeRel K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- Restrict a chosen valuation on `K̃` to an intermediate field. -/
+/-- Restrict a chosen valuation on `K̃` to an intermediate field. (Kuhlmann, Example 14.34) -/
 @[instance_reducible]
 noncomputable def fixedIntermediateValuativeRel (L : IntermediateField K K̃) :
     ValuativeRel L :=
@@ -77,7 +77,7 @@ def IsImmediateAdjoinFixed (M : IntermediateField K K̃) (η : K̃) : Prop :=
 
 omit [ValuativeRel K] [ValuativeExtension K K̃] in
 /-- Immediacy of a simple adjunction is invariant under equality of the
-generated intermediate fields. -/
+generated intermediate fields. (Kuhlmann, Example 14.34) -/
 theorem isImmediateAdjoinFixed_of_adjoin_eq
     {M : IntermediateField K K̃} {η η' : K̃}
     (h : (M⟮η⟯ : IntermediateField M K̃) = M⟮η'⟯)
@@ -182,6 +182,8 @@ def HasNoIndependentArtinSchreierDefectFixed
     ¬ IsIndependentArtinSchreierDefectFixed p ϑ
 
 omit [ValuativeRel K] [ValuativeExtension K K̃] [Fact p.Prime] [CharP K p] in
+
+/-- Kuhlmann, Example 14.34. -/
 theorem distanceOver_bot_eq_distance (a : K̃) :
     distanceOver (⊥ : IntermediateField K K̃) a = distance (K := K) a := by
   ext γ

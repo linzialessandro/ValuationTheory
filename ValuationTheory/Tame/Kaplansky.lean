@@ -88,7 +88,8 @@ end Definitions
 /-! ### Splitting `p`-closedness into perfectness and separable degrees -/
 
 /-- For any field `F : Type u`, admitting no finite separable extension (in `Type u`) of degree
-divisible by `p` is equivalent to admitting no such intermediate field of `AlgebraicClosure F`. -/
+divisible by `p` is equivalent to admitting no such intermediate field of `AlgebraicClosure F`.
+(Kuhlmann, Theorem 13.51) -/
 theorem forall_separable_not_dvd_finrank_iff_intermediateField (p : ℕ) (F : Type u) [Field F] :
     (∀ (E : Type u) [Field E] [Algebra F E] [FiniteDimensional F E]
       [Algebra.IsSeparable F E], ¬ p ∣ Module.finrank F E) ↔
@@ -180,14 +181,17 @@ theorem satisfiesHypothesisA_of_ringExpChar_eq_one (h : ringExpChar 𝓀[K] = 1)
     SatisfiesHypothesisA K :=
   isKaplanskyField_iff_satisfiesHypothesisA.mp (isKaplanskyField_of_ringExpChar_eq_one h)
 
+/-- Kuhlmann, Lemma 13.6. -/
 theorem IsKaplanskyField.exists_pow_eq (h : IsKaplanskyField K) (γ : (ValueGroupWithZero K)ˣ) :
     ∃ δ : (ValueGroupWithZero K)ˣ, δ ^ ringExpChar 𝓀[K] = γ :=
   h.1 γ
 
+/-- Kuhlmann, Lemma 13.6. -/
 theorem IsKaplanskyField.perfectField_residueField (h : IsKaplanskyField K) :
     PerfectField 𝓀[K] :=
   h.2.1
 
+/-- Helper for Kuhlmann Theorem 13.51. -/
 theorem IsKaplanskyField.isPClosed_residueField {p : ℕ} [hp : Fact p.Prime] [CharP 𝓀[K] p]
     (h : IsKaplanskyField K) : IsPClosed p 𝓀[K] := by
   have hA := isKaplanskyField_iff_satisfiesHypothesisA.mp h
@@ -198,6 +202,7 @@ theorem IsKaplanskyField.isPClosed_residueField {p : ℕ} [hp : Fact p.Prime] [C
   · exact absurd (hexp.symm.trans h1) hp.out.ne_one
   · rwa [hexp] at hpc
 
+/-- Helper for Kuhlmann Theorem 13.51. -/
 theorem IsKaplanskyField.not_dvd_finrank {p : ℕ} [hp : Fact p.Prime] [CharP 𝓀[K] p]
     (h : IsKaplanskyField K) (E : Type u) [Field E] [Algebra 𝓀[K] E]
     [FiniteDimensional 𝓀[K] E] [Algebra.IsSeparable 𝓀[K] E] :

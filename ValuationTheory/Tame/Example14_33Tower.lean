@@ -136,6 +136,7 @@ noncomputable def example14_33SeqInField (k : Type u) [Field k] (p : ℕ) [Fact 
   ⟨example14_33Seq k p i,
     le_iSup (example14_33Level k p) (i + 1) (example14_33Seq_mem_level k p i)⟩
 
+/-- Helper for Kuhlmann Example 14.33. -/
 noncomputable def example14_33Rhs (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
     [CharP k p] : (n : ℕ) → example14_33Level k p n
   | 0 =>
@@ -143,6 +144,7 @@ noncomputable def example14_33Rhs (k : Type u) [Field k] (p : ℕ) [Fact p.Prime
     algebraMap (RatFunc k) (example14_33Level k p 0) RatFunc.X⁻¹
   | i + 1 => -⟨example14_33Seq k p i, example14_33Seq_mem_level k p i⟩
 
+/-- Helper for Kuhlmann Example 14.33. -/
 theorem example14_33Seq_eq_rhs (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (n : ℕ) :
     example14_33Seq k p n ^ p - example14_33Seq k p n =
@@ -155,6 +157,7 @@ theorem example14_33Seq_eq_rhs (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [
   | succ i =>
     simpa [example14_33Rhs] using example14_33Seq_succ k p i
 
+/-- Helper for Kuhlmann Example 14.33. -/
 theorem level_succ_eq_restrictScalars (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
     [CharP k p] (n : ℕ) :
     letI := (example14_33Level k p n).algebra' (R' := RatFunc k)
@@ -231,12 +234,14 @@ theorem isSeparable_example14_33Field (k : Type u) [Field k] (p : ℕ) [Fact p.P
 
 /-! ### Inductive valuation, ramification, and uniqueness along the tower -/
 
+/-- Helper for Kuhlmann Example 14.33. -/
 theorem valued_ratFunc_X_inv (k : Type u) [Field k] :
     (Valued.v : Valuation (RatFunc k) ℤᵐ⁰) RatFunc.X⁻¹ = WithZero.exp (1 : ℤ) := by
   rw [map_inv₀, valued_ratFunc_X k, ← mul_left_inj' (WithZero.exp_ne_zero (a := (-1 : ℤ))),
     inv_mul_cancel₀ WithZero.exp_ne_zero, ← WithZero.exp_add]
   simp
 
+/-- Helper for Kuhlmann Example 14.33. -/
 theorem ratFunc_inv_X_val_props (k : Type u) [Field k] {p : ℕ} [hp : Fact p.Prime] :
     letI := ratFuncValuativeRel k
     1 < valuation (RatFunc k) RatFunc.X⁻¹ ∧
@@ -264,6 +269,7 @@ theorem ratFunc_inv_X_val_props (k : Type u) [Field k] {p : ℕ} [hp : Fact p.Pr
     rw [hz, hexp] at hvyp
     exact hp.out.not_dvd_one (Int.ofNat_dvd.mp ⟨z, (WithZero.exp_inj.mp hvyp).symm⟩)
 
+/-- Kuhlmann, Example 14.33. -/
 theorem artinSchreier_step_props
     {F E : Type*} [Field F] [Field E] [Algebra F E] [ValuativeRel F]
     {p : ℕ} [hp : Fact p.Prime] [CharP F p] {a : F} {ϑ : E}

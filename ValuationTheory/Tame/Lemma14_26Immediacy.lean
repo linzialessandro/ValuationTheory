@@ -33,7 +33,7 @@ variable {K0 : Type u} [Field K0]
 
 
 
-/-- A `K0`-basis of `K`, transported to the image of `K`. -/
+/-- A `K0`-basis of `K`, transported to the image of `K`. (Kuhlmann, Lemma 14.26) -/
 noncomputable def liftedBasis
     (M : Type u) [Field M] [Algebra K0 M]
     (K : IntermediateField K0 (AlgebraicClosure K0))
@@ -43,7 +43,8 @@ noncomputable def liftedBasis
     (algClosureLift (K0 := K0) M)).toLinearEquiv
 
 
-/-- Elements of the compositum are `M`-linear combinations of a lifted basis. -/
+/-- Elements of the compositum are `M`-linear combinations of a lifted basis.
+(Kuhlmann, Lemma 14.26) -/
 lemma exists_sum_lifted_basis_of_mem_compositum
     (M : Type u) [Field M] [Algebra K0 M]
     (K : IntermediateField K0 (AlgebraicClosure K0)) [FiniteDimensional K0 K]
@@ -79,7 +80,7 @@ lemma exists_sum_lifted_basis_of_mem_compositum
   congr 1
 
 
-/-- A finite defectless intermediate extension admits a valuation basis. -/
+/-- A finite defectless intermediate extension admits a valuation basis. (Kuhlmann, Lemma 14.26) -/
 lemma exists_valuationBasis_in_intermediate
     [ValuativeRel K0] [IsHenselian K0]
     (K : IntermediateField K0 (AlgebraicClosure K0)) [FiniteDimensional K0 K]
@@ -131,7 +132,7 @@ theorem isMaximalField_compositumInAlgClosure
   exact IsMaximalField.of_finiteDimensional (K := M) (L := C) hM
 
 
-/-- The image of `K` lands in the compositum. -/
+/-- The image of `K` lands in the compositum. (Kuhlmann, Lemma 14.26) -/
 lemma lift_mem_compositumInAlgClosure
     (M : Type u) [Field M] [Algebra K0 M]
     (K : IntermediateField K0 (AlgebraicClosure K0))
@@ -140,7 +141,7 @@ lemma lift_mem_compositumInAlgClosure
       compositumInAlgClosure (K0 := K0) M K :=
   IntermediateField.subset_adjoin M _ ⟨(x : AlgebraicClosure K0), x.2, rfl⟩
 
-/-- The embedding of `K` into the compositum with `M`. -/
+/-- The embedding of `K` into the compositum with `M`. (Kuhlmann, Lemma 14.26) -/
 noncomputable def toCompositum
     (M : Type u) [Field M] [Algebra K0 M]
     (K : IntermediateField K0 (AlgebraicClosure K0)) :
@@ -153,7 +154,7 @@ noncomputable def toCompositum
   map_add' := by intro x y; ext; simp
 
 
-/-- The embedding of `K` into the compositum preserves the valuation. -/
+/-- The embedding of `K` into the compositum preserves the valuation. (Kuhlmann, Lemma 14.26) -/
 lemma toCompositum_vle_iff
     [ValuativeRel K0] [IsHenselian K0]
     (M : Type u) [Field M] [Algebra K0 M] [ValuativeRel M] [IsHenselian M]
@@ -188,7 +189,7 @@ lemma toCompositum_vle_iff
   exact algClosureLift_vle_iff (K0 := K0) M _ _
 
 
-/-- Algebra structure of the compositum over `K`. -/
+/-- Algebra structure of the compositum over `K`. (Kuhlmann, Lemma 14.26) -/
 @[instance_reducible]
 noncomputable def compositumAlgebra
     (M : Type u) [Field M] [Algebra K0 M]

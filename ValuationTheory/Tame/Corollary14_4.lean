@@ -31,11 +31,12 @@ namespace ValuativeRel
 
 /-! ### First-order term and formula builders -/
 
-/-- Subtraction term `t₁ - t₂` in `valuedFieldLanguage`. -/
+/-- Subtraction term `t₁ - t₂` in `valuedFieldLanguage`. (Kuhlmann, Corollary 14.4) -/
 def vfSub {α : Type*} (t₁ t₂ : valuedFieldLanguage.Term α) :
     valuedFieldLanguage.Term α :=
   vfAdd t₁ (vfNeg t₂)
 
+/-- Kuhlmann, Corollary 14.4. -/
 lemma realize_vfSub {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     (t₁ t₂ : valuedFieldLanguage.Term α) (v : α → K) :
     letI := valuedFieldStructure K
@@ -59,13 +60,15 @@ private lemma c14_4_snoc_append {K : Type u} {n m : ℕ}
         show (Fin.natAdd n j).castSucc = Fin.natAdd n j.castSucc from Fin.ext (by simp),
         Fin.append_right, Fin.snoc_castSucc]
 
-/-- Prepend `m` universal quantifiers to a bounded formula with `n + m` bound variables. -/
+/-- Prepend `m` universal quantifiers to a bounded formula with `n + m` bound variables.
+(Kuhlmann, Corollary 14.4) -/
 def vfAllN {α : Type*} :
     ∀ (m : ℕ) {n : ℕ}, valuedFieldLanguage.BoundedFormula α (n + m) →
       valuedFieldLanguage.BoundedFormula α n
   | 0, _, φ => φ
   | m + 1, _, φ => vfAllN m φ.all
 
+/-- Kuhlmann, Corollary 14.4. -/
 lemma realize_vfAllN {K : Type u} [Field K] [ValuativeRel K] {α : Type*} :
     ∀ (m : ℕ) {n : ℕ} (φ : valuedFieldLanguage.BoundedFormula α (n + m))
       (v : α → K) (xs : Fin n → K),
@@ -89,12 +92,13 @@ lemma realize_vfAllN {K : Type u} [Field K] [ValuativeRel K] {α : Type*} :
     · intro h ys y
       exact h (Fin.snoc ys y)
 
-/-- Finite product of `Fin n`-indexed terms in `valuedFieldLanguage`. -/
+/-- Finite product of `Fin n`-indexed terms in `valuedFieldLanguage`. (Kuhlmann, Corollary 14.4) -/
 def vfProd {α : Type*} :
     {n : ℕ} → (Fin n → valuedFieldLanguage.Term α) → valuedFieldLanguage.Term α
   | 0, _ => vfOne
   | _ + 1, f => vfMul (vfProd fun i ↦ f i.castSucc) (f (Fin.last _))
 
+/-- Kuhlmann, Corollary 14.4. -/
 lemma realize_vfProd {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     {n : ℕ} (f : Fin n → valuedFieldLanguage.Term α) (v : α → K) :
     letI := valuedFieldStructure K
@@ -104,13 +108,15 @@ lemma realize_vfProd {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
   | zero => rw [vfProd, realize_vfOne]; simp
   | succ n ih => rw [vfProd, realize_vfMul, ih, Fin.prod_univ_castSucc]
 
-/-- Finite conjunction of `Fin m`-indexed bounded formulas in `valuedFieldLanguage`. -/
+/-- Finite conjunction of `Fin m`-indexed bounded formulas in `valuedFieldLanguage`.
+(Kuhlmann, Corollary 14.4) -/
 def vfBigAnd {α : Type*} :
     {m n : ℕ} → (Fin m → valuedFieldLanguage.BoundedFormula α n) →
       valuedFieldLanguage.BoundedFormula α n
   | 0, _, _ => ⊤
   | _ + 1, _, f => (vfBigAnd fun i ↦ f i.castSucc) ⊓ f (Fin.last _)
 
+/-- Kuhlmann, Corollary 14.4. -/
 lemma realize_vfBigAnd {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     {m n : ℕ} (f : Fin m → valuedFieldLanguage.BoundedFormula α n)
     (v : α → K) (xs : Fin n → K) :
@@ -127,11 +133,13 @@ lemma realize_vfBigAnd {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
 
 /-! ### First-order sentences for `p`-polynomial `K`-extremality -/
 
-/-- Term for the `k`-th monomial `∏ j, a j ^ ((k / p ^ j) % p)` in the `p`-basis expansion. -/
+/-- Term for the `k`-th monomial `∏ j, a j ^ ((k / p ^ j) % p)` in the `p`-basis expansion.
+(Kuhlmann, Corollary 14.4) -/
 def vfMonomialTerm {α : Type*} (p ν : ℕ) (a : Fin ν → valuedFieldLanguage.Term α)
     (k : Fin (p ^ ν)) : valuedFieldLanguage.Term α :=
   vfProd fun j : Fin ν ↦ vfPow (a j) ((k.1 / p ^ j.1) % p)
 
+/-- Kuhlmann, Corollary 14.4. -/
 lemma realize_vfMonomialTerm {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     (p ν : ℕ) (a : Fin ν → valuedFieldLanguage.Term α) (k : Fin (p ^ ν)) (v : α → K) :
     letI := valuedFieldStructure K
@@ -143,7 +151,7 @@ lemma realize_vfMonomialTerm {K : Type u} [Field K] [ValuativeRel K] {α : Type*
   rw [realize_vfPow]
 
 /-- Bounded formula in `ν` variables asserting that the `p ^ ν` monomials in `a` are
-`K ^ p`-linearly independent. -/
+`K ^ p`-linearly independent. (Kuhlmann, Corollary 14.4) -/
 def vfPIndepFormula (p ν : ℕ) : valuedFieldLanguage.BoundedFormula Empty ν :=
   let a : Fin ν → valuedFieldLanguage.Term (Empty ⊕ Fin (ν + p ^ ν)) :=
     fun j ↦ Term.var (Sum.inr (Fin.castAdd (p ^ ν) j))
@@ -154,6 +162,7 @@ def vfPIndepFormula (p ν : ℕ) : valuedFieldLanguage.BoundedFormula Empty ν :
         vfMul (vfMonomialTerm p ν a k) (vfPow (c k) p)).bdEqual vfZero).imp
       (vfBigAnd fun k ↦ (c k).bdEqual vfZero))
 
+/-- Kuhlmann, Corollary 14.4. -/
 lemma realize_vfPIndepFormula {K : Type u} [Field K] [ValuativeRel K] (p ν : ℕ)
     (v : Empty → K) (a : Fin ν → K) :
     letI := valuedFieldStructure K
@@ -171,7 +180,7 @@ lemma realize_vfPIndepFormula {K : Type u} [Field K] [ValuativeRel K] (p ν : �
     realize_vfZero, Term.realize_var, Sum.elim_inr, Fin.append_left, Fin.append_right]
 
 /-- Bounded formula in `ν + 1` variables `(a, b)` asserting `K`-extremality of the
-`p`-polynomial `b - ∑ k, (∏ j, a j ^ ((k / p ^ j) % p)) * X k ^ p`. -/
+`p`-polynomial `b - ∑ k, (∏ j, a j ^ ((k / p ^ j) % p)) * X k ^ p`. (Kuhlmann, Corollary 14.4) -/
 def vfPPolyKExtremalFormula (p ν : ℕ) : valuedFieldLanguage.BoundedFormula Empty (ν + 1) :=
   let a : Fin ν → valuedFieldLanguage.Term (Empty ⊕ Fin ((ν + 1) + p ^ ν + p ^ ν)) :=
     fun j ↦ Term.var (Sum.inr (Fin.castAdd (p ^ ν) (Fin.castAdd (p ^ ν) j.castSucc)))
@@ -186,6 +195,7 @@ def vfPPolyKExtremalFormula (p ν : ℕ) : valuedFieldLanguage.BoundedFormula Em
       (vfSub b (vfSum fun k ↦ vfMul (vfMonomialTerm p ν a k) (vfPow (c k) p)))
       (vfSub b (vfSum fun k ↦ vfMul (vfMonomialTerm p ν a k) (vfPow (d k) p)))))
 
+/-- Kuhlmann, Corollary 14.4. -/
 lemma realize_vfPPolyKExtremalFormula {K : Type u} [Field K] [ValuativeRel K] (p ν : ℕ)
     (v : Empty → K) (xs : Fin (ν + 1) → K) :
     letI := valuedFieldStructure K
@@ -205,11 +215,13 @@ lemma realize_vfPPolyKExtremalFormula {K : Type u} [Field K] [ValuativeRel K] (p
     Sum.elim_inr, Fin.append_left, Fin.append_right]
 
 /-- First-order sentence in `valuedFieldLanguage` asserting that if `char K = p`, then every
-`p`-polynomial built from a `ν`-element `p`-independent tuple is `K`-extremal. -/
+`p`-polynomial built from a `ν`-element `p`-independent tuple is `K`-extremal.
+(Kuhlmann, Corollary 14.4) -/
 def insepDefectlessSentence (p ν : ℕ) : valuedFieldLanguage.Sentence :=
   ((vfNatMul p vfOne).bdEqual vfZero).imp
     ((vfPIndepFormula p ν).imp (vfPPolyKExtremalFormula p ν).all).alls
 
+/-- Kuhlmann, Corollary 14.4. -/
 lemma realize_insepDefectlessSentence {K : Type u} [Field K] [ValuativeRel K] (p ν : ℕ) :
     (letI := valuedFieldStructure K; K ⊨ insepDefectlessSentence p ν) ↔
       ((p : K) = 0 → ∀ a : Fin ν → K,

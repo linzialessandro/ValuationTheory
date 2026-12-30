@@ -36,7 +36,7 @@ section ValueGroupTransport
 variable {A A' : Type*} [Field A] [Field A'] [ValuativeRel A] [ValuativeRel A']
 
 /-- A valuation-preserving ring equivalence sends positive elements to positive
-elements. -/
+elements. (Kuhlmann, Lemma 14.1) -/
 def posSubmonoidMap (e : A ≃+* A') (hv : ∀ x y : A, e x ≤ᵥ e y ↔ x ≤ᵥ y)
     (s : posSubmonoid A) : posSubmonoid A' :=
   ⟨e s.1, by
@@ -45,19 +45,20 @@ def posSubmonoidMap (e : A ≃+* A') (hv : ∀ x y : A, e x ≤ᵥ e y ↔ x ≤
     intro h
     exact s.2 ((hv s.1 0).1 h)⟩
 
+/-- Kuhlmann, Lemma 14.1. -/
 theorem posSubmonoidMap_coe (e : A ≃+* A') (hv : ∀ x y : A, e x ≤ᵥ e y ↔ x ≤ᵥ y)
     (s : posSubmonoid A) :
     (posSubmonoidMap e hv s : A') = e s.1 :=
   rfl
 
-/-- The inverse equivalence preserves the valuative relation as well. -/
+/-- The inverse equivalence preserves the valuative relation as well. (Kuhlmann, Lemma 14.1) -/
 theorem ringEquiv_symm_vle (e : A ≃+* A') (hv : ∀ x y : A, e x ≤ᵥ e y ↔ x ≤ᵥ y)
     (a b : A') :
     e.symm a ≤ᵥ e.symm b ↔ a ≤ᵥ b := by
   simpa [e.apply_symm_apply] using (hv (e.symm a) (e.symm b)).symm
 
 /-- A valuation-preserving ring equivalence induces an isomorphism of value
-groups with zero. -/
+groups with zero. (Kuhlmann, Lemma 14.1) -/
 def valueGroupWithZeroEquiv (e : A ≃+* A') (hv : ∀ x y : A, e x ≤ᵥ e y ↔ x ≤ᵥ y) :
     ValueGroupWithZero A ≃* ValueGroupWithZero A' where
   toFun := ValueGroupWithZero.lift
@@ -108,12 +109,14 @@ def valueGroupWithZeroEquiv (e : A ≃+* A') (hv : ∀ x y : A, e x ≤ᵥ e y �
         · simp [map_mul, posSubmonoidMap_coe]
         · simp [map_mul, posSubmonoidMap_coe]
 
+/-- Kuhlmann, Lemma 14.1. -/
 theorem valueGroupWithZeroEquiv_mk (e : A ≃+* A')
     (hv : ∀ x y : A, e x ≤ᵥ e y ↔ x ≤ᵥ y) (x : A) (s : posSubmonoid A) :
     valueGroupWithZeroEquiv e hv (.mk x s) =
       .mk (e x) (posSubmonoidMap e hv s) :=
   rfl
 
+/-- Kuhlmann, Lemma 14.1. -/
 theorem valueGroupWithZeroEquiv_valuation (e : A ≃+* A')
     (hv : ∀ x y : A, e x ≤ᵥ e y ↔ x ≤ᵥ y) (x : A) :
     valueGroupWithZeroEquiv e hv (valuation A x) = valuation A' (e x) := by
@@ -128,7 +131,7 @@ variable {B B' : Type*} [Field B] [Field B'] [ValuativeRel B] [ValuativeRel B']
   [Algebra A B] [Algebra A' B'] [ValuativeExtension A B] [ValuativeExtension A' B']
 
 /-- Valuation-preserving equivalences of the base and of the top identify the
-induced maps of value groups. -/
+induced maps of value groups. (Kuhlmann, Lemma 14.1) -/
 theorem valueGroupWithZeroEquiv_mapValueGroupWithZero
     (eA : A ≃+* A') (eB : B ≃+* B')
     (hvA : ∀ x y : A, eA x ≤ᵥ eA y ↔ x ≤ᵥ y)
@@ -147,7 +150,7 @@ theorem valueGroupWithZeroEquiv_mapValueGroupWithZero
       exact hcomm s.1
 
 /-- Valuation-preserving equivalences of the base and of the top identify
-ramification indices. -/
+ramification indices. (Kuhlmann, Lemma 14.1) -/
 theorem ramificationIdx_eq_of_ringEquiv
     (eA : A ≃+* A') (eB : B ≃+* B')
     (hvA : ∀ x y : A, eA x ≤ᵥ eA y ↔ x ≤ᵥ y)
@@ -185,7 +188,7 @@ variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- An intermediate field and its underlying subfield are isomorphic. -/
+/-- An intermediate field and its underlying subfield are isomorphic. (Kuhlmann, Lemma 14.1) -/
 def intermediateSubfieldEquiv (E : IntermediateField K K̃) : E.toSubfield ≃+* E where
   toFun x := ⟨x.1, x.2⟩
   invFun x := ⟨x.1, x.2⟩
@@ -195,7 +198,8 @@ def intermediateSubfieldEquiv (E : IntermediateField K K̃) : E.toSubfield ≃+*
   map_add' _ _ := rfl
 
 omit [ValuativeRel K] in
-/-- The Frobenius image of a layer and the layer image have the same degree. -/
+/-- The Frobenius image of a layer and the layer image have the same degree.
+(Kuhlmann, Lemma 14.1) -/
 theorem finrank_frobeniusLayerImage_eq {n : ℕ}
     {L : IntermediateField K K̃}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L)
@@ -295,7 +299,8 @@ theorem finrank_frobeniusLayerImage_eq {n : ℕ}
     Module.finrank_eq_card_basis b]
   simp
 
-/-- Identity on the underlying element, from the image extension to the layer. -/
+/-- Identity on the underlying element, from the image extension to the layer.
+(Kuhlmann, Lemma 14.1) -/
 def frobeniusLayerTopEquiv {n : ℕ} {L : IntermediateField K K̃}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L) :
     frobeniusImageOver (p := p) hFL ≃+*
@@ -315,7 +320,7 @@ def frobeniusLayerTopEquiv {n : ℕ} {L : IntermediateField K K̃}
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
-/-- The identity equivalence preserves the restricted valuative order. -/
+/-- The identity equivalence preserves the restricted valuative order. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusLayerTopEquiv_vle {n : ℕ} {L : IntermediateField K K̃}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L)
     (x y : frobeniusImageOver (p := p) hFL) :
@@ -332,7 +337,7 @@ theorem frobeniusLayerTopEquiv_vle {n : ℕ} {L : IntermediateField K K̃}
   rfl
 
 /-- The Frobenius image of `K^{1/p^{n+1}}` is identical with `K^{1/p^n}` as a
-valued field. -/
+valued field. (Kuhlmann, Lemma 14.1) -/
 noncomputable def layerBaseEquiv (n : ℕ) :
     frobeniusImageSubfield (p := p)
         (pthRootIterate (K := K) (p := p) (n + 1)) ≃+*
@@ -341,6 +346,7 @@ noncomputable def layerBaseEquiv (n : ℕ) :
     (K := K) (p := p) n)).trans
     (intermediateSubfieldEquiv (pthRootIterate (K := K) (p := p) n))
 
+/-- Kuhlmann, Lemma 14.1. -/
 theorem layerBaseEquiv_vle (n : ℕ)
     (x y : frobeniusImageSubfield (p := p)
       (pthRootIterate (K := K) (p := p) (n + 1))) :
@@ -358,7 +364,8 @@ theorem layerBaseEquiv_vle (n : ℕ)
   rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]
   rfl
 
-/-- Frobenius identifies the inertia degree of a layer with that of its image. -/
+/-- Frobenius identifies the inertia degree of a layer with that of its image.
+(Kuhlmann, Lemma 14.1) -/
 theorem inertiaDeg_frobeniusLayerImage_eq {n : ℕ}
     {L : IntermediateField K K̃}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L)
@@ -406,7 +413,7 @@ theorem inertiaDeg_frobeniusLayerImage_eq {n : ℕ}
     (AbsoluteIntersection.residueFieldEquivOfRingEquiv eB hvB) hcomm
 
 /-- Frobenius identifies the ramification index of a layer with that of its
-image. -/
+image. (Kuhlmann, Lemma 14.1) -/
 theorem ramificationIdx_frobeniusLayerImage_eq {n : ℕ}
     {L : IntermediateField K K̃}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L) :

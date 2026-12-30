@@ -52,6 +52,7 @@ theorem minimalPurelyWild_condition12_9 {K : Type u} [Field K] [ValuativeRel K] 
       isGalois_sup := hgal_sup, finiteDimensional_sup := hfin, isGalois_sup_K' := hgal_r
       comm_gal := hcomm, pow_gal := hpow }
 
+/-- Helper for Kuhlmann Theorem 13.24. -/
 lemma theorem13_24_charP_residueField (K : Type*) [Field K] [ValuativeRel K]
     (p : ℕ) [hp : Fact p.Prime] [CharP K p] : CharP 𝓀[K] p := by
   have hp0 : (p : 𝓀[K]) = 0 := by
@@ -68,6 +69,7 @@ lemma theorem13_24_charP_residueField (K : Type*) [Field K] [ValuativeRel K]
     zero_mul, add_zero] at hcast
   exact one_ne_zero hcast
 
+/-- Helper for Kuhlmann Theorem 13.24. -/
 lemma mem_integer_of_algebraMap_mem {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
     {a : K} (ha : letI := absoluteValuativeRel K
       algebraMap K (AlgebraicClosure K) a ∈ 𝒪[AlgebraicClosure K]) : a ∈ 𝒪[K] := by
@@ -78,6 +80,7 @@ lemma mem_integer_of_algebraMap_mem {K : Type u} [Field K] [ValuativeRel K] [IsH
     (valuation (AlgebraicClosure K)).vle_iff_le, map_one]
   exact ha
 
+/-- Helper for Kuhlmann Theorem 13.24. -/
 lemma exists_nonzero_mul_mem_integer {K : Type u} [Field K] [ValuativeRel K]
     [IsHenselian K] (x : AlgebraicClosure K) :
     letI := absoluteValuativeRel K
@@ -179,6 +182,7 @@ private lemma comap_vle_iff' {R S : Type*} [CommRing R] [CommRing S] [vS : Valua
   let := ValuativeRel.comap f
   rw [ValuativeRel.comap_vle_iff]
 
+/-- Helper for Kuhlmann Theorem 13.24. -/
 lemma mem_integer_algEquiv_of_isHenselian {K : Type u} [Field K] [ValuativeRel K]
     [IsHenselian K] {K₀ : IntermediateField K (AlgebraicClosure K)} (ρ : K₀ ≃ₐ[K] K₀) {x : K₀}
     (hx : letI := absoluteValuativeRel K; (x : AlgebraicClosure K) ∈ 𝒪[AlgebraicClosure K]) :

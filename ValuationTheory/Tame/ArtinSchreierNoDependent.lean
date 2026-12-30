@@ -122,7 +122,7 @@ private theorem exists_artinSchreier_root {F : Type u} [Field F] {p : ℕ} [hp :
   exact ⟨ϑ, sub_eq_zero.mp (by simpa [IsRoot.def, artinSchreierPoly] using hϑ)⟩
 
 /-- For a henselian valued field `(L, v)` of characteristic `p > 0` and `d ∈ L` with `v(d) < 1`,
-there exists `u ∈ L` such that `u ^ p - u = d` and `v(u) < 1`. -/
+there exists `u ∈ L` such that `u ^ p - u = d` and `v(u) < 1`. (Kuhlmann, Corollary 14.20) -/
 theorem exists_artinSchreier_root_lt_one_of_valuation_lt_one
     {L : Type u} [Field L] [ValuativeRel L] [IsHenselian L]
     {p : ℕ} [hp : Fact p.Prime] [CharP L p] {d : L} (hd : valuation L d < 1) :

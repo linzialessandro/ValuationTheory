@@ -27,14 +27,15 @@ universe u
 
 namespace ValuativeRel
 
-/-- Inversion reverses order in an ordered commutative group. -/
+/-- Inversion reverses order in an ordered commutative group. (Kuhlmann, Corollary 13.49) -/
 lemma inv_le_inv_of_le {G : Type*} [CommGroup G] [LinearOrder G] [IsOrderedMonoid G]
     {a b : G} (h : a ≤ b) : b⁻¹ ≤ a⁻¹ := by
   rw [← mul_le_mul_iff_left b, mul_inv_cancel, ← mul_le_mul_iff_right a,
     one_mul, mul_assoc, inv_mul_cancel, mul_one]
   exact h
 
-/-- Convex subgroups of a value group are totally ordered by inclusion. -/
+/-- Convex subgroups of a value group are totally ordered by inclusion.
+(Kuhlmann, Corollary 13.49) -/
 lemma isConvexSubgroup_total {K : Type u} [Field K] [ValuativeRel K]
     {H₁ H₂ : Subgroup (ValueGroupWithZero K)ˣ}
     (h₁ : IsConvexSubgroup H₁) (h₂ : IsConvexSubgroup H₂) : H₁ ≤ H₂ ∨ H₂ ≤ H₁ := by
@@ -49,7 +50,8 @@ lemma isConvexSubgroup_total {K : Type u} [Field K] [ValuativeRel K]
   exact (le_total 1 g).elim (hmem g hg1 hg2) fun hg ↦
     hmem g⁻¹ (H₁.inv_mem hg1) (fun h ↦ hg2 (H₂.inv_mem_iff.mp h)) (Left.one_le_inv_iff.mpr hg)
 
-/-- If `H` is a convex subgroup and `g ^ n ∈ H` for a nonzero integer `n`, then `g ∈ H`. -/
+/-- If `H` is a convex subgroup and `g ^ n ∈ H` for a nonzero integer `n`, then `g ∈ H`.
+(Kuhlmann, Corollary 13.49) -/
 lemma mem_of_zpow_mem_of_isConvex {K : Type u} [Field K] [ValuativeRel K]
     {H : Subgroup (ValueGroupWithZero K)ˣ} (hH : IsConvexSubgroup H)
     {g : (ValueGroupWithZero K)ˣ} {n : ℤ} (hn : n ≠ 0) (hg : g ^ n ∈ H) : g ∈ H := by
@@ -58,7 +60,8 @@ lemma mem_of_zpow_mem_of_isConvex {K : Type u} [Field K] [ValuativeRel K]
   · exact mem_of_pow_mem_of_isConvex hH (fun (h : m = 0) ↦ hn (by simp [h]))
       (H.inv_mem_iff.mp (by simpa [zpow_neg, zpow_natCast] using hg))
 
-/-- The convex hull of a subgroup `G` of the value group `(ValueGroupWithZero F)ˣ`. -/
+/-- The convex hull of a subgroup `G` of the value group `(ValueGroupWithZero F)ˣ`.
+(Kuhlmann, Corollary 13.49) -/
 def convexHull {F : Type u} [Field F] [ValuativeRel F]
     (G : Subgroup (ValueGroupWithZero F)ˣ) : Subgroup (ValueGroupWithZero F)ˣ where
   carrier := { g | ∃ a ∈ G, 1 ≤ a ∧ a⁻¹ ≤ g ∧ g ≤ a }
@@ -73,13 +76,13 @@ def convexHull {F : Type u} [Field F] [ValuativeRel F]
     rintro x ⟨a, haG, ha1, hax, hxa⟩
     exact ⟨a, haG, ha1, inv_le_inv_of_le hxa, by simpa using inv_le_inv_of_le hax⟩
 
-/-- The convex hull of a subgroup is convex. -/
+/-- The convex hull of a subgroup is convex. (Kuhlmann, Corollary 13.49) -/
 lemma isConvexSubgroup_convexHull {F : Type u} [Field F] [ValuativeRel F]
     (G : Subgroup (ValueGroupWithZero F)ˣ) : IsConvexSubgroup (convexHull G) := by
   rintro a ⟨b, hbG, hb1, -, hab⟩ x hx1 hxa
   exact ⟨b, hbG, hb1, (by simpa using inv_le_inv_of_le hb1 : b⁻¹ ≤ 1).trans hx1, hxa.trans hab⟩
 
-/-- Every subgroup is contained in its convex hull. -/
+/-- Every subgroup is contained in its convex hull. (Kuhlmann, Corollary 13.49) -/
 lemma le_convexHull {F : Type u} [Field F] [ValuativeRel F]
     (G : Subgroup (ValueGroupWithZero F)ˣ) : G ≤ convexHull G := fun g hg ↦ by
   rcases le_total 1 g with h | h
@@ -87,7 +90,7 @@ lemma le_convexHull {F : Type u} [Field F] [ValuativeRel F]
   · exact ⟨g⁻¹, G.inv_mem hg, Left.one_le_inv_iff.mpr h, by simp,
       h.trans (Left.one_le_inv_iff.mpr h)⟩
 
-/-- Any convex subgroup containing `G` contains `convexHull G`. -/
+/-- Any convex subgroup containing `G` contains `convexHull G`. (Kuhlmann, Corollary 13.49) -/
 lemma convexHull_le_of_isConvex {F : Type u} [Field F] [ValuativeRel F]
     {G H : Subgroup (ValueGroupWithZero F)ˣ} (hH : IsConvexSubgroup H) (hGH : G ≤ H) :
     convexHull G ≤ H := by
@@ -97,7 +100,8 @@ lemma convexHull_le_of_isConvex {F : Type u} [Field F] [ValuativeRel F]
   · exact H.inv_mem_iff.mp (hH a (hGH haG) x⁻¹ (Left.one_le_inv_iff.mpr hx)
       (by simpa using inv_le_inv_of_le hax))
 
-/-- Any proper subgroup of a linearly ordered commutative group omits some element `g > 1`. -/
+/-- Any proper subgroup of a linearly ordered commutative group omits some element `g > 1`.
+(Kuhlmann, Corollary 13.49) -/
 lemma exists_gt_one_not_mem {G : Type*} [CommGroup G] [LinearOrder G] [IsOrderedMonoid G]
     {H : Subgroup G} (hne : H ≠ ⊤) : ∃ g : G, 1 < g ∧ g ∉ H := by
   obtain ⟨γ, hγ⟩ := not_forall.mp fun h ↦ hne (eq_top_iff.mpr fun g _ ↦ h g)
@@ -106,7 +110,8 @@ lemma exists_gt_one_not_mem {G : Type*} [CommGroup G] [LinearOrder G] [IsOrdered
     fun h ↦ ⟨γ⁻¹, lt_of_le_of_ne (Left.one_le_inv_iff.mpr h)
       (fun h1 ↦ hγ (H.inv_mem_iff.mp (h1 ▸ H.one_mem))), fun hm ↦ hγ (H.inv_mem_iff.mp hm)⟩
 
-/-- A nonempty finite set of pairwise comparable elements in a partial order has a maximum. -/
+/-- A nonempty finite set of pairwise comparable elements in a partial order has a maximum.
+(Kuhlmann, Corollary 13.49) -/
 lemma finset_exists_max_of_total {α : Type*} [PartialOrder α]
     (A : Finset α) (hAne : A.Nonempty) (htot : ∀ x ∈ A, ∀ y ∈ A, x ≤ y ∨ y ≤ x) :
     ∃ M ∈ A, ∀ x ∈ A, x ≤ M := by
@@ -123,7 +128,8 @@ lemma finset_exists_max_of_total {α : Type*} [PartialOrder α]
     · exact ⟨a, Finset.mem_insert_self a s, fun x hx ↦
         (Finset.mem_insert.mp hx).elim (fun h ↦ le_of_eq h) fun h ↦ (hMmax x h).trans hle⟩
 
-/-- A finite set of `n` pairwise comparable elements can be enumerated strictly monotonically. -/
+/-- A finite set of `n` pairwise comparable elements can be enumerated strictly monotonically.
+(Kuhlmann, Corollary 13.49) -/
 lemma finset_strictMono_enum {α : Type*} [PartialOrder α] :
     ∀ (n : ℕ) (A : Finset α), A.card = n → (∀ x ∈ A, ∀ y ∈ A, x ≤ y ∨ y ≤ x) →
       ∃ e : Fin n → α, StrictMono e ∧ ∀ i, e i ∈ A := by
@@ -145,7 +151,7 @@ lemma finset_strictMono_enum {α : Type*} [PartialOrder α] :
       · simp only [hi, ↓reduceDIte]; exact Finset.mem_of_mem_erase (he'mem ⟨i.1, hi⟩)
       · simp only [hi, ↓reduceDIte]; exact hMA
 
-/-- The relative algebraic closure of a subfield `L` inside `K`. -/
+/-- The relative algebraic closure of a subfield `L` inside `K`. (Kuhlmann, Corollary 13.49) -/
 def subfieldRelAlgClosure {K : Type u} [Field K] (L : Subfield K) : Subfield K where
   carrier := { x : K | IsAlgebraic L x }
   zero_mem' := isIntegral_zero.isAlgebraic
@@ -159,7 +165,8 @@ def subfieldRelAlgClosure {K : Type u} [Field K] (L : Subfield K) : Subfield K w
     exact ((IsIntegral.of_finite L (⟨x⁻¹, inv_mem (subset_adjoin L {x} rfl)⟩ :
       IntermediateField.adjoin L {x})).map (IntermediateField.adjoin L {x}).val).isAlgebraic
 
-/-- If `x` is a root of a separable polynomial over `K`, then `x` is separable over `K`. -/
+/-- If `x` is a root of a separable polynomial over `K`, then `x` is separable over `K`.
+(Kuhlmann, Corollary 13.49) -/
 lemma isSeparable_of_separable_aeval {K L : Type*} [Field K] [Field L] [Algebra K L]
     {x : L} {p : K[X]} (hp : p.Separable) (h0 : Polynomial.aeval x p = 0) :
     IsSeparable K x := by
@@ -174,7 +181,7 @@ lemma isSeparable_of_separable_aeval {K L : Type*} [Field K] [Field L] [Algebra 
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
 /-- If `k` has finite rank and `L / k` has finite transcendence degree, then `L` has finite
-rank. -/
+rank. (Kuhlmann, Corollary 13.49) -/
 lemma isFinite_convexSubgroups_of_finite_trdeg
     {k L : Type u} [Field k] [Field L] [Algebra k L]
     [ValuativeRel k] [ValuativeRel L] [ValuativeExtension k L]

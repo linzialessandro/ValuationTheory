@@ -44,7 +44,7 @@ variable {K : Type u} [Field K]
 local notation "K̃" => AlgebraicClosure K
 
 /-- The transported valuation on `AlgebraicClosure M` is an extension of the
-restricted valuation on `M`. -/
+restricted valuation on `M`. (Kuhlmann, Example 14.34) -/
 theorem intermediateAlgClosure_extension
     (M : IntermediateField K K̃)
     [ValuativeRel M] [ValuativeExtension M K̃] :
@@ -67,6 +67,7 @@ theorem intermediateAlgClosureValuativeRel_eq_absolute
     ((IsHenselian.subsingleton_extensions
       (K := M) (L := AlgebraicClosure M)).elim w (defaultExtension M))
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem valuation_le_iff_algClosureEquiv
     (M : IntermediateField K K̃)
     [ValuativeRel M] [ValuativeExtension M K̃]
@@ -83,6 +84,7 @@ theorem valuation_le_iff_algClosureEquiv
   rw [intermediateAlgClosureValuativeRel, ValuativeRel.comap_vle_iff]
   rfl
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem valuation_lt_iff_algClosureEquiv
     (M : IntermediateField K K̃)
     [ValuativeRel M] [ValuativeExtension M K̃]
@@ -94,7 +96,7 @@ theorem valuation_lt_iff_algClosureEquiv
   simp only [lt_iff_le_not_ge, valuation_le_iff_algClosureEquiv (K := K) M]
 
 /-- Approximation equivalence transports along the identification of algebraic
-closures. -/
+closures. (Kuhlmann, Example 14.34) -/
 theorem approxEquiv_algClosureEquiv_iff
     (M : IntermediateField K K̃)
     [ValuativeRel M] [ValuativeExtension M K̃]
@@ -132,6 +134,7 @@ theorem approxEquiv_algClosureEquiv_iff
         (by simpa [e, map_sub, e.apply_symm_apply] using this)
       exact hlt
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem vle_iff_absolute_of_henselian
     (M : IntermediateField K K̃)
     [ValuativeRel M] [IsHenselian M] [ValuativeExtension M K̃]
@@ -142,6 +145,7 @@ theorem vle_iff_absolute_of_henselian
   exact iff_of_eq (congrArg (fun r : ValuativeRel (AlgebraicClosure M) ↦ r.vle x y)
     hrel)
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem valuation_le_iff_absolute_of_henselian
     (M : IntermediateField K K̃)
     [ValuativeRel M] [IsHenselian M] [ValuativeExtension M K̃]
@@ -156,6 +160,7 @@ theorem valuation_le_iff_absolute_of_henselian
       (valuation (AlgebraicClosure M)).vle_iff_le)]
   exact vle_iff_absolute_of_henselian (K := K) M x y
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem valuation_lt_iff_absolute_of_henselian
     (M : IntermediateField K K̃)
     [ValuativeRel M] [IsHenselian M] [ValuativeExtension M K̃]
@@ -166,6 +171,7 @@ theorem valuation_lt_iff_absolute_of_henselian
         valuation (AlgebraicClosure M) x < valuation (AlgebraicClosure M) y) := by
   simp only [lt_iff_le_not_ge, valuation_le_iff_absolute_of_henselian (K := K) M]
 
+/-- Kuhlmann, Example 14.34. -/
 theorem approxEquiv_iff_absolute_of_henselian
     (M : IntermediateField K K̃)
     [ValuativeRel M] [IsHenselian M] [ValuativeExtension M K̃]
@@ -184,7 +190,8 @@ theorem approxEquiv_iff_absolute_of_henselian
     exact ⟨fun b ↦ (valuation_le_iff_absolute_of_henselian (K := K) M _ _).mpr (h.1 b),
       fun c ↦ (valuation_lt_iff_absolute_of_henselian (K := K) M _ _).mpr (h.2 c)⟩
 
-/-- The identification of algebraic closures sends `M(e⁻¹ η)` onto `M(η)`. -/
+/-- The identification of algebraic closures sends `M(e⁻¹ η)` onto `M(η)`.
+(Kuhlmann, Example 14.34) -/
 noncomputable def adjoinAlgClosureEquiv
     (M : IntermediateField K K̃) (η : K̃) :
     M⟮(intermediateAlgClosureEquiv (K := K) M).symm η⟯ ≃ₐ[M] M⟮η⟯ :=
@@ -195,6 +202,8 @@ noncomputable def adjoinAlgClosureEquiv
       simp))
 
 omit [ValuativeRel K̃] [Fact p.Prime] [CharP K p] in
+
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem adjoinAlgClosureEquiv_apply
     (M : IntermediateField K K̃) (η : K̃)
     (x : M⟮(intermediateAlgClosureEquiv (K := K) M).symm η⟯) :
@@ -203,7 +212,7 @@ theorem adjoinAlgClosureEquiv_apply
   rfl
 
 /-- If `M` is henselian, immediacy of `M(η) / M` for the chosen valuation is
-`IsImmediateIn` after identifying algebraic closures. -/
+`IsImmediateIn` after identifying algebraic closures. (Kuhlmann, Example 14.34) -/
 theorem isImmediateIn_of_isImmediateAdjoinFixed [ValuativeRel K]
     [ValuativeExtension K K̃]
     (M : IntermediateField K K̃)

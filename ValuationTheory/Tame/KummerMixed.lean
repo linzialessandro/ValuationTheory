@@ -48,6 +48,7 @@ def kummerMixedValueSet (p : ℕ) {F : Type*} [Field F] [ValuativeRel F] (a : F)
 
 /-! ### Private valuation and algebraic helpers -/
 
+/-- Helper for Kuhlmann Lemma 13.22. -/
 theorem valuation_mul_lt_pow_of_prime_le {F : Type*} [Field F] [ValuativeRel F]
     [CharZero F] [CharP 𝓀[F] p] {c : F} (hle : valuation F (p : F) ≤ valuation F (c ^ p)) :
     valuation F ((p : F) * c) < valuation F (c ^ p) := by
@@ -75,6 +76,7 @@ theorem valuation_mul_lt_pow_of_prime_le {F : Type*} [Field F] [ValuativeRel F]
     (one_le_pow₀ hc1).trans h1
   exact not_lt_of_ge this hvp1
 
+/-- Helper for Kuhlmann Lemma 13.22. -/
 theorem valuation_pow_lt_prime_of_sub_pow_le {F : Type*} [Field F] [ValuativeRel F]
     [CharZero F] [CharP 𝓀[F] p] {a c : F} (ha : valuation F a < valuation F (p : F))
     (hb : valuation F (a - c ^ p - (p : F) * c) ^ (p - 1) ≤ valuation F (p : F) ^ p) :
@@ -105,6 +107,8 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K] [CharZero K] [C
 local notation "K̃" => AlgebraicClosure K
 
 omit [ValuativeRel K] [IsHenselian K] [CharZero K] [CharP 𝓀[K] p] in
+
+/-- Helper for Kuhlmann Lemma 13.22. -/
 theorem exists_pow_sub_one_eq_neg_natCast :
     ∃ C : K̃, C ^ (p - 1) = -(p : K̃) := by
   have hp1 : p - 1 ≠ 0 := by have := hp.out.two_le; omega
@@ -115,6 +119,8 @@ theorem exists_pow_sub_one_eq_neg_natCast :
   exact ⟨C, sub_eq_zero.mp (by simpa [IsRoot.def] using hC_root)⟩
 
 omit [ValuativeRel K] [IsHenselian K] [CharZero K] [CharP 𝓀[K] p] in
+
+/-- Helper for Kuhlmann Lemma 13.22. -/
 theorem not_exists_pow_eq_in_adjoin_root {a : K} (hnp : ¬ ∃ d : K, d ^ p = 1 + a)
     {C : K̃} (hC : C ^ (p - 1) = -(p : K̃)) {x : K⟮C⟯}
     (hx : x ^ p = algebraMap K K⟮C⟯ (1 + a)) : False := by
@@ -129,6 +135,7 @@ theorem not_exists_pow_eq_in_adjoin_root {a : K} (hnp : ¬ ∃ d : K, d ^ p = 1 
   have := hp.out.pos
   omega
 
+/-- Helper for Kuhlmann Lemma 13.22. -/
 theorem exists_one_add_sub_mul_in_adjoin_root {a c : K}
     (ha : valuation K a < valuation K (p : K))
     (hc : valuation K (c ^ p) < valuation K (p : K))

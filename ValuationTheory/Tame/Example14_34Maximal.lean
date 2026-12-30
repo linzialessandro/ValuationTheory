@@ -71,24 +71,27 @@ theorem isHenselian_example14_34MaximalField :
     Algebra.IsAlgebraic.tower_top (K := K₀) (L := H) (A := L)
   exact IsHenselian.of_algebraic (K := H) (L := L)
 
-/-- Adjoining one element to an intermediate field, viewed over `K₀`. -/
+/-- Adjoining one element to an intermediate field, viewed over `K₀`. (Kuhlmann, Example 14.34) -/
 noncomputable def example14_34Adjoin
     (L : IntermediateField K₀ Kbar) (ϑ : Kbar) :
     IntermediateField K₀ Kbar :=
   (L⟮ϑ⟯ : IntermediateField L Kbar).restrictScalars K₀
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem mem_example14_34Adjoin
     (L : IntermediateField K₀ Kbar) (ϑ : Kbar) {x : Kbar} :
     x ∈ example14_34Adjoin L ϑ ↔
       x ∈ (L⟮ϑ⟯ : IntermediateField L Kbar) :=
   Iff.rfl
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem le_example14_34Adjoin
     (L : IntermediateField K₀ Kbar) (ϑ : Kbar) :
     L ≤ example14_34Adjoin L ϑ :=
   fun _ hx ↦ (L⟮ϑ⟯ : IntermediateField L Kbar).algebraMap_mem ⟨_, hx⟩
 
-/-- An Artin–Schreier adjunction of a separable field remains separable. -/
+/-- An Artin–Schreier adjunction of a separable field remains separable.
+(Kuhlmann, Example 14.34) -/
 theorem isSeparable_example14_34Adjoin
     {L : IntermediateField K₀ Kbar} {a : L} {ϑ : Kbar}
     (hsep : Algebra.IsSeparable K₀ L)

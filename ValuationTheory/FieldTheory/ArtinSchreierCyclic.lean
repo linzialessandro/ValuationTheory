@@ -197,7 +197,9 @@ private lemma asCyclic_exists_pow_eq_of_pow_eq_one {S : Type*} [Field S]
   obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hmem; exact ⟨j, Finset.mem_range.mp hj, rfl⟩
 
 /-- If `S / K` is a finite Galois extension of fields of prime characteristic `p` with `S`
-separably closed, then `p` does not divide `[S : K]`. -/
+separably closed, then `p` does not divide `[S : K]`.
+(Kuhlmann, Prerequisite for Theorems 14.47 and 14.51 (Artin–Schreier theorem on real closed fields))
+-/
 theorem not_charP_dvd_finrank_of_isSepClosed {K S : Type*} [Field K] [Field S] [Algebra K S]
     [IsGalois K S] [FiniteDimensional K S] [IsSepClosed S] (p : ℕ) [Fact p.Prime] [CharP K p] :
     ¬ p ∣ Module.finrank K S := by
@@ -293,7 +295,9 @@ theorem not_charP_dvd_finrank_of_isSepClosed {K S : Type*} [Field K] [Field S] [
   exact hα_not_mem (by rw [show α = γ + algebraMap E S c by simp [γ]]; exact add_mem hγE c.2)
 
 /-- If `S / K` is a finite Galois extension with `S` separably closed, then no odd prime
-`q ≠ char K` divides `[S : K]`. -/
+`q ≠ char K` divides `[S : K]`.
+(Kuhlmann, Prerequisite for Theorems 14.47 and 14.51 (Artin–Schreier theorem on real closed fields))
+-/
 theorem not_odd_prime_dvd_finrank_of_isSepClosed {K S : Type*} [Field K] [Field S] [Algebra K S]
     [IsGalois K S] [FiniteDimensional K S] [IsSepClosed S] {q : ℕ} (hq : q.Prime) (hodd : Odd q)
     [NeZero (q : K)] : ¬ q ∣ Module.finrank K S := by
@@ -444,7 +448,9 @@ theorem not_odd_prime_dvd_finrank_of_isSepClosed {K S : Type*} [Field K] [Field 
   exact hno_root (Algebra.norm E β) (by rw [← map_pow, hβ, hnorm_α])
 
 /-- If `S / K` is a quadratic Galois extension with `char K ≠ 2` and `S` separably closed, then
-`-1` is not a square in `K`. -/
+`-1` is not a square in `K`.
+(Kuhlmann, Prerequisite for Theorems 14.47 and 14.51 (Artin–Schreier theorem on real closed fields))
+-/
 theorem not_isSquare_neg_one_of_finrank_two_of_isSepClosed {K S : Type*} [Field K] [Field S]
     [Algebra K S] [IsGalois K S] [FiniteDimensional K S] [IsSepClosed S]
     (h2 : Module.finrank K S = 2) [NeZero (2 : K)] : ¬ IsSquare (-1 : K) := by

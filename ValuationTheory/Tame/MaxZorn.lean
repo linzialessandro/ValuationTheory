@@ -35,7 +35,7 @@ instance : Nonempty (MaxImm (K := K)) :=
   ⟨baseMaxImm⟩
 
 /-- Every nonempty chain of ambient immediate extensions is bounded
-above by its union. -/
+above by its union. (Kuhlmann, Theorem 8.22) -/
 theorem bddAbove_maxImm_chain {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty) :
     BddAbove c :=

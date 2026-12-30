@@ -100,7 +100,8 @@ section RationallyIndependent
 variable {K F : Type u} [Field K] [Field F] [Algebra K F]
   [ValuativeRel K] [ValuativeRel F] [ValuativeExtension K F]
 
-/-- Every element of a family with values rationally independent over `vK` is nonzero. -/
+/-- Every element of a family with values rationally independent over `vK` is nonzero.
+(Kuhlmann, Theorem 14.10) -/
 theorem ValuesRationallyIndependent.ne_zero {ι : Type*} {x : ι → F}
     (hx : ValuesRationallyIndependent K x) (i : ι) : x i ≠ 0 := by
   intro h0
@@ -113,7 +114,7 @@ theorem ValuesRationallyIndependent.ne_zero {ι : Type*} {x : ι → F}
     simpa using congrArg (fun f : ι →₀ ℤ ↦ f i) hsingle
   exact one_ne_zero h10
 
-/-- Finite-index form of rational independence of values over `vK`. -/
+/-- Finite-index form of rational independence of values over `vK`. (Kuhlmann, Theorem 14.10) -/
 theorem ValuesRationallyIndependent.eq_zero_of_prod_mem {ι : Type*} [Fintype ι] {x : ι → F}
     (hx : ValuesRationallyIndependent K x) (n : ι → ℤ)
     (hmem : (∏ i, valuation F (x i) ^ n i) ∈ Set.range (mapValueGroupWithZero K F)) :
@@ -126,7 +127,8 @@ theorem ValuesRationallyIndependent.eq_zero_of_prod_mem {ι : Type*} [Fintype ι
   have hi := congrArg (fun g : ι →₀ ℤ ↦ g i) hf0
   simpa [f] using hi
 
-/-- Distinct exponent tuples in `x` yield monomials in distinct cosets of `v(Kˣ)`. -/
+/-- Distinct exponent tuples in `x` yield monomials in distinct cosets of `v(Kˣ)`.
+(Kuhlmann, Theorem 14.10) -/
 theorem ValuesRationallyIndependent.val_mul_prod_ne {ι : Type*} [Fintype ι] {x : ι → F}
     (hx : ValuesRationallyIndependent K x) {a b : ι → ℕ} (hab : a ≠ b)
     {c d : K} (hc : c ≠ 0) :
@@ -172,7 +174,7 @@ end RationallyIndependent
 
 section FiniteCase
 
-/-- A nonzero multivariate polynomial has nonempty support. -/
+/-- A nonzero multivariate polynomial has nonempty support. (Kuhlmann, Theorem 14.10) -/
 theorem mvPolynomial_support_nonempty {σ R : Type*} [CommSemiring R] {f : MvPolynomial σ R}
     (hf : f ≠ 0) : f.support.Nonempty := by
   by_contra h
@@ -553,7 +555,7 @@ theorem algebraicIndependent_sum_elim {ι κ : Type*}
 
 /-- The monomials `(∏ i, x i ^ a i) * (∏ j, y j ^ b j)` of a finite standard
 algebraically valuation independent pair `(x, y)` are `K`-linearly
-independent. -/
+independent. (Kuhlmann, Theorem 14.10) -/
 theorem linearIndependent_monomials {ι κ : Type*} [Fintype ι] [Fintype κ]
     {x : ι → F} {y : κ → F} (hstd : IsStandardValuationIndependent K x y) :
     LinearIndependent K (fun p : (ι → ℕ) × (κ → ℕ) ↦

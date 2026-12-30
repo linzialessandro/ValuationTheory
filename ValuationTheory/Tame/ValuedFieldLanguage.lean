@@ -49,11 +49,12 @@ inductive ValuedFieldRel : ℕ → Type
   /-- Unary predicate for membership in the valuation ring `𝒪`. -/
   | memO : ValuedFieldRel 1
 
-/-- The first-order language of valued fields `(0, 1, +, -, ·, 𝒪)`. -/
+/-- The first-order language of valued fields `(0, 1, +, -, ·, 𝒪)`. (Kuhlmann, Corollary 14.42) -/
 abbrev valuedFieldLanguage : FirstOrder.Language :=
   ⟨ValuedFieldFunc, ValuedFieldRel⟩
 
-/-- The canonical `valuedFieldLanguage`-structure on a valued field `(K, v)`. -/
+/-- The canonical `valuedFieldLanguage`-structure on a valued field `(K, v)`.
+(Kuhlmann, Corollary 14.42) -/
 @[instance_reducible]
 def valuedFieldStructure (K : Type u) [Field K] [ValuativeRel K] :
     valuedFieldLanguage.Structure K where
@@ -68,50 +69,53 @@ def valuedFieldStructure (K : Type u) [Field K] [ValuativeRel K] :
 
 /-! ### Term and formula builders -/
 
-/-- The constant `0` term in `valuedFieldLanguage`. -/
+/-- The constant `0` term in `valuedFieldLanguage`. (Kuhlmann, §14.11) -/
 def vfZero {α : Type*} : valuedFieldLanguage.Term α :=
   Term.func ValuedFieldFunc.zero finZeroElim
 
-/-- The constant `1` term in `valuedFieldLanguage`. -/
+/-- The constant `1` term in `valuedFieldLanguage`. (Kuhlmann, §14.11) -/
 def vfOne {α : Type*} : valuedFieldLanguage.Term α :=
   Term.func ValuedFieldFunc.one finZeroElim
 
-/-- Addition of two terms in `valuedFieldLanguage`. -/
+/-- Addition of two terms in `valuedFieldLanguage`. (Kuhlmann, §14.11) -/
 def vfAdd {α : Type*} (t₁ t₂ : valuedFieldLanguage.Term α) : valuedFieldLanguage.Term α :=
   Functions.apply₂ (L := valuedFieldLanguage) ValuedFieldFunc.add t₁ t₂
 
-/-- Negation of a term in `valuedFieldLanguage`. -/
+/-- Negation of a term in `valuedFieldLanguage`. (Kuhlmann, §14.11) -/
 def vfNeg {α : Type*} (t : valuedFieldLanguage.Term α) : valuedFieldLanguage.Term α :=
   Functions.apply₁ (L := valuedFieldLanguage) ValuedFieldFunc.neg t
 
-/-- Multiplication of two terms in `valuedFieldLanguage`. -/
+/-- Multiplication of two terms in `valuedFieldLanguage`. (Kuhlmann, §14.11) -/
 def vfMul {α : Type*} (t₁ t₂ : valuedFieldLanguage.Term α) : valuedFieldLanguage.Term α :=
   Functions.apply₂ (L := valuedFieldLanguage) ValuedFieldFunc.mul t₁ t₂
 
-/-- Natural-number scalar multiplication of a term in `valuedFieldLanguage`. -/
+/-- Natural-number scalar multiplication of a term in `valuedFieldLanguage`. (Kuhlmann, §14.11) -/
 def vfNatMul {α : Type*} : ℕ → valuedFieldLanguage.Term α → valuedFieldLanguage.Term α
   | 0, _ => vfZero
   | n + 1, t => vfAdd (vfNatMul n t) t
 
-/-- Natural-number power of a term in `valuedFieldLanguage`. -/
+/-- Natural-number power of a term in `valuedFieldLanguage`. (Kuhlmann, §14.11) -/
 def vfPow {α : Type*} (t : valuedFieldLanguage.Term α) : ℕ → valuedFieldLanguage.Term α
   | 0 => vfOne
   | n + 1 => vfMul (vfPow t n) t
 
-/-- Finite sum of `Fin n`-indexed terms in `valuedFieldLanguage`. -/
+/-- Finite sum of `Fin n`-indexed terms in `valuedFieldLanguage`. (Kuhlmann, §14.11) -/
 def vfSum {α : Type*} :
     {n : ℕ} → (Fin n → valuedFieldLanguage.Term α) → valuedFieldLanguage.Term α
   | 0, _ => vfZero
   | _ + 1, f => vfAdd (vfSum fun i ↦ f i.castSucc) (f (Fin.last _))
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfZero {K : Type u} [Field K] [ValuativeRel K] {α : Type*} (v : α → K) :
     letI := valuedFieldStructure K
     (vfZero : valuedFieldLanguage.Term α).realize v = 0 := rfl
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfOne {K : Type u} [Field K] [ValuativeRel K] {α : Type*} (v : α → K) :
     letI := valuedFieldStructure K
     (vfOne : valuedFieldLanguage.Term α).realize v = 1 := rfl
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfAdd {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     (t₁ t₂ : valuedFieldLanguage.Term α) (v : α → K) :
     letI := valuedFieldStructure K
@@ -121,6 +125,7 @@ lemma realize_vfAdd {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
   change (![t₁.realize v, t₂.realize v] 0) + (![t₁.realize v, t₂.realize v] 1) = _
   simp
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfNeg {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     (t : valuedFieldLanguage.Term α) (v : α → K) :
     letI := valuedFieldStructure K
@@ -130,6 +135,7 @@ lemma realize_vfNeg {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
   change - (![t.realize v] 0) = _
   simp
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfMul {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     (t₁ t₂ : valuedFieldLanguage.Term α) (v : α → K) :
     letI := valuedFieldStructure K
@@ -139,6 +145,7 @@ lemma realize_vfMul {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
   change (![t₁.realize v, t₂.realize v] 0) * (![t₁.realize v, t₂.realize v] 1) = _
   simp
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfNatMul {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     (n : ℕ) (t : valuedFieldLanguage.Term α) (v : α → K) :
     letI := valuedFieldStructure K
@@ -151,6 +158,7 @@ lemma realize_vfNatMul {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     push_cast
     ring
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfPow {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     (t : valuedFieldLanguage.Term α) (n : ℕ) (v : α → K) :
     letI := valuedFieldStructure K
@@ -160,6 +168,7 @@ lemma realize_vfPow {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
   | zero => rw [vfPow, realize_vfOne]; simp
   | succ n ih => rw [vfPow, realize_vfMul, ih, pow_succ]
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfSum {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     {n : ℕ} (f : Fin n → valuedFieldLanguage.Term α) (v : α → K) :
     letI := valuedFieldStructure K
@@ -169,7 +178,7 @@ lemma realize_vfSum {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
   | zero => rw [vfSum, realize_vfZero]; simp
   | succ n ih => rw [vfSum, realize_vfAdd, ih, Fin.sum_univ_castSucc]
 
-/-- Bounded formula expressing `v(u) ≤ v(w)` via `∃ z, z ∈ 𝒪 ∧ u = z · w`. -/
+/-- Bounded formula expressing `v(u) ≤ v(w)` via `∃ z, z ∈ 𝒪 ∧ u = z · w`. (Kuhlmann, §14.11) -/
 def vfVle {α : Type*} {n : ℕ} (u w : valuedFieldLanguage.Term (α ⊕ Fin n)) :
     valuedFieldLanguage.BoundedFormula α n :=
   let u' := u.relabel (Sum.map id Fin.castSucc)
@@ -178,6 +187,7 @@ def vfVle {α : Type*} {n : ℕ} (u w : valuedFieldLanguage.Term (α ⊕ Fin n))
   ((Relations.boundedFormula₁ (L := valuedFieldLanguage) ValuedFieldRel.memO z) ⊓
     u'.bdEqual (vfMul z w')).ex
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfVle {K : Type u} [Field K] [ValuativeRel K] {α : Type*} {n : ℕ}
     (u w : valuedFieldLanguage.Term (α ⊕ Fin n)) (v : α → K) (xs : Fin n → K) :
     letI := valuedFieldStructure K
@@ -224,7 +234,8 @@ lemma realize_vfVle {K : Type u} [Field K] [ValuativeRel K] {α : Type*} {n : �
 
 /-! ### Iterated existential quantifiers -/
 
-/-- Prepend `m` existential quantifiers to a bounded formula with `n + m` bound variables. -/
+/-- Prepend `m` existential quantifiers to a bounded formula with `n + m` bound variables.
+(Kuhlmann, §14.11) -/
 def vfExN {α : Type*} :
     ∀ (m : ℕ) {n : ℕ}, valuedFieldLanguage.BoundedFormula α (n + m) →
       valuedFieldLanguage.BoundedFormula α n
@@ -246,6 +257,7 @@ private lemma vf_snoc_append {K : Type u} {n m : ℕ} (xs : Fin n → K) (ys : F
         show (Fin.natAdd n j).castSucc = Fin.natAdd n j.castSucc from Fin.ext (by simp),
         Fin.append_right, Fin.snoc_castSucc]
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfExN {K : Type u} [Field K] [ValuativeRel K] {α : Type*} :
     ∀ (m : ℕ) {n : ℕ} (φ : valuedFieldLanguage.BoundedFormula α (n + m))
       (v : α → K) (xs : Fin n → K),
@@ -271,16 +283,18 @@ lemma realize_vfExN {K : Type u} [Field K] [ValuativeRel K] {α : Type*} :
 
 /-! ### Polynomial evaluation and `K`-extremality sentences -/
 
-/-- Term evaluating the degree-`≤ d` polynomial with coefficients `a` at `x`. -/
+/-- Term evaluating the degree-`≤ d` polynomial with coefficients `a` at `x`. (Kuhlmann, §14.11) -/
 def vfPolyEval {α : Type*} (d : ℕ) (a : Fin (d + 1) → valuedFieldLanguage.Term α)
     (x : valuedFieldLanguage.Term α) : valuedFieldLanguage.Term α :=
   vfSum fun i : Fin (d + 1) ↦ vfMul (a i) (vfPow x i.1)
 
-/-- Polynomial of degree `≤ d` associated to a coefficient vector `a : Fin (d + 1) → K`. -/
+/-- Polynomial of degree `≤ d` associated to a coefficient vector `a : Fin (d + 1) → K`.
+(Kuhlmann, §14.11) -/
 noncomputable def vfPolyOfVec {K : Type u} [Field K] {d : ℕ} (a : Fin (d + 1) → K) :
     Polynomial K :=
   ∑ i : Fin (d + 1), Polynomial.monomial (i : ℕ) (a i)
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma coeff_vfPolyOfVec {K : Type u} [Field K] {d : ℕ} (a : Fin (d + 1) → K) (k : ℕ) :
     (vfPolyOfVec a).coeff k = if h : k ≤ d then a ⟨k, Nat.lt_succ_of_le h⟩ else 0 := by
   rw [vfPolyOfVec, ← Polynomial.lcoeff_apply, map_sum]
@@ -294,12 +308,14 @@ lemma coeff_vfPolyOfVec {K : Type u} [Field K] {d : ℕ} (a : Fin (d + 1) → K)
   · refine Finset.sum_eq_zero fun i _ ↦ ?_
     exact ite_eq_right_iff.mpr fun hik ↦ by omega
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma natDegree_vfPolyOfVec_le {K : Type u} [Field K] {d : ℕ} (a : Fin (d + 1) → K) :
     (vfPolyOfVec a).natDegree ≤ d :=
   Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun k hk ↦ by
     rw [coeff_vfPolyOfVec]
     exact dite_eq_right_iff.mpr fun h ↦ by omega
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma vfPolyOfVec_coeff {K : Type u} [Field K] {d : ℕ} {f : Polynomial K}
     (hf : f.natDegree ≤ d) :
     vfPolyOfVec (fun i : Fin (d + 1) ↦ f.coeff i.1) = f := by
@@ -309,11 +325,13 @@ lemma vfPolyOfVec_coeff {K : Type u} [Field K] {d : ℕ} {f : Polynomial K}
   · rfl
   · exact (Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)).symm
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma eval_vfPolyOfVec {K : Type u} [Field K] {d : ℕ} (a : Fin (d + 1) → K) (x : K) :
     (vfPolyOfVec a).eval x = ∑ i : Fin (d + 1), a i * x ^ (i : ℕ) := by
   rw [vfPolyOfVec, ← Polynomial.coe_evalRingHom, map_sum]
   simp only [Polynomial.coe_evalRingHom, Polynomial.eval_monomial]
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfPolyEval {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
     (d : ℕ) (a : Fin (d + 1) → valuedFieldLanguage.Term α)
     (x : valuedFieldLanguage.Term α) (v : α → K) :
@@ -326,7 +344,7 @@ lemma realize_vfPolyEval {K : Type u} [Field K] [ValuativeRel K] {α : Type*}
   rw [realize_vfMul, realize_vfPow]
 
 /-- Bounded formula in `d + 1` coefficient variables asserting `K`-extremality of the
-corresponding degree-`≤ d` polynomial. -/
+corresponding degree-`≤ d` polynomial. (Kuhlmann, §14.11) -/
 def vfKExtremalFormula (d : ℕ) : valuedFieldLanguage.BoundedFormula Empty (d + 1) :=
   let a : Fin (d + 1) → valuedFieldLanguage.Term (Empty ⊕ Fin (d + 1 + 1 + 1)) :=
     fun i ↦ Term.var (Sum.inr i.castSucc.castSucc)
@@ -336,6 +354,7 @@ def vfKExtremalFormula (d : ℕ) : valuedFieldLanguage.BoundedFormula Empty (d +
     Term.var (Sum.inr (Fin.last (d + 1 + 1)))
   ((vfVle (vfPolyEval d a x) (vfPolyEval d a y)).all).ex
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_vfKExtremalFormula {K : Type u} [Field K] [ValuativeRel K] (d : ℕ)
     (v : Empty → K) (a : Fin (d + 1) → K) :
     letI := valuedFieldStructure K
@@ -349,10 +368,11 @@ lemma realize_vfKExtremalFormula {K : Type u} [Field K] [ValuativeRel K] (d : �
   simp only [Term.realize_var, Sum.elim_inr, Fin.snoc_castSucc, Fin.snoc_last]
 
 /-- First-order sentence in `valuedFieldLanguage` asserting `K`-extremality for all univariate
-polynomials of degree `≤ d`. -/
+polynomials of degree `≤ d`. (Kuhlmann, Corollary 14.42) -/
 def kExtremalSentence (d : ℕ) : valuedFieldLanguage.Sentence :=
   (vfKExtremalFormula d).alls
 
+/-- Helper for Kuhlmann §14.11. -/
 lemma realize_kExtremalSentence {K : Type u} [Field K] [ValuativeRel K] (d : ℕ) :
     (letI := valuedFieldStructure K; K ⊨ kExtremalSentence d) ↔
       ∀ f : Polynomial K, f.natDegree ≤ d → IsKExtremalPoly f := by

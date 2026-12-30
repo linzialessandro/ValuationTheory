@@ -37,7 +37,7 @@ namespace ValuativeRel
 
 /-- Over a henselian valued field `F` of prime characteristic `p` with algebraically closed
 residue field and `p`-divisible value group, any degree-`p` valuative extension `E / F` is
-immediate. -/
+immediate. (Kuhlmann, Example 14.34) -/
 theorem example14_34_isImmediate_of_finrank_eq_prime_of_isHenselian
     {F E : Type u} [Field F] [Field E] [Algebra F E] [FiniteDimensional F E]
     [ValuativeRel F] [ValuativeRel E] [ValuativeExtension F E]
@@ -110,6 +110,7 @@ variable {k : Type u} [Field k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 local notation "K₀" => example14_33Field k p
 local notation "Kbar" => AlgebraicClosure (example14_33Field k p)
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem example14_34_thetaRhs_mem_maximalField :
     example14_34ThetaRhs (k := k) (p := p) ∈ example14_34MaximalField k p := by
   change (example14_34Eta k p /

@@ -16,11 +16,13 @@ open scoped IntermediateField Polynomial Topology Uniformity ValuativeRel
 universe u
 namespace ValuativeRel
 
+/-- Helper for Kuhlmann Theorem 14.36. -/
 def extendScalarsEquiv {K F : Type*} [Field K] [Field F] [Algebra K F]
     {E L : IntermediateField K F} (hEL : E ≤ L) : extendScalars hEL ≃ₐ[K] L :=
   ⟨⟨fun x ↦ ⟨x.1, x.2⟩, fun x ↦ ⟨x.1, x.2⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩,
     fun _ _ ↦ rfl, fun _ _ ↦ rfl, fun _ ↦ rfl⟩
 
+/-- Helper for Kuhlmann Theorem 14.36. -/
 noncomputable def algClosureEquiv {K : Type u} [Field K]
     (L : IntermediateField K (AlgebraicClosure K)) :
     AlgebraicClosure K ≃ₐ[L] AlgebraicClosure L :=
@@ -141,6 +143,7 @@ private theorem coeff_pow_sum_eq_of_tendsto
     ((map_pow (mapValueGroupWithZero L M) _ p).symm.le.trans
       ((mapValueGroupWithZero_strictMono (A := L) (B := M)).monotone hpow_le))
 
+/-- Helper for Kuhlmann Theorem 14.36. -/
 theorem exists_pthRoot_of_approx_of_isDefectlessIn
     {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K] {p : ℕ} [hp : Fact p.Prime]
     {L : Type u} [Field L] [ValuativeRel L] [Algebra (Completion K) L]
@@ -231,16 +234,19 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K] {p : ℕ} [hp :
   [CharP K p]
 local notation "K̃" => AlgebraicClosure K
 
+/-- Helper for Kuhlmann Theorem 14.36. -/
 def NotDefectlessExtend {F E : IntermediateField K K̃} (hEF : E ≤ F) : Prop :=
   letI := absoluteValuativeRel K; letI := ValuativeRel.comap (algebraMap E K̃)
   ¬ IsDefectlessIn E (extendScalars hEF)
 
+/-- Helper for Kuhlmann Theorem 14.36. -/
 def IsImmediateInAlgClosure (L : IntermediateField K K̃) (η : K̃) : Prop :=
   letI := absoluteValuativeRel K; letI := ValuativeRel.comap (algebraMap L K̃)
   letI := ValuativeRel.comap (algebraMap L⟮η⟯ K̃)
   haveI : ValuativeExtension L L⟮η⟯ := ⟨fun _ _ ↦ by rw [comap_vle_iff, comap_vle_iff]; rfl⟩
   ValuativeExtension.IsImmediate L L⟮η⟯
 
+/-- Helper for Kuhlmann Theorem 14.36. -/
 theorem isImmediateIn_of_algClosureEquiv (L : IntermediateField K K̃) (η : K̃)
     (himm : IsImmediateInAlgClosure L η) :
     letI := absoluteValuativeRel K; haveI := absoluteValuativeExtension K
@@ -266,6 +272,7 @@ theorem isImmediateIn_of_algClosureEquiv (L : IntermediateField K K̃) (η : K̃
   change IsImmediate L L⟮eL η⟯; rw [isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one,
     ← he, ← hf, ← isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one]; exact himm'
 
+/-- Helper for Kuhlmann Theorem 14.36. -/
 theorem exists_immediate_pthRoot_of_not_isDefectlessIn
     {F : IntermediateField K K̃} [FiniteDimensional K F] {E : IntermediateField K K̃} (hEF : E ≤ F)
     (hpi : IsPurelyInseparable E (extendScalars hEF)) (hnd : NotDefectlessExtend hEF) :
@@ -365,6 +372,8 @@ theorem exists_immediate_pthRoot_of_not_isDefectlessIn
           (ringExpChar_residueField (K := E) (p := p)) hdegM).not.mp hdefM)⟩
 
 omit [ValuativeRel K] [IsHenselian K] hp [CharP K p] in
+
+/-- Helper for Kuhlmann Theorem 14.36. -/
 theorem finInsepDegree_lt_of_sub {F E L : IntermediateField K K̃} [FiniteDimensional K F]
     [FiniteDimensional K E] [FiniteDimensional K L] [CharP E p] [ExpChar E p] (hEF : E ≤ F)
     (hEL : E ≤ L) (hLF : L ≤ F) (hEsep : E ≤ separableClosure K K̃)
@@ -401,6 +410,8 @@ theorem finInsepDegree_lt_of_sub {F E L : IntermediateField K K̃} [FiniteDimens
       Module.finrank_mul_finrank, (extendScalarsEquiv hEF).toLinearEquiv.finrank_eq]; exact hlt_K)
 
 omit [ValuativeRel K] [IsHenselian K] hp [CharP K p] in
+
+/-- Helper for Kuhlmann Theorem 14.36. -/
 theorem finInsepDegree_lt_of_lift_separableClosure {F L : IntermediateField K K̃}
     [FiniteDimensional K F] [FiniteDimensional K L]
     [FiniteDimensional K (lift (separableClosure K F))]
@@ -425,6 +436,8 @@ theorem finInsepDegree_lt_of_lift_separableClosure {F L : IntermediateField K K�
   exact finInsepDegree_lt_of_sub (p := p) hEF hEL hLF hEsep hpiEF hfinEF hηF hηL
 
 omit [ValuativeRel K] [IsHenselian K] in
+
+/-- Helper for Kuhlmann Theorem 14.36. -/
 theorem finInsepDegree_eq_of_isSeparable {L F' : IntermediateField K K̃}
     [FiniteDimensional K L] [FiniteDimensional K F'] (hLF' : L ≤ F')
     [FiniteDimensional K (extendScalars hLF')] [FiniteDimensional L (extendScalars hLF')]
@@ -442,6 +455,7 @@ theorem finInsepDegree_eq_of_isSeparable {L F' : IntermediateField K K̃}
       rw [← Module.finrank_mul_finrank K L (extendScalars hLF'),
         ← Field.finSepDegree_mul_finInsepDegree K L, mul_right_comm]))
 
+/-- Helper for Kuhlmann Theorem 14.36. -/
 theorem false_of_immediate_pthRoot_of_minimal
     (L : IntermediateField K K̃) [FiniteDimensional K L]
     (η : K̃) (hηL : η ∉ L) (hηp : η ^ p ∈ L) (himmLη : IsImmediateInAlgClosure L η)

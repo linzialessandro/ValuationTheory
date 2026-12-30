@@ -40,18 +40,19 @@ noncomputable def pPolynomial (p : ℕ) {n : ℕ} (b : K) (bs : Fin n → K) :
   MvPolynomial.C b - ∑ i : Fin n, MvPolynomial.C (bs i) * MvPolynomial.X i ^ p
 
 omit [ValuativeRel K] in
-/-- Evaluation of `pPolynomial p b bs` at `a : Fin n → K`. -/
+/-- Evaluation of `pPolynomial p b bs` at `a : Fin n → K`. (Kuhlmann, Theorem 14.2) -/
 theorem eval_pPolynomial (p : ℕ) {n : ℕ} (b : K) (bs : Fin n → K) (a : Fin n → K) :
     MvPolynomial.eval a (pPolynomial p b bs) = b - ∑ i : Fin n, bs i * (a i) ^ p := by
   simp [pPolynomial, map_sub, map_sum, map_mul, map_pow]
 
-/-- The value group `(ValueGroupWithZero K)ˣ` is divisible. -/
+/-- The value group `(ValueGroupWithZero K)ˣ` is divisible. (Kuhlmann, Theorem 14.2) -/
 def IsDivisibleValueGroup (K : Type u) [Field K] [ValuativeRel K] : Prop :=
   ∀ n : ℕ, n ≠ 0 → ∀ γ : (ValueGroupWithZero K)ˣ,
     ∃ δ : (ValueGroupWithZero K)ˣ, δ ^ n = γ
 
 /-- The value group `(ValueGroupWithZero K)ˣ` is a `ℤ`-group: it has a greatest element `π < 1`,
-and for every `n ≠ 0`, every element has the form `δ ^ n * π ^ r` with `r < n`. -/
+and for every `n ≠ 0`, every element has the form `δ ^ n * π ^ r` with `r < n`.
+(Kuhlmann, Theorem 14.2) -/
 def IsZGroupValueGroup (K : Type u) [Field K] [ValuativeRel K] : Prop :=
   ∃ π : (ValueGroupWithZero K)ˣ, π < 1 ∧
     (∀ γ : (ValueGroupWithZero K)ˣ, γ < 1 → γ ≤ π) ∧

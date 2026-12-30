@@ -32,7 +32,8 @@ variable {K : Type u} [Field K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- If `L / K` is finite, then `L` viewed over an intermediate field is finite. -/
+/-- If `L / K` is finite, then `L` viewed over an intermediate field is finite.
+(Kuhlmann, Lemma 14.1) -/
 theorem finiteDimensional_extendScalars_of_finiteDimensional
     {F L : IntermediateField K K̃} (hFL : F ≤ L) [FiniteDimensional K L] :
     FiniteDimensional F (IntermediateField.extendScalars hFL) := by
@@ -48,14 +49,14 @@ theorem finiteDimensional_extendScalars_of_finiteDimensional
   exact FiniteDimensional.right K F _
 
 /-- The compositum of a (possibly infinite) field with a finite field is finite
-over the first field. -/
+over the first field. (Kuhlmann, Lemma 14.1) -/
 theorem finiteDimensional_extendScalars_sup_right
     (E F : IntermediateField K K̃) [FiniteDimensional K F] :
     FiniteDimensional E
       (IntermediateField.extendScalars (le_sup_right : E ≤ F ⊔ E)) :=
   finiteDimensional_extendScalars_sup E F
 
-/-- A subextension of a finite intermediate field is finite. -/
+/-- A subextension of a finite intermediate field is finite. (Kuhlmann, Lemma 14.1) -/
 theorem finiteDimensional_of_le {F L : IntermediateField K K̃} (hFL : F ≤ L)
     [FiniteDimensional K L] : FiniteDimensional K F :=
   FiniteDimensional.of_injective (IntermediateField.inclusion hFL).toLinearMap
@@ -63,7 +64,8 @@ theorem finiteDimensional_of_le {F L : IntermediateField K K̃} (hFL : F ≤ L)
 
 variable {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- An intermediate field of a purely inseparable extension is purely inseparable. -/
+/-- An intermediate field of a purely inseparable extension is purely inseparable.
+(Kuhlmann, Lemma 14.1) -/
 theorem isPurelyInseparable_intermediateField (p : ℕ) [Fact p.Prime] [CharP K p]
     {L : IntermediateField K K̃} [IsPurelyInseparable K L]
     (F : IntermediateField K K̃) (hFL : F ≤ L) :
@@ -80,7 +82,7 @@ theorem isPurelyInseparable_intermediateField (p : ℕ) [Fact p.Prime] [CharP K 
   exact congrArg (fun z : L ↦ (z : K̃)) hy
 
 /-- Viewing a purely inseparable intermediate field over a subfield remains
-purely inseparable. -/
+purely inseparable. (Kuhlmann, Lemma 14.1) -/
 theorem isPurelyInseparable_extendScalars (p : ℕ) [Fact p.Prime] [CharP K p]
     {F L : IntermediateField K K̃} (hFL : F ≤ L)
     [IsPurelyInseparable K L] :
@@ -98,7 +100,7 @@ theorem isPurelyInseparable_extendScalars (p : ℕ) [Fact p.Prime] [CharP K p]
   exact congrArg (fun z : L ↦ (z : K̃)) hy
 
 /-- A finite purely inseparable intermediate field of an iterate is purely
-inseparable over the base. -/
+inseparable over the base. (Kuhlmann, Lemma 14.1) -/
 theorem isPurelyInseparable_of_le_pthRootIterate
     {n : ℕ} (L : IntermediateField K K̃)
     (hL : L ≤ pthRootIterate (K := K) (p := p) n) :
@@ -108,7 +110,7 @@ theorem isPurelyInseparable_of_le_pthRootIterate
   isPurelyInseparable_intermediateField p L hL
 
 /-- The compositum of an iterate with a finite field inside the next iterate
-stays inside the next iterate. -/
+stays inside the next iterate. (Kuhlmann, Lemma 14.1) -/
 theorem sup_le_pthRootIterate_succ
     {n : ℕ} {F : IntermediateField K K̃}
     (hF : F ≤ pthRootIterate (K := K) (p := p) (n + 1)) :
@@ -116,7 +118,8 @@ theorem sup_le_pthRootIterate_succ
       pthRootIterate (K := K) (p := p) (n + 1) :=
   sup_le (pthRootIterate_le_succ (K := K) (p := p) n) hF
 
-/-- Intersection of a finite field with an iterate is finite over the base. -/
+/-- Intersection of a finite field with an iterate is finite over the base.
+(Kuhlmann, Lemma 14.1) -/
 theorem finiteDimensional_inf_pthRootIterate
     {n : ℕ} (L : IntermediateField K K̃) [FiniteDimensional K L] :
     FiniteDimensional K

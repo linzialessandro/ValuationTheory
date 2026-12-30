@@ -40,11 +40,13 @@ structure NestedBalls (K : Type u) [Field K] [ValuativeRel K] where
   nonempty : ∀ i, (closedBall (centre i) (radius i)).Nonempty
   nested : IsNestedBallFamily fun i ↦ closedBall (centre i) (radius i)
 
+/-- Helper for Kuhlmann §8.4. -/
 lemma NestedBalls.centre_mem (B : NestedBalls K) (i : K) :
     B.centre i ∈ closedBall (B.centre i) (B.radius i) := by
   change (B.centre i - B.centre i) ≤ᵥ B.radius i
   simp
 
+/-- Helper for Kuhlmann §8.4. -/
 lemma NestedBalls.smaller_or (B : NestedBalls K) (i j : K) :
     closedBall (B.centre i) (B.radius i) ⊆
         closedBall (B.centre j) (B.radius j) ∨
@@ -52,7 +54,7 @@ lemma NestedBalls.smaller_or (B : NestedBalls K) (i j : K) :
         closedBall (B.centre i) (B.radius i) :=
   B.nested i j
 
-/-- A finite set of candidate intersection points misses some ball. -/
+/-- A finite set of candidate intersection points misses some ball. (Kuhlmann, §8.4) -/
 lemma exists_min_nested_ball (B : NestedBalls K) {t : Finset K}
     (ht : t.Nonempty) :
     ∃ i ∈ t, ∀ j ∈ t,
@@ -81,6 +83,7 @@ lemma exists_min_nested_ball (B : NestedBalls K) {t : Finset K}
         have : j = a := by simpa using hj
         rw [this]⟩
 
+/-- Helper for Kuhlmann §8.4. -/
 lemma NestedBalls.exists_ball_avoiding_finset (B : NestedBalls K)
     (hempty : (⋂ i, closedBall (B.centre i) (B.radius i)) = ∅)
     (s : Finset K) :
@@ -106,6 +109,7 @@ lemma NestedBalls.exists_ball_avoiding_finset (B : NestedBalls K)
     exact hxmiss (hmin (idx x) (Finset.mem_image.mpr ⟨x, hx, rfl⟩) hmem)
   · refine ⟨0, fun x hx ↦ (hs ⟨x, hx⟩).elim⟩
 
+/-- Helper for Kuhlmann §8.4. -/
 lemma NestedBalls.exists_ball_avoiding_roots (B : NestedBalls K)
     (hempty : (⋂ i, closedBall (B.centre i) (B.radius i)) = ∅)
     {f : K[X]} (hf : f ≠ 0) :
@@ -118,6 +122,7 @@ lemma NestedBalls.exists_ball_avoiding_roots (B : NestedBalls K)
     simpa [s, mem_roots hf] using hroot
   exact hi x this hx
 
+/-- Helper for Kuhlmann §8.4. -/
 lemma valuation_sub_eq_of_not_mem_closedBall {c γ r x : K}
     (hx : x ∈ closedBall c γ) (hr : r ∉ closedBall c γ) :
     valuation K (x - r) = valuation K (c - r) := by

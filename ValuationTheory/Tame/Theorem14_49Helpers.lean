@@ -41,6 +41,8 @@ namespace ValuativeRel
 
 /-! ### Residue valuations of a coarsening -/
 
+/-- Membership in the residue valuation ring of a coarsening is membership in `𝒪[K]`
+for the original valuation (Kuhlmann, §14.14, Theorem 14.49). -/
 lemma mem_residueValuationSubringOfIsCoarsening_iff {K : Type u} [Field K]
     {v w : ValuativeRel K} (h : v.IsCoarsening w) (x : letI := w; 𝒪[K]) :
     (letI := w; IsLocalRing.residue 𝒪[K] x ∈ residueValuationSubringOfIsCoarsening v w) ↔
@@ -77,7 +79,8 @@ theorem composeValuativeRel_residueValuativeRelOfIsCoarsening {K : Type u} [Fiel
 
 /-! ### Maximality descends to a coarsening -/
 
-/-- Transport of a residue valuation along a residue-field isomorphism. -/
+/-- Transport of a residue valuation along a residue-field isomorphism
+(Kuhlmann, §14.14, Theorem 14.49). -/
 @[instance_reducible]
 def comapResidueValuativeRel {K L : Type u} [Field K] [Field L]
     {wK : ValuativeRel K} {wL : ValuativeRel L}
@@ -134,6 +137,8 @@ theorem IsMaximalField.of_isCoarsening {K : Type u} [Field K]
 
 /-! ### Maximal fields are complete -/
 
+/-- The inclusion of a valued field into its completion is a uniform inducing map
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma isUniformInducing_completion_coe (K : Type u) [Field K] [ValuativeRel K] :
     letI := valuativeUniformSpace K
     IsUniformInducing ((↑) : K → Completion K) :=
@@ -156,6 +161,8 @@ theorem completeSpace_of_isMaximalField {K : Type u} [Field K] [ValuativeRel K]
 
 /-! ### Nontrivial coarsenings induce the same uniformity -/
 
+/-- A nontrivial valuation takes a value strictly less than `1` on some nonzero element
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma exists_valuation_lt_one_of_not_isTrivial {K : Type u} [Field K]
     {w : ValuativeRel K} (hw : ¬ IsTrivial w) :
     ∃ π : K, π ≠ 0 ∧ (letI := w; valuation K π < 1) := by
@@ -173,6 +180,8 @@ lemma exists_valuation_lt_one_of_not_isTrivial {K : Type u} [Field K]
   rw [map_inv₀, inv_lt_one₀ (zero_lt_one.trans hgt)]
   exact hgt
 
+/-- If `w` is a coarsening of `v` and `w(x) < 1`, then `v(x) < 1`
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma valuation_lt_one_of_isCoarsening_of_valuation_lt_one {K : Type u} [Field K]
     {v w : ValuativeRel K} (hvw : v.IsCoarsening w) {x : K}
     (hx : letI := w; valuation K x < 1) :

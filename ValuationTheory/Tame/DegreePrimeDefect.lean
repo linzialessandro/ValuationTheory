@@ -38,7 +38,7 @@ variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
   [FiniteDimensional K L] [Subsingleton (extensions K L)]
 
 /-- If `[L : K] = p = ringExpChar 𝓀[K]` is prime and the valuation extends uniquely, then
-`e f` is `1` or `p`. -/
+`e f` is `1` or `p`. (Kuhlmann, Theorem 14.2) -/
 theorem ramificationIdx_mul_inertiaDeg_eq_one_or_eq_finrank_of_prime
     {p : ℕ} [Fact p.Prime] (hp : ringExpChar 𝓀[K] = p)
     (hdeg : Module.finrank K L = p) :
@@ -63,7 +63,8 @@ theorem ramificationIdx_mul_inertiaDeg_eq_one_or_eq_finrank_of_prime
     subst hn0
     exact Nat.eq_of_mul_eq_mul_left hpprime.pos (by simpa using hmul)
 
-/-- Under the same hypotheses, `L/K` is defectless iff it is not immediate. -/
+/-- Under the same hypotheses, `L/K` is defectless iff it is not immediate.
+(Kuhlmann, Theorem 14.2) -/
 theorem isDefectlessIn_iff_not_isImmediate_of_prime_finrank
     {p : ℕ} [Fact p.Prime] (hp : ringExpChar 𝓀[K] = p)
     (hdeg : Module.finrank K L = p) :
@@ -96,7 +97,7 @@ private theorem valuation_lt_one_of_not_isUnit {x : 𝒪[L]} (hx : ¬ IsUnit x) 
 
 omit [FiniteDimensional K L] [Subsingleton (extensions K L)] in
 /-- If `L/K` is immediate and `z ∉ K`, then `{ valuation L (z - algebraMap c) | c ∈ K }`
-has no least element. -/
+has no least element. (Kuhlmann, Theorem 14.2) -/
 theorem exists_valuation_sub_lt_of_isImmediate (himm : IsImmediate K L) {z : L}
     (hz : z ∉ (algebraMap K L).range) (c : K) :
     ∃ c' : K, valuation L (z - algebraMap K L c') <

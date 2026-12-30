@@ -30,20 +30,22 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- `AlgebraicClosure K` is algebraic over every intermediate field. -/
+/-- `AlgebraicClosure K` is algebraic over every intermediate field. (Kuhlmann, Lemma 14.1) -/
 theorem isAlgebraic_algebraicClosure_over_intermediate
     (F : IntermediateField K (AlgebraicClosure K)) :
     Algebra.IsAlgebraic F (AlgebraicClosure K) :=
   Algebra.IsAlgebraic.tower_top (K := K) F
 
-/-- `AlgebraicClosure K` is an algebraic closure of every intermediate field. -/
+/-- `AlgebraicClosure K` is an algebraic closure of every intermediate field.
+(Kuhlmann, Lemma 14.1) -/
 theorem isAlgClosure_algebraicClosure_over_intermediate
     (F : IntermediateField K (AlgebraicClosure K)) :
     IsAlgClosure F (AlgebraicClosure K) :=
   { isAlgClosed := inferInstance
     isAlgebraic := isAlgebraic_algebraicClosure_over_intermediate F }
 
-/-- Identify an algebraic closure of an intermediate field with `AlgebraicClosure K`. -/
+/-- Identify an algebraic closure of an intermediate field with `AlgebraicClosure K`.
+(Kuhlmann, Lemma 14.1) -/
 noncomputable def algebraicClosureEquivIntermediate
     (F : IntermediateField K (AlgebraicClosure K)) :
     AlgebraicClosure F ≃ₐ[F] AlgebraicClosure K :=
@@ -51,7 +53,7 @@ noncomputable def algebraicClosureEquivIntermediate
     isAlgClosure_algebraicClosure_over_intermediate F
   IsAlgClosure.equiv F (AlgebraicClosure F) (AlgebraicClosure K)
 
-/-- Elements of `AlgebraicClosure K` whose `p`-th power lies in `F`. -/
+/-- Elements of `AlgebraicClosure K` whose `p`-th power lies in `F`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def relativePthRootField
     (F : IntermediateField K (AlgebraicClosure K)) :
     IntermediateField F (AlgebraicClosure K) where
@@ -89,7 +91,7 @@ noncomputable def relativePthRootField
     rw [inv_pow]
     exact inv_mem hx
 
-/-- Membership in the relative `p`-th root field. -/
+/-- Membership in the relative `p`-th root field. (Kuhlmann, Lemma 14.1) -/
 theorem mem_relativePthRootField
     {F : IntermediateField K (AlgebraicClosure K)}
     {x : AlgebraicClosure K} :
@@ -97,13 +99,13 @@ theorem mem_relativePthRootField
   Iff.rfl
 
 omit [Fact p.Prime] in
-/-- An intermediate field has characteristic `p` when `K` does. -/
+/-- An intermediate field has characteristic `p` when `K` does. (Kuhlmann, Lemma 14.1) -/
 theorem charP_intermediateField
     (F : IntermediateField K (AlgebraicClosure K)) : CharP F p :=
   charP_of_injective_algebraMap (algebraMap K F).injective p
 
 /-- The algebraic-closure equivalence sends `F^{1/p}` onto the relative
-`p`-th root field. -/
+`p`-th root field. (Kuhlmann, Lemma 14.1) -/
 theorem algebraicClosureEquivIntermediate_mem_pthRootField
     (F : IntermediateField K (AlgebraicClosure K))
     (x : AlgebraicClosure F) :
@@ -148,21 +150,21 @@ theorem algebraicClosureEquivIntermediate_mem_pthRootField
     exact hcomm
 
 /-- Transport a finite intermediate field along the algebraic-closure
-equivalence. -/
+equivalence. (Kuhlmann, Lemma 14.1) -/
 noncomputable def mapIntermediateAlgebraicClosure
     (F : IntermediateField K (AlgebraicClosure K))
     (L : IntermediateField F (AlgebraicClosure F)) :
     IntermediateField F (AlgebraicClosure K) :=
   L.map (algebraicClosureEquivIntermediate F).toAlgHom
 
-/-- The transported intermediate field is `F`-isomorphic to the original. -/
+/-- The transported intermediate field is `F`-isomorphic to the original. (Kuhlmann, Lemma 14.1) -/
 noncomputable def mapIntermediateAlgebraicClosureEquiv
     (F : IntermediateField K (AlgebraicClosure K))
     (L : IntermediateField F (AlgebraicClosure F)) :
     L ≃ₐ[F] mapIntermediateAlgebraicClosure F L :=
   IntermediateField.equivMap L (algebraicClosureEquivIntermediate F).toAlgHom
 
-/-- Transport preserves finite dimension. -/
+/-- Transport preserves finite dimension. (Kuhlmann, Lemma 14.1) -/
 theorem finiteDimensional_mapIntermediateAlgebraicClosure
     (F : IntermediateField K (AlgebraicClosure K))
     (L : IntermediateField F (AlgebraicClosure F))

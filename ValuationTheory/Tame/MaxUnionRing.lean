@@ -31,6 +31,7 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K]
 variable {c : Set (MaxImm (K := K))}
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainAdd_comm (hc : IsChain (· ≤ ·) c)
     (x y : chainCarrier (K := K) c) :
     chainAdd hc x y = chainAdd hc y x := by
@@ -43,6 +44,7 @@ lemma chainAdd_comm (hc : IsChain (· ≤ ·) c)
     chainAdd_eq_of_mem hc hA y x hy hx]
   exact congrArg Subtype.val (add_comm (⟨x.1, hx⟩ : A.carrier) ⟨y.1, hy⟩)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMul_comm (hc : IsChain (· ≤ ·) c)
     (x y : chainCarrier (K := K) c) :
     chainMul hc x y = chainMul hc y x := by
@@ -55,6 +57,7 @@ lemma chainMul_comm (hc : IsChain (· ≤ ·) c)
     chainMul_eq_of_mem hc hA y x hy hx]
   exact congrArg Subtype.val (mul_comm (⟨x.1, hx⟩ : A.carrier) ⟨y.1, hy⟩)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainAdd_assoc (hc : IsChain (· ≤ ·) c)
     (x y z : chainCarrier (K := K) c) :
     chainAdd hc (chainAdd hc x y) z =
@@ -85,6 +88,7 @@ lemma chainAdd_assoc (hc : IsChain (· ≤ ·) c)
   exact congrArg Subtype.val
     (add_assoc (⟨x.1, hx⟩ : A.carrier) ⟨y.1, hy⟩ ⟨z.1, hz⟩)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMul_assoc (hc : IsChain (· ≤ ·) c)
     (x y z : chainCarrier (K := K) c) :
     chainMul hc (chainMul hc x y) z =
@@ -115,6 +119,7 @@ lemma chainMul_assoc (hc : IsChain (· ≤ ·) c)
   exact congrArg Subtype.val
     (mul_assoc (⟨x.1, hx⟩ : A.carrier) ⟨y.1, hy⟩ ⟨z.1, hz⟩)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainAdd_zero (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     (x : chainCarrier (K := K) c) :
     chainAdd hc x (chainZero hne) = x := by
@@ -128,6 +133,7 @@ lemma chainAdd_zero (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     Subtype.ext (chainZero_eq_of_mem hc hne hA)
   rw [this, add_zero]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMul_one (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     (x : chainCarrier (K := K) c) :
     chainMul hc x (chainOne hne) = x := by
@@ -141,6 +147,7 @@ lemma chainMul_one (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     Subtype.ext (chainOne_eq_of_mem hc hne hA)
   rw [this, mul_one]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMul_add (hc : IsChain (· ≤ ·) c)
     (x y z : chainCarrier (K := K) c) :
     chainMul hc x (chainAdd hc y z) =
@@ -178,7 +185,7 @@ lemma chainMul_add (hc : IsChain (· ≤ ·) c)
   exact congrArg Subtype.val
     (mul_add (⟨x.1, hx⟩ : A.carrier) ⟨y.1, hy⟩ ⟨z.1, hz⟩)
 
-/-- Negation on the union. -/
+/-- Negation on the union. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainNeg
     (x : chainCarrier (K := K) c) : chainCarrier (K := K) c :=
   let A := chainMem (c := c) x.2
@@ -186,6 +193,7 @@ noncomputable def chainNeg
   ⟨((-⟨x.1, hx⟩ : A.carrier) : MaxAmbient K),
     mem_chainCarrier.mpr ⟨A, chainMem_mem x.2, (-⟨x.1, hx⟩ : A.carrier).2⟩⟩
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainNeg_eq_of_mem (hc : IsChain (· ≤ ·) c)
     {A : MaxImm (K := K)} (hA : A ∈ c)
     (x : chainCarrier (K := K) c) (hx : x.1 ∈ A.carrier) :
@@ -237,6 +245,7 @@ lemma chainNeg_eq_of_mem (hc : IsChain (· ≤ ·) c)
             (add_neg_cancel _).symm
     exact (congrArg Subtype.val hneg).symm
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainAdd_neg (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     (x : chainCarrier (K := K) c) :
     chainAdd hc x (chainNeg x) = chainZero hne := by
@@ -251,6 +260,7 @@ lemma chainAdd_neg (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     Subtype.ext (chainNeg_eq_of_mem hc hA x hxA)
   rw [this, add_neg_cancel]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainZero_ne_one (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty) :
     chainZero hne ≠ chainOne hne := by
   intro h

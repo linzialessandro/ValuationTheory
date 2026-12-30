@@ -138,7 +138,8 @@ private theorem example14_32_valuation_ratFunc_X_pow_lt_one (F : Type u) [Field 
   · exact (pow_lt_self_of_lt_one₀ hvX_pos hvX (by omega)).trans hvX
 
 omit [CharP k p] in
-/-- For any `x`-adic extension `wx` to `Kbar`, `Y = x * ϑ` lies in `𝒪[Kbar]`. -/
+/-- For any `x`-adic extension `wx` to `Kbar`, `Y = x * ϑ` lies in `𝒪[Kbar]`.
+(Kuhlmann, Example 14.32) -/
 theorem example14_32_xadic_theta_mul_X_mem_integer
     (wx : letI := ratFuncValuativeRel K₀; extensions K₁ Kbar) {η ϑ : Kbar}
     (hη : η ^ p = algebraMap K₁ Kbar (algebraMap K₀ K₁ (algebraMap (RatFunc k) K₀ RatFunc.X⁻¹)))
@@ -150,7 +151,8 @@ theorem example14_32_xadic_theta_mul_X_mem_integer
     (example14_32_valuation_theta_mul_X_eq_one wx hη hϑ).le
 
 omit [CharP k p] in
-/-- For any `x`-adic extension `wx` to `Kbar`, `(x * ϑ)⁻¹` lies in `𝒪[Kbar]`. -/
+/-- For any `x`-adic extension `wx` to `Kbar`, `(x * ϑ)⁻¹` lies in `𝒪[Kbar]`.
+(Kuhlmann, Example 14.32) -/
 theorem example14_32_xadic_inv_theta_mul_X_mem_integer
     (wx : letI := ratFuncValuativeRel K₀; extensions K₁ Kbar) {η ϑ : Kbar}
     (hη : η ^ p = algebraMap K₁ Kbar (algebraMap K₀ K₁ (algebraMap (RatFunc k) K₀ RatFunc.X⁻¹)))
@@ -223,6 +225,7 @@ theorem example14_32_xadic_residue_not_pow :
     rw [← map_pow, hcp]
   exact not_mem_example14_32Base_of_pow_eq_inv_X hη₀ (IntermediateField.mem_bot.mpr ⟨c, rfl⟩)
 
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_finrank_adjoin_of_pow_prime {F E : Type*} [Field F] [Field E]
     [Algebra F E] [CharP F p] {r : E} {α : F} (hr : r ^ p = algebraMap F E α)
     (hnp : ¬ ∃ y : F, y ^ p = α) : Module.finrank F F⟮r⟯ = p := by
@@ -302,6 +305,8 @@ private theorem example14_32_residueField_map_comp
           (algebraMap 𝒪[A] 𝒪[C]) x).symm))
 
 omit [CharP k p] in
+
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_xadic_theta_mul_X_mem_integer_adjoin {η ϑ : Kbar}
     (hη : η ^ p = algebraMap K₁ Kbar (algebraMap K₀ K₁ (algebraMap (RatFunc k) K₀ RatFunc.X⁻¹)))
     (hϑ : ϑ ^ p - ϑ = (η / algebraMap K₁ Kbar RatFunc.X) ^ p)
@@ -324,6 +329,8 @@ theorem example14_32_xadic_theta_mul_X_mem_integer_adjoin {η ϑ : Kbar}
   exact mem_integer_iff_valuation_le_one.mpr hvYL.le
 
 omit [CharP k p] in
+
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_xadic_residue_theta_mul_X_pow_adjoin {η ϑ : Kbar}
     (hη : η ^ p = algebraMap K₁ Kbar (algebraMap K₀ K₁ (algebraMap (RatFunc k) K₀ RatFunc.X⁻¹)))
     (hϑ : ϑ ^ p - ϑ = (η / algebraMap K₁ Kbar RatFunc.X) ^ p)

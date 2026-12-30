@@ -33,12 +33,16 @@ universe u
 
 namespace ValuativeRel
 
+/-- The valuative uniformity on a field is T0
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma t0Space_of_valuativeUniformSpace (K : Type u) [Field K] [ValuativeRel K] :
     letI := valuativeUniformSpace K
     T0Space K := by
   let := valuativeUniformSpace K
   infer_instance
 
+/-- If `K` is dense in an immediate extension `L`, then `K → L` has dense range
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma denseRange_algebraMap_of_isDenseIn {K L : Type u} [Field K] [Field L]
     [Algebra K L] [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
     (himm : ValuativeExtension.IsImmediate K L) (hdense : IsDenseIn K L) :
@@ -61,6 +65,8 @@ lemma denseRange_algebraMap_of_isDenseIn {K L : Type u} [Field K] [Field L]
     exact hc
   exact this
 
+/-- The algebra map of an immediate extension is a uniform inducing map
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma isUniformInducing_algebraMap_of_isImmediate {K L : Type u} [Field K] [Field L]
     [Algebra K L] [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
     (himm : ValuativeExtension.IsImmediate K L) :

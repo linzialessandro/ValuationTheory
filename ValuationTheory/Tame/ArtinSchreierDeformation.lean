@@ -54,7 +54,8 @@ noncomputable def deformPoly {K : Type*} [CommRing K] (a b : K) : K[X] :=
 noncomputable def deformASPoly {K : Type*} [Field K] (a b : K) : K[X] :=
   artinSchreierPoly p (a / b ^ p)
 
-/-- `ϑ` is a root of `g_{a,b}` if and only if `b * ϑ` is a root of `f_{a,b}`. -/
+/-- `ϑ` is a root of `g_{a,b}` if and only if `b * ϑ` is a root of `f_{a,b}`.
+(Kuhlmann, Theorem 14.19) -/
 theorem aeval_deformPoly_mul_eq_zero_iff {K L : Type*} [Field K] [Field L] [Algebra K L]
     (hp : 0 < p) {a b : K} (hb : b ≠ 0) (ϑ : L) :
     aeval (algebraMap K L b * ϑ) (deformPoly p a b) = 0 ↔

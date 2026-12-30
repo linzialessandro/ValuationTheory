@@ -39,7 +39,7 @@ variable {K0 : Type u} [Field K0]
 /-- Common Vandermonde descent for a finite separable defectless extension `K/K0`:
 given an intermediate field `A` of `AlgebraicClosure M / K0` containing all elements
 separable over `K0` and all `M`-conjugates of `x`, if elements of `M` whose image lies
-in `A` come from `K0`, then `x` lies in the image of `K`. -/
+in `A` come from `K0`, then `x` lies in the image of `K`. (Kuhlmann, Lemma 14.26) -/
 theorem mem_image_of_mem_compositum_of_isSeparable_aux
     [ValuativeRel K0] [IsHenselian K0]
     (M : Type u) [Field M] [Algebra K0 M] [ValuativeRel M] [IsHenselian M]
@@ -287,7 +287,7 @@ theorem mem_image_of_mem_compositum_of_isSeparable_aux
 
 /-- Separable case of `mem_image_of_isAlgebraic_of_mem_compositum`:
 if `K/K0` is finite, separable, and defectless, then every element of the compositum
-that is algebraic over `K0` already lies in the image of `K`. -/
+that is algebraic over `K0` already lies in the image of `K`. (Kuhlmann, Lemma 14.26) -/
 theorem mem_image_of_isAlgebraic_of_mem_compositum_of_isSeparable
     [ValuativeRel K0] [IsHenselian K0]
     (M : Type u) [Field M] [Algebra K0 M] [ValuativeRel M] [IsHenselian M]
@@ -328,7 +328,8 @@ theorem mem_image_of_isAlgebraic_of_mem_compositum_of_isSeparable
     exact show z ∈ integralClosure K0 (AlgebraicClosure M) from
       (mem_integralClosure_iff (R := K0) (A := AlgebraicClosure M)).mpr hz_alg.isIntegral
 
-/-- Separable-extension case of `mem_image_of_isSeparable_of_mem_compositum`. -/
+/-- Separable-extension case of `mem_image_of_isSeparable_of_mem_compositum`.
+(Kuhlmann, Lemma 14.26) -/
 theorem mem_image_of_isSeparable_of_mem_compositum_of_isSeparable
     [ValuativeRel K0] [IsHenselian K0]
     (M : Type u) [Field M] [Algebra K0 M] [ValuativeRel M] [IsHenselian M]
