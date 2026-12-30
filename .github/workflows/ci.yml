@@ -24,6 +24,9 @@ jobs:
           # broken project glob (as happened on PR #7).
           use-github-cache: false
 
+      - name: Check axioms in all library and Examples modules
+        run: python3 scripts/check_axioms.py
+
   examples:
     name: lake build Examples
     runs-on: ubuntu-latest
@@ -36,5 +39,3 @@ jobs:
           test: false
           lint: false
           use-github-cache: false
-      - name: Check axioms in all library and Examples modules
-        run: python3 scripts/check_axioms.py
