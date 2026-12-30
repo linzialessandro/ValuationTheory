@@ -84,7 +84,7 @@ The numbered-result index is [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
   Lemmas 12.25–12.26, Theorem 12.28, Lemmas 12.30–12.31 in `ValuationTheory/FieldTheory/`;
   §13.6 Theorem 13.24 Parts 1–2), field complements and uniqueness of maximal purely wild
   extensions (§13.7–13.8), tame / algebraically maximal / separably tame fields
-  (§13.9–13.10, including Lemmas 13.40 and 13.48 and Chapter 9 prerequisite Lemma 9.26), Kaplansky fields (§13.11), and much of Kuhlmann Chapter 14:
+  (§13.9–13.10, including Lemmas 13.40, 13.47–13.48, Corollaries 13.41–13.42 and 13.49–13.50, and Chapter 9 prerequisite Lemma 9.26), Kaplansky fields (§13.11), and much of Kuhlmann Chapter 14:
   Lemma 14.26 (`Lemma14_26Packaged.lean`), Proposition 14.27
   (`Proposition14_27.lean`), §§14.1–14.8, Theorems 14.36–14.37,
   Corollary 14.11, Corollary 14.12, Example 14.13, §14.9 (Examples 14.30–14.35),

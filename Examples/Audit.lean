@@ -178,6 +178,15 @@ public import ValuationTheory.FieldTheory.Theorem12_28
 public import ValuationTheory.Tame.Theorem13_24
 public import ValuationTheory.Tame.Theorem13_24ImmediateAux
 public import ValuationTheory.Tame.Theorem13_24Immediate
+public import ValuationTheory.Tame.Corollary13_42
+public import ValuationTheory.Tame.Lemma13_47Coarsening
+public import ValuationTheory.Tame.Lemma13_47Residue
+public import ValuationTheory.Tame.Lemma13_47
+public import ValuationTheory.Tame.Corollary13_41Helpers
+public import ValuationTheory.Tame.Corollary13_41
+public import ValuationTheory.Tame.Corollary13_49Convex
+public import ValuationTheory.Tame.Corollary13_49Extend
+public import ValuationTheory.Tame.Corollary13_49
 
 /-!
 # Axiom audit for the worked examples
@@ -1856,3 +1865,35 @@ open ValuativeExtension in
 #print axioms ValuativeRel.condition12_9_of_le
 #print axioms ValuativeRel.mem_bot_of_φ_mem_K
 #print axioms ValuativeRel.theorem13_24_exists_additivePoly_of_isImmediate
+#print axioms ValuativeRel.corollary13_42
+#print axioms ValuativeRel.corollary13_50
+#print axioms ValuativeRel.inv_lt_one_of_one_lt
+#print axioms ValuativeRel.exists_lt_one_of_nontrivial
+#print axioms ValuativeRel.ringExpChar_eq_of_ringEquiv
+#print axioms ValuativeRel.val_eq_one_of_res_ne_zero
+#print axioms ValuativeRel.natDegree_eq_zero_of_isUnit_poly
+#print axioms ValuativeRel.isHenselian_and_residueEquiv_of_surj
+#print axioms ValuativeRel.isSeparablyTameField_of_coarsening
+#print axioms ValuativeRel.isTameField_residueValuativeRelOfCoarsening
+#print axioms ValuativeRel.lemma13_47
+#print axioms ValuativeRel.exists_finset_mem_closure_adjoin
+#print axioms ValuativeRel.exists_pow_val_eq_of_isAlgebraic
+#print axioms ValuativeRel.mem_of_pow_mem_of_isConvex
+#print axioms ValuativeRel.exists_finiteRank_relAlgClosed
+#print axioms ValuativeRel.exists_finiteRank_subfield_functionField
+#print axioms ValuativeRel.corollary13_41
+#print axioms ValuativeRel.inv_le_inv_of_le
+#print axioms ValuativeRel.isConvexSubgroup_total
+#print axioms ValuativeRel.mem_of_zpow_mem_of_isConvex
+#print axioms ValuativeRel.isConvexSubgroup_convexHull
+#print axioms ValuativeRel.le_convexHull
+#print axioms ValuativeRel.convexHull_le_of_isConvex
+#print axioms ValuativeRel.exists_gt_one_not_mem
+#print axioms ValuativeRel.finset_exists_max_of_total
+#print axioms ValuativeRel.finset_strictMono_enum
+#print axioms ValuativeRel.isSeparable_of_separable_aeval
+#print axioms ValuativeRel.isFinite_convexSubgroups_of_finite_trdeg
+#print axioms ValuativeRel.subfield_span_of_basis
+#print axioms ValuativeRel.extend_functionField_of_le
+#print axioms ValuativeRel.cofinal_of_out_convexHull
+#print axioms ValuativeRel.corollary13_49
