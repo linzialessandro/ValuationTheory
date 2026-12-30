@@ -175,6 +175,8 @@ Theorem 14.47 is coming in a separate pull request.
 
 - **Theorem 14.47.** The printed text says "`v_c^K` is the finest of all coarsenings `w` of `v_h^K` such that `Kw` is real closed"; with `≤` meaning coarser-than, the proof gives that `v_c^K` is the coarsest such coarsening (`v_c^K ≤ w ↔ Kw` is real closed for `w ≤ v_h^K`). The formalization states the equivalence.
   Sources: `ValuationTheory/Tame/Theorem14_47.lean`, `docs/kuhlmann-index.md`.
+- **Theorem 14.49.** The statement of (4) says that if `v_h^K` is trivial then `(K, v)` is almost maximal. The last line of the proof says that `(K, v)` is almost complete. The formalization follows the statement: almost maximal means that the completion is maximal.
+  Sources: `ValuationTheory/Tame/Theorem14_49.lean`, `docs/kuhlmann-index.md`.
 
 ## Results formalized in a stronger form
 

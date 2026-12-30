@@ -213,6 +213,10 @@ public import ValuationTheory.Tame.Theorem14_47Helpers
 public import ValuationTheory.Tame.Theorem14_47Core
 public import ValuationTheory.Tame.Theorem14_47Residue
 public import ValuationTheory.Tame.Theorem14_47
+public import ValuationTheory.Tame.Theorem14_49Helpers
+public import ValuationTheory.Tame.Theorem14_49Density
+public import ValuationTheory.Tame.Theorem14_49Completion
+public import ValuationTheory.Tame.Theorem14_49
 
 /-!
 # Axiom audit for the worked examples
@@ -2539,3 +2543,47 @@ open ValuativeRel in
 #print axioms ValuativeRel.isRealClosed_residueField_iff_isCoarsening_core
 #print axioms ValuativeRel.theorem14_47
 #print axioms ValuativeRel.corollary14_48
+
+-- ValuationTheory/Tame/Theorem14_49Helpers.lean
+#print axioms ValuativeRel.mem_residueValuationSubringOfIsCoarsening_iff
+#print axioms ValuativeRel.composeValuativeRel_residueValuativeRelOfIsCoarsening
+#print axioms ValuativeRel.comapResidueValuativeRel
+#print axioms ValuativeRel.exists_refinement_of_isImmediate_coarsening
+#print axioms ValuativeRel.IsMaximalField.of_isCoarsening
+#print axioms ValuativeRel.isUniformInducing_completion_coe
+#print axioms ValuativeRel.completeSpace_of_isMaximalField
+#print axioms ValuativeRel.exists_valuation_lt_one_of_not_isTrivial
+#print axioms ValuativeRel.valuation_lt_one_of_isCoarsening_of_valuation_lt_one
+#print axioms ValuativeRel.exists_wBall_subset_vBall
+#print axioms ValuativeRel.exists_vBall_subset_wBall
+#print axioms ValuativeRel.uniformSpace_eq_of_isCoarsening_of_not_isTrivial
+#print axioms ValuativeRel.completeSpace_of_completeSpace_of_isCoarsening
+
+-- ValuationTheory/Tame/Theorem14_49Density.lean
+#print axioms ValuativeRel.charZero_of_charZero_residue
+#print axioms ValuativeRel.isTrivial_of_mem_extensions_of_isTrivial
+#print axioms ValuativeRel.isHenselian_of_isTrivial
+#print axioms ValuativeRel.not_isTrivial_of_not_isHenselian
+#print axioms ValuativeRel.normal_henselization_of_isHenselianByFinite
+#print axioms ValuativeRel.exists_independent_extension_henselization_of_isTrivial_henselianPart
+#print axioms ValuativeRel.exists_conjugation_of_isHenselianByFinite
+#print axioms ValuativeRel.avg_mem_range_algebraMap
+#print axioms ValuativeRel.not_isTrivial_extension_henselization
+#print axioms ValuativeRel.isDenseIn_henselization_of_isTrivial_henselianPart
+
+-- ValuationTheory/Tame/Theorem14_49Completion.lean
+#print axioms ValuativeRel.t0Space_of_valuativeUniformSpace
+#print axioms ValuativeRel.denseRange_algebraMap_of_isDenseIn
+#print axioms ValuativeRel.isUniformInducing_algebraMap_of_isImmediate
+#print axioms ValuativeRel.exists_completion_ringEquiv_of_isDenseIn_of_completeSpace
+
+-- ValuationTheory/Tame/Theorem14_49.lean
+#print axioms ValuativeRel.IsMaximalByFinite
+#print axioms ValuativeRel.IsAlmostMaximal
+#print axioms ValuativeRel.isHenselianByFinite_of_isMaximalByFinite
+#print axioms ValuativeRel.exists_henselization_algHom_of_isMaximalByFinite
+#print axioms ValuativeRel.isMaximalField_henselization_of_isMaximalByFinite
+#print axioms ValuativeRel.isMaximalField_henselianPart_of_isMaximalByFinite
+#print axioms ValuativeRel.completeSpace_of_isMaximalByFinite_of_not_isTrivial_henselianPart
+#print axioms ValuativeRel.isAlmostMaximal_of_isMaximalByFinite_of_isTrivial_henselianPart
+#print axioms ValuativeRel.theorem14_49

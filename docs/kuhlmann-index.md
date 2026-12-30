@@ -1402,6 +1402,10 @@ General field-theoretic results (Mathlib-upstream candidates) used in §§14.13�
 
 - `corollary14_48` (`ValuationTheory/Tame/Theorem14_47.lean`)
 
+### Theorem 14.49
+
+- `IsMaximalByFinite`, `IsAlmostMaximal`, `theorem14_49`, `isMaximalField_henselization_of_isMaximalByFinite`, `isMaximalField_henselianPart_of_isMaximalByFinite`, `completeSpace_of_isMaximalByFinite_of_not_isTrivial_henselianPart`, `isAlmostMaximal_of_isMaximalByFinite_of_isTrivial_henselianPart` (`ValuationTheory/Tame/Theorem14_49.lean`, `Theorem14_49Helpers.lean`, `Theorem14_49Density.lean`, `Theorem14_49Completion.lean`). Note: the statement of (4) says that `(K, v)` is almost maximal, while the last line of the proof says that `(K, v)` is almost complete.
+
 ### Theorem 14.51
 
 - `charZero_residueField_of_isSemireal`, `isTameField_of_finiteDimensional_isTameField`, `theorem14_51` (`ValuationTheory/Tame/Theorem14_51.lean`)
@@ -1507,4 +1511,4 @@ Partial: The finite-approximation fragment used in Lemma 11.11.
 
 - `finrank_pthPowers_le_of_isSeparableExtension` (`ValuationTheory/Tame/Theorem14_5.lean`)
 
-Index entries: 240.
+Index entries: 241.
