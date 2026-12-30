@@ -48,7 +48,8 @@ section LaurentComplete
 
 variable (k : Type u) [Field k]
 
-/-- The Valued topology on `k((t))` is valuative for the `t`-adic relation. -/
+/-- The Valued topology on `k((t))` is valuative for the `t`-adic relation.
+(Kuhlmann, Corollary 14.11) -/
 theorem isValuativeTopology_laurentSeries :
     letI := laurentSeriesValuativeRel k
     IsValuativeTopology (LaurentSeries k) := by
@@ -59,7 +60,7 @@ theorem isValuativeTopology_laurentSeries :
   intro s
   exact Valued.is_topological_valuation s
 
-/-- `k((t))` is discrete for the `t`-adic valuative relation. -/
+/-- `k((t))` is discrete for the `t`-adic valuative relation. (Kuhlmann, Corollary 14.11) -/
 theorem isDiscrete_laurentSeries :
     letI := laurentSeriesValuativeRel k
     IsDiscrete (LaurentSeries k) := by
@@ -68,7 +69,8 @@ theorem isDiscrete_laurentSeries :
   exact IsDiscrete.of_compatible_withZeroMulInt
     (Valued.v : Valuation (LaurentSeries k) ℤᵐ⁰)
 
-/-- `k((t))` has rank at most one for the `t`-adic valuative relation. -/
+/-- `k((t))` has rank at most one for the `t`-adic valuative relation.
+(Kuhlmann, Corollary 14.11) -/
 theorem isRankLeOne_laurentSeries :
     letI := laurentSeriesValuativeRel k
     IsRankLeOne (LaurentSeries k) := by
@@ -94,7 +96,8 @@ section Corollary14_11
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The prime field `𝔽_p` with the trivial valuation is inseparably defectless. -/
+/-- The prime field `𝔽_p` with the trivial valuation is inseparably defectless.
+(Kuhlmann, Corollary 14.11) -/
 theorem isInseparablyDefectless_zmod :
     letI := trivialValuativeRel (ZMod p)
     IsInseparablyDefectless (ZMod p) := by

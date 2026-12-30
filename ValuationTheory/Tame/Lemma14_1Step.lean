@@ -31,7 +31,7 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
 /-- Defectlessness of a finite subextension of `K^{1/p} / K` is equivalent to
-defectlessness of its Frobenius image over `K^p`. -/
+defectlessness of its Frobenius image over `K^p`. (Kuhlmann, Lemma 14.1) -/
 theorem isDefectlessIn_iff_frobeniusImage
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) [FiniteDimensional K L] :
@@ -64,7 +64,7 @@ theorem isDefectlessIn_iff_frobeniusImage
     he, hf, hdeg]
 
 /-- Defectlessness of a finite subextension of `K / K^p` is equivalent to
-defectlessness of its Frobenius preimage over `K`. -/
+defectlessness of its Frobenius preimage over `K`. (Kuhlmann, Lemma 14.1) -/
 theorem isDefectlessIn_iff_frobeniusPreimageField
     (M : IntermediateField (pthPowers K p) K)
     [FiniteDimensional (pthPowers K p) M] :

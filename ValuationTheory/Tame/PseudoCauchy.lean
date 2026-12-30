@@ -74,6 +74,7 @@ def IsPseudoLimitIn {K : Type u} [Field K] [ValuativeRel K] {ι : Type*} [Linear
     (c : ι → K) (a : K) : Prop :=
   ∀ ⦃i j : ι⦄, i < j → valuation K (a - c j) < valuation K (a - c i)
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma isPseudoLimit_self_iff {K : Type u} [Field K] [ValuativeRel K] [ValuativeExtension K K]
     {ι : Type*} [LinearOrder ι] {c : ι → K} {a : K} :
     IsPseudoLimit c a ↔ IsPseudoLimitIn c a :=
@@ -127,7 +128,8 @@ lemma IsPseudoLimit.isPseudoCauchy {K : Type u} {L : Type v} [Field K] [Field L]
     ← ha.val_sub_eq hjk, ← ha.val_sub_eq hij]
   exact ha hij
 
-/-- If `a ∈ K` is a pseudo-limit of `c` in `K`, then `v(a - c i) = v(c i - c j)` for `i < j`. -/
+/-- If `a ∈ K` is a pseudo-limit of `c` in `K`, then `v(a - c i) = v(c i - c j)` for `i < j`.
+(Kuhlmann, Theorem 8.28) -/
 lemma IsPseudoLimitIn.val_sub_eq {K : Type u} [Field K] [ValuativeRel K]
     {ι : Type*} [LinearOrder ι] {c : ι → K} {a : K} (ha : IsPseudoLimitIn c a)
     {i j : ι} (hij : i < j) :
@@ -135,7 +137,7 @@ lemma IsPseudoLimitIn.val_sub_eq {K : Type u} [Field K] [ValuativeRel K]
   have hsub : c i - c j = -((a - c i) - (a - c j)) := by ring
   rw [hsub, Valuation.map_neg, Valuation.map_sub_eq_of_lt_left (valuation K) (ha hij)]
 
-/-- Any sequence admitting a pseudo-limit in `K` is pseudo-Cauchy. -/
+/-- Any sequence admitting a pseudo-limit in `K` is pseudo-Cauchy. (Kuhlmann, Theorem 8.28) -/
 lemma IsPseudoLimitIn.isPseudoCauchy {K : Type u} [Field K] [ValuativeRel K]
     {ι : Type*} [LinearOrder ι] {c : ι → K} {a : K} (ha : IsPseudoLimitIn c a) :
     IsPseudoCauchy c := by
@@ -248,7 +250,7 @@ lemma IsPseudoCauchy.closedBall_subset_of_le {K : Type u} [Field K] [ValuativeRe
       (max_le (hz'.trans hrad) hcen)
 
 /-- A pseudo-limit in `AlgebraicClosure K` lies in every extended ball
-`algClosedBall (c i) (c j - c i)` with `i < j`. -/
+`algClosedBall (c i) (c j - c i)` with `i < j`. (Kuhlmann, Theorem 8.28) -/
 lemma IsPseudoLimit.mem_algClosedBall {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
     {ι : Type*} [LinearOrder ι] {c : ι → K} {α : AlgebraicClosure K}
     (hα : letI := absoluteValuativeRel K

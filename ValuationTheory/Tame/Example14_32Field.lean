@@ -38,6 +38,7 @@ private theorem example14_32_ratFunc_valuation_algebraMap {F : Type u} [Field F]
   rw [valuation_ratFunc_eq_one_iff F, RatFunc.algebraMap_eq_C]
   exact valued_ratFunc_C F ha
 
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_ratFunc_algebraMap_mem_integer {F : Type u} [Field F] (a : F) :
     letI := ratFuncValuativeRel F
     algebraMap F (RatFunc F) a ∈ 𝒪[RatFunc F] := by
@@ -47,6 +48,7 @@ theorem example14_32_ratFunc_algebraMap_mem_integer {F : Type u} [Field F] (a : 
   · simp
   · rw [example14_32_ratFunc_valuation_algebraMap ha]
 
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_residueEquivRatFunc_apply {F : Type u} [Field F] (a : F) :
     letI := ratFuncValuativeRel F
     residueEquivRatFunc F a =
@@ -61,6 +63,7 @@ private theorem example14_32_residueEquivRatFunc_symm_residue {F : Type u} [Fiel
   let := ratFuncValuativeRel F
   rw [← example14_32_residueEquivRatFunc_apply a, RingEquiv.symm_apply_apply]
 
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_ratFunc_sub_residue_lt_one {F : Type u} [Field F] {f : RatFunc F}
     (hf : letI := ratFuncValuativeRel F; f ∈ 𝒪[RatFunc F]) :
     letI := ratFuncValuativeRel F
@@ -75,6 +78,7 @@ theorem example14_32_ratFunc_sub_residue_lt_one {F : Type u} [Field F] {f : RatF
     rw [map_sub, ← example14_32_residueEquivRatFunc_apply c, RingEquiv.apply_symm_apply, sub_self]
   exact (mem_maximalIdeal_iff_valuation_lt_one _).mp ((IsLocalRing.residue_eq_zero_iff _).mp hres)
 
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_valuation_ratFunc_X_lt_one {F : Type u} [Field F] :
     letI := ratFuncValuativeRel F
     valuation (RatFunc F) RatFunc.X < 1 := by
@@ -233,6 +237,7 @@ theorem coarseningKernel_example14_32_eq_range (k : Type u) [Field k] :
       exact ⟨(valuation (RatFunc (example14_32Base k))).vle_iff_le.mpr (by rw [ha1, map_one]),
         (valuation (RatFunc (example14_32Base k))).vle_iff_le.mpr (by rw [ha1, map_one])⟩
 
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_ratFunc_trichotomy (k : Type u) [Field k]
     (f : RatFunc (example14_32Base k)) :
     letI := example14_32ValuativeRel k
@@ -268,6 +273,7 @@ def convexSubgroupCutUpper {F : Type u} [Field F] [ValuativeRel F]
   carrier := { γ | ∀ β ∈ H, γ < (β : ValueGroupWithZero F) }
   lower' _ _ hle h β hβ := lt_of_le_of_lt hle (h β hβ)
 
+/-- Helper for Kuhlmann Example 14.32. -/
 @[simp]
 theorem mem_convexSubgroupCutUpper_iff {F : Type u} [Field F] [ValuativeRel F]
     {H : Subgroup (ValueGroupWithZero F)ˣ} {γ : ValueGroupWithZero F} :
@@ -295,6 +301,7 @@ noncomputable def example14_32BaseSubgroup
   (Units.map
     ((mapValueGroupWithZero K₁ Kbar).comp (mapValueGroupWithZero K₀ K₁)).toMonoidHom).range
 
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_mem_baseSubgroup_iff
     (w : letI := example14_32ValuativeRel k; extensions K₁ Kbar)
     (g : letI := w.1; (ValueGroupWithZero Kbar)ˣ) :
@@ -319,6 +326,7 @@ theorem example14_32_mem_baseSubgroup_iff
     change mapValueGroupWithZero K₁ Kbar (mapValueGroupWithZero K₀ K₁ (valuation K₀ a)) = g.1
     rw [mapValueGroupWithZero_valuation, mapValueGroupWithZero_valuation, ha]
 
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_mem_baseSubgroup_of_pow_mem
     {p : ℕ} [Fact p.Prime] [CharP k p]
     (w : letI := example14_32ValuativeRel k; extensions K₁ Kbar) {n : ℕ} (hn : n ≠ 0)

@@ -32,13 +32,13 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- The restricted valuative relation on a subextension of `K / K^p`. -/
+/-- The restricted valuative relation on a subextension of `K / K^p`. (Kuhlmann, Lemma 14.1) -/
 @[instance_reducible]
 noncomputable def pthPowersIntermediateValuativeRel
     (M : IntermediateField (pthPowers K p) K) : ValuativeRel M :=
   ValuativeRel.comap (algebraMap M K)
 
-/-- A subextension of `K / K^p` is a valuative extension of `K^p`. -/
+/-- A subextension of `K / K^p` is a valuative extension of `K^p`. (Kuhlmann, Lemma 14.1) -/
 theorem valuativeExtension_pthPowersIntermediate
     (M : IntermediateField (pthPowers K p) K) :
     letI := pthPowersValuativeRel K p
@@ -51,7 +51,7 @@ theorem valuativeExtension_pthPowersIntermediate
   rfl
 
 omit [ValuativeRel K] in
-/-- Finite subextensions of `K^{1/p} / K` are purely inseparable. -/
+/-- Finite subextensions of `K^{1/p} / K` are purely inseparable. (Kuhlmann, Lemma 14.1) -/
 theorem isPurelyInseparable_of_le_pthRootField
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :
@@ -67,26 +67,27 @@ theorem isPurelyInseparable_of_le_pthRootField
   simpa using hy
 
 omit [ValuativeRel K] in
-/-- Finite subextensions of `K / K^p` are purely inseparable. -/
+/-- Finite subextensions of `K / K^p` are purely inseparable. (Kuhlmann, Lemma 14.1) -/
 theorem isPurelyInseparable_pthPowersIntermediate
     (M : IntermediateField (pthPowers K p) K) :
     IsPurelyInseparable (pthPowers K p) M :=
   inferInstance
 
-/-- The image of an element of `L` under Frobenius. -/
+/-- The image of an element of `L` under Frobenius. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImageElt
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) (x : L) : K :=
   ((frobeniusImageEquiv L hL x : frobeniusImage L hL) : K)
 
 omit [ValuativeRel K] in
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem frobeniusImageElt_eq
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) (x : L) :
     frobeniusImageElt L hL x = pthRootFieldEquiv ⟨x.1, hL x.2⟩ :=
   rfl
 
-/-- Algebraic-closure values of `x ∈ L` and of its Frobenius image. -/
+/-- Algebraic-closure values of `x ∈ L` and of its Frobenius image. (Kuhlmann, Lemma 14.1) -/
 theorem valuation_frobeniusImageElt
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) (x : L) :
@@ -98,7 +99,7 @@ theorem valuation_frobeniusImageElt
   rw [frobeniusImageElt_eq, valuation_pthRootFieldEquiv]
 
 /-- Corresponding elements of `L` and its Frobenius image have comparable
-valuations after transport to `K`. -/
+valuations after transport to `K`. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusImage_valuation_le_iff
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) (x y : L) :
@@ -111,7 +112,8 @@ theorem frobeniusImage_valuation_le_iff
     pthRootFieldEquiv_valuation_le_iff
       (⟨x.1, hL x.2⟩ : pthRootField K) ⟨y.1, hL y.2⟩
 
-/-- A value of `L` comes from `K` iff the Frobenius image value comes from `K^p`. -/
+/-- A value of `L` comes from `K` iff the Frobenius image value comes from `K^p`.
+(Kuhlmann, Lemma 14.1) -/
 theorem valuation_mem_range_iff_frobeniusImage
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) {x : L} (_hx : x ≠ 0) :
@@ -212,7 +214,7 @@ theorem valuation_mem_range_iff_frobeniusImage
     simp only [mapValueGroupWithZero_valuation]
     exact hLval
 
-/-- Values lie in the same base coset iff the Frobenius images do. -/
+/-- Values lie in the same base coset iff the Frobenius images do. (Kuhlmann, Lemma 14.1) -/
 theorem valuation_coset_iff_frobeniusImage
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) {x y : L} (hx : x ≠ 0) (hy : y ≠ 0) :

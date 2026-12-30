@@ -31,7 +31,7 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
 omit [ValuativeRel K] in
-/-- The image of a layer is purely inseparable over `K^{1/p^n}`. -/
+/-- The image of a layer is purely inseparable over `K^{1/p^n}`. (Kuhlmann, Lemma 14.1) -/
 theorem isPurelyInseparable_frobeniusLayerImage
     {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L)
@@ -55,7 +55,7 @@ theorem isPurelyInseparable_frobeniusLayerImage
   apply Subtype.ext
   simp
 
-/-- Restricted valuation on a Frobenius layer image. -/
+/-- Restricted valuation on a Frobenius layer image. (Kuhlmann, Lemma 14.1) -/
 @[instance_reducible]
 noncomputable def frobeniusLayerImageValuativeRel
     {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
@@ -67,7 +67,7 @@ noncomputable def frobeniusLayerImageValuativeRel
     (algebraMap (frobeniusLayerImage (p := p) n hFL)
       (AlgebraicClosure K))
 
-/-- The layer image is a valuative extension of `K^{1/p^n}`. -/
+/-- The layer image is a valuative extension of `K^{1/p^n}`. (Kuhlmann, Lemma 14.1) -/
 theorem valuativeExtension_frobeniusLayerImage
     {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L) :
@@ -85,7 +85,8 @@ theorem valuativeExtension_frobeniusLayerImage
   rfl
 
 omit [ValuativeRel K] in
-/-- The layer image is finite over `K^{1/p^n}` when the original layer is finite. -/
+/-- The layer image is finite over `K^{1/p^n}` when the original layer is finite.
+(Kuhlmann, Lemma 14.1) -/
 theorem finiteDimensional_frobeniusLayerImage
     {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L)

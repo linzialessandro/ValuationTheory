@@ -30,7 +30,8 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- An element of `L` lies in the valuation ring iff its Frobenius image does. -/
+/-- An element of `L` lies in the valuation ring iff its Frobenius image does.
+(Kuhlmann, Lemma 14.1) -/
 theorem valuation_le_one_iff_frobeniusImage
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) (x : L) :
@@ -100,7 +101,7 @@ theorem valuation_le_one_iff_frobeniusImage
     exact map_one _
   simpa [hφ1] using hcmp
 
-/-- Frobenius identifies `L` with its image as rings. -/
+/-- Frobenius identifies `L` with its image as rings. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImageRingEquiv
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :
@@ -128,7 +129,8 @@ noncomputable def frobeniusImageRingEquiv
       rfl
     rw [hxy, map_add]
 
-/-- Valuations on `L` compare exactly as valuations of the Frobenius images. -/
+/-- Valuations on `L` compare exactly as valuations of the Frobenius images.
+(Kuhlmann, Lemma 14.1) -/
 theorem valuation_le_iff_frobeniusImage
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) (x y : L) :
@@ -188,7 +190,7 @@ theorem valuation_le_iff_frobeniusImage
   rw [hLxy, hMxy]
   exact frobeniusImage_valuation_le_iff L hL x y
 
-/-- Frobenius preserves the valuative relation on `L`. -/
+/-- Frobenius preserves the valuative relation on `L`. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusImageRingEquiv_vle
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) (x y : L) :
@@ -207,7 +209,7 @@ theorem frobeniusImageRingEquiv_vle
   rw [hM, hL']
   exact (valuation_le_iff_frobeniusImage L hL x y).symm
 
-/-- Frobenius on the base preserves the valuative relation. -/
+/-- Frobenius on the base preserves the valuative relation. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusEquivPthPowers_vle (x y : K) :
     letI := pthPowersValuativeRel K p
     frobeniusEquivPthPowers (K := K) (p := p) x ≤ᵥ
@@ -254,7 +256,7 @@ theorem frobeniusEquivPthPowers_vle (x y : K) :
     exact (pow_le_pow_iff_of_charP (p := p)).mpr h
 
 omit [ValuativeRel K] in
-/-- Frobenius intertwines the inclusions of the base fields. -/
+/-- Frobenius intertwines the inclusions of the base fields. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusImageRingEquiv_algebraMap
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) (c : K) :
@@ -267,7 +269,7 @@ theorem frobeniusImageRingEquiv_algebraMap
   rw [frobeniusImageElt_eq, frobeniusEquivPthPowers_apply]
   exact pthRootFieldEquiv_algebraMap c
 
-/-- Residue-field isomorphism induced by Frobenius on `L`. -/
+/-- Residue-field isomorphism induced by Frobenius on `L`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusResidueFieldEquiv
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :
@@ -281,7 +283,7 @@ noncomputable def frobeniusResidueFieldEquiv
   AbsoluteIntersection.residueFieldEquivOfRingEquiv
     (frobeniusImageRingEquiv L hL) (frobeniusImageRingEquiv_vle L hL)
 
-/-- Residue-field isomorphism induced by Frobenius on `K`. -/
+/-- Residue-field isomorphism induced by Frobenius on `K`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusBaseResidueFieldEquiv :
     letI := pthPowersValuativeRel K p
     𝓀[K] ≃+* 𝓀[pthPowers K p] :=
@@ -290,7 +292,7 @@ noncomputable def frobeniusBaseResidueFieldEquiv :
     (frobeniusEquivPthPowers (K := K) (p := p))
     (fun x y ↦ frobeniusEquivPthPowers_vle (K := K) (p := p) x y)
 
-/-- Frobenius preserves the inertia degree of finite subextensions. -/
+/-- Frobenius preserves the inertia degree of finite subextensions. (Kuhlmann, Lemma 14.1) -/
 theorem inertiaDeg_frobeniusImage
     (L : IntermediateField K (AlgebraicClosure K))
     (hL : L ≤ pthRootField K) :

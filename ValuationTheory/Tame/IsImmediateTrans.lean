@@ -26,6 +26,7 @@ universe u
 
 namespace ValuativeExtension
 
+/-- Helper for Kuhlmann §6.1. -/
 lemma residue_algebraMap_comp {A B C : Type*} [Field A] [Field B] [Field C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
     [ValuativeRel A] [ValuativeRel B] [ValuativeRel C]
@@ -43,7 +44,7 @@ lemma residue_algebraMap_comp {A B C : Type*} [Field A] [Field B] [Field C]
   simp [IsLocalRing.ResidueField.map_residue,
     ← IsScalarTower.algebraMap_apply 𝒪[A] 𝒪[B] 𝒪[C]]
 
-/-- The composite of immediate extensions is immediate. -/
+/-- The composite of immediate extensions is immediate. (Kuhlmann, §6.1.) -/
 theorem isImmediate_trans {A B C : Type u} [Field A] [Field B] [Field C]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
     [ValuativeRel A] [ValuativeRel B] [ValuativeRel C]

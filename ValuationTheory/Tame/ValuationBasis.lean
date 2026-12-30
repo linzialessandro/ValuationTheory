@@ -55,14 +55,15 @@ open ValuativeExtension
 variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
   [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
 
-/-- Unique-extension defectlessness is the equality `e(L/K) f(L/K) = [L : K]`. -/
+/-- Unique-extension defectlessness is the equality `e(L/K) f(L/K) = [L : K]`.
+(Kuhlmann, Lemma 6.17) -/
 theorem isDefectlessIn_iff_ramificationIdx_mul_inertiaDeg_eq_finrank
     [FiniteDimensional K L] [Subsingleton (extensions K L)] :
     IsDefectlessIn K L ↔
       ramificationIdx K L * inertiaDeg K L = Module.finrank K L :=
   isDefectlessIn_iff_ramificationIdx_mul_inertiaDeg_eq_finrank_of_subsingleton K L
 
-/-- A valuation basis is linearly independent over `K`. -/
+/-- A valuation basis is linearly independent over `K`. (Kuhlmann, Lemma 6.17) -/
 theorem linearIndependent_of_isValuationBasis {ι : Type*} [Fintype ι] {b : ι → L}
     (hb : IsValuationBasis (K := K) b) : LinearIndependent K b := by
   let _ := (inferInstance : ValuativeRel K)

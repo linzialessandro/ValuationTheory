@@ -34,13 +34,13 @@ variable {K : Type u} [Field K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- Every finite intermediate field of `L / K` is defectless. -/
+/-- Every finite intermediate field of `L / K` is defectless. (Kuhlmann, Lemma 14.1) -/
 def IsDefectlessInFiniteSubextensions [ValuativeRel K]
     (L : IntermediateField K K̃) : Prop :=
   ∀ (F : IntermediateField K K̃) [FiniteDimensional K F],
     F ≤ L → IsDefectlessIn K F
 
-/-- Every finite extension of `E` contained in `L` is defectless over `E`. -/
+/-- Every finite extension of `E` contained in `L` is defectless over `E`. (Kuhlmann, Lemma 14.1) -/
 def IsDefectlessOverFinite [ValuativeRel K]
     (E L : IntermediateField K K̃) (_hEL : E ≤ L) : Prop :=
   letI := algebraicClosureValuativeRel K
@@ -61,7 +61,7 @@ private def extendScalars_sup_comm
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
-/-- Finite dimensionality of `E ⊔ F` over `E` when `F / K` is finite. -/
+/-- Finite dimensionality of `E ⊔ F` over `E` when `F / K` is finite. (Kuhlmann, Lemma 14.1) -/
 theorem finiteDimensional_extendScalars_sup_left
     (E F : IntermediateField K K̃) [FiniteDimensional K F] :
     FiniteDimensional E
@@ -76,7 +76,7 @@ theorem finiteDimensional_extendScalars_sup_left
         apply Subtype.ext
         rfl }
 
-/-- A `K`-basis of `F` spans `E ⊔ F` over `E`. -/
+/-- A `K`-basis of `F` spans `E ⊔ F` over `E`. (Kuhlmann, Lemma 14.1) -/
 theorem span_basis_extendScalars_sup
     (E F : IntermediateField K K̃) [FiniteDimensional K F] :
     let N := IntermediateField.extendScalars (le_sup_left : E ≤ E ⊔ F)
@@ -97,7 +97,7 @@ theorem span_basis_extendScalars_sup
   exact Submodule.sum_mem _ fun i _ ↦
     Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
-/-- There is a finite `E₀ ≤ E` realizing the degree of `E ⊔ F / E`. -/
+/-- There is a finite `E₀ ≤ E` realizing the degree of `E ⊔ F / E`. (Kuhlmann, Lemma 14.1) -/
 theorem exists_finite_le_finrank_sup_eq
     (E F : IntermediateField K K̃) [FiniteDimensional K F] :
     ∃ E0 : IntermediateField K K̃,

@@ -31,7 +31,8 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
 
 omit [IsHenselian K] in
-/-- Radii are monotone along nested balls, since `centre + radius` attains the radius. -/
+/-- Radii are monotone along nested balls, since `centre + radius` attains the radius.
+(Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.radius_le_of_le (B : NestedBalls K) {k i : K} (hki : B.le k i) :
     valuation K (B.radius k) ≤ valuation K (B.radius i) := by
   have hpt : B.centre k + B.radius k ∈ closedBall (B.centre k) (B.radius k) := by
@@ -47,7 +48,8 @@ lemma NestedBalls.radius_le_of_le (B : NestedBalls K) {k i : K} (hki : B.le k i)
   exact Valuation.map_sub_le (valuation K) h1 h2
 
 omit [IsHenselian K] in
-/-- A ball missing `a` has radius strictly smaller than the distance from its centre to `a`. -/
+/-- A ball missing `a` has radius strictly smaller than the distance from its centre to `a`.
+(Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.radius_lt_of_not_mem (B : NestedBalls K) {i : K} {a : K}
     (ha : a ∉ closedBall (B.centre i) (B.radius i)) :
     valuation K (B.radius i) < valuation K (B.centre i - a) := by
@@ -55,13 +57,13 @@ lemma NestedBalls.radius_lt_of_not_mem (B : NestedBalls K) {i : K} {a : K}
   have h := lt_of_not_ge fun hle ↦ this ((valuation K).vle_iff_le.mpr hle)
   rwa [← neg_sub (B.centre i) a, Valuation.map_neg] at h
 
-/-- Every point of `K` is missed by some ball, under `NoAlgLimit`. -/
+/-- Every point of `K` is missed by some ball, under `NoAlgLimit`. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.exists_not_mem (B : NestedBalls K) (hB : B.NoAlgLimit) (a : K) :
     ∃ i, a ∉ closedBall (B.centre i) (B.radius i) := by
   obtain ⟨i, hi⟩ := hB (algebraMap K (AlgebraicClosure K) a)
   exact ⟨i, fun h ↦ hi ((mem_algClosedBall_algebraMap).mpr h)⟩
 
-/-- The stable valuation of `X - C a` is the eventual distance from `a`. -/
+/-- The stable valuation of `X - C a` is the eventual distance from `a`. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.stableVal_X_sub_C (B : NestedBalls K) (hB : B.NoAlgLimit) (a : K) :
     ∃ i, a ∉ closedBall (B.centre i) (B.radius i) ∧
       B.stableVal (Polynomial.X - Polynomial.C a) =
@@ -78,7 +80,7 @@ lemma NestedBalls.stableVal_X_sub_C (B : NestedBalls K) (hB : B.NoAlgLimit) (a :
     exact fun h ↦ hi ((mem_algClosedBall_algebraMap).mp h)
   rw [B.stableVal_eq_of_le hB hne hav (subset_rfl : B.le i i), eval_sub, eval_X, eval_C]
 
-/-- `X` is approximated by the centre of a ball missing `0`. -/
+/-- `X` is approximated by the centre of a ball missing `0`. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.exists_stableVal_X_sub_C_lt (B : NestedBalls K) (hB : B.NoAlgLimit) :
     ∃ c : K, B.stableVal (Polynomial.X - Polynomial.C c) < B.stableVal Polynomial.X := by
   obtain ⟨i, hi, hval⟩ := B.stableVal_X_sub_C hB 0
@@ -102,7 +104,7 @@ lemma NestedBalls.exists_stableVal_X_sub_C_lt (B : NestedBalls K) (hB : B.NoAlgL
   exact hdist.trans_lt hrad
 
 omit [ValuativeRel K] [IsHenselian K] in
-/-- `K(X)` is a proper extension of `K`. -/
+/-- `K(X)` is a proper extension of `K`. (Kuhlmann, Theorem 8.28) -/
 lemma ratFunc_algebraMap_not_surjective :
     ¬ Function.Surjective (algebraMap K (RatFunc K)) := by
   intro h

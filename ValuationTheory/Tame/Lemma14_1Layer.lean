@@ -29,7 +29,7 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- Every iterate `K^{1/p^n}` is purely inseparable over `K`. -/
+/-- Every iterate `K^{1/p^n}` is purely inseparable over `K`. (Kuhlmann, Lemma 14.1) -/
 theorem isPurelyInseparable_pthRootIterate (n : ℕ) :
     IsPurelyInseparable K (pthRootIterate (K := K) (p := p) n) := by
   have : CharP (AlgebraicClosure K) p :=
@@ -47,7 +47,7 @@ theorem isPurelyInseparable_pthRootIterate (n : ℕ) :
   simpa using hy
 
 /-- An intermediate field between two iterates is purely inseparable over the
-lower iterate. -/
+lower iterate. (Kuhlmann, Lemma 14.1) -/
 theorem isPurelyInseparable_extendScalars_pthRootIterate
     {n : ℕ}
     {L : IntermediateField K (AlgebraicClosure K)}
@@ -72,7 +72,7 @@ theorem isPurelyInseparable_extendScalars_pthRootIterate
   apply Subtype.ext
   simp
 
-/-- Identify the Frobenius image of `K^{1/p^{n+1}}` with `K^{1/p^n}`. -/
+/-- Identify the Frobenius image of `K^{1/p^{n+1}}` with `K^{1/p^n}`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImageIterateEquiv (n : ℕ) :
     frobeniusImageSubfield (p := p)
         (pthRootIterate (K := K) (p := p) (n + 1)) ≃+*
@@ -81,7 +81,8 @@ noncomputable def frobeniusImageIterateEquiv (n : ℕ) :
     (frobeniusImageSubfield_pthRootIterate (K := K) (p := p) n) |>.trans
     (RingEquiv.subfieldCongr rfl)
 
-/-- The Frobenius image of a field above `K^{1/p^{n+1}}` contains `K^{1/p^n}`. -/
+/-- The Frobenius image of a field above `K^{1/p^{n+1}}` contains `K^{1/p^n}`.
+(Kuhlmann, Lemma 14.1) -/
 theorem pthRootIterate_le_frobeniusImageSubfield
     {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L) :
@@ -94,7 +95,7 @@ theorem pthRootIterate_le_frobeniusImageSubfield
   exact frobeniusImageSubfield_mono hFL hy'
 
 /-- Frobenius sends a field between `K^{1/p^{n+1}}` and `K^{1/p^{n+2}}` to a
-field between `K^{1/p^n}` and `K^{1/p^{n+1}}`. -/
+field between `K^{1/p^n}` and `K^{1/p^{n+1}}`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusLayerImage
     (n : ℕ) {L : IntermediateField K (AlgebraicClosure K)}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L) :
@@ -103,6 +104,7 @@ noncomputable def frobeniusLayerImage
   Subfield.extendScalars
     (pthRootIterate_le_frobeniusImageSubfield (p := p) hFL)
 
+/-- Kuhlmann, Lemma 14.1. -/
 theorem mem_frobeniusLayerImage
     {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L)
@@ -112,6 +114,7 @@ theorem mem_frobeniusLayerImage
   change y ∈ frobeniusImageSubfield (p := p) L ↔ _
   exact mem_frobeniusImageSubfield
 
+/-- Kuhlmann, Lemma 14.1. -/
 theorem frobeniusLayerImage_le_pthRootIterate
     {n : ℕ} {L : IntermediateField K (AlgebraicClosure K)}
     (hFL : pthRootIterate (K := K) (p := p) (n + 1) ≤ L)

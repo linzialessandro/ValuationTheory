@@ -292,7 +292,7 @@ private theorem eq_of_valuation_pthPower_mul_ratFuncPBasis_eq (p : ℕ) [Fact p.
       ((Valuation.vle_iff_le (v := (Valued.v : Valuation (RatFunc (ZMod p)) ℤᵐ⁰))).mp hge)
   exact eq_of_valued_pthPower_mul_ratFuncPBasis_eq (ZMod p) ha hb hval
 
-/-- `𝔽_p(t)` has characteristic `p`. -/
+/-- `𝔽_p(t)` has characteristic `p`. (Kuhlmann, Corollary 14.11) -/
 theorem charP_ratFunc_zmod (p : ℕ) [Fact p.Prime] : CharP (RatFunc (ZMod p)) p :=
   charP_of_injective_algebraMap (algebraMap (ZMod p) (RatFunc (ZMod p))).injective p
 
@@ -382,7 +382,8 @@ theorem finrank_pthPowers_ratFunc_zmod (p : ℕ) [Fact p.Prime] :
 
 /-! ### Henselization transport and Corollary 14.11 for `(𝔽_p(t), v_t)^h` -/
 
-/-- A henselization of a field of characteristic `p` has characteristic `p`. -/
+/-- A henselization of a field of characteristic `p` has characteristic `p`.
+(Kuhlmann, Corollary 14.11) -/
 theorem charP_henselization {K : Type u} [Field K] [ValuativeRel K]
     {p : ℕ} [CharP K p] (w : extensions K (AlgebraicClosure K)) :
     CharP (henselization w) p :=

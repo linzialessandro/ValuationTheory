@@ -43,11 +43,12 @@ variable {k : Type u} [Field k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 local notation "K₀" => example14_33Field k p
 local notation "Kbar" => AlgebraicClosure (example14_33Field k p)
 
+/-- Helper for Kuhlmann Example 14.34. -/
 noncomputable def example14_34ThetaRhs : Kbar :=
   (example14_34Eta k p /
     algebraMap K₀ Kbar (algebraMap (RatFunc k) K₀ RatFunc.X)) ^ p
 
-/-- A root of `X ^ p - X - (η / t) ^ p` in the algebraic closure. -/
+/-- A root of `X ^ p - X - (η / t) ^ p` in the algebraic closure. (Kuhlmann, Example 14.34) -/
 noncomputable def example14_34Theta : Kbar :=
   Classical.choose <| IsAlgClosed.exists_root
     (artinSchreierPoly p (example14_34ThetaRhs (k := k) (p := p)))
@@ -56,6 +57,7 @@ noncomputable def example14_34Theta : Kbar :=
         artinSchreierPoly_natDegree]
       exact_mod_cast hp.out.ne_zero)
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem example14_34Theta_artinSchreier :
     example14_34Theta ^ p - example14_34Theta =
       example14_34ThetaRhs (k := k) (p := p) := by
@@ -67,6 +69,7 @@ theorem example14_34Theta_artinSchreier :
       exact_mod_cast hp.out.ne_zero)
   simpa [IsRoot, example14_34Theta, artinSchreierPoly, sub_eq_zero] using h
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem one_lt_valuation_inv_X_example14_34 :
     letI := example14_33FieldValuativeRel k p
     letI := (example14_34Extension k p).1
@@ -85,7 +88,7 @@ theorem one_lt_valuation_inv_X_example14_34 :
     (mapValueGroupWithZero_strictMono
       (ratFunc_inv_X_val_props k (p := p)).1)
 
-/-- For every `b ∈ L`, `v(1 / t) < v(ϑ - b)`. -/
+/-- For every `b ∈ L`, `v(1 / t) < v(ϑ - b)`. (Kuhlmann, Example 14.34) -/
 theorem inv_X_lt_valuation_sub_example14_34Theta
     (b : example14_34MaximalField k p) :
     letI := example14_33FieldValuativeRel k p
@@ -149,6 +152,7 @@ theorem inv_X_lt_valuation_sub_example14_34Theta
     (hlt.trans hright)]
   exact hright
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem not_mem_example14_34MaximalField_theta :
     example14_34Theta ∉ example14_34MaximalField k p := by
   let := example14_33FieldValuativeRel k p
@@ -159,6 +163,7 @@ theorem not_mem_example14_34MaximalField_theta :
   rw [sub_self, map_zero] at hlt
   exact not_lt_of_ge zero_le hlt
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem approxEquivOver_example14_34Theta :
     letI := example14_33FieldValuativeRel k p
     letI := (example14_34Extension k p).1
@@ -179,6 +184,7 @@ theorem approxEquivOver_example14_34Theta :
       example14_34Eta_pow example14_34Theta_artinSchreier).trans
       (inv_X_lt_valuation_sub_example14_34Theta b)
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem not_mem_example14_34MaximalField_eta_div_X :
     example14_34Eta k p /
         algebraMap K₀ Kbar
@@ -198,6 +204,7 @@ theorem not_mem_example14_34MaximalField_eta_div_X :
     exact mul_mem h ht
   exact not_mem_example14_34MaximalField_eta this
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem adjoin_eta_div_X_eq_adjoin_eta :
     (example14_34MaximalField k p)⟮
         example14_34Eta k p /

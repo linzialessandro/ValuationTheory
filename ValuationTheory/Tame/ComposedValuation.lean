@@ -34,7 +34,7 @@ namespace ValuativeRel
 variable {K L : Type u} [Field K] [Field L]
 
 /-- The valuation subring of `K` obtained by composing `v` with a valuative relation `vbar` on its
-residue field `𝓀[K]`: `{ x ∈ 𝒪_v | π(x) ∈ 𝒪_{v̄} }`. -/
+residue field `𝓀[K]`: `{ x ∈ 𝒪_v | π(x) ∈ 𝒪_{v̄} }`. (Kuhlmann, Example 14.31) -/
 noncomputable def composeValuationSubring (v : ValuativeRel K)
     (vbar : letI := v; ValuativeRel 𝓀[K]) : ValuationSubring K :=
   letI := v
@@ -101,12 +101,14 @@ noncomputable def composeValuationSubring (v : ValuativeRel K)
             ((mem_maximalIdeal_iff_valuation_lt_one ⟨x⁻¹, hinv⟩).mpr hlt)
         exact Or.inr ⟨hinv, by rw [hres0]; exact 𝒪[𝓀[K]].zero_mem⟩ }
 
-/-- The composed valuative relation `v ∘ v̄` on `K` associated to `composeValuationSubring`. -/
+/-- The composed valuative relation `v ∘ v̄` on `K` associated to `composeValuationSubring`.
+(Kuhlmann, Example 14.31) -/
 @[instance_reducible]
 noncomputable def composeValuativeRel (v : ValuativeRel K)
     (vbar : letI := v; ValuativeRel 𝓀[K]) : ValuativeRel K :=
   ValuativeRel.ofValuation (composeValuationSubring v vbar).valuation
 
+/-- Kuhlmann, Example 14.31. -/
 theorem composeValuativeRel_vle_one_iff (v : ValuativeRel K)
     (vbar : letI := v; ValuativeRel 𝓀[K]) (x : K) :
     (composeValuativeRel v vbar).vle x 1 ↔ x ∈ composeValuationSubring v vbar := by
@@ -114,6 +116,7 @@ theorem composeValuativeRel_vle_one_iff (v : ValuativeRel K)
     (composeValuationSubring v vbar).valuation 1 ↔ _
   rw [map_one, ValuationSubring.valuation_le_one_iff]
 
+/-- Kuhlmann, Example 14.31. -/
 theorem composeValuativeRel_vle_iff (v : ValuativeRel K)
     (vbar : letI := v; ValuativeRel 𝓀[K]) (x y : K) :
     (composeValuativeRel v vbar).vle x y ↔
@@ -166,6 +169,7 @@ theorem composeValuativeRel_vle_iff (v : ValuativeRel K)
       · have hdiv : x / y ∈ 𝒪[K] := hmemO.mpr hvxy
         exact ⟨hdiv, (hmemBar _).mpr (hbar hdiv)⟩
 
+/-- Kuhlmann, Example 14.31. -/
 theorem isCoarsening_composeValuativeRel (v : ValuativeRel K)
     (vbar : letI := v; ValuativeRel 𝓀[K]) :
     IsCoarsening (composeValuativeRel v vbar) v := by
@@ -173,6 +177,7 @@ theorem isCoarsening_composeValuativeRel (v : ValuativeRel K)
   rcases (composeValuativeRel_vle_iff v vbar x y).mp h with ⟨hxy, _⟩ | ⟨hxy, _, _⟩ <;>
     exact hxy
 
+/-- Kuhlmann, Example 14.31. -/
 theorem coarseningKernel_composeValuativeRel_ne_bot (v : ValuativeRel K)
     (vbar : letI := v; ValuativeRel 𝓀[K])
     (hnt : letI := v; letI := vbar; ∃ r : 𝓀[K], r ≠ 0 ∧ valuation 𝓀[K] r ≠ 1) :
@@ -230,6 +235,7 @@ theorem coarseningKernel_composeValuativeRel_ne_bot (v : ValuativeRel K)
       ((valuation K).vle_iff_le.mpr (by rw [map_inv₀, hv1, inv_one, map_one]))
   exact hnotboth ⟨hxm, hxinvm⟩
 
+/-- Kuhlmann, Example 14.31. -/
 theorem valuativeExtension_composeValuativeRel [Algebra K L]
     [vK : ValuativeRel K] [vL : ValuativeRel L] [hKL : ValuativeExtension K L]
     (vKbar : ValuativeRel 𝓀[K]) (vLbar : ValuativeRel 𝓀[L])
@@ -300,6 +306,7 @@ theorem valuativeExtension_composeValuativeRel [Algebra K L]
       composeValuativeRel_vle_one_iff, composeValuativeRel_vle_one_iff]
     exact hmem (a / b)
 
+/-- Kuhlmann, Example 14.31. -/
 theorem isImmediate_of_coarsening [Algebra K L]
     (vK wK : ValuativeRel K) (vL wL : ValuativeRel L) (hL : IsCoarsening vL wL)
     (hv : letI := vK; letI := vL; ValuativeExtension K L)
@@ -315,18 +322,21 @@ theorem isImmediate_of_coarsening [Algebra K L]
   obtain ⟨c, hc⟩ := happ a ha
   exact ⟨c, valuation_lt_of_coarsening_lt hL hc⟩
 
-/-- The multiplicative lower cut `H⁻` attached to a subgroup `H` of `(ValueGroupWithZero K)ˣ`. -/
+/-- The multiplicative lower cut `H⁻` attached to a subgroup `H` of `(ValueGroupWithZero K)ˣ`.
+(Kuhlmann, Example 14.31) -/
 def convexSubgroupCutLower [ValuativeRel K]
     (H : Subgroup (ValueGroupWithZero K)ˣ) : LowerSet (ValueGroupWithZero K) where
   carrier := { γ | ∃ β ∈ H, γ ≤ (β : ValueGroupWithZero K) }
   lower' _ _ hle := fun ⟨β, hβ, h⟩ ↦ ⟨β, hβ, hle.trans h⟩
 
+/-- Helper for Kuhlmann Example 14.31. -/
 @[simp]
 theorem mem_convexSubgroupCutLower_iff [ValuativeRel K]
     {H : Subgroup (ValueGroupWithZero K)ˣ} {γ : ValueGroupWithZero K} :
     γ ∈ convexSubgroupCutLower H ↔ ∃ β ∈ H, γ ≤ (β : ValueGroupWithZero K) :=
   Iff.rfl
 
+/-- Kuhlmann, Example 14.31. -/
 theorem Iic_one_lt_convexSubgroupCutLower [ValuativeRel K]
     {H : Subgroup (ValueGroupWithZero K)ˣ} (hH : H ≠ ⊥) :
     LowerSet.Iic (1 : ValueGroupWithZero K) < convexSubgroupCutLower H := by
@@ -346,6 +356,7 @@ theorem Iic_one_lt_convexSubgroupCutLower [ValuativeRel K]
   obtain ⟨α, hα, hα1⟩ := hgt
   exact not_lt_of_ge (hge ⟨α, hα, le_rfl⟩) hα1
 
+/-- Kuhlmann, Example 14.31. -/
 theorem lt_of_mem_coarseningKernel_of_one_lt {v w : ValuativeRel K} (h : IsCoarsening v w)
     {β : letI := v; (ValueGroupWithZero K)ˣ}
     (hβ : letI := v; β ∈ coarseningKernel v w h)

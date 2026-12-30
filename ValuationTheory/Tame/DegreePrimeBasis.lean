@@ -37,7 +37,7 @@ variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
 /-- A spanning family whose nonzero scaled terms have pairwise distinct valuations is a
-valuation basis. -/
+valuation basis. (Kuhlmann, Theorem 14.2) -/
 theorem isValuationBasis_of_distinct_val {ι : Type*} [Fintype ι]
     (b : ι → L) (hb0 : ∀ i, b i ≠ 0)
     (hdist : ∀ i j, i ≠ j → ∀ c d : K, c ≠ 0 → d ≠ 0 →
@@ -90,7 +90,7 @@ variable [FiniteDimensional K L] [Subsingleton (extensions K L)]
 
 omit [Subsingleton (extensions K L)] in
 /-- If `e(L/K) = p = [L : K]`, the powers `1, z, …, z^{p-1}` of a ramified element form a
-valuation basis. -/
+valuation basis. (Kuhlmann, Theorem 14.2) -/
 theorem exists_valuationBasis_one_of_ramificationIdx_eq_prime
     {p : ℕ} [Fact p.Prime] (he : ramificationIdx K L = p)
     (hdeg : Module.finrank K L = p) :
@@ -145,7 +145,7 @@ theorem exists_valuationBasis_one_of_ramificationIdx_eq_prime
 omit [ValuativeRel K] [ValuativeExtension K L] [FiniteDimensional K L]
   [Subsingleton (extensions K L)] in
 /-- If a valuation basis contains `1` at index `0`, then every `z` has a best approximation
-from `K`. -/
+from `K`. (Kuhlmann, Theorem 14.2) -/
 theorem exists_least_valuation_sub_of_valuationBasis_one {p : ℕ} [NeZero p]
     {b : Fin p → L} (hb1 : b 0 = 1) (hb : IsValuationBasis (K := K) b) (z : L) :
     ∃ c : K, ∀ c' : K,
@@ -191,7 +191,7 @@ theorem exists_least_valuation_sub_of_valuationBasis_one {p : ℕ} [NeZero p]
 
 omit [FiniteDimensional K L] [Subsingleton (extensions K L)] in
 /-- A family of valuation-one elements with linearly independent residues is a valuation
-basis once it spans. -/
+basis once it spans. (Kuhlmann, Theorem 14.2) -/
 theorem isValuationBasis_of_residueIndependent {ι : Type*} [Fintype ι]
     (u : ι → L) (hu : ∀ i, valuation L (u i) = 1)
     (hindep : LinearIndependent 𝓀[K] (fun i ↦ residueOfValOne (hu i)))
@@ -214,7 +214,8 @@ theorem isValuationBasis_of_residueIndependent {ι : Type*} [Fintype ι]
     simp [hc]
 
 omit [Subsingleton (extensions K L)] in
-/-- If `f(L/K) = p = [L : K]`, there is a valuation basis containing `1`. -/
+/-- If `f(L/K) = p = [L : K]`, there is a valuation basis containing `1`.
+(Kuhlmann, Theorem 14.2) -/
 theorem exists_valuationBasis_one_of_inertiaDeg_eq_prime
     {p : ℕ} [Fact p.Prime] (hf : inertiaDeg K L = p)
     (hdeg : Module.finrank K L = p) :
@@ -301,7 +302,7 @@ theorem exists_valuationBasis_one_of_inertiaDeg_eq_prime
     exact isValuationBasis_of_residueIndependent b hu' hindep' hspan'
 
 /-- If `[L : K] = p = ringExpChar 𝓀[K]` and `L/K` is not immediate, then every `z ∈ L`
-has a best approximation from `K`. -/
+has a best approximation from `K`. (Kuhlmann, Theorem 14.2) -/
 theorem exists_least_valuation_sub_of_not_isImmediate
     {p : ℕ} [Fact p.Prime] (hp : ringExpChar 𝓀[K] = p)
     (hdeg : Module.finrank K L = p) (hnimm : ¬ IsImmediate K L) (z : L) :
@@ -327,7 +328,8 @@ theorem exists_least_valuation_sub_of_not_isImmediate
     exact exists_least_valuation_sub_of_valuationBasis_one hb1 hb z
 
 /-- For a unique extension of prime degree equal to the residue characteristic exponent,
-defectlessness is equivalent to the existence of a best approximation of any generator. -/
+defectlessness is equivalent to the existence of a best approximation of any generator.
+(Kuhlmann, Theorem 14.2) -/
 theorem isDefectlessIn_iff_exists_least_valuation_sub
     {p : ℕ} [Fact p.Prime] (hp : ringExpChar 𝓀[K] = p)
     (hdeg : Module.finrank K L = p) {z : L}

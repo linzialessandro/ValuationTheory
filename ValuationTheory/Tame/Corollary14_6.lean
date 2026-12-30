@@ -69,7 +69,8 @@ private noncomputable def residueFieldEquivOfIsImmediate
   RingEquiv.ofBijective (algebraMap 𝓀[K] 𝓀[M])
     ⟨(algebraMap 𝓀[K] 𝓀[M]).injective, himm.2⟩
 
-/-- An immediate extension preserves the value-group `p`-th power index `(vK : p vK)`. -/
+/-- An immediate extension preserves the value-group `p`-th power index `(vK : p vK)`.
+(Kuhlmann, Corollary 14.6) -/
 theorem pow_index_eq_of_isImmediate {p : ℕ} (himm : IsImmediate K M) :
     (powMonoidHom (α := (ValueGroupWithZero K)ˣ) p).range.index =
       (powMonoidHom (α := (ValueGroupWithZero M)ˣ) p).range.index := by
@@ -84,7 +85,7 @@ theorem pow_index_eq_of_isImmediate {p : ℕ} (himm : IsImmediate K M) :
       change e _ = _; rw [map_pow, e.apply_symm_apply, hb]⟩⟩
 
 /-- An immediate extension preserves the residue-field degree of inseparability
-`[𝓀[K] : 𝓀[K]^p]`. -/
+`[𝓀[K] : 𝓀[K]^p]`. (Kuhlmann, Corollary 14.6) -/
 theorem finrank_pthPowers_residueField_eq_of_isImmediate
     {p : ℕ} [Fact p.Prime] [CharP K p] (himm : IsImmediate K M) :
     haveI : CharP M p := charP_of_injective_algebraMap (algebraMap K M).injective p
@@ -183,7 +184,8 @@ variable {K M : Type u} [Field K] [Field M] [Algebra K M]
   {p : ℕ} [Fact p.Prime] [CharP K p]
 
 /-- A maximal immediate extension of a valued field of characteristic `p > 0`
-and finite degree of inseparability also has finite degree of inseparability. -/
+and finite degree of inseparability also has finite degree of inseparability.
+(Kuhlmann, Corollary 14.6) -/
 theorem finiteDimensional_pthPowers_of_isMaximalField_of_isImmediate
     [FiniteDimensional (pthPowers K p) K]
     (himm : IsImmediate K M) (hmax : IsMaximalField M) :
@@ -209,7 +211,7 @@ theorem finiteDimensional_pthPowers_of_isMaximalField_of_isImmediate
 
 /-- For a maximal immediate extension `M` of a valued field `K` of characteristic
 `p > 0` and finite degree of inseparability,
-`[M : M^p] = (vK : p vK) * [𝓀[K] : 𝓀[K]^p]`. -/
+`[M : M^p] = (vK : p vK) * [𝓀[K] : 𝓀[K]^p]`. (Kuhlmann, Corollary 14.6) -/
 theorem finrank_pthPowers_eq_pow_index_mul_residue_of_isMaximalField_of_isImmediate
     [FiniteDimensional (pthPowers K p) K]
     (himm : IsImmediate K M) (hmax : IsMaximalField M) :

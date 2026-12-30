@@ -33,7 +33,7 @@ local notation "Kˢᵉᵖ" => separableClosure K (AlgebraicClosure K)
 section KrullHelpers
 
 /-- An `AlgEquiv` between algebraic extensions induces a `ContinuousMulEquiv` on Galois groups
-for the Krull topology. -/
+for the Krull topology. (Kuhlmann, Lemma 13.29) -/
 noncomputable def autCongrContinuous {F E₁ E₂ : Type*} [Field F] [Field E₁] [Field E₂]
     [Algebra F E₁] [Algebra F E₂] [Algebra.IsAlgebraic F E₁] [Algebra.IsAlgebraic F E₂]
     (e : E₁ ≃ₐ[F] E₂) : (E₁ ≃ₐ[F] E₁) ≃ₜ* (E₂ ≃ₐ[F] E₂) where
@@ -89,7 +89,7 @@ section InertiaGalContinuous
 variable [ValuativeRel K] [IsHenselian K]
 
 /-- Any group homomorphism `Gal(E₁/F₁) →* Gal(E₂/F₂)` intertwined by a ring equivalence
-`eE : E₁ ≃+* E₂` is continuous for the Krull topologies. -/
+`eE : E₁ ≃+* E₂` is continuous for the Krull topologies. (Kuhlmann, Lemma 13.29) -/
 theorem continuous_gal_of_ringEquiv {F₁ F₂ E₁ E₂ : Type*}
     [Field F₁] [Field F₂] [Field E₁] [Field E₂] [Algebra F₁ E₁] [Algebra F₂ E₂]
     [Algebra.IsAlgebraic F₁ E₁]
@@ -186,7 +186,8 @@ private theorem exists_decompositionSubgroup_lift_absoluteInertiaFieldGalEquiv
       (decompositionField_le_inertiaField (K := K) (L := K̃))) ⟨x.1, x.2⟩
   exact (hτ_apply x).symm.trans hcomm.symm
 
-/-- Continuity of `ValuativeExtension.absoluteInertiaFieldGalEquiv K` for the Krull topologies. -/
+/-- Continuity of `ValuativeExtension.absoluteInertiaFieldGalEquiv K` for the Krull topologies.
+(Kuhlmann, Lemma 13.29) -/
 theorem continuous_absoluteInertiaFieldGalEquiv :
     letI := absoluteValuativeRel K
     haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K
@@ -262,7 +263,7 @@ theorem continuous_absoluteInertiaFieldGalEquiv :
 
 /-- **Topological Galois group isomorphism for the absolute inertia field**
 (`Gal(K^i / K) ≃ₜ* Gal(𝓀[K̃] / 𝓀[K])`), upgrading `absoluteInertiaFieldGalEquiv` to a
-`ContinuousMulEquiv` for the Krull topologies. -/
+`ContinuousMulEquiv` for the Krull topologies. (Kuhlmann, Lemma 13.29) -/
 noncomputable def absoluteInertiaFieldGalContinuousMulEquiv :
     letI := absoluteValuativeRel K
     haveI : ValuativeExtension K K̃ := absoluteValuativeExtension K

@@ -31,12 +31,12 @@ namespace FieldTheory
 /-! ### Part 1: Monic additive `p`-polynomials -/
 
 /-- `A ∈ K[X]` is a monic additive `p`-polynomial (all exponents in `A.support` are powers of `p`
-and `A.coeff 0 = 0`). -/
+and `A.coeff 0 = 0`). (Kuhlmann, Lemma 12.26) -/
 def IsMonicAdditivePoly (p : ℕ) {K : Type*} [Semiring K] (A : K[X]) : Prop :=
   A.Monic ∧ (∀ n ∈ A.support, ∃ i : ℕ, n = p ^ i) ∧ A.coeff 0 = 0
 
 /-- An additive `p`-polynomial over a field of prime characteristic `p` induces an additive
-evaluation map on any `K`-algebra. -/
+evaluation map on any `K`-algebra. (Kuhlmann, Lemma 12.26) -/
 theorem IsMonicAdditivePoly.aeval_add {K R : Type*} [Field K] [CommRing R] [Algebra K R]
     {p : ℕ} [Fact p.Prime] [CharP K p] {A : K[X]} (hA : IsMonicAdditivePoly p A) (x y : R) :
     aeval (x + y) A = aeval x A + aeval y A := by
@@ -50,6 +50,7 @@ theorem IsMonicAdditivePoly.aeval_add {K R : Type*} [Field K] [CommRing R] [Alge
 
 /-! ### Part 2: Core construction (Kuhlmann, Lemma 12.26 / §12.6) -/
 
+/-- Helper for Kuhlmann Lemma 12.26. -/
 theorem mem_sup_iff_mul_of_normal_left {G : Type*} [Group G] (H N : Subgroup G)
     [hN : N.Normal] (σ : G) : σ ∈ H ⊔ N ↔ ∃ n ∈ N, ∃ h ∈ H, n * h = σ := by
   refine ⟨fun hσ ↦ ?_, fun ⟨_, hn, _, hh, h⟩ ↦ h ▸ (H ⊔ N).mul_mem
@@ -66,6 +67,7 @@ theorem mem_sup_iff_mul_of_normal_left {G : Type*} [Group G] (H N : Subgroup G)
   exact (sup_le (fun a ha ↦ ⟨1, N.one_mem, a, ha, one_mul a⟩)
     (fun b hb ↦ ⟨b, hb, 1, H.one_mem, mul_one b⟩) : H ⊔ N ≤ M) hσ
 
+/-- Kuhlmann, Lemma 12.26. -/
 theorem cond12_9_subgroup_props {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     {p : ℕ} {L K' : IntermediateField K Ω} [FiniteDimensional K K'] (h : Condition12_9 p L K') :
     let L' : IntermediateField K Ω := L ⊔ K'
@@ -138,6 +140,8 @@ private lemma coeff_prod_X_sub_C_mem {Ω : Type*} [CommRing Ω] {ι : Type*} (R 
     rw [coeff_sub, coeff_X, coeff_C]
     exact R.sub_mem (by split_ifs <;> [exact R.one_mem; exact R.zero_mem])
       (by split_ifs <;> [exact hf a (Finset.mem_insert_self a s); exact R.zero_mem])
+
+/-- Kuhlmann, Lemma 12.26. -/
 theorem lemma12_26_core {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     {p : ℕ} [Fact p.Prime] [CharP K p] {L K' : IntermediateField K Ω}
     [FiniteDimensional K K'] (h : Condition12_9 p L K')
@@ -363,6 +367,7 @@ theorem lemma12_26_core {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
 
 /-! ### Part 3: Building `φ` from `𝔽_p`-linear functionals and a normal basis of `K₀ / K` -/
 
+/-- Kuhlmann, Lemma 12.26. -/
 noncomputable def resHToK0 {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     {p : ℕ} {L K₀ : IntermediateField K Ω} [FiniteDimensional K K₀] (h : Condition12_9 p L K₀) :
     (restrict (le_sup_left : L ≤ L ⊔ K₀)).fixingSubgroup →* (K₀ ≃ₐ[K] K₀) :=
@@ -389,6 +394,7 @@ noncomputable def resHToK0 {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
           (eK₀.symm ((eK₀.symm.trans (AlgEquiv.restrictNormal ρ₂.1 K₀_in)).trans eK₀ x)))
       exact h1.trans ((congrArg (fun z : L' ↦ (ρ₁.1 z).1) (Subtype.ext h2.symm)).trans h3.symm) }
 
+/-- Kuhlmann, Lemma 12.26. -/
 theorem resHToK0_apply {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     {p : ℕ} {L K₀ : IntermediateField K Ω} [FiniteDimensional K K₀] (h : Condition12_9 p L K₀)
     (ρ : (restrict (le_sup_left : L ≤ L ⊔ K₀)).fixingSubgroup) (y : K₀) :
@@ -400,6 +406,7 @@ theorem resHToK0_apply {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     (AlgEquiv.restrictNormal_commutes ρ.1 (restrict (le_sup_right : K₀ ≤ L ⊔ K₀))
       ⟨⟨y.1, (le_sup_right : K₀ ≤ L ⊔ K₀) y.2⟩, (mem_restrict _ _).mpr y.2⟩)
 
+/-- Kuhlmann, Lemma 12.26. -/
 theorem resHToK0_injective {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
     {p : ℕ} {L K₀ : IntermediateField K Ω} [FiniteDimensional K K₀] (h : Condition12_9 p L K₀) :
     Function.Injective (resHToK0 h) := fun ρ₁ ρ₂ heq ↦ by

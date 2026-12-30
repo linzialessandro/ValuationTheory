@@ -29,7 +29,7 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- Frobenius identifies `F` with its image subfield. -/
+/-- Frobenius identifies `F` with its image subfield. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImageSubfieldEquiv
     (F : IntermediateField K (AlgebraicClosure K)) :
     F ≃+* frobeniusImageSubfield (p := p) F where
@@ -66,7 +66,7 @@ noncomputable def frobeniusImageSubfieldEquiv
       charP_algebraicClosure (K := K) (p := p)
     simp [add_pow_char]
 
-/-- Frobenius identifies `L` with its image over the image of `F`. -/
+/-- Frobenius identifies `L` with its image over the image of `F`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImageOverEquiv
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     L ≃+* frobeniusImageOver (p := p) hFL where
@@ -103,7 +103,7 @@ noncomputable def frobeniusImageOverEquiv
       charP_algebraicClosure (K := K) (p := p)
     simp [add_pow_char]
 
-/-- The Frobenius equivalences commute with the inclusions. -/
+/-- The Frobenius equivalences commute with the inclusions. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusImageOverEquiv_inclusion
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) (c : F) :
     frobeniusImageOverEquiv (p := p) hFL (IntermediateField.inclusion hFL c) =
@@ -113,19 +113,19 @@ theorem frobeniusImageOverEquiv_inclusion
   apply Subtype.ext
   rfl
 
-/-- Reinterpret an element of `L`, viewed over `F`, as an element of `L`. -/
+/-- Reinterpret an element of `L`, viewed over `F`, as an element of `L`. (Kuhlmann, Lemma 14.1) -/
 def extendScalarsElt
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L)
     (x : IntermediateField.extendScalars hFL) : L :=
   ⟨x.1, x.2⟩
 
-/-- Reinterpret an element of `L` as an element of `L` viewed over `F`. -/
+/-- Reinterpret an element of `L` as an element of `L` viewed over `F`. (Kuhlmann, Lemma 14.1) -/
 def toExtendScalars
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) (x : L) :
     IntermediateField.extendScalars hFL :=
   ⟨x.1, x.2⟩
 
-/-- The image extension has the same degree as the original extension. -/
+/-- The image extension has the same degree as the original extension. (Kuhlmann, Lemma 14.1) -/
 theorem finrank_frobeniusImageOver
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L)
     [FiniteDimensional F (IntermediateField.extendScalars hFL)] :

@@ -33,7 +33,7 @@ local notation "K₀" => example14_32Base k
 local notation "K₁" => RatFunc (example14_32Base k)
 local notation "Kbar" => AlgebraicClosure (RatFunc (example14_32Base k))
 
-
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_eta_sub_base_mem_baseSubgroup
     (w : letI := example14_32ValuativeRel k; extensions K₁ Kbar) {η : Kbar}
     (hη : η ^ p = algebraMap K₁ Kbar (algebraMap K₀ K₁ (algebraMap (RatFunc k) K₀ RatFunc.X⁻¹)))

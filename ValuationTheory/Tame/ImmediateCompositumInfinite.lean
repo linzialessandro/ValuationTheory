@@ -34,7 +34,7 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- A subextension of an immediate intermediate field is immediate. -/
+/-- A subextension of an immediate intermediate field is immediate. (Kuhlmann, Lemma 6.8) -/
 theorem isImmediateIntermediate_of_le {A B : IntermediateField K K̃}
     (hAB : A ≤ B) (hB : IsImmediateIntermediate (K := K) B) :
     IsImmediateIntermediate (K := K) A := by
@@ -63,7 +63,7 @@ theorem isImmediateIntermediate_of_le {A B : IntermediateField K K̃}
     ← IsScalarTower.algebraMap_apply K A B]
   exact hc
 
-/-- Composition of immediate extensions of intermediate fields. -/
+/-- Composition of immediate extensions of intermediate fields. (Kuhlmann, Lemma 6.8) -/
 theorem isImmediateLe_comp {A B C : IntermediateField K K̃}
     (hAB : A ≤ B) (hBC : B ≤ C)
     (hA : IsImmediateLe hAB) (hB : IsImmediateLe hBC) :

@@ -53,7 +53,9 @@ private lemma asRC_neZero_two_top {K S : Type*} [Field K] [Field S] [Algebra K S
   ⟨fun h => NeZero.ne (2 : K) ((algebraMap K S).injective (by rw [map_ofNat, map_zero]; exact h))⟩
 
 /-- If `S / K` is a finite nontrivial Galois extension with `S` separably closed, then
-`[S : K] = 2`. -/
+`[S : K] = 2`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem finrank_eq_two_of_isGalois_of_isSepClosed {K S : Type*} [Field K] [Field S] [Algebra K S]
     [IsGalois K S] [FiniteDimensional K S] [IsSepClosed S] (h1 : 1 < Module.finrank K S) :
     Module.finrank K S = 2 := by
@@ -167,7 +169,9 @@ private lemma asRC_quadratic_setup {K S : Type*} [Field K] [Field S] [Algebra K 
   exact ⟨i, σ, hi2, hi_not, hσ_ne, hσ2, hσi, hall⟩
 
 /-- If `S / K` is a finite nontrivial Galois extension with `S` separably closed, then `K` is
-semireal (i.e. `-1` is not a sum of squares in `K`). -/
+semireal (i.e. `-1` is not a sum of squares in `K`).
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem isSemireal_of_isGalois_of_isSepClosed {K S : Type*} [Field K] [Field S] [Algebra K S]
     [IsGalois K S] [FiniteDimensional K S] [IsSepClosed S] (h1 : 1 < Module.finrank K S) :
     IsSemireal K := by
@@ -204,7 +208,9 @@ theorem isSemireal_of_isGalois_of_isSepClosed {K S : Type*} [Field K] [Field S] 
   exact IsSemireal.of_not_isSumSq_neg_one fun h => hnot (hsq_of_sumSq h)
 
 /-- If `S / K` is a finite nontrivial Galois extension with `S` separably closed, then `K` is
-real closed. -/
+real closed.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem isRealClosed_of_isGalois_of_isSepClosed {K S : Type*} [Field K] [Field S] [Algebra K S]
     [IsGalois K S] [FiniteDimensional K S] [IsSepClosed S] (h1 : 1 < Module.finrank K S) :
     IsRealClosed K := by
@@ -360,34 +366,46 @@ private lemma asRC_artinSchreier_of_isSepClosed {K L : Type*} [Field K] [Field L
     omega
   exact ⟨hcz, hrc, halgL, hL2, i, hi2, IntermediateField.finrank_eq_one_iff_eq_top.mp hML⟩
 
-/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` has `CharZero K`. -/
+/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` has `CharZero K`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem charZero_of_isSepClosed {K L : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsSepClosed L] (hK : ¬ IsSepClosed K) : CharZero K :=
   (asRC_artinSchreier_of_isSepClosed (L := L) hK).1
 
-/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` has `IsRealClosed K`. -/
+/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` has `IsRealClosed K`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem isRealClosed_of_isSepClosed {K L : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsSepClosed L] (hK : ¬ IsSepClosed K) : IsRealClosed K :=
   (asRC_artinSchreier_of_isSepClosed (L := L) hK).2.1
 
-/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` has `IsAlgClosed L`. -/
+/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` has `IsAlgClosed L`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem isAlgClosed_of_isSepClosed_of_finiteDimensional {K L : Type*} [Field K] [Field L]
     [Algebra K L] [FiniteDimensional K L] [IsSepClosed L] (hK : ¬ IsSepClosed K) :
     IsAlgClosed L := (asRC_artinSchreier_of_isSepClosed hK).2.2.1
 
-/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` has `[L : K] = 2`. -/
+/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` has `[L : K] = 2`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem finrank_eq_two_of_isSepClosed {K L : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsSepClosed L] (hK : ¬ IsSepClosed K) : Module.finrank K L = 2 :=
   (asRC_artinSchreier_of_isSepClosed hK).2.2.2.1
 
-/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` is `K(i)` (`i^2 = -1`). -/
+/-- A finite extension `L / K` with `IsSepClosed L` and `¬ IsSepClosed K` is `K(i)` (`i^2 = -1`).
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem exists_sq_eq_neg_one_adjoin_eq_top_of_isSepClosed {K L : Type*} [Field K] [Field L]
     [Algebra K L] [FiniteDimensional K L] [IsSepClosed L] (hK : ¬ IsSepClosed K) :
     ∃ i : L, i ^ 2 = -1 ∧ IntermediateField.adjoin K {i} = ⊤ :=
   (asRC_artinSchreier_of_isSepClosed hK).2.2.2.2
 
 /-- The Artin–Schreier theorem for finite extensions into a separably closed field `L` over a
-non-separably-closed base field `K`. -/
+non-separably-closed base field `K`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem artinSchreier_of_isSepClosed {K L : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsSepClosed L] (hK : ¬ IsSepClosed K) :
     CharZero K ∧ IsRealClosed K ∧ IsAlgClosed L ∧ Module.finrank K L = 2 ∧
@@ -397,7 +415,9 @@ theorem artinSchreier_of_isSepClosed {K L : Type*} [Field K] [Field L] [Algebra 
 /-! ### Part 3: Classical `IsAlgClosed L` and `AlgebraicClosure K` forms -/
 
 /-- A finite nontrivial extension `L / K` with `L` algebraically closed cannot have `K` separably
-closed. -/
+closed.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem not_isSepClosed_of_isAlgClosed_of_one_lt_finrank {K L : Type*} [Field K] [Field L]
     [Algebra K L] [FiniteDimensional K L] [IsAlgClosed L] (h : 1 < Module.finrank K L) :
     ¬ IsSepClosed K := by
@@ -466,7 +486,9 @@ theorem not_isSepClosed_of_isAlgClosed_of_one_lt_finrank {K L : Type*} [Field K]
 
 /-- The classical Artin–Schreier theorem: if `L / K` is a finite nontrivial extension with `L`
 algebraically closed, then `CharZero K`, `IsRealClosed K`, `[L : K] = 2`, and `L = K(i)` for some
-`i ∈ L` with `i ^ 2 = -1`. -/
+`i ∈ L` with `i ^ 2 = -1`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem artinSchreier_of_isAlgClosed {K L : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsAlgClosed L] (h : 1 < Module.finrank K L) :
     CharZero K ∧ IsRealClosed K ∧ Module.finrank K L = 2 ∧
@@ -475,19 +497,25 @@ theorem artinSchreier_of_isAlgClosed {K L : Type*} [Field K] [Field L] [Algebra 
     (not_isSepClosed_of_isAlgClosed_of_one_lt_finrank h)
   exact ⟨h1, h2, h4, h5⟩
 
-/-- A finite nontrivial extension `L / K` with `IsAlgClosed L` has `IsRealClosed K`. -/
+/-- A finite nontrivial extension `L / K` with `IsAlgClosed L` has `IsRealClosed K`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem isRealClosed_of_isAlgClosed {K L : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsAlgClosed L] (h : 1 < Module.finrank K L) :
     IsRealClosed K := (artinSchreier_of_isAlgClosed (L := L) h).2.1
 
-/-- A finite nontrivial extension `L / K` with `IsAlgClosed L` has `[L : K] = 2`. -/
+/-- A finite nontrivial extension `L / K` with `IsAlgClosed L` has `[L : K] = 2`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem finrank_eq_two_of_isAlgClosed {K L : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsAlgClosed L] (h : 1 < Module.finrank K L) :
     Module.finrank K L = 2 := (artinSchreier_of_isAlgClosed h).2.2.1
 
 /-- The Artin–Schreier theorem for `AlgebraicClosure K`: if `[AlgebraicClosure K : K]` is finite
 and greater than `1`, then `CharZero K`, `IsRealClosed K`, `[AlgebraicClosure K : K] = 2`, and
-`AlgebraicClosure K = K(i)` for some `i` with `i ^ 2 = -1`. -/
+`AlgebraicClosure K = K(i)` for some `i` with `i ^ 2 = -1`.
+(Kuhlmann, Theorems 14.47 and 14.51)
+-/
 theorem artinSchreier_algebraicClosure {K : Type*} [Field K]
     [FiniteDimensional K (AlgebraicClosure K)] (h : 1 < Module.finrank K (AlgebraicClosure K)) :
     CharZero K ∧ IsRealClosed K ∧ Module.finrank K (AlgebraicClosure K) = 2 ∧

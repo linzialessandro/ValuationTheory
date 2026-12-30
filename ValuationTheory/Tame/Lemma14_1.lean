@@ -30,12 +30,12 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- Every finite subextension of `K^{1/p} / K` is defectless. -/
+/-- Every finite subextension of `K^{1/p} / K` is defectless. (Kuhlmann, Lemma 14.1) -/
 def IsDefectlessInPthRootField : Prop :=
   ∀ (L : IntermediateField K (AlgebraicClosure K)) [FiniteDimensional K L],
     L ≤ pthRootField K → IsDefectlessIn K L
 
-/-- Every finite subextension of `K / K^p` is defectless. -/
+/-- Every finite subextension of `K / K^p` is defectless. (Kuhlmann, Lemma 14.1) -/
 def IsDefectlessOverPthPowers : Prop :=
   letI := pthPowersValuativeRel K p
   ∀ (M : IntermediateField (pthPowers K p) K)
@@ -43,7 +43,7 @@ def IsDefectlessOverPthPowers : Prop :=
     IsDefectlessIn (pthPowers K p) M
 
 /-- Finite subextensions of `K^{1/p} / K` and of `K / K^p` are defectless
-together. -/
+together. (Kuhlmann, Lemma 14.1) -/
 theorem isDefectlessInPthRootField_iff_overPthPowers :
     IsDefectlessInPthRootField (K := K) (p := p) ↔
       IsDefectlessOverPthPowers (K := K) (p := p) := by
@@ -60,14 +60,14 @@ theorem isDefectlessInPthRootField_iff_overPthPowers :
     exact (isDefectlessIn_iff_frobeniusImage L hL).mpr hM
 
 /-- An inseparably defectless field is defectless in every finite subextension
-of `K^{1/p} / K`. -/
+of `K^{1/p} / K`. (Kuhlmann, Lemma 14.1) -/
 theorem IsInseparablyDefectless.isDefectlessInPthRootField
     (h : IsInseparablyDefectless K) :
     IsDefectlessInPthRootField (K := K) (p := p) :=
   fun L _ hL ↦ isDefectlessIn_of_le_pthRootField h L hL
 
 /-- An inseparably defectless field is defectless in every finite subextension
-of `K / K^p`. -/
+of `K / K^p`. (Kuhlmann, Lemma 14.1) -/
 theorem IsInseparablyDefectless.isDefectlessOverPthPowers
     (h : IsInseparablyDefectless K) :
     IsDefectlessOverPthPowers (K := K) (p := p) :=

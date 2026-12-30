@@ -51,13 +51,13 @@ noncomputable def example14_35L0 (k : Type u) [Field k] (p : ℕ)
     IntermediateField (example14_35Field k p) (AlgebraicClosure (example14_35Field k p)) :=
   example14_35Adjoin (example14_35MaximalField k p) (example14_35Theta (k := k) (p := p))
 
-/-- `L ≤ L⁰`. -/
+/-- `L ≤ L⁰`. (Kuhlmann, Example 14.35) -/
 theorem le_example14_35L0 :
     example14_35MaximalField k p ≤ example14_35L0 k p :=
   fun _ hx ↦ ((example14_35MaximalField k p)⟮example14_35Theta (k := k) (p := p)⟯ :
     IntermediateField (example14_35MaximalField k p) Kbar).algebraMap_mem ⟨_, hx⟩
 
-/-- `ϑ ∈ L⁰`. -/
+/-- `ϑ ∈ L⁰`. (Kuhlmann, Example 14.35) -/
 theorem mem_example14_35L0_theta :
     example14_35Theta (k := k) (p := p) ∈ example14_35L0 k p :=
   mem_adjoin_simple_self (example14_35MaximalField k p) _

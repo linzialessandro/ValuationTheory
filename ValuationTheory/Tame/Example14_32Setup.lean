@@ -48,7 +48,7 @@ noncomputable instance instAlgebraExample14_32Base (k : Type u) [Field k] :
     Algebra (RatFunc k) (example14_32Base k) :=
   (separableClosure (RatFunc k) (AlgebraicClosure (RatFunc k))).algebra'
 
-/-- `K₀ = k(t)^{sep}` has characteristic `p` when `k` does. -/
+/-- `K₀ = k(t)^{sep}` has characteristic `p` when `k` does. (Kuhlmann, Example 14.32) -/
 theorem charP_example14_32Base (k : Type u) [Field k] (p : ℕ) [CharP k p] :
     CharP (example14_32Base k) p :=
   have := charP_ratFunc k p

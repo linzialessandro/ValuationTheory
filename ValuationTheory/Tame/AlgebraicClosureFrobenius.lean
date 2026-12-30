@@ -31,24 +31,25 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
 omit [Fact p.Prime] in
-/-- The algebraic closure has characteristic `p`. -/
+/-- The algebraic closure has characteristic `p`. (Kuhlmann, Lemma 14.1) -/
 theorem charP_algebraicClosure : CharP (AlgebraicClosure K) p :=
   charP_of_injective_algebraMap
     (algebraMap K (AlgebraicClosure K)).injective p
 
-/-- Frobenius is an automorphism of `AlgebraicClosure K`. -/
+/-- Frobenius is an automorphism of `AlgebraicClosure K`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def algebraicClosureFrobeniusEquiv :
     AlgebraicClosure K ≃+* AlgebraicClosure K :=
   have : CharP (AlgebraicClosure K) p := charP_algebraicClosure (K := K) (p := p)
   have : ExpChar (AlgebraicClosure K) p := inferInstance
   frobeniusEquiv (AlgebraicClosure K) p
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 @[simp]
 theorem algebraicClosureFrobeniusEquiv_apply (x : AlgebraicClosure K) :
     algebraicClosureFrobeniusEquiv (K := K) (p := p) x = x ^ p :=
   rfl
 
-/-- Frobenius sends `K^{1/p^{n+1}}` into `K^{1/p^n}`. -/
+/-- Frobenius sends `K^{1/p^{n+1}}` into `K^{1/p^n}`. (Kuhlmann, Lemma 14.1) -/
 theorem frobenius_mem_pthRootIterate {n : ℕ} {x : AlgebraicClosure K}
     (hx : x ∈ pthRootIterate (K := K) (p := p) (n + 1)) :
     algebraicClosureFrobeniusEquiv (K := K) (p := p) x ∈
@@ -56,7 +57,7 @@ theorem frobenius_mem_pthRootIterate {n : ℕ} {x : AlgebraicClosure K}
   rw [algebraicClosureFrobeniusEquiv_apply]
   exact pow_mem_pthRootIterate_of_mem_succ hx
 
-/-- Frobenius is surjective from `K^{1/p^{n+1}}` onto `K^{1/p^n}`. -/
+/-- Frobenius is surjective from `K^{1/p^{n+1}}` onto `K^{1/p^n}`. (Kuhlmann, Lemma 14.1) -/
 theorem exists_frobenius_eq_of_mem_pthRootIterate {n : ℕ}
     {y : AlgebraicClosure K}
     (hy : y ∈ pthRootIterate (K := K) (p := p) n) :
@@ -75,7 +76,7 @@ theorem exists_frobenius_eq_of_mem_pthRootIterate {n : ℕ}
 
 variable [ValuativeRel K]
 
-/-- Frobenius preserves the valuative order on `AlgebraicClosure K`. -/
+/-- Frobenius preserves the valuative order on `AlgebraicClosure K`. (Kuhlmann, Lemma 14.1) -/
 theorem algebraicClosureFrobeniusEquiv_vle (x y : AlgebraicClosure K) :
     letI := algebraicClosureValuativeRel K
     algebraicClosureFrobeniusEquiv (K := K) (p := p) x ≤ᵥ
@@ -90,7 +91,7 @@ theorem algebraicClosureFrobeniusEquiv_vle (x y : AlgebraicClosure K) :
   simp only [algebraicClosureFrobeniusEquiv_apply, map_pow]
   exact pow_le_pow_iff_of_charP (p := p)
 
-/-- The image of an intermediate field under Frobenius, as a subfield. -/
+/-- The image of an intermediate field under Frobenius, as a subfield. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImageSubfield
     (F : IntermediateField K (AlgebraicClosure K)) :
     Subfield (AlgebraicClosure K) :=
@@ -98,6 +99,7 @@ noncomputable def frobeniusImageSubfield
     (algebraicClosureFrobeniusEquiv (K := K) (p := p)).toRingHom
 
 omit [ValuativeRel K] in
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem mem_frobeniusImageSubfield
     {F : IntermediateField K (AlgebraicClosure K)}
     {y : AlgebraicClosure K} :
@@ -106,7 +108,7 @@ theorem mem_frobeniusImageSubfield
   simp [frobeniusImageSubfield, Subfield.mem_map]
 
 omit [ValuativeRel K] in
-/-- Frobenius sends `K^{1/p^{n+1}}` onto `K^{1/p^n}`. -/
+/-- Frobenius sends `K^{1/p^{n+1}}` onto `K^{1/p^n}`. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusImageSubfield_pthRootIterate (n : ℕ) :
     frobeniusImageSubfield (p := p)
         (pthRootIterate (K := K) (p := p) (n + 1)) =
@@ -121,6 +123,7 @@ theorem frobeniusImageSubfield_pthRootIterate (n : ℕ) :
     exact (mem_frobeniusImageSubfield (p := p)).mpr ⟨x, hx, hxy⟩
 
 omit [ValuativeRel K] in
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem frobeniusImageSubfield_mono
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     frobeniusImageSubfield (p := p) F ≤
@@ -130,7 +133,7 @@ theorem frobeniusImageSubfield_mono
   exact (mem_frobeniusImageSubfield (p := p)).mpr ⟨x, hFL hx, rfl⟩
 
 /-- If `F ≤ L`, the Frobenius image of `L` is an intermediate field over the
-Frobenius image of `F`. -/
+Frobenius image of `F`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusImageOver
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     IntermediateField (frobeniusImageSubfield (p := p) F)

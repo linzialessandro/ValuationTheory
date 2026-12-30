@@ -33,7 +33,7 @@ namespace ValuativeRel
 variable {K L : Type u} [Field K] [Field L] [Algebra K L]
   [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
 
-/-- Approximation sets in the span are nested. -/
+/-- Approximation sets in the span are nested. (Kuhlmann, Lemma 11.26) -/
 lemma approxSet_nested {x : L} {w₁ w₂ : L} :
     {w : L | (w - w₁) ≤ᵥ (x - w₁)} ⊆ {w : L | (w - w₂) ≤ᵥ (x - w₂)} ∨
     {w : L | (w - w₂) ≤ᵥ (x - w₂)} ⊆ {w : L | (w - w₁) ≤ᵥ (x - w₁)} := by
@@ -72,6 +72,7 @@ lemma approxSet_nested {x : L} {w₁ w₂ : L} :
 
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma valuation_sub_eq_sup_coords_of_mem {n : ℕ} {b : Fin n → L}
     (hb : IsValuationIndependentFamily (K := K) b)
     {x z : L}
@@ -94,6 +95,7 @@ lemma valuation_sub_eq_sup_coords_of_mem {n : ℕ} {b : Fin n → L}
   exact hb.2 _
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma mem_closedBall_iff_forall_coord_of_mem {n : ℕ} {b : Fin n → L}
     (hb : IsValuationIndependentFamily (K := K) b)
     {x z ρ : L}
@@ -116,6 +118,7 @@ lemma mem_closedBall_iff_forall_coord_of_mem {n : ℕ} {b : Fin n → L}
     refine Finset.sup_le fun i _ ↦ ?_
     exact (valuation L).vle_iff_le.mp (h i)
 
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma coord_approx_nested {n : ℕ} {b : Fin n → L}
     (hb : IsValuationIndependentFamily (K := K) b)
     (x : L) (w₁ w₂ : L)
@@ -193,7 +196,7 @@ lemma coord_approx_nested {n : ℕ} {b : Fin n → L}
     exact (hproj w₁ hw₁ t).mpr this
 
 /-- A point of the span closest to `x`, when the span has a valuation basis
-and `K` is spherically complete. -/
+and `K` is spherically complete. (Kuhlmann, Lemma 11.26) -/
 lemma exists_bestApprox_span
     (hK : IsSphericallyComplete (K := K))
     {n : ℕ} {b : Fin n → L}
@@ -253,7 +256,7 @@ lemma exists_bestApprox_span
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
 /-- Appending `x - a` to a valuation-independent family, where `a` is a best
-approximation of `x` from the span, preserves valuation independence. -/
+approximation of `x` from the span, preserves valuation independence. (Kuhlmann, Lemma 11.26) -/
 lemma isValuationIndependentFamily_snoc
     {n : ℕ} {b : Fin n → L}
     (hb : IsValuationIndependentFamily (K := K) b)
@@ -380,7 +383,7 @@ lemma isValuationIndependentFamily_snoc
         rw [← hwdef, ← hwval]
         exact le_antisymm hle hge
 
-/-- A maximal-length valuation-independent family spans the extension. -/
+/-- A maximal-length valuation-independent family spans the extension. (Kuhlmann, Lemma 11.26) -/
 lemma span_eq_top_of_maximal_valuationIndependent
     (hK : IsSphericallyComplete (K := K))
     {n : ℕ} {b : Fin n → L}
@@ -409,7 +412,8 @@ theorem IsSphericallyComplete.of_finiteDimensional
   have hspan := span_eq_top_of_maximal_valuationIndependent hK hb hmax
   exact isSphericallyComplete_of_valuationIndependent_span hK hb hspan
 
-/-- Finite extensions of maximal valued fields are maximal. -/
+/-- Finite extensions of maximal valued fields are maximal.
+(Kuhlmann, Theorem 11.27 and Theorem 8.28) -/
 theorem IsMaximalField.of_finiteDimensional
     [FiniteDimensional K L]
     (hK : IsMaximalField K) :

@@ -30,21 +30,23 @@ namespace ValuativeRel
 
 variable (k : Type u) [Field k] {p : ℕ}
 
-/-- The standard monomials `1, t, …, t^{p-1}` in `k(t)`. -/
+/-- The standard monomials `1, t, …, t^{p-1}` in `k(t)`. (Kuhlmann, Corollary 14.11) -/
 noncomputable def ratFuncPBasis (i : Fin p) : RatFunc k :=
   RatFunc.X ^ (i : ℕ)
 
+/-- Kuhlmann, Corollary 14.11. -/
 theorem ratFuncPBasis_ne_zero (i : Fin p) : ratFuncPBasis k (p := p) i ≠ 0 :=
   pow_ne_zero _ RatFunc.X_ne_zero
 
-/-- The `t`-adic value of `t^i` is `exp (-i)`. -/
+/-- The `t`-adic value of `t^i` is `exp (-i)`. (Kuhlmann, Corollary 14.11) -/
 theorem valued_ratFunc_X_pow (i : ℕ) :
     (Valued.v : Valuation (RatFunc k) ℤᵐ⁰) (RatFunc.X ^ i) =
       WithZero.exp (-(i : ℤ)) := by
   rw [map_pow, valued_ratFunc_X, ← WithZero.exp_nsmul]
   simp
 
-/-- If `i, j < p` and `c, d ≠ 0`, then `v(c^p t^i) = v(d^p t^j)` forces `i = j`. -/
+/-- If `i, j < p` and `c, d ≠ 0`, then `v(c^p t^i) = v(d^p t^j)` forces `i = j`.
+(Kuhlmann, Corollary 14.11) -/
 theorem eq_of_valued_pthPower_mul_ratFuncPBasis_eq [Fact p.Prime]
     {i j : Fin p} {c d : RatFunc k} (hc : c ≠ 0) (hd : d ≠ 0)
     (h : (Valued.v : Valuation (RatFunc k) ℤᵐ⁰) (c ^ p * ratFuncPBasis k i) =

@@ -103,7 +103,7 @@ def IsPurelyWild (L : IntermediateField K K̃) : Prop :=
       ((ValueGroupWithZero L)ˣ ⧸ ValuativeExtension.valueGroupSubgroup K L) ∧
     IsPurelyInseparable 𝓀[K] 𝓀[L]
 
-/-- `ringExpChar` of a field is `1` or a prime. -/
+/-- `ringExpChar` of a field is `1` or a prime. (Kuhlmann, §13.1) -/
 theorem ringExpChar_eq_one_or_prime (R : Type*) [Field R] :
     ringExpChar R = 1 ∨ (ringExpChar R).Prime := by
   unfold ringExpChar
@@ -117,7 +117,7 @@ theorem ringExpChar_eq_one_or_prime (R : Type*) [Field R] :
 
 omit [ValuativeRel K] [IsHenselian K] in
 /-- An intermediate field contained in an upper bound whenever each of its finite subextensions
-is, is itself contained in that bound. -/
+is, is itself contained in that bound. (Kuhlmann, §13.1) -/
 theorem le_of_forall_finiteDimensional_le {L M : IntermediateField K K̃}
     (h : ∀ E : IntermediateField K K̃, E ≤ L → FiniteDimensional K E → E ≤ M) :
     L ≤ M := by

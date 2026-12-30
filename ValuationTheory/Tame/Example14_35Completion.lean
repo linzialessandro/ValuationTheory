@@ -51,7 +51,7 @@ local notation "K₀" => example14_35Field k p
 local notation "Kbar" => AlgebraicClosure (example14_35Field k p)
 
 /-- The Artin–Schreier right-hand side `(η / t) ^ p = 1 / t ^ (p + 1)` as an element of
-`L = example14_35MaximalField k p`. -/
+`L = example14_35MaximalField k p`. (Kuhlmann, Example 14.35) -/
 noncomputable def example14_35ThetaRhsInL (k : Type u) [Field k] (p : ℕ)
     [Fact p.Prime] [CharP k p] : example14_35MaximalField k p :=
   ⟨example14_35ThetaRhs (k := k) (p := p), by
@@ -337,7 +337,7 @@ theorem finrank_example14_35L0Comp :
   rw [IntermediateField.adjoin.finrank (Algebra.IsAlgebraic.isAlgebraic (R := Lc) _).isIntegral,
     hmin, natDegree_map_completion, artinSchreierPoly_natDegree]
 
-/-- `ϑc ∉ Lᶜ` (equivalently, `L⁰ · Lᶜ ≠ Lᶜ`). -/
+/-- `ϑc ∉ Lᶜ` (equivalently, `L⁰ · Lᶜ ≠ Lᶜ`). (Kuhlmann, Example 14.35) -/
 theorem not_mem_completion_example14_35ThetaComp :
     letI := example14_35FieldValuativeRel k p
     haveI : IsHenselian (example14_35Field k p) := isHenselian_example14_35Field k p

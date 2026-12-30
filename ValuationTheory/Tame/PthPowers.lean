@@ -43,22 +43,22 @@ variable (K : Type u) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
 abbrev pthPowers : Subfield K :=
   (frobenius K p).fieldRange
 
-/-- The subfield `K^{p^n}` of `p^n`-th powers in `K`. -/
+/-- The subfield `K^{p^n}` of `p^n`-th powers in `K`. (Kuhlmann, §14.2.) -/
 abbrev pthPowersIterate (n : ℕ) : Subfield K :=
   (iterateFrobenius K p n).fieldRange
 
 variable {K p}
 
-/-- Membership in `K^p`. -/
+/-- Membership in `K^p`. (Kuhlmann, §14.2.) -/
 theorem mem_pthPowers {x : K} : x ∈ pthPowers K p ↔ ∃ y : K, y ^ p = x :=
   RingHom.mem_fieldRange
 
-/-- Membership in `K^{p^n}`. -/
+/-- Membership in `K^{p^n}`. (Kuhlmann, §14.2.) -/
 theorem mem_pthPowersIterate {n : ℕ} {x : K} :
     x ∈ pthPowersIterate K p n ↔ ∃ y : K, y ^ p ^ n = x :=
   RingHom.mem_fieldRange
 
-/-- The Frobenius endomorphism identifies `K` with `K^p`. -/
+/-- The Frobenius endomorphism identifies `K` with `K^p`. (Kuhlmann, §14.2.) -/
 noncomputable def frobeniusEquivPthPowers : K ≃+* pthPowers K p :=
   RingEquiv.ofBijective (frobenius K p).rangeRestrict <| by
     refine ⟨fun x y h ↦ frobenius_inj K p (Subtype.ext_iff.mp h), ?_⟩
@@ -66,12 +66,13 @@ noncomputable def frobeniusEquivPthPowers : K ≃+* pthPowers K p :=
     obtain ⟨y, hy⟩ := RingHom.mem_fieldRange.mp hx
     exact ⟨y, Subtype.ext hy⟩
 
+/-- Helper for Kuhlmann §14.2. -/
 @[simp]
 theorem frobeniusEquivPthPowers_apply (x : K) :
     (frobeniusEquivPthPowers (K := K) (p := p) x : K) = x ^ p :=
   rfl
 
-/-- The iterated Frobenius identifies `K` with `K^{p^n}`. -/
+/-- The iterated Frobenius identifies `K` with `K^{p^n}`. (Kuhlmann, §14.2.) -/
 noncomputable def iterateFrobeniusEquivPthPowers (n : ℕ) :
     K ≃+* pthPowersIterate K p n :=
   RingEquiv.ofBijective (iterateFrobenius K p n).rangeRestrict <| by
@@ -82,12 +83,12 @@ noncomputable def iterateFrobeniusEquivPthPowers (n : ℕ) :
 
 variable (K p)
 
-/-- The valuative relation on `K^p` obtained by restriction from `K`. -/
+/-- The valuative relation on `K^p` obtained by restriction from `K`. (Kuhlmann, §14.2.) -/
 @[instance_reducible]
 noncomputable def pthPowersValuativeRel [ValuativeRel K] : ValuativeRel (pthPowers K p) :=
   ValuativeRel.comap (algebraMap (pthPowers K p) K)
 
-/-- The valuative relation on `K^{p^n}` obtained by restriction from `K`. -/
+/-- The valuative relation on `K^{p^n}` obtained by restriction from `K`. (Kuhlmann, §14.2.) -/
 @[instance_reducible]
 noncomputable def pthPowersIterateValuativeRel [ValuativeRel K] (n : ℕ) :
     ValuativeRel (pthPowersIterate K p n) :=
@@ -95,7 +96,7 @@ noncomputable def pthPowersIterateValuativeRel [ValuativeRel K] (n : ℕ) :
 
 variable {K p}
 
-/-- `K` is a valuative extension of `K^p` for the restricted relation. -/
+/-- `K` is a valuative extension of `K^p` for the restricted relation. (Kuhlmann, §14.2.) -/
 theorem valuativeExtension_pthPowers [ValuativeRel K] :
     letI := pthPowersValuativeRel K p
     ValuativeExtension (pthPowers K p) K :=
@@ -111,7 +112,8 @@ instance isPurelyInseparable_pthPowers : IsPurelyInseparable (pthPowers K p) K :
 
 variable (K)
 
-/-- The field `K^{1/p}` of `p`-th roots of elements of `K`, inside `AlgebraicClosure K`. -/
+/-- The field `K^{1/p}` of `p`-th roots of elements of `K`, inside `AlgebraicClosure K`.
+(Kuhlmann, §14.2.) -/
 noncomputable def pthRootField : IntermediateField K (AlgebraicClosure K) where
   carrier := { x | x ^ p ∈ (⊥ : IntermediateField K (AlgebraicClosure K)) }
   mul_mem' := by
@@ -146,7 +148,7 @@ noncomputable def pthRootField : IntermediateField K (AlgebraicClosure K) where
 
 variable {K}
 
-/-- Membership in `K^{1/p}`. -/
+/-- Membership in `K^{1/p}`. (Kuhlmann, §14.2.) -/
 theorem mem_pthRootField {x : AlgebraicClosure K} :
     x ∈ pthRootField K ↔ x ^ p ∈ (⊥ : IntermediateField K (AlgebraicClosure K)) :=
   Iff.rfl
@@ -166,7 +168,8 @@ instance isPurelyInseparable_pthRootField :
   apply Subtype.ext
   simpa [pow_one] using hy
 
-/-- A finite purely inseparable extension of `K` embeds into some iterate of `K^{1/p}`. -/
+/-- A finite purely inseparable extension of `K` embeds into some iterate of `K^{1/p}`.
+(Kuhlmann, §14.2.) -/
 theorem exists_pow_mem_of_finiteDimensional_purelyInseparable
     {L : Type*} [Field L] [Algebra K L] [FiniteDimensional K L]
     [IsPurelyInseparable K L] :

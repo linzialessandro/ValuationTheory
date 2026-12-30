@@ -412,7 +412,8 @@ theorem mem_range_of_isSeparable_of_mem_completion [ValuativeRel K] [IsHenselian
     change φ (algebraMap K L k) = a; rw [AlgHom.commutes, hka]))⟩
 end SeparableClosure
 
-/-- Irreducible separable polynomials over `K` remain irreducible over `Completion K`. -/
+/-- Irreducible separable polynomials over `K` remain irreducible over `Completion K`.
+(Kuhlmann, Theorem 14.37) -/
 theorem irreducible_map_completion_of_separable {K : Type u} [Field K] [ValuativeRel K]
     [IsHenselian K] {p : K[X]} (hirr : Irreducible p) (hsep : p.Separable) :
     Irreducible (p.map (algebraMap K (Completion K))) := by

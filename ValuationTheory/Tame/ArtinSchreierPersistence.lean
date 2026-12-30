@@ -256,7 +256,7 @@ def coarseningByConvexSubgroup {K : Type u} [Field K] [v : ValuativeRel K]
   not_vle_one_zero := by rintro (h1 | ⟨h0, -⟩); exacts [one_ne_zero h1, h0 rfl]
   vle_mul_comm := fun {x y} ↦ by
     rw [mul_comm]; exact (eq_or_ne (y * x) 0).elim Or.inl fun h ↦ Or.inr ⟨h, 1, H.one_mem, by simp⟩
-/-- `coarseningByConvexSubgroup H` is a coarsening of `v`. -/
+/-- `coarseningByConvexSubgroup H` is a coarsening of `v`. (Kuhlmann, Lemma 14.23) -/
 theorem isCoarsening_coarseningByConvexSubgroup {K : Type u} [Field K] [v : ValuativeRel K]
     (H : Subgroup (ValueGroupWithZero K)ˣ) : IsCoarsening v (coarseningByConvexSubgroup H) := by
   intro x y hxy; by_cases hy : y = 0

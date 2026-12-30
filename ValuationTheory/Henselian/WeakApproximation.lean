@@ -62,7 +62,7 @@ private lemma vle_one_pow {v : ValuativeRel K} {x : K} (hx : v.vle x 1) (n : ℕ
     exact pow_le_one₀ zero_le ((valuation K).vle_one_iff.mp hx))
 
 /-- Given two non-trivial independent valuations `v₁, v₂` on `K` and `γ₁ > 0` in the value group
-of `v₁`, there exists `x : K` with `v₁ x < γ₁` and `1 < v₂ x`. -/
+of `v₁`, there exists `x : K` with `v₁ x < γ₁` and `1 < v₂ x`. (Kuhlmann, Theorem 9.44) -/
 theorem exists_val_lt_and_one_lt_of_isIndependent {v₁ v₂ : ValuativeRel K}
     (h₁ : ¬ IsTrivial v₁) (h₂ : ¬ IsTrivial v₂) (hind : IsIndependent v₁ v₂)
     (γ₁ : (letI := v₁; ValueGroupWithZero K)) (hγ₁ : 0 < γ₁) :

@@ -33,6 +33,7 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K]
 
 omit [ValuativeRel K] in
+/-- Helper for Kuhlmann Corollary 11.29. -/
 lemma eq_bot_of_surjective_algebraMap
     {L : IntermediateField K (AlgebraicClosure K)}
     (h : Function.Surjective (algebraMap K L)) :
@@ -41,7 +42,7 @@ lemma eq_bot_of_surjective_algebraMap
   obtain ⟨c, hc⟩ := h ⟨x, hx⟩
   exact mem_bot.mpr ⟨c, congrArg Subtype.val hc⟩
 
-/-- A maximal valued field is henselian. -/
+/-- A maximal valued field is henselian. (Kuhlmann, Corollary 11.29) -/
 theorem IsMaximalField.isHenselian (hK : IsMaximalField K) :
     IsHenselian K := by
   let w := defaultExtension K
@@ -53,7 +54,8 @@ theorem IsMaximalField.isHenselian (hK : IsMaximalField K) :
     eq_bot_of_surjective_algebraMap hsurj
   exact (isHenselian_iff_henselization_eq_bot w).mpr hbot
 
-/-- A maximal valued field is algebraically maximal. -/
+/-- A maximal valued field is algebraically maximal.
+(Kuhlmann, Corollaries 11.29 and 11.31) -/
 theorem IsMaximalField.isAlgebraicallyMaximal
     (hK : IsMaximalField K) :
     haveI := hK.isHenselian

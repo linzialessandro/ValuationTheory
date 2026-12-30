@@ -22,6 +22,7 @@ universe u
 
 namespace ValuativeRel
 
+/-- Helper for Kuhlmann Theorem 13.24. -/
 lemma exists_finset_adjoin_le {k K : Type u} [Field k] [Field K] [Algebra k K]
     (φ : AlgebraicClosure k →+* AlgebraicClosure K) {S : Set (AlgebraicClosure k)}
     {K₀ : IntermediateField K (AlgebraicClosure K)} [FiniteDimensional K K₀]
@@ -66,6 +67,7 @@ lemma exists_finset_adjoin_le {k K : Type u} [Field k] [Field K] [Algebra k K]
           (Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, ha⟩)).trans
           (IntermediateField.subset_adjoin K _)) (hs_mem i))
 
+/-- Helper for Kuhlmann Theorem 13.24. -/
 lemma exists_eq_apply_of_normal {k K : Type u} [Field k] [Field K] [Algebra k K]
     (φ : AlgebraicClosure k →+* AlgebraicClosure K)
     (hφ : φ.comp (algebraMap k (AlgebraicClosure k)) =
@@ -101,6 +103,7 @@ lemma exists_eq_apply_of_normal {k K : Type u} [Field k] [Field K] [Algebra k K]
     (Multiset.prod_eq_zero_iff.mp ((mul_eq_zero.mp hσ_root).resolve_left hlc))
   exact ⟨r, (sub_eq_zero.mp (by simpa [Function.comp] using hr)).symm⟩
 
+/-- Helper for Kuhlmann Theorem 13.24. -/
 lemma adjoin_image_le_span {k K : Type u} [Field k] [Field K] [Algebra k K]
     (φ : AlgebraicClosure k →+* AlgebraicClosure K)
     (k₀ : IntermediateField k (AlgebraicClosure k)) :
@@ -163,6 +166,7 @@ lemma adjoin_image_le_span {k K : Type u} [Field k] [Field K] [Algebra k K]
   exact show IntermediateField.adjoin K _ ≤ F from
     IntermediateField.adjoin_le_iff.mpr fun _ h ↦ Submodule.subset_span h
 
+/-- Helper for Kuhlmann Theorem 13.24. -/
 lemma condition12_9_of_le {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
     {p : ℕ} {L K₀ K₀' : IntermediateField K (AlgebraicClosure K)}
     [FiniteDimensional K K₀] [FiniteDimensional K K₀'] [IsGalois K K₀']
@@ -326,6 +330,7 @@ private lemma ramificationIdx_and_inertiaDeg_eq_one_of_isImmediate
   exact (LinearEquiv.ofBijective (Algebra.linearMap 𝓀[K₀] 𝓀[F])
     ⟨(algebraMap 𝓀[K₀] 𝓀[F]).injective, hf⟩).symm.finrank_eq.trans (Module.finrank_self 𝓀[K₀])
 
+/-- Helper for Kuhlmann Theorem 13.24. -/
 lemma mem_bot_of_φ_mem_K {k K : Type u} [Field k] [Field K] [Algebra k K]
     [ValuativeRel k] [ValuativeRel K] [ValuativeExtension k K]
     [IsHenselian k] [IsHenselian K] (himm : ValuativeExtension.IsImmediate k K)

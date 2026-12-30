@@ -32,19 +32,22 @@ namespace ValuativeRel
 
 variable (K : Type u) [Field K] [ValuativeRel K]
 
-/-- A chosen extension of the valuative relation on `K` to `AlgebraicClosure K`. -/
+/-- A chosen extension of the valuative relation on `K` to `AlgebraicClosure K`.
+(Kuhlmann, Lemma 14.1) -/
 noncomputable def chosenAlgebraicClosureExtension :
     extensions K (AlgebraicClosure K) :=
   ⟨(ValuativeExtension.exists_valuativeRel K (AlgebraicClosure K)).choose,
     (ValuativeExtension.exists_valuativeRel K (AlgebraicClosure K)).choose_spec⟩
 
-/-- The valuative relation on `AlgebraicClosure K` given by the chosen extension. -/
+/-- The valuative relation on `AlgebraicClosure K` given by the chosen extension.
+(Kuhlmann, Lemma 14.1) -/
 @[instance_reducible]
 noncomputable def algebraicClosureValuativeRel :
     ValuativeRel (AlgebraicClosure K) :=
   (chosenAlgebraicClosureExtension K).1
 
-/-- `AlgebraicClosure K` with the chosen relation is a valuative extension of `K`. -/
+/-- `AlgebraicClosure K` with the chosen relation is a valuative extension of `K`.
+(Kuhlmann, Lemma 14.1) -/
 theorem algebraicClosureValuativeExtension :
     letI := algebraicClosureValuativeRel K
     ValuativeExtension K (AlgebraicClosure K) :=
@@ -52,7 +55,8 @@ theorem algebraicClosureValuativeExtension :
 
 variable {K}
 
-/-- Restrict the chosen relation on `AlgebraicClosure K` to an intermediate field. -/
+/-- Restrict the chosen relation on `AlgebraicClosure K` to an intermediate field.
+(Kuhlmann, Lemma 14.1) -/
 @[instance_reducible]
 noncomputable def intermediateValuativeRel
     (L : IntermediateField K (AlgebraicClosure K)) :
@@ -61,7 +65,8 @@ noncomputable def intermediateValuativeRel
   letI := algebraicClosureValuativeRel K
   ValuativeRel.comap (algebraMap L (AlgebraicClosure K))
 
-/-- An intermediate field with the restricted relation is a valuative extension of `K`. -/
+/-- An intermediate field with the restricted relation is a valuative extension of `K`.
+(Kuhlmann, Lemma 14.1) -/
 theorem valuativeExtension_intermediate
     (L : IntermediateField K (AlgebraicClosure K)) :
     letI := algebraicClosureValuativeRel K
@@ -75,7 +80,7 @@ theorem valuativeExtension_intermediate
 
 variable {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- In characteristic `p`, the residue field also has characteristic `p`. -/
+/-- In characteristic `p`, the residue field also has characteristic `p`. (Kuhlmann, Lemma 14.1) -/
 theorem charP_residueField_of_charP : CharP 𝓀[K] p := by
   have hp0 : (p : 𝒪[K]) = 0 := Subtype.ext (by simp)
   have : (p : 𝓀[K]) = 0 := by
@@ -86,13 +91,13 @@ theorem charP_residueField_of_charP : CharP 𝓀[K] p := by
   exact ((Fact.out : p.Prime).eq_one_or_self_of_dvd _
     (ringChar.dvd this)).resolve_left hne1 ▸ ringChar.charP 𝓀[K]
 
-/-- The residue characteristic exponent equals `p` when `char K = p`. -/
+/-- The residue characteristic exponent equals `p` when `char K = p`. (Kuhlmann, Lemma 14.1) -/
 theorem ringExpChar_residueField_of_charP : ringExpChar 𝓀[K] = p := by
   have : CharP 𝓀[K] p := charP_residueField_of_charP (K := K) (p := p)
   rw [ringExpChar, ringChar.eq 𝓀[K] p, max_eq_left (Fact.out : p.Prime).one_le]
 
 omit [ValuativeRel K] in
-/-- Frobenius sends the image of `K` in `K^{1/p}` onto `K^p`. -/
+/-- Frobenius sends the image of `K` in `K^{1/p}` onto `K^p`. (Kuhlmann, Lemma 14.1) -/
 theorem pthRootFieldEquiv_algebraMap (c : K) :
     pthRootFieldEquiv (K := K) (p := p)
       (algebraMap K (pthRootField K) c) = c ^ p := by

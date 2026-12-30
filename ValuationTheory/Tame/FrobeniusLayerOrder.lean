@@ -29,7 +29,7 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- Restricted valuative relation on a subfield of `AlgebraicClosure K`. -/
+/-- Restricted valuative relation on a subfield of `AlgebraicClosure K`. (Kuhlmann, Lemma 14.1) -/
 @[instance_reducible]
 noncomputable def subfieldValuativeRel
     (S : Subfield (AlgebraicClosure K)) :
@@ -38,7 +38,8 @@ noncomputable def subfieldValuativeRel
   letI := algebraicClosureValuativeRel K
   ValuativeRel.comap S.subtype
 
-/-- Restricted valuative relation on an intermediate field viewed over `F`. -/
+/-- Restricted valuative relation on an intermediate field viewed over `F`.
+(Kuhlmann, Lemma 14.1) -/
 @[instance_reducible]
 noncomputable def extendScalarsValuativeRel
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
@@ -48,7 +49,7 @@ noncomputable def extendScalarsValuativeRel
   ValuativeRel.comap
     (algebraMap (IntermediateField.extendScalars hFL) (AlgebraicClosure K))
 
-/-- Restricted valuative relation on a Frobenius image extension. -/
+/-- Restricted valuative relation on a Frobenius image extension. (Kuhlmann, Lemma 14.1) -/
 @[instance_reducible]
 noncomputable def frobeniusImageOverValuativeRel
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
@@ -58,7 +59,7 @@ noncomputable def frobeniusImageOverValuativeRel
   ValuativeRel.comap
     (algebraMap (frobeniusImageOver (p := p) hFL) (AlgebraicClosure K))
 
-/-- The image base is a valuative extension of the image field of `F`. -/
+/-- The image base is a valuative extension of the image field of `F`. (Kuhlmann, Lemma 14.1) -/
 theorem valuativeExtension_frobeniusImageOver
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     letI := algebraicClosureValuativeRel K
@@ -73,7 +74,7 @@ theorem valuativeExtension_frobeniusImageOver
   rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]
   rfl
 
-/-- `L`, viewed over `F`, is a valuative extension of `F`. -/
+/-- `L`, viewed over `F`, is a valuative extension of `F`. (Kuhlmann, Lemma 14.1) -/
 theorem valuativeExtension_extendScalars
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     letI := algebraicClosureValuativeRel K
@@ -87,7 +88,7 @@ theorem valuativeExtension_extendScalars
   rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]
   rfl
 
-/-- Frobenius preserves the valuative relation on an intermediate field. -/
+/-- Frobenius preserves the valuative relation on an intermediate field. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusImageSubfieldEquiv_vle
     (F : IntermediateField K (AlgebraicClosure K)) (x y : F) :
     letI := algebraicClosureValuativeRel K
@@ -112,7 +113,7 @@ theorem frobeniusImageSubfieldEquiv_vle
   rw [hx, hy]
   exact algebraicClosureFrobeniusEquiv_vle (K := K) (p := p) x y
 
-/-- Frobenius preserves the valuative relation on an extension. -/
+/-- Frobenius preserves the valuative relation on an extension. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusImageOverEquiv_vle
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L)
     (x y : L) :

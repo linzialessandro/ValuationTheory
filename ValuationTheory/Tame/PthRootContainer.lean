@@ -28,6 +28,7 @@ namespace ValuativeRel
 
 section Helpers
 
+/-- Helper for Kuhlmann Theorem 14.10. -/
 lemma finset_sum_pow_char {R α : Type*} [CommSemiring R] {p : ℕ} [Fact p.Prime]
     [CharP R p] (s : Finset α) (f : α → R) : (∑ i ∈ s, f i) ^ p = ∑ i ∈ s, f i ^ p := by
   classical
@@ -43,6 +44,7 @@ private lemma isIntegral_of_pow_eq_algebraMap {K Ω : Type*} [Field K] [Field Ω
     by rw [Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X, Polynomial.eval₂_C,
       hr, sub_self]⟩
 
+/-- Helper for Kuhlmann Theorem 14.10. -/
 lemma exists_pthRoot_container {K F : Type u} [Field K] [Field F] [Algebra K F]
     {p : ℕ} [hp : Fact p.Prime] [CharP K p] [CharP F p] {σ : Type*} [Finite σ] {t : σ → F}
     (hgen : IntermediateField.adjoin K (Set.range t) = ⊤)
@@ -128,6 +130,7 @@ lemma exists_pthRoot_container {K F : Type u} [Field K] [Field F] [Algebra K F]
     simpa [Algebra.smul_def] using congrArg (fun w : L ↦ (w : Ω)) (b.sum_repr ⟨z, hz⟩).symm]
   exact sum_mem fun k _ ↦ mul_mem (hF_le _) (hb_mem k)
 
+/-- Helper for Kuhlmann Theorem 14.10. -/
 lemma finiteDimensional_and_finrank_le {K F Ω : Type u} [Field K] [Field F] [Field Ω]
     [Algebra K F] [Algebra F Ω] [Algebra K Ω] [IsScalarTower K F Ω] {p : ℕ} [hp : Fact p.Prime]
     {σ : Type*} [Fintype σ] {t : σ → F} (K₀ : IntermediateField K Ω) [FiniteDimensional K K₀]

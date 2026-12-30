@@ -60,6 +60,7 @@ private theorem valuation_prime_lt_one {F : Type*} [Field F] [ValuativeRel F] [C
   exact (mem_maximalIdeal_iff_valuation_lt_one ⟨(p : F), hpO⟩).mp
     ((IsLocalRing.residue_eq_zero_iff _).mp hres)
 
+/-- Helper for Kuhlmann Lemma 13.21. -/
 theorem add_pow_sub_pow_sub_pow {R : Type*} [CommRing R] (x y : R) :
     (x + y) ^ p - x ^ p - y ^ p =
       ∑ k ∈ Finset.Ioo 0 p, (p.choose k : R) * x ^ k * y ^ (p - k) := by
@@ -69,6 +70,7 @@ theorem add_pow_sub_pow_sub_pow {R : Type*} [CommRing R] (x y : R) :
     pow_zero, one_mul, Nat.sub_zero, add_sub_cancel_left]
   exact Finset.sum_congr rfl fun k _ ↦ by ring
 
+/-- Helper for Kuhlmann Lemma 13.21. -/
 theorem valuation_choose_mul_le {F : Type*} [Field F] [ValuativeRel F]
     {k : ℕ} (hk0 : 0 < k) (hkp : k < p) :
     valuation F (p.choose k : F) ≤ valuation F (p : F) := by
@@ -114,6 +116,7 @@ private theorem valuation_lt_one_of_pow_lt_one {G : Type*} [LinearOrderedCommGro
     {x : G} (h : x ^ p < 1) : x < 1 :=
   not_le.mp fun hge ↦ not_lt_of_ge (one_le_pow₀ hge) h
 
+/-- Helper for Kuhlmann Lemma 13.21. -/
 theorem valuation_eq_of_pow_eq {G : Type*} [LinearOrderedCommGroupWithZero G]
     {x y : G} (h : x ^ p = y ^ p) : x = y := by
   rcases lt_trichotomy x y with hlt | heq | hgt
@@ -122,6 +125,7 @@ theorem valuation_eq_of_pow_eq {G : Type*} [LinearOrderedCommGroupWithZero G]
   · exact ((pow_lt_pow_left₀ hgt zero_le hp.out.ne_zero).ne' h).elim
 
 omit hp in
+/-- Helper for Kuhlmann Lemma 13.21. -/
 theorem map_val_lt_one {K L : Type*} [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] {x : K}
     (hx : valuation K x < 1) : valuation L (algebraMap K L x) < 1 := by
@@ -130,6 +134,7 @@ theorem map_val_lt_one {K L : Type*} [Field K] [Field L] [Algebra K L]
   exact ValuativeExtension.mapValueGroupWithZero_strictMono hx
 
 omit hp in
+/-- Helper for Kuhlmann Lemma 13.21. -/
 theorem div_pow_mem_int_of_ne_zero {K : Type*} [Field K] [ValuativeRel K] {b d : K}
     (hb : b ≠ 0) (hd : valuation K (d ^ p) = valuation K b) : b / d ^ p ∈ 𝒪[K] :=
   mem_integer_iff_valuation_le_one.mpr
@@ -273,6 +278,7 @@ private theorem valuation_sub_one_sub_pow_sub_lt {K L : Type*} [Field K] [Field 
     exact (mul_lt_mul_of_pos_right ((valuation_choose_mul_le hk.1 hk.2).trans_lt hpL)
       (hac ▸ hpos)).trans_eq (one_mul _)
 
+/-- Helper for Kuhlmann Lemma 13.21. -/
 theorem valuation_sub_one_sub_pow_eq {K L : Type*} [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] [CharP 𝓀[K] p]
     {a c : K} {ϑ : L} (hϑ : ϑ ^ p = algebraMap K L (1 + a)) (ha : valuation K a < 1)
@@ -285,6 +291,7 @@ theorem valuation_sub_one_sub_pow_eq {K L : Type*} [Field K] [Field L] [Algebra 
       ((ϑ - 1 - algebraMap K L c) ^ p - algebraMap K L (a - c ^ p)) by ring]
   exact Valuation.map_add_eq_of_lt_left (valuation L) hlt
 
+/-- Helper for Kuhlmann Lemma 13.21. -/
 theorem ne_zero_and_not_pow_of_case1 {K L : Type*} [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] [CharP 𝓀[K] p] {a : K} {ϑ : L}
     (hϑ : ϑ ^ p = algebraMap K L (1 + a)) (hmem : ϑ ∉ (⊥ : IntermediateField K L))

@@ -22,6 +22,7 @@ universe u
 
 namespace ValuativeRel
 
+/-- Helper for Kuhlmann Theorem 14.47. -/
 lemma t1447_isHenselian_comap_ringEquiv {R S : Type u} [Field R] [Field S]
     {v : ValuativeRel S} (hv : @IsHenselian S _ v) (e : R ≃+* S) :
     @IsHenselian R _ (@ValuativeRel.comap R S _ _ v e.toRingHom) := by
@@ -44,6 +45,7 @@ lemma t1447_isHenselian_comap_ringEquiv {R S : Type u} [Field R] [Field S]
     exact not_congr ⟨fun hu ↦ φ.symm_apply_apply x ▸ hu.map φ.symm.toRingHom,
       fun hu ↦ hu.map φ.toRingHom⟩).1
 
+/-- Helper for Kuhlmann Theorem 14.47. -/
 lemma t1447_isAlgClosed_of_ringEquiv {R S : Type*} [Field R] [Field S]
     (e : R ≃+* S) [IsAlgClosed R] : IsAlgClosed S := by
   refine IsAlgClosed.of_exists_root S fun p _ hp_irr ↦ ?_
@@ -54,6 +56,7 @@ lemma t1447_isAlgClosed_of_ringEquiv {R S : Type*} [Field R] [Field S]
   change e.symm.toRingHom (p.eval (e r)) = e.symm.toRingHom 0
   rw [map_zero, ← Polynomial.eval_map_apply]; simpa using hr
 
+/-- Helper for Kuhlmann Theorem 14.47. -/
 lemma t1447_isSemireal_of_ringEquiv {R S : Type*} [Field R] [Field S]
     (e : R ≃+* S) [IsSemireal R] : IsSemireal S :=
   IsSemireal.of_not_isSumSq_neg_one fun hsum ↦ IsSemireal.not_isSumSq_neg_one R <| by
@@ -64,6 +67,7 @@ lemma t1447_isSemireal_of_ringEquiv {R S : Type*} [Field R] [Field S]
     have hneg := hmap hsum
     rwa [map_neg, map_one] at hneg
 
+/-- Helper for Kuhlmann Theorem 14.47. -/
 lemma t1447_mem_integer_of_sq_eq_neg_one {F : Type u} [Field F] [ValuativeRel F]
     {a : F} (ha : a ^ 2 = -1) : a ∈ 𝒪[F] :=
   mem_integer_iff_valuation_le_one.mpr <| le_of_not_gt fun hgt ↦
@@ -73,6 +77,7 @@ lemma t1447_mem_integer_of_sq_eq_neg_one {F : Type u} [Field F] [ValuativeRel F]
           (by simpa only [mul_one] using mul_lt_mul_of_pos_left hgt (lt_trans zero_lt_one hgt))
       rwa [ha, Valuation.map_neg, map_one] at hsq)
 
+/-- Helper for Kuhlmann Theorem 14.47. -/
 lemma t1447_exists_residueEquiv_coarsening {F : Type u} [Field F]
     {v₁ v₂ : ValuativeRel F} (h : v₁.IsCoarsening v₂) (hv₁ : @IsHenselian F _ v₁) :
     ∃ r : (letI := v₂; ValuativeRel 𝓀[F]),
@@ -119,6 +124,7 @@ lemma t1447_exists_residueEquiv_coarsening {F : Type u} [Field F]
     exact not_congr hvle
   exact ⟨r, (@isHenselian_and_residueEquiv_of_surj F Fw _ _ v₁ r hv₁ ψ hψ_surj hψ_max).2⟩
 
+/-- Helper for Kuhlmann Theorem 14.47. -/
 lemma t1447_isSquare_of_isRealClosed_finrank_two {R S : Type u} [Field R] [Field S]
     [Algebra R S] [IsRealClosed R] (h2 : Module.finrank R S = 2) {i : S} (hi2 : i ^ 2 = -1) :
     ∀ z : S, IsSquare z := by
@@ -203,6 +209,7 @@ lemma t1447_isSquare_of_isRealClosed_finrank_two {R S : Type u} [Field R] [Field
     rw [← huv1, ← huv2, map_sub, map_pow, map_pow, map_mul, map_mul, map_ofNat]
     linear_combination -(algebraMap R S v) ^ 2 * hi2
 
+/-- Helper for Kuhlmann Theorem 14.47. -/
 lemma t1447_isAlgClosed_of_isRealClosed_finrank_two {R S : Type u} [Field R] [Field S]
     [Algebra R S] [IsRealClosed R] (h2 : Module.finrank R S = 2) {i : S} (hi2 : i ^ 2 = -1) :
     IsAlgClosed S := by

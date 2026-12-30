@@ -33,19 +33,22 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
-/-- Power set of Gravett's ambient type. -/
+/-- Power set of Gravett's ambient type. (Kuhlmann, Lemma 8.21) -/
 abbrev MaxAmbient (K : Type u) [Field K] [ValuativeRel K] :=
   Set (GravettAmbient K)
 
+/-- Helper for Kuhlmann Lemma 8.21. -/
 lemma card_maxAmbient :
     Cardinal.mk (MaxAmbient K) = 2 ^ Cardinal.mk (GravettAmbient K) :=
   Cardinal.mk_set
 
+/-- Helper for Kuhlmann Lemma 8.21. -/
 lemma gravett_lt_maxAmbient :
     Cardinal.mk (GravettAmbient K) < Cardinal.mk (MaxAmbient K) := by
   rw [card_maxAmbient]
   simpa using Cardinal.cantor (Cardinal.mk (GravettAmbient K))
 
+/-- Helper for Kuhlmann Lemma 8.21. -/
 lemma exists_embedding_maxAmbient {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L]
     (himm : IsImmediate K L) :
@@ -81,12 +84,13 @@ instance (A : MaxImm (K := K)) : ValuativeRel A.carrier := A.valuationRel
 instance (A : MaxImm (K := K)) : ValuativeExtension K A.carrier :=
   A.valuativeExt
 
+/-- Kuhlmann, §8.5, Lemma 8.21 and Theorem 8.22. -/
 lemma isImmediate (A : MaxImm (K := K)) : IsImmediate K A.carrier :=
   A.immediate
 
 end MaxImm
 
-/-- The base field realized inside the power-set ambient. -/
+/-- The base field realized inside the power-set ambient. (Kuhlmann, Lemma 8.21) -/
 noncomputable def baseMaxImm : MaxImm (K := K) :=
   let ι0 : K ↪ GravettAmbient K := ⟨gravettMap, gravettMap_injective⟩
   let ι : K ↪ MaxAmbient K :=

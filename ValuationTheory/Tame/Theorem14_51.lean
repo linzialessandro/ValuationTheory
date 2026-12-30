@@ -50,7 +50,7 @@ private lemma thm14_51_isSumSq_natCast {R : Type*} [Semiring R] (n : ℕ) : IsSu
     exact IsSumSq.sq_add 1 ih
 
 /-- Every henselian semireal (in particular, real closed) valued field has residue
-characteristic `0`. -/
+characteristic `0`. (Kuhlmann, Theorem 14.51) -/
 theorem charZero_residueField_of_isSemireal {R : Type*} [Field R] [ValuativeRel R]
     [IsHenselian R] [IsSemireal R] : CharZero 𝓀[R] := by
   rcases CharP.exists' 𝓀[R] with hcz | ⟨p, hp_fact, _⟩
@@ -386,7 +386,7 @@ theorem theorem14_51 {K L : Type u} [Field K] [Field L] [Algebra K L]
 
 /-! ### 3. Corollary 14.52 (Kuhlmann §14.14) -/
 
-/-- Every finite extension of a perfect field is perfect. -/
+/-- Every finite extension of a perfect field is perfect. (Kuhlmann, Corollary 14.52) -/
 theorem perfectField_of_finiteDimensional {K L : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [PerfectField K] : PerfectField L := by
   have : Algebra.IsAlgebraic K L := Algebra.IsAlgebraic.of_finite K L

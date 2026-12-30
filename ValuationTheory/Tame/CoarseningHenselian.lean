@@ -75,7 +75,7 @@ private lemma ch_vle_of_residue_eq {L : Type u} [Field L]
     let := v; rw [(valuation L).vle_iff_le, (valuation L).vle_iff_le, hx_eq, hy_eq]
 
 /-- The valuative relation induced by `v` on the residue field of the coarsening
-`coarseningByConvexSubgroup H`. -/
+`coarseningByConvexSubgroup H`. (Kuhlmann, Proposition 14.41) -/
 @[instance_reducible]
 noncomputable def residueValuativeRelOfCoarsening
     {L : Type u} [Field L] [v : ValuativeRel L]
@@ -134,7 +134,7 @@ noncomputable def residueValuativeRelOfCoarsening
       exact Or.inr ⟨h, z, z, hz, hz, v.vle_refl _⟩ }
 
 /-- Characterization of `residueValuativeRelOfCoarsening` on lifts in the coarsened valuation
-ring. -/
+ring. (Kuhlmann, Proposition 14.41) -/
 lemma residueValuativeRelOfCoarsening_vle_iff
     {L : Type u} [Field L] [v : ValuativeRel L]
     {H : Subgroup (ValueGroupWithZero L)ˣ} (hH : IsConvexSubgroup H)
@@ -321,7 +321,7 @@ private lemma ch_exists_max_min_convex {L : Type u} [Field L] [ValuativeRel L]
 
 /-- Any non-henselian valued field with finitely many convex subgroups admits a consecutive pair
 `H₀ < H₁` of convex subgroups with `coarseningByConvexSubgroup H₁` henselian and
-`coarseningByConvexSubgroup H₀` non-henselian. -/
+`coarseningByConvexSubgroup H₀` non-henselian. (Kuhlmann, Proposition 14.41) -/
 theorem exists_nonHenselian_archimedean_coarsening
     {L : Type u} [Field L] [v : ValuativeRel L]
     (hfin : { H : Subgroup (ValueGroupWithZero L)ˣ | IsConvexSubgroup H }.Finite)

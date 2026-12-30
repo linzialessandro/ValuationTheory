@@ -32,21 +32,24 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
-/-- Closed ball with centre `c` and radius measured by `ρ` in an extension `L`. -/
+/-- Closed ball with centre `c` and radius measured by `ρ` in an extension `L`.
+(Kuhlmann, Lemma 11.26) -/
 def genClosedBall {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L] (c : K) (ρ : L) : Set K :=
   {t | algebraMap K L (t - c) ≤ᵥ ρ}
 
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma mem_genClosedBall {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L] {c t : K} {ρ : L} :
     t ∈ genClosedBall (L := L) c ρ ↔ algebraMap K L (t - c) ≤ᵥ ρ :=
   Iff.rfl
 
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma centre_mem_closedBall (c γ : K) : c ∈ closedBall c γ := by
   change (c - c) ≤ᵥ γ
   simp
 
-/-- Closed balls that meet are nested. -/
+/-- Closed balls that meet are nested. (Kuhlmann, Lemma 11.26) -/
 lemma closedBall_subset_or_subset_of_mem {c d γ δ x : K}
     (hx1 : x ∈ closedBall c γ) (hx2 : x ∈ closedBall d δ) :
     closedBall c γ ⊆ closedBall d δ ∨ closedBall d δ ⊆ closedBall c γ := by
@@ -82,29 +85,32 @@ lemma closedBall_subset_or_subset_of_mem {c d γ δ x : K}
     exact (Valuation.map_add_le_max' (valuation K) _ _).trans
       (max_le (hy'.trans h) hdc)
 
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma centre_mem_genClosedBall {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L] (c : K) (ρ : L) :
     c ∈ genClosedBall (L := L) c ρ := by
   change algebraMap K L (c - c) ≤ᵥ ρ
   simp
 
-/-- Intersection of all closed balls containing `S`. -/
+/-- Intersection of all closed balls containing `S`. (Kuhlmann, Lemma 11.26) -/
 def ballHull (S : Set K) : Set K :=
   ⋂₀ {B | ∃ c γ : K, B = closedBall c γ ∧ S ⊆ B}
 
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma subset_ballHull (S : Set K) : S ⊆ ballHull S := by
   intro x hx
   refine Set.mem_sInter.mpr ?_
   rintro B ⟨c, γ, rfl, hSB⟩
   exact hSB hx
 
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma ballHull_subset_of_subset_closedBall {S : Set K} {c γ : K}
     (h : S ⊆ closedBall c γ) : ballHull S ⊆ closedBall c γ := by
   intro x hx
   exact Set.mem_sInter.mp hx _ ⟨c, γ, rfl, h⟩
 
 /-- If a generalized ball is properly contained in another, its hull is
-contained in the larger ball. -/
+contained in the larger ball. (Kuhlmann, Lemma 11.26) -/
 lemma ballHull_genClosedBall_subset_of_ssubset
     {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L]
@@ -157,6 +163,7 @@ lemma ballHull_genClosedBall_subset_of_ssubset
       (max_le (hxc.trans hyc) hcB')
   exact (ballHull_subset_of_subset_closedBall hAB).trans hCB
 
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma exists_closedBall_superset_genClosedBall
     {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L]
@@ -184,7 +191,7 @@ lemma exists_closedBall_superset_genClosedBall
   exact hx'.trans hlt.le
 
 /-- A nested nonempty collection of closed balls has nonempty intersection
-when `K` is finite. -/
+when `K` is finite. (Kuhlmann, Lemma 11.26) -/
 lemma nonempty_sInter_of_nested_closedBalls_of_finite
     [Finite K]
     (ℱ : Set (Set K))
@@ -209,6 +216,7 @@ lemma nonempty_sInter_of_nested_closedBalls_of_finite
 
 
 omit [Field K] [ValuativeRel K] in
+/-- Helper for Kuhlmann Lemma 11.26. -/
 lemma exists_equiv_prod_of_infinite [Infinite K] : Nonempty (K ≃ K × K) := by
   have h : Cardinal.mk (K × K) = Cardinal.mk K := by
     rw [Cardinal.mk_prod, Cardinal.lift_id,
@@ -217,7 +225,7 @@ lemma exists_equiv_prod_of_infinite [Infinite K] : Nonempty (K ≃ K × K) := by
   exact Cardinal.eq.mp h.symm
 
 /-- A nested nonempty collection of closed balls has nonempty intersection
-in a spherically complete field. -/
+in a spherically complete field. (Kuhlmann, Lemma 11.26) -/
 lemma nonempty_sInter_of_nested_closedBalls
     (hK : IsSphericallyComplete (K := K))
     (ℱ : Set (Set K))
@@ -267,7 +275,7 @@ lemma nonempty_sInter_of_nested_closedBalls
 
 
 /-- Nested nonempty generalized closed balls have nonempty intersection in a
-spherically complete field. -/
+spherically complete field. (Kuhlmann, Lemma 11.26) -/
 lemma nonempty_iInter_genClosedBall
     {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L]

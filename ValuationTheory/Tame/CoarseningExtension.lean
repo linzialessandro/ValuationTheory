@@ -135,7 +135,7 @@ private theorem valuation_coeff_minpoly_le_one
       at hmap
 
 /-- An element of `K̃` of absolute value `≤ 1` is integral over `𝒪[K]`
-when `(K, v)` is henselian. -/
+when `(K, v)` is henselian. (Kuhlmann, Proposition 14.27) -/
 theorem isIntegral_of_valuation_le_one
     [ValuativeRel K] [IsHenselian K] {x : K̃}
     (hx : letI := absoluteValuativeRel K; valuation K̃ x ≤ 1) :
@@ -155,6 +155,7 @@ theorem isIntegral_of_valuation_le_one
     rw [hp]; exact minpoly.aeval K x
   rwa [aeval_map_algebraMap] at this
 
+/-- Helper for Kuhlmann Proposition 14.27. -/
 theorem mem_absoluteValuationSubring_of_isIntegral
     [ValuativeRel K] [IsHenselian K] {x : K̃}
     (hx : IsIntegral 𝒪[K] x) :
@@ -168,7 +169,7 @@ theorem mem_absoluteValuationSubring_of_isIntegral
     inferInstance).symm.le
 
 /-- If `v(z) ≤ 1` for the original valuation, then `w(z) ≤ 1` for any
-coarsening `w`. -/
+coarsening `w`. (Kuhlmann, Proposition 14.27) -/
 theorem valuation_le_one_of_isCoarsening
     [v : ValuativeRel K] [hv : IsHenselian K] {w : ValuativeRel K}
     (h : IsCoarsening v w) (hw : @IsHenselian K _ w) {z : K̃}

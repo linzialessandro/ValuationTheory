@@ -30,7 +30,7 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
 local notation "K̃" => AlgebraicClosure K
 
 /-- An element `x ∈ K̃` lies in the completion `K^c` of `(K, v)` if it can be approximated
-arbitrarily closely by elements of `K` with respect to the value group of `K`. -/
+arbitrarily closely by elements of `K` with respect to the value group of `K`. (Kuhlmann, §14.3) -/
 def InCompletion (K : Type u) [Field K] [ValuativeRel K] [IsHenselian K]
     (x : AlgebraicClosure K) : Prop :=
   letI := absoluteValuativeRel K;
@@ -40,7 +40,7 @@ def InCompletion (K : Type u) [Field K] [ValuativeRel K] [IsHenselian K]
       ValuativeExtension.mapValueGroupWithZero K (AlgebraicClosure K) (γ : ValueGroupWithZero K)
 
 section ApproxEquivHelpers
-/-- If `x ~_K y`, then `v(x - c) = v(y - c)` for all `c ∈ K`. -/
+/-- If `x ~_K y`, then `v(x - c) = v(y - c)` for all `c ∈ K`. (Kuhlmann, §14.3) -/
 theorem approxEquiv_valuation_sub_eq {x y : K̃}
     (h : letI := absoluteValuativeRel K; ApproxEquiv x y) (c : K) :
     letI := absoluteValuativeRel K;
@@ -49,20 +49,20 @@ theorem approxEquiv_valuation_sub_eq {x y : K̃}
   rw [show y - algebraMap K K̃ c = (x - algebraMap K K̃ c) - (x - y) by ring]
   exact (Valuation.map_sub_eq_of_lt_left (valuation K̃) (h.2 c)).symm
 
-/-- If `x ~_K y`, then `distance x = distance y`. -/
+/-- If `x ~_K y`, then `distance x = distance y`. (Kuhlmann, §14.3) -/
 theorem approxEquiv_distance_eq {x y : K̃} (h : letI := absoluteValuativeRel K; ApproxEquiv x y) :
     letI := absoluteValuativeRel K; distance x = distance y := by
   let := absoluteValuativeRel K; ext γ; change γ ∈ distance x ↔ γ ∈ distance y
   simp only [mem_distance_iff, approxEquiv_valuation_sub_eq h]
 
-/-- Symmetry of approximation equivalence `~_K`. -/
+/-- Symmetry of approximation equivalence `~_K`. (Kuhlmann, §14.3) -/
 theorem approxEquiv_symm {x y : K̃} (h : letI := absoluteValuativeRel K; ApproxEquiv x y) :
     letI := absoluteValuativeRel K; ApproxEquiv y x := by
   let := absoluteValuativeRel K
   exact ⟨by rw [Valuation.map_sub_swap, ← approxEquiv_distance_eq h]; exact h.1,
     fun c ↦ by rw [Valuation.map_sub_swap, ← approxEquiv_valuation_sub_eq h c]; exact h.2 c⟩
 
-/-- Scaling `~_K` by a nonzero element `b ∈ Kˣ`: `b * x ~_K y ↔ x ~_K y / b`. -/
+/-- Scaling `~_K` by a nonzero element `b ∈ Kˣ`: `b * x ~_K y ↔ x ~_K y / b`. (Kuhlmann, §14.3) -/
 theorem approxEquiv_mul_left_iff {x y : K̃} {b : K} (hb : b ≠ 0) :
     (letI := absoluteValuativeRel K; ApproxEquiv (algebraMap K K̃ b * x) y) ↔
       (letI := absoluteValuativeRel K; ApproxEquiv x (y / algebraMap K K̃ b)) := by
@@ -82,7 +82,7 @@ theorem approxEquiv_mul_left_iff {x y : K̃} {b : K} (hb : b ≠ 0) :
       (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hbK))
 
 /-- For any element `η ∉ K` generating an immediate extension `K(η)/K`, the value set
-`{v(η - c) | c ∈ K}` has no least element (in multiplicative valuation). -/
+`{v(η - c) | c ∈ K}` has no least element (in multiplicative valuation). (Kuhlmann, §14.3) -/
 theorem no_least_valuation_sub_of_isImmediate {η : K̃}
     (hmem : η ∉ (⊥ : IntermediateField K K̃)) (himm : IsImmediateIn K K⟮η⟯) :
     letI := absoluteValuativeRel K;
@@ -354,7 +354,7 @@ theorem exists_dependentArtinSchreierDefect_of_not_inCompletion {d : K} {η : K�
 end Proposition14_17
 section Proposition14_18
 /-- If `{v(ζ - c) | c ∈ K}` has no least element and `[K(β) : K] < p`, then some `c ∈ K`
-approximates `ζ` strictly better than `β`. -/
+approximates `ζ` strictly better than `β`. (Kuhlmann, §14.3) -/
 theorem exists_valuation_sub_lt_of_finrank_lt {ζ β : K̃}
     (hno : letI := absoluteValuativeRel K; ∀ c : K, ∃ c₁ : K,
       valuation K̃ (ζ - algebraMap K K̃ c₁) < valuation K̃ (ζ - algebraMap K K̃ c))
@@ -380,7 +380,7 @@ theorem exists_valuation_sub_lt_of_finrank_lt {ζ β : K̃}
     (max_lt (hlt c₀) ((diameter_le_valuation_sub_of_isHenselian ζ c₁).trans_lt hc₁))
 
 /-- If `ζ ~_K η`, `f ∈ K[X]` has `1 ≤ deg f < p`, and the approximation value sets of `ζ` and
-`f(ζ)` over `K` have no least element, then `f(ζ) ~_K f(η)`. -/
+`f(ζ)` over `K` have no least element, then `f(ζ) ~_K f(η)`. (Kuhlmann, §14.3) -/
 theorem approxEquiv_aeval_of_natDegree_lt {ζ η : K̃} {f : K[X]}
     (hnoζ : letI := absoluteValuativeRel K; ∀ c : K, ∃ c₁ : K,
       valuation K̃ (ζ - algebraMap K K̃ c₁) < valuation K̃ (ζ - algebraMap K K̃ c))

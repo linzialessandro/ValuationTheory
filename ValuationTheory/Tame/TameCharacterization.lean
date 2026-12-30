@@ -35,13 +35,16 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- An intermediate field `L` of `K̃ / K` is immediate over `K` under the unique valuation. -/
+/-- An intermediate field `L` of `K̃ / K` is immediate over `K` under the unique valuation.
+(Kuhlmann, Lemma 13.37) -/
 abbrev IsImmediateIntermediate (L : IntermediateField K K̃) : Prop :=
   letI := absoluteValuativeRel K; haveI := absoluteValuativeExtension K
   letI := ValuativeRel.comap (algebraMap L K̃); haveI := valuativeExtension_of_intermediateField L
   IsImmediate K L
 
 section Helpers
+
+/-- Helper for Kuhlmann Lemma 13.37. -/
 theorem valExtOfLe {A B : IntermediateField K K̃} (h : A ≤ B) :
     letI := absoluteValuativeRel K; letI := ValuativeRel.comap (algebraMap A K̃)
     letI := ValuativeRel.comap (algebraMap B K̃)
@@ -51,7 +54,8 @@ theorem valExtOfLe {A B : IntermediateField K K̃} (h : A ≤ B) :
   let : Algebra A B := (inclusion h).toRingHom.toAlgebra
   exact ⟨fun _ _ ↦ by rw [ValuativeRel.comap_vle_iff, ValuativeRel.comap_vle_iff]; rfl⟩
 
-/-- `B` is immediate over `A` (for `A ≤ B` in `K̃ / K`) under the unique valuation. -/
+/-- `B` is immediate over `A` (for `A ≤ B` in `K̃ / K`) under the unique valuation.
+(Kuhlmann, Lemma 13.37) -/
 abbrev IsImmediateLe {A B : IntermediateField K K̃} (h : A ≤ B) : Prop :=
   letI := absoluteValuativeRel K; letI := ValuativeRel.comap (algebraMap A K̃)
   letI := ValuativeRel.comap (algebraMap B K̃)
@@ -363,7 +367,7 @@ theorem isTameField_iff_isAlgebraicallyMaximal_and_perfectField
   ⟨fun h ↦ h.isAlgebraicallyMaximal_and_perfectField p,
    fun ⟨hmax, _⟩ ↦ isTameField_of_isAlgebraicallyMaximal_of_perfectField p hmax⟩
 
-/-- Every defectless henselian valued field is algebraically maximal. -/
+/-- Every defectless henselian valued field is algebraically maximal. (Kuhlmann, Lemma 13.37) -/
 theorem isAlgebraicallyMaximal_of_isDefectless [IsDefectless K] : IsAlgebraicallyMaximal K := by
   intro L himm; let := absoluteValuativeRel K; have := absoluteValuativeExtension K
   let := ValuativeRel.comap (algebraMap L K̃); have := valuativeExtension_of_intermediateField L
@@ -397,7 +401,8 @@ theorem isAlgebraicallyMaximal_iff_isDefectless_of_perfectField
   ⟨fun hmax ↦ (isTameField_of_isAlgebraicallyMaximal_of_perfectField p hmax).isDefectless,
    fun _ ↦ isAlgebraicallyMaximal_of_isDefectless⟩
 
-/-- Every henselian valued field admits a maximal immediate algebraic extension inside `K̃`. -/
+/-- Every henselian valued field admits a maximal immediate algebraic extension inside `K̃`.
+(Kuhlmann, Lemma 13.37) -/
 theorem exists_maximal_isImmediate :
     ∃ W : IntermediateField K K̃, Maximal (IsImmediateIntermediate (K := K)) W := by
   have hbot : IsImmediateIntermediate (K := K) (⊥ : IntermediateField K K̃) := by
@@ -420,7 +425,7 @@ theorem exists_maximal_isImmediate :
   exact ⟨W, hW⟩
 
 /-- Any maximal immediate algebraic extension `W` of a henselian valued field `K` is algebraically
-maximal. -/
+maximal. (Kuhlmann, Lemma 13.37) -/
 theorem isAlgebraicallyMaximal_of_maximal_isImmediate {W : IntermediateField K K̃}
     (hW : Maximal (IsImmediateIntermediate (K := K)) W) :
     letI := absoluteValuativeRel K; haveI := absoluteValuativeExtension K

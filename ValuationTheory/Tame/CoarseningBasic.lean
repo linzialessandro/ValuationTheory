@@ -28,16 +28,19 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K]
 
-/-- `x` is a unit for the valuative relation `w`. -/
+/-- `x` is a unit for the valuative relation `w`. (Kuhlmann, §14.6) -/
 def IsUnitFor (w : ValuativeRel K) (x : K) : Prop :=
   w.vle x 1 ∧ w.vle 1 x
 
+/-- Helper for Kuhlmann §14.6. -/
 lemma isUnitFor_one (w : ValuativeRel K) : IsUnitFor w (1 : K) :=
   ⟨w.vle_refl _, w.vle_refl _⟩
 
+/-- Helper for Kuhlmann §14.6. -/
 lemma IsUnitFor.ne_zero {w : ValuativeRel K} {x : K} (hx : IsUnitFor w x) :
     x ≠ 0 := fun h0 ↦ w.not_vle_one_zero (h0 ▸ hx.2)
 
+/-- Helper for Kuhlmann §14.6. -/
 lemma IsUnitFor.mul {w : ValuativeRel K} {x y : K}
     (hx : IsUnitFor w x) (hy : IsUnitFor w y) : IsUnitFor w (x * y) := by
   refine ⟨?_, ?_⟩
@@ -50,6 +53,7 @@ lemma IsUnitFor.mul {w : ValuativeRel K} {x y : K}
     have h2 : w.vle (1 * y) (x * y) := w.mul_vle_mul_left hx.2 y
     simpa using w.vle_trans h1 h2
 
+/-- Helper for Kuhlmann §14.6. -/
 lemma IsUnitFor.inv {w : ValuativeRel K} {x : K} (hx : IsUnitFor w x) :
     IsUnitFor w x⁻¹ := by
   have hx0 := hx.ne_zero
@@ -60,7 +64,8 @@ lemma IsUnitFor.inv {w : ValuativeRel K} {x : K} (hx : IsUnitFor w x) :
   · have h : w.vle (x * x⁻¹) (1 * x⁻¹) := w.mul_vle_mul_left hx.1 x⁻¹
     simpa [hxinv] using h
 
-/-- The subgroup of `v`-value-group units that are units for the coarsening `w`. -/
+/-- The subgroup of `v`-value-group units that are units for the coarsening `w`.
+(Kuhlmann, §14.6) -/
 noncomputable def coarseningKernel (v w : ValuativeRel K) (_h : IsCoarsening v w) :
     letI := v; Subgroup (ValueGroupWithZero K)ˣ :=
   letI := v
@@ -74,6 +79,7 @@ noncomputable def coarseningKernel (v w : ValuativeRel K) (_h : IsCoarsening v w
       refine ⟨x⁻¹, ?_, hxu.inv⟩
       simp [hx] }
 
+/-- Helper for Kuhlmann §14.6. -/
 lemma isUnitFor_of_valuation_eq {v w : ValuativeRel K} (h : IsCoarsening v w)
     {x y : K} (hv : letI := v; valuation K x = valuation K y)
     (hx : IsUnitFor w x) : IsUnitFor w y :=
@@ -83,6 +89,7 @@ lemma isUnitFor_of_valuation_eq {v w : ValuativeRel K} (h : IsCoarsening v w)
       ((valuation K).vle_iff_le).mpr (le_of_eq hv.symm)⟩
   ⟨w.vle_trans (h _ _ hxy.2) hx.1, w.vle_trans hx.2 (h _ _ hxy.1)⟩
 
+/-- Helper for Kuhlmann §14.6. -/
 lemma mem_coarseningKernel_iff {v w : ValuativeRel K} (h : IsCoarsening v w)
     {g : letI := v; (ValueGroupWithZero K)ˣ} :
     letI := v
@@ -97,6 +104,7 @@ lemma mem_coarseningKernel_iff {v w : ValuativeRel K} (h : IsCoarsening v w)
       obtain ⟨x, hx⟩ := valuation_surjective (K := K) (g : ValueGroupWithZero K)
       exact ⟨x, hx, hall x hx⟩
 
+/-- Helper for Kuhlmann §14.6. -/
 lemma isConvexSubgroup_coarseningKernel {v w : ValuativeRel K}
     (h : IsCoarsening v w) :
     letI := v; IsConvexSubgroup (coarseningKernel v w h) :=
@@ -111,6 +119,7 @@ lemma isConvexSubgroup_coarseningKernel {v w : ValuativeRel K}
       rw [ha, hb]; exact hxg)
     exact ⟨b, hb, ⟨w.vle_trans (h _ _ hba) hau.1, h _ _ hb1⟩⟩
 
+/-- Helper for Kuhlmann §14.6. -/
 lemma w_vle_one_iff_exists_kernel {v w : ValuativeRel K} (h : IsCoarsening v w)
     {z : K} (hz : z ≠ 0) :
     letI := v
@@ -132,7 +141,7 @@ lemma w_vle_one_iff_exists_kernel {v w : ValuativeRel K} (h : IsCoarsening v w)
       exact w.vle_trans
         (h _ _ (((valuation K).vle_iff_le).mpr (by simpa [ht] using hle))) htu.1
 
-/-- A coarsening `w` of `v` coincides with the coarsening by its kernel. -/
+/-- A coarsening `w` of `v` coincides with the coarsening by its kernel. (Kuhlmann, §14.6) -/
 theorem eq_coarseningByConvexSubgroup_of_isCoarsening
     {v w : ValuativeRel K} (h : IsCoarsening v w) :
     letI := v; w = coarseningByConvexSubgroup (coarseningKernel v w h) :=

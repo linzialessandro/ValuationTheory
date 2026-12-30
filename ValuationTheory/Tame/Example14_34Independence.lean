@@ -55,17 +55,19 @@ instance intermediateField_isAlgClosure (M : IntermediateField K K̃) :
   isAlgClosed := inferInstance
   isAlgebraic := Algebra.IsAlgebraic.tower_top (K := K) (L := M) (A := K̃)
 
-/-- Algebraic closures of an intermediate field and of `K` are isomorphic. -/
+/-- Algebraic closures of an intermediate field and of `K` are isomorphic.
+(Kuhlmann, Example 14.34) -/
 noncomputable def intermediateAlgClosureEquiv (M : IntermediateField K K̃) :
     AlgebraicClosure M ≃ₐ[M] K̃ :=
   IsAlgClosure.equiv M (AlgebraicClosure M) K̃
 
-/-- Transport the ambient valuation on `K̃` to `AlgebraicClosure M`. -/
+/-- Transport the ambient valuation on `K̃` to `AlgebraicClosure M`. (Kuhlmann, Example 14.34) -/
 @[instance_reducible]
 noncomputable def intermediateAlgClosureValuativeRel
     (M : IntermediateField K K̃) : ValuativeRel (AlgebraicClosure M) :=
   ValuativeRel.comap (intermediateAlgClosureEquiv (K := K) M).toRingHom
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem intermediateAlgClosure_valuativeExtension
     (M : IntermediateField K K̃)
     [ValuativeRel M] [ValuativeExtension M K̃] :
@@ -97,7 +99,7 @@ variable {K : Type u} [Field K]
 local notation "K̃" => AlgebraicClosure K
 
 /-- If `M` is dense in `N` for the ambient valuation, distances from an element
-outside `N` to `M` and to `N` coincide. -/
+outside `N` to `M` and to `N` coincide. (Kuhlmann, Example 14.34) -/
 theorem distanceOver_eq_of_dense
     {M N : IntermediateField K K̃} (hMN : M ≤ N) {a : K̃} (ha : a ∉ N)
     (hdense : ∀ n : N, ∀ γ : (ValueGroupWithZero K̃)ˣ,
@@ -118,7 +120,7 @@ theorem distanceOver_eq_of_dense
     exact hγ ⟨m.1, hMN m.2⟩
 
 /-- Density preserves approximation equivalence for elements outside the larger
-field. -/
+field. (Kuhlmann, Example 14.34) -/
 theorem approxEquivOver_of_dense
     {M N : IntermediateField K K̃} (hMN : M ≤ N) {ϑ η : K̃}
     (hϑ : ϑ ∉ N)
@@ -146,7 +148,8 @@ section RankOneAlg
 variable {K L : Type u} [Field K] [Field L] [Algebra K L]
   [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
 
-/-- An algebraic extension of a rank-at-most-one field is rank-at-most-one. -/
+/-- An algebraic extension of a rank-at-most-one field is rank-at-most-one.
+(Kuhlmann, Example 14.34) -/
 theorem isRankLeOne_of_algebraic [IsRankLeOne K] [Algebra.IsAlgebraic K L] :
     IsRankLeOne L := by
   rw [isRankLeOne_iff_mulArchimedean]

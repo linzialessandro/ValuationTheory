@@ -51,6 +51,7 @@ private lemma residue_pow_eq {p : ℕ} {y : F} {y' : E} (hy : valuation F y = 1)
   rw [residueOfValOne, residueOfValOne, IsLocalRing.ResidueField.algebraMap_residue, ← map_pow]
   congr 1; apply Subtype.ext; simpa [Valuation.HasExtension.val_algebraMap] using hpow.symm
 
+/-- Helper for Kuhlmann Theorem 14.10. -/
 lemma isStandardValuationIndependent_pthRoots {p : ℕ} [hp : Fact p.Prime] [CharP K p]
     {ι κ : Type*} [Finite κ] {x : ι → F} {y : κ → F}
     (hstd : IsStandardValuationIndependent K x y)
@@ -119,6 +120,7 @@ lemma isStandardValuationIndependent_pthRoots {p : ℕ} [hp : Fact p.Prime] [Cha
       (fun h ↦ (h hd₀).elim), MvPolynomial.coeff_monomial, ite_eq_left rfl] at hcoeff
   exact pow_ne_zero p (MvPolynomial.mem_support_iff.mp hd₀) (by rw [← hc d₀, hcd0, map_zero])
 
+/-- Helper for Kuhlmann Theorem 14.10. -/
 lemma ramificationIdx_mul_pow_le [FiniteDimensional K K₀] [FiniteDimensional F E]
     {p : ℕ} {ι κ : Type*} [Fintype ι] [Finite κ] {x : ι → F} {y : κ → F}
     (hstd : IsStandardValuationIndependent K x y)
@@ -193,6 +195,7 @@ lemma ramificationIdx_mul_pow_le [FiniteDimensional K K₀] [FiniteDimensional F
     show Fintype.card (valueGroupQuotient F E) = ramificationIdx F E by
       rw [ramificationIdx, Subgroup.index_eq_card, Nat.card_eq_fintype_card]] at hcard
 
+/-- Helper for Kuhlmann Theorem 14.10. -/
 lemma inertiaDeg_mul_pow_le [FiniteDimensional K K₀] [FiniteDimensional F E]
     {p : ℕ} [hp : Fact p.Prime] {ι κ : Type*} [Finite ι] [Fintype κ] {x : ι → F} {y : κ → F}
     (hstd : IsStandardValuationIndependent K x y)

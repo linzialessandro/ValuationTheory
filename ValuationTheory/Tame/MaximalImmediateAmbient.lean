@@ -34,16 +34,18 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
-/-- Ambient type of cardinality `|Kv|^|vK|`. -/
+/-- Ambient type of cardinality `|Kv|^|vK|`. (Kuhlmann, Lemma 8.21) -/
 abbrev GravettAmbient (K : Type u) [Field K] [ValuativeRel K] :=
   (ValueGroupWithZero K)ˣ → 𝓀[K]
 
+/-- Helper for Kuhlmann Lemma 8.21. -/
 lemma card_gravettAmbient :
     Cardinal.mk (GravettAmbient K) =
       Cardinal.mk 𝓀[K] ^ Cardinal.mk (ValueGroupWithZero K)ˣ := by
   rw [GravettAmbient, Cardinal.mk_arrow]
   simp
 
+/-- Helper for Kuhlmann Lemma 8.21. -/
 lemma exists_embedding_gravettAmbient {L : Type u} [Field L] [Algebra K L]
     [ValuativeRel L] [ValuativeExtension K L]
     (himm : IsImmediate K L) :
@@ -78,13 +80,14 @@ instance (A : AmbientImm (K := K)) : ValuativeRel A.carrier := A.valuationRel
 instance (A : AmbientImm (K := K)) : ValuativeExtension K A.carrier :=
   A.valuativeExt
 
+/-- Kuhlmann, §8.5, Lemma 8.21 and Theorem 8.22. -/
 lemma isImmediate (A : AmbientImm (K := K)) : IsImmediate K A.carrier :=
   A.immediate
 
 end AmbientImm
 
 /-- A valuation-preserving ring equivalence makes the target an immediate
-extension of the source. -/
+extension of the source. (Kuhlmann, Lemma 8.21) -/
 theorem isImmediate_of_ringEquiv {A B : Type*} [Field A] [Field B]
     [ValuativeRel A] [ValuativeRel B] (e : A ≃+* B)
     (he : ∀ x y : A, e x ≤ᵥ e y ↔ x ≤ᵥ y) :
@@ -117,7 +120,7 @@ theorem isImmediate_of_ringEquiv {A B : Type*} [Field A] [Field B]
     change e (e.symm y.1) = y.1
     exact e.apply_symm_apply y.1
 
-/-- The base field realized inside the ambient type via Gravett's map. -/
+/-- The base field realized inside the ambient type via Gravett's map. (Kuhlmann, Lemma 8.21) -/
 noncomputable def baseAmbientImm : AmbientImm (K := K) :=
   let ι : K ↪ GravettAmbient K := ⟨gravettMap, gravettMap_injective⟩
   let e : K ≃ Set.range ι.toFun := Equiv.ofInjective ι.toFun ι.injective

@@ -32,7 +32,7 @@ variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP
 
 omit [ValuativeRel K] in
 /-- Defectlessness is unchanged by transporting an intermediate field along the
-algebraic-closure equivalence. -/
+algebraic-closure equivalence. (Kuhlmann, Lemma 14.1) -/
 theorem isDefectlessIn_mapIntermediateAlgebraicClosure
     (F : IntermediateField K (AlgebraicClosure K))
     [ValuativeRel F]
@@ -42,14 +42,14 @@ theorem isDefectlessIn_mapIntermediateAlgebraicClosure
   isDefectlessIn_congr (mapIntermediateAlgebraicClosureEquiv F L)
 
 /-- Every finite intermediate field between `F` and its relative `p`-th root
-field is defectless over `F`. -/
+field is defectless over `F`. (Kuhlmann, Lemma 14.1) -/
 def IsDefectlessInRelativePthRoot
     (F : IntermediateField K (AlgebraicClosure K)) [ValuativeRel F] : Prop :=
   ∀ (L : IntermediateField F (AlgebraicClosure K)) [FiniteDimensional F L],
     L ≤ relativePthRootField (p := p) F → IsDefectlessIn F L
 
 omit [ValuativeRel K] in
-/-- The transported copy of `F^{1/p}` is the relative `p`-th root field. -/
+/-- The transported copy of `F^{1/p}` is the relative `p`-th root field. (Kuhlmann, Lemma 14.1) -/
 theorem map_pthRootField_eq_relative
     (F : IntermediateField K (AlgebraicClosure K)) :
     (pthRootField F).map (algebraicClosureEquivIntermediate F).toAlgHom =
@@ -67,7 +67,7 @@ theorem map_pthRootField_eq_relative
     · exact (algebraicClosureEquivIntermediate F).apply_symm_apply x
 
 omit [ValuativeRel K] in
-/-- The absolute `p`-th root hypothesis for `F` implies the relative one. -/
+/-- The absolute `p`-th root hypothesis for `F` implies the relative one. (Kuhlmann, Lemma 14.1) -/
 theorem isDefectlessInRelativePthRoot_of_pthRootField
     (F : IntermediateField K (AlgebraicClosure K)) [ValuativeRel F]
     (h : letI : CharP F p := charP_intermediateField F

@@ -31,7 +31,7 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- Identify `L` with the same field viewed over `F`. -/
+/-- Identify `L` with the same field viewed over `F`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def extendScalarsRingEquiv
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     L ≃+* IntermediateField.extendScalars hFL where
@@ -42,7 +42,7 @@ noncomputable def extendScalarsRingEquiv
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
-/-- Frobenius on `L`, viewed as an extension of `F`. -/
+/-- Frobenius on `L`, viewed as an extension of `F`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def extendScalarsFrobeniusEquiv
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     IntermediateField.extendScalars hFL ≃+*
@@ -50,7 +50,8 @@ noncomputable def extendScalarsFrobeniusEquiv
   (extendScalarsRingEquiv hFL).symm.trans
     (frobeniusImageOverEquiv (p := p) hFL)
 
-/-- The restricted valuation on `L` agrees with the valuation on `L` over `F`. -/
+/-- The restricted valuation on `L` agrees with the valuation on `L` over `F`.
+(Kuhlmann, Lemma 14.1) -/
 theorem extendScalarsRingEquiv_vle
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L)
     (x y : L) :
@@ -73,7 +74,7 @@ theorem extendScalarsRingEquiv_vle
     ValuativeRel.comap_vle_iff L.toSubfield.subtype
   rw [hx, hy]
 
-/-- Frobenius preserves the valuative relation on `L` viewed over `F`. -/
+/-- Frobenius preserves the valuative relation on `L` viewed over `F`. (Kuhlmann, Lemma 14.1) -/
 theorem extendScalarsFrobeniusEquiv_vle
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L)
     (x y : IntermediateField.extendScalars hFL) :
@@ -98,7 +99,7 @@ theorem extendScalarsFrobeniusEquiv_vle
       frobeniusImageOverEquiv (p := p) hFL yL ↔ x ≤ᵥ y
   rw [h2, h1]
 
-/-- Residue-field isomorphism induced by Frobenius on the base. -/
+/-- Residue-field isomorphism induced by Frobenius on the base. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusLayerBaseResidueEquiv
     (F : IntermediateField K (AlgebraicClosure K)) :
     letI := algebraicClosureValuativeRel K
@@ -112,7 +113,7 @@ noncomputable def frobeniusLayerBaseResidueEquiv
     (frobeniusImageSubfieldEquiv (p := p) F)
     (frobeniusImageSubfieldEquiv_vle F)
 
-/-- Residue-field isomorphism induced by Frobenius on the extension. -/
+/-- Residue-field isomorphism induced by Frobenius on the extension. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusLayerResidueEquiv
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     letI := algebraicClosureValuativeRel K
@@ -128,7 +129,7 @@ noncomputable def frobeniusLayerResidueEquiv
     (extendScalarsFrobeniusEquiv_vle hFL)
 
 /-- Frobenius preserves the inertia degree of a finite extension of
-intermediate fields. -/
+intermediate fields. (Kuhlmann, Lemma 14.1) -/
 theorem inertiaDeg_frobeniusImageOver
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     letI := algebraicClosureValuativeRel K

@@ -44,7 +44,7 @@ universe u
 
 namespace ValuativeRel
 
-/-- The `t`-adic valuation on `k(t)` has rank at most one. -/
+/-- The `t`-adic valuation on `k(t)` has rank at most one. (Kuhlmann, Example 14.34) -/
 theorem isRankLeOne_ratFunc (k : Type u) [Field k] :
     letI := ratFuncValuativeRel k
     IsRankLeOne (RatFunc k) := by
@@ -94,7 +94,7 @@ noncomputable def example14_34Henselization (k : Type u) [Field k] (p : ℕ)
   letI := example14_33FieldValuativeRel k p
   henselization (example14_34Extension k p)
 
-/-- A root `η` of `X ^ p - 1 / t` in the algebraic closure. -/
+/-- A root `η` of `X ^ p - 1 / t` in the algebraic closure. (Kuhlmann, Example 14.34) -/
 noncomputable def example14_34Eta (k : Type u) [Field k] (p : ℕ)
     [hp : Fact p.Prime] [CharP k p] :
     AlgebraicClosure (example14_33Field k p) :=
@@ -104,6 +104,7 @@ noncomputable def example14_34Eta (k : Type u) [Field k] (p : ℕ)
       (algebraMap (RatFunc k) (example14_33Field k p) RatFunc.X⁻¹))
     hp.out.pos
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem example14_34Eta_pow :
     example14_34Eta k p ^ p =
       algebraMap K₀ Kbar (algebraMap (RatFunc k) K₀ RatFunc.X⁻¹) :=
@@ -121,6 +122,7 @@ def example14_34Admissible (M : IntermediateField K₀ Kbar) : Prop :=
       ∀ ζ : M, (1 : ValueGroupWithZero Kbar) <
         valuation Kbar (example14_34Eta k p - ζ.1)
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem one_lt_valuation_sub_eta_of_mem_henselization
     (h : example14_34Henselization k p) :
     letI := example14_33FieldValuativeRel k p
@@ -162,6 +164,7 @@ theorem one_lt_valuation_sub_eta_of_mem_henselization
       (max_le hle hlt1.le)
   exact not_lt_of_ge this hηc
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem example14_34Admissible_henselization :
     example14_34Admissible (k := k) (p := p) (example14_34Henselization k p) := by
   let := example14_33FieldValuativeRel k p
@@ -204,6 +207,7 @@ private theorem le_chainUnionField
     M ≤ chainUnionField c hc hM₀ :=
   fun _ hx ↦ Set.mem_iUnion₂.mpr ⟨M, hM, hx⟩
 
+/-- Kuhlmann, Example 14.34. -/
 theorem exists_maximal_example14_34Admissible :
     ∃ L : IntermediateField K₀ Kbar,
       Maximal (example14_34Admissible (k := k) (p := p)) L := by
@@ -245,11 +249,13 @@ noncomputable def example14_34MaximalField (k : Type u) [Field k] (p : ℕ)
       (AlgebraicClosure (example14_33Field k p)) :=
   Classical.choose (exists_maximal_example14_34Admissible (k := k) (p := p))
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem example14_34MaximalField_maximal :
     Maximal (example14_34Admissible (k := k) (p := p))
       (example14_34MaximalField k p) :=
   Classical.choose_spec (exists_maximal_example14_34Admissible (k := k) (p := p))
 
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem example14_34MaximalField_admissible :
     example14_34Admissible (k := k) (p := p) (example14_34MaximalField k p) :=
   example14_34MaximalField_maximal.1
@@ -260,6 +266,7 @@ theorem isSeparable_example14_34MaximalField :
     Algebra.IsSeparable K₀ (example14_34MaximalField k p) :=
   example14_34MaximalField_admissible.2.1
 
+/-- Kuhlmann, Example 14.34. -/
 theorem not_mem_example14_34MaximalField_eta :
     example14_34Eta k p ∉ example14_34MaximalField k p := by
   let := example14_33FieldValuativeRel k p
@@ -291,6 +298,7 @@ theorem distanceOver_example14_34MaximalField_eta :
   · intro γ hγ ζ
     exact hγ.trans (example14_34MaximalField_admissible.2.2 ζ).le
 
+/-- Kuhlmann, Example 14.34. -/
 theorem isPurelyInseparable_example14_34MaximalField_eta :
     IsPurelyInseparable (example14_34MaximalField k p)
       (example14_34MaximalField k p)⟮example14_34Eta k p⟯ := by

@@ -35,6 +35,7 @@ variable {K : Type u} [Field K] [v : ValuativeRel K] [hv : IsHenselian K]
 
 local notation "K̃" => AlgebraicClosure K
 
+/-- Helper for Kuhlmann Lemma 14.26. -/
 lemma isCoarsening_intermediateField
     {w : ValuativeRel K} (h : IsCoarsening v w)
     (hw : @IsHenselian K _ w) (L : IntermediateField K K̃) :
@@ -46,7 +47,7 @@ lemma isCoarsening_intermediateField
   isCoarsening_comap_absolute (v := v) (hv := hv) h hw L
 
 omit v hv in
-/-- A valuation basis for `v` is a valuation basis for any coarsening. -/
+/-- A valuation basis for `v` is a valuation basis for any coarsening. (Kuhlmann, Lemma 14.26) -/
 theorem isValuationBasis_of_coarsening
     {L : Type u} [Field L] [Algebra K L]
     {v w : ValuativeRel K} {vL wL : ValuativeRel L}

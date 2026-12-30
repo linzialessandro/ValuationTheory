@@ -34,6 +34,7 @@ namespace ValuativeRel
 
 /-! ### Canonical residue field equivalences `k ≃+* 𝓀[k(t)] ≃+* 𝓀[k(t)^{1/p^∞}] ≃+* 𝓀[K̃]` -/
 
+/-- Helper for Kuhlmann Example 14.31. -/
 noncomputable def example14_31_ringEquiv_of_isAlgClosed_algebraic {A B : Type*} [Field A]
     [Field B] [Algebra A B] [Algebra.IsAlgebraic A B] [IsAlgClosed A] : A ≃+* B :=
   RingEquiv.ofBijective (algebraMap A B) ⟨(algebraMap A B).injective, fun y ↦ by
@@ -48,6 +49,7 @@ noncomputable def example14_31_ringEquiv_of_isAlgClosed_algebraic {A B : Type*} 
     have hev := minpoly.aeval A y; rw [hmin] at hev
     exact ⟨c, (sub_eq_zero.mp (by simpa using hev)).symm⟩⟩
 
+/-- Helper for Kuhlmann Example 14.31. -/
 theorem example14_31_isAlgebraic_residueField {F L : Type u} [Field F] [Field L]
     [Algebra F L] [ValuativeRel F] [ValuativeRel L] [ValuativeExtension F L]
     [Algebra.IsAlgebraic F L] : Algebra.IsAlgebraic 𝓀[F] 𝓀[L] := by
@@ -79,16 +81,19 @@ theorem example14_31_isAlgebraic_residueField {F L : Type u} [Field F] [Field L]
   rw [← hmap]
   exact (hint.map (IsScalarTower.toAlgHom 𝓀[F] 𝓀[E] 𝓀[L])).isAlgebraic
 
+/-- Helper for Kuhlmann Example 14.31. -/
 theorem example14_31_intVal_idealX_eq_one {k : Type u} [Field k] (P : k[X]) :
     (idealX k).intValuation P = 1 ↔ P.eval 0 ≠ 0 := by
   rw [intValuation_eq_one_iff, idealX_span, Ideal.mem_span_singleton, X_dvd_iff,
     coeff_zero_eq_eval_zero]
 
+/-- Helper for Kuhlmann Example 14.31. -/
 theorem example14_31_intVal_idealX_lt_one {k : Type u} [Field k] {P : k[X]} (h : P.eval 0 = 0) :
     (idealX k).intValuation P < 1 :=
   lt_of_le_of_ne ((idealX k).intValuation_le_one P) fun h1 ↦
     (example14_31_intVal_idealX_eq_one P).mp h1 h
 
+/-- Helper for Kuhlmann Example 14.31. -/
 theorem example14_31_ratFunc_exists_eval_zero_ne {k : Type u} [Field k] {x : RatFunc k}
     (hx : (Valued.v : Valuation (RatFunc k) ℤᵐ⁰) x ≤ 1) :
     ∀ n (P Q : k[X]), Q ≠ 0 → Q.natDegree = n →
@@ -112,7 +117,8 @@ theorem example14_31_ratFunc_exists_eval_zero_ne {k : Type u} [Field k] {x : Rat
           ((map_ne_zero_iff _ (IsFractionRing.injective k[X] (RatFunc k))).mpr X_ne_zero)])
     · exact ⟨P, Q, hQe, hxeq⟩
 
-/-- Canonical ring equivalence `k ≃+* 𝓀[k(t)]` for the `t`-adic valuation. -/
+/-- Canonical ring equivalence `k ≃+* 𝓀[k(t)]` for the `t`-adic valuation.
+(Kuhlmann, Example 14.31) -/
 noncomputable def residueEquivRatFunc (k : Type u) [Field k] :
     letI := ratFuncValuativeRel k; k ≃+* 𝓀[RatFunc k] := by
   let := ratFuncValuativeRel k; have := ratFuncValuation_compatible k
@@ -151,7 +157,8 @@ noncomputable def residueEquivRatFunc (k : Type u) [Field k] :
   exact example14_31_intVal_idealX_lt_one
     (by rw [eval_sub, eval_mul, eval_C, div_mul_cancel₀ _ hQe, sub_self])
 
-/-- Canonical ring equivalence `k ≃+* 𝓀[k(t)^{1/p^∞}]` for the `t`-adic valuation. -/
+/-- Canonical ring equivalence `k ≃+* 𝓀[k(t)^{1/p^∞}]` for the `t`-adic valuation.
+(Kuhlmann, Example 14.31) -/
 noncomputable def residueEquivRatFuncPerfectHull (k : Type u) [Field k] [IsAlgClosed k]
     {p : ℕ} [Fact p.Prime] [CharP k p] :
     letI := ratFuncPerfectHullValuativeRel k; k ≃+* 𝓀[ratFuncPerfectHull k] := by
@@ -163,7 +170,8 @@ noncomputable def residueEquivRatFuncPerfectHull (k : Type u) [Field k] [IsAlgCl
     (example14_31_ringEquiv_of_isAlgClosed_algebraic
       (A := 𝓀[RatFunc k]) (B := 𝓀[ratFuncPerfectHull k]))
 
-/-- Canonical ring equivalence `k ≃+* 𝓀[K̃]` for an extension `w` of the `t`-adic valuation. -/
+/-- Canonical ring equivalence `k ≃+* 𝓀[K̃]` for an extension `w` of the `t`-adic valuation.
+(Kuhlmann, Example 14.31) -/
 noncomputable def residueEquivRatFuncPerfectHullBar (k : Type u) [Field k] [IsAlgClosed k]
     {p : ℕ} [Fact p.Prime] [CharP k p]
     (w : letI := ratFuncPerfectHullValuativeRel k

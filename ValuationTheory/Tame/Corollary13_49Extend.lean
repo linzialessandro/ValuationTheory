@@ -28,7 +28,8 @@ universe u
 namespace ValuativeRel
 
 /-- Given a finite basis `b₀` of `F₀ / K₀(t)` and a subfield `M ≤ F` containing `K₀(t)`, the
-`M`-linear span of `b₀` in `F` is a subfield `A ≤ F` containing both `M` and `F₀`. -/
+`M`-linear span of `b₀` in `F` is a subfield `A ≤ F` containing both `M` and `F₀`.
+(Kuhlmann, Corollary 13.49) -/
 lemma subfield_span_of_basis
     {K F : Type u} [Field K] [Field F] [Algebra K F]
     {K₀ : Subfield K} {F₀ : Subfield F} (hKF : K₀.map (algebraMap K F) ≤ F₀)
@@ -98,7 +99,7 @@ lemma subfield_span_of_basis
 open scoped IntermediateField.algebraAdjoinAdjoin in
 /-- Extending a subfield `K₀ ≤ K₀'` and setting `F₀' = K₀' · F₀` preserves the transcendence
 basis `t`, the compositum property `K · F₀' = F`, the degree `[F₀' : K₀'(t)] = [F : K(t)]`, and
-separability of `F / K(t)`. -/
+separability of `F / K(t)`. (Kuhlmann, Corollary 13.49) -/
 lemma extend_functionField_of_le
     {K F : Type u} [Field K] [Field F] [Algebra K F]
     {ι : Type*} [Finite ι] {t : ι → F} (hT : IsTranscendenceBasis K t)
@@ -252,7 +253,8 @@ lemma extend_functionField_of_le
     hfd₀', by rw [← e'.finrank_eq, Module.finrank_fin_fun], hsep'⟩
 
 /-- If `vF₀ ⊆ H` for a convex subgroup `H` of `vF`, `c₁ ∈ K₀'` has valuation `> 1` outside `H`,
-and `K₀'` is algebraic over `K₀(c₁)`, then `vK₀'` is cofinal in `v(K₀' · F₀)`. -/
+and `K₀'` is algebraic over `K₀(c₁)`, then `vK₀'` is cofinal in `v(K₀' · F₀)`.
+(Kuhlmann, Corollary 13.49) -/
 lemma cofinal_of_out_convexHull
     {K F : Type u} [Field K] [Field F] [Algebra K F] [ValuativeRel F]
     {K₀ K₀' : Subfield K} {F₀ : Subfield F} {c₁ : K}

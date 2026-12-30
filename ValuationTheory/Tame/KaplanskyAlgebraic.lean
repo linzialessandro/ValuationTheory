@@ -85,7 +85,8 @@ private theorem ringExpChar_residueField_eq {K L : Type*} [Field K] [Field L] [A
     expChar_of_injective_ringHom (algebraMap 𝓀[K] 𝓀[L]).injective (ringExpChar 𝓀[K])
   exact ringExpChar.eq 𝓀[L] (ringExpChar 𝓀[K])
 
-/-- For any algebraic valuative field extension `L / K`, `𝓀[L] / 𝓀[K]` is algebraic. -/
+/-- For any algebraic valuative field extension `L / K`, `𝓀[L] / 𝓀[K]` is algebraic.
+(Kuhlmann, §13.11) -/
 theorem isAlgebraic_residueField_of_isAlgebraic {K L : Type*} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] :
     Algebra.IsAlgebraic 𝓀[K] 𝓀[L] := by

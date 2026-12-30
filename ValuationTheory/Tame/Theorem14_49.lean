@@ -47,14 +47,18 @@ def IsAlmostMaximal (K : Type u) [Field K] [ValuativeRel K] : Prop :=
   letI := valuativeUniformSpace K
   IsMaximalField (Completion K)
 
+/-- A maximal-by-finite non-henselian field is henselian-by-finite
+(Kuhlmann, §14.14, Theorem 14.49). -/
 lemma isHenselianByFinite_of_isMaximalByFinite {K : Type u} [Field K] [ValuativeRel K]
     (h : IsMaximalByFinite K) (hnh : ¬ IsHenselian K) : IsHenselianByFinite K := by
   obtain ⟨-, L, hfin, vL, hL⟩ := h
   let := vL.1
   exact ⟨hnh, L, hfin, vL, hL.isHenselian⟩
 
+/-- A maximal finite extension of a maximal-by-finite field receives a valuation-preserving
+embedding of the henselization (Kuhlmann, §14.14, Theorem 14.49). -/
 lemma exists_henselization_algHom_of_isMaximalByFinite {K : Type u} [Field K]
-    [v : ValuativeRel K] (h : IsMaximalByFinite K) (_hnh : ¬ IsHenselian K) :
+    [v : ValuativeRel K] (h : IsMaximalByFinite K) :
     ∃ (L : IntermediateField K (AlgebraicClosure K)) (_ : FiniteDimensional K L)
       (vL : extensions K L) (_ : @IsMaximalField L _ vL.1)
       (ψ : Henselization K →ₐ[K] L),
@@ -113,7 +117,7 @@ theorem isMaximalField_henselization_of_isMaximalByFinite
     IsMaximalField (Henselization K) := by
   have hHBF := isHenselianByFinite_of_isMaximalByFinite h hnh
   obtain ⟨L, hfin, vL, hL, ψ, hψ⟩ :=
-    exists_henselization_algHom_of_isMaximalByFinite h hnh
+    exists_henselization_algHom_of_isMaximalByFinite h
   let := vL.1
   have : FiniteDimensional K L := hfin
   let : Algebra (Henselization K) L := ψ.toRingHom.toAlgebra

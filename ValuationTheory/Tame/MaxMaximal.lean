@@ -30,12 +30,13 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
-/-- A valued field is maximal when every immediate extension is trivial. -/
+/-- A valued field is maximal when every immediate extension is trivial. (Kuhlmann, Theorem 8.22) -/
 def IsMaximalField (F : Type u) [Field F] [ValuativeRel F] : Prop :=
   ∀ (L : Type u) [Field L] [Algebra F L] [ValuativeRel L]
     [ValuativeExtension F L],
     IsImmediate F L → Function.Surjective (algebraMap F L)
 
+/-- Helper for Kuhlmann Theorem 8.22. -/
 lemma le_realizeMaxImm (A : MaxImm (K := K))
     {L : Type u} [Field L] [Algebra A.carrier L]
     [ValuativeRel L] [ValuativeExtension A.carrier L]
@@ -89,7 +90,7 @@ lemma le_realizeMaxImm (A : MaxImm (K := K))
     rw [hincl, hincl, hvle]
     exact ValuativeExtension.vle_iff_vle (A := A.carrier) (B := L) x y
 
-/-- A poset-maximal power-set realization is a maximal valued field. -/
+/-- A poset-maximal power-set realization is a maximal valued field. (Kuhlmann, Theorem 8.22) -/
 theorem isMaximalField_of_isMax {A : MaxImm (K := K)} (hA : IsMax A) :
     IsMaximalField A.carrier := by
   intro L _ _ _ _ himm

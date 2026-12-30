@@ -26,14 +26,16 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- The unique `p`-th root in `K` of an element of `K^{1/p}`. -/
+/-- The unique `p`-th root in `K` of an element of `K^{1/p}`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def pthRootToBase (x : pthRootField K) : K :=
   Classical.choose (IntermediateField.mem_bot.mp (mem_pthRootField.mp x.2))
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem algebraMap_pthRootToBase (x : pthRootField K) :
     algebraMap K (AlgebraicClosure K) (pthRootToBase x) = (x : AlgebraicClosure K) ^ p :=
   Classical.choose_spec (IntermediateField.mem_bot.mp (mem_pthRootField.mp x.2))
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem pthRootToBase_injective : Function.Injective (pthRootToBase (K := K) (p := p)) := by
   intro x y h
   apply Subtype.ext
@@ -43,6 +45,7 @@ theorem pthRootToBase_injective : Function.Injective (pthRootToBase (K := K) (p 
   change (x : AlgebraicClosure K) ^ p = (y : AlgebraicClosure K) ^ p
   rw [← algebraMap_pthRootToBase, ← algebraMap_pthRootToBase, h]
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem pthRootToBase_surjective : Function.Surjective (pthRootToBase (K := K) (p := p)) := by
   intro y
   obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq
@@ -54,6 +57,7 @@ theorem pthRootToBase_surjective : Function.Surjective (pthRootToBase (K := K) (
   apply (algebraMap K (AlgebraicClosure K)).injective
   rw [algebraMap_pthRootToBase, hz]
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem pthRootToBase_mul (x y : pthRootField K) :
     pthRootToBase (x * y) = pthRootToBase x * pthRootToBase y := by
   apply (algebraMap K (AlgebraicClosure K)).injective
@@ -61,6 +65,7 @@ theorem pthRootToBase_mul (x y : pthRootField K) :
     algebraMap_pthRootToBase]
   simp [mul_pow]
 
+/-- Helper for Kuhlmann Lemma 14.1. -/
 theorem pthRootToBase_add (x y : pthRootField K) :
     pthRootToBase (x + y) = pthRootToBase x + pthRootToBase y := by
   have : CharP (AlgebraicClosure K) p :=
@@ -72,7 +77,7 @@ theorem pthRootToBase_add (x y : pthRootField K) :
     (x : AlgebraicClosure K) ^ p + (y : AlgebraicClosure K) ^ p
   rw [add_pow_char]
 
-/-- Frobenius identifies `K^{1/p}` with `K`. -/
+/-- Frobenius identifies `K^{1/p}` with `K`. (Kuhlmann, Lemma 14.1) -/
 noncomputable def pthRootFieldEquiv : pthRootField K ≃+* K where
   toFun := pthRootToBase
   invFun y :=

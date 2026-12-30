@@ -33,7 +33,7 @@ variable {K : Type u} [Field K] [ValuativeRel K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- Value-group representatives of a finite compositum. -/
+/-- Value-group representatives of a finite compositum. (Kuhlmann, Lemma 14.1) -/
 theorem exists_valueGroup_representatives
     (E F : IntermediateField K K̃) [FiniteDimensional K F] :
     letI := algebraicClosureValuativeRel K
@@ -95,7 +95,7 @@ theorem exists_valueGroup_representatives
 
 omit [ValuativeRel K] in
 /-- A finite set of compositum elements lies in a finite approximation that
-also contains a prescribed finite subfield of `E`. -/
+also contains a prescribed finite subfield of `E`. (Kuhlmann, Lemma 14.1) -/
 theorem exists_finite_approx_containing
     (E F : IntermediateField K K̃) [FiniteDimensional K F]
     (E0 : IntermediateField K K̃) [FiniteDimensional K E0] (hE0 : E0 ≤ E)

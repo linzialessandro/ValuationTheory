@@ -37,20 +37,23 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K]
 
 local notation "K̃" => AlgebraicClosure K
 
-/-- `i` is below `j` when the ball of `i` is contained in the ball of `j`. -/
+/-- `i` is below `j` when the ball of `i` is contained in the ball of `j`.
+(Kuhlmann, Theorem 8.28) -/
 def NestedBalls.le (B : NestedBalls K) (i j : K) : Prop :=
   closedBall (B.centre i) (B.radius i) ⊆ closedBall (B.centre j) (B.radius j)
 
-/-- The ball of `i`, extended to the algebraic closure, avoids all roots of `f`. -/
+/-- The ball of `i`, extended to the algebraic closure, avoids all roots of `f`.
+(Kuhlmann, Theorem 8.28) -/
 def NestedBalls.Avoids (B : NestedBalls K) (i : K) (f : K[X]) : Prop :=
   ∀ r ∈ (f.map (algebraMap K K̃)).roots, r ∉ algClosedBall (B.centre i) (B.radius i)
 
-/-- No element of the algebraic closure lies in every extended ball of `B`. -/
+/-- No element of the algebraic closure lies in every extended ball of `B`.
+(Kuhlmann, Theorem 8.28) -/
 def NestedBalls.NoAlgLimit (B : NestedBalls K) : Prop :=
   ∀ α : K̃, ∃ i, α ∉ algClosedBall (B.centre i) (B.radius i)
 
 omit [IsHenselian K] in
-/-- A common smaller ball for two indices. -/
+/-- A common smaller ball for two indices. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.exists_le_both (B : NestedBalls K) (i j : K) :
     ∃ k, B.le k i ∧ B.le k j := by
   rcases B.nested i j with h | h
@@ -58,7 +61,7 @@ lemma NestedBalls.exists_le_both (B : NestedBalls K) (i j : K) :
   · exact ⟨j, h, subset_rfl⟩
 
 omit [IsHenselian K] in
-/-- A common smaller ball for finitely many indices. -/
+/-- A common smaller ball for finitely many indices. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.exists_le_finset (B : NestedBalls K) (t : Finset K) :
     ∃ k, ∀ j ∈ t, B.le k j := by
   classical
@@ -72,7 +75,7 @@ lemma NestedBalls.exists_le_finset (B : NestedBalls K) (t : Finset K) :
     · exact hma
     · exact hmk.trans (hk j hj)
 
-/-- Distances between points of a ball are bounded by its radius. -/
+/-- Distances between points of a ball are bounded by its radius. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.valuation_sub_centre_le (B : NestedBalls K) {i : K} {x : K}
     (hx : x ∈ closedBall (B.centre i) (B.radius i)) :
     letI := absoluteValuativeRel K
@@ -84,14 +87,15 @@ lemma NestedBalls.valuation_sub_centre_le (B : NestedBalls K) {i : K} {x : K}
   exact (valuation K̃).vle_iff_le.mp this
 
 /-- If the extended ball of `i` avoids the roots of `f`, then `v (f x)` is
-constant on every ball contained in the ball of `i`. -/
+constant on every ball contained in the ball of `i`. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.valuation_eval_eq_of_le_of_avoids (B : NestedBalls K) {i k : K}
     {f : K[X]} (hf : f ≠ 0) (hki : B.le k i) (hi : B.Avoids i f) {x : K}
     (hx : x ∈ closedBall (B.centre k) (B.radius k)) :
     valuation K (f.eval x) = valuation K (f.eval (B.centre i)) :=
   valuation_eval_eq_of_avoids_alg_roots hf (hki hx) hi
 
-/-- Under `NoAlgLimit`, some ball avoids the roots of a nonzero polynomial. -/
+/-- Under `NoAlgLimit`, some ball avoids the roots of a nonzero polynomial.
+(Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.exists_avoids (B : NestedBalls K) (hB : B.NoAlgLimit)
     {f : K[X]} (_hf : f ≠ 0) : ∃ i, B.Avoids i f := by
   classical
@@ -150,13 +154,14 @@ lemma NestedBalls.exists_avoids (B : NestedBalls K) (hB : B.NoAlgLimit)
   exact (Valuation.map_add_le_max' (valuation K̃) _ _).trans
     (max_le (h1.trans hrad') hck)
 
-/-- The eventual valuation of a polynomial along the nested family. -/
+/-- The eventual valuation of a polynomial along the nested family. (Kuhlmann, Theorem 8.28) -/
 noncomputable def NestedBalls.stableVal (B : NestedBalls K) (f : K[X]) :
     ValueGroupWithZero K :=
   open Classical in
   if h : ∃ i, B.Avoids i f then valuation K (f.eval (B.centre h.choose)) else 0
 
-/-- A ball below an avoiding ball computes the stable value at its centre. -/
+/-- A ball below an avoiding ball computes the stable value at its centre.
+(Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.stableVal_eq_of_le (B : NestedBalls K) (_hB : B.NoAlgLimit)
     {f : K[X]} (hf : f ≠ 0) {i k : K} (hi : B.Avoids i f) (hki : B.le k i) :
     B.stableVal f = valuation K (f.eval (B.centre k)) := by
@@ -172,6 +177,7 @@ lemma NestedBalls.stableVal_eq_of_le (B : NestedBalls K) (_hB : B.NoAlgLimit)
   have h3 := B.valuation_eval_eq_of_le_of_avoids hf hki hi (B.centre_mem k)
   rw [← h2, h1, h3]
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma NestedBalls.stableVal_ne_zero (B : NestedBalls K) (hB : B.NoAlgLimit)
     {f : K[X]} (hf : f ≠ 0) : B.stableVal f ≠ 0 := by
   obtain ⟨i, hi⟩ := B.exists_avoids hB hf
@@ -186,11 +192,13 @@ lemma NestedBalls.stableVal_ne_zero (B : NestedBalls K) (hB : B.NoAlgLimit)
     rw [hroot, map_zero]
   · exact (mem_algClosedBall_algebraMap).mpr (B.centre_mem i)
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma NestedBalls.stableVal_eq_zero (B : NestedBalls K) : B.stableVal 0 = 0 := by
   have hex : ∃ i, B.Avoids i 0 := ⟨0, fun r hr ↦ by simp [roots_zero] at hr⟩
   unfold NestedBalls.stableVal
   rw [dite_eq_left hex, eval_zero, map_zero]
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma NestedBalls.stableVal_mul (B : NestedBalls K) (hB : B.NoAlgLimit)
     (f g : K[X]) : B.stableVal (f * g) = B.stableVal f * B.stableVal g := by
   by_cases hf : f = 0
@@ -208,7 +216,7 @@ lemma NestedBalls.stableVal_mul (B : NestedBalls K) (hB : B.NoAlgLimit)
   rw [hfi, hgj, hfg, eval_mul, map_mul]
 
 /-- The stable value is computed at the centre of any ball below avoiding balls
-of each nonzero polynomial among `f`, `g`, `f + g`. -/
+of each nonzero polynomial among `f`, `g`, `f + g`. (Kuhlmann, Theorem 8.28) -/
 lemma NestedBalls.stableVal_add_le_max (B : NestedBalls K) (hB : B.NoAlgLimit)
     (f g : K[X]) : B.stableVal (f + g) ≤ max (B.stableVal f) (B.stableVal g) := by
   by_cases hfg : f + g = 0
@@ -232,6 +240,7 @@ lemma NestedBalls.stableVal_add_le_max (B : NestedBalls K) (hB : B.NoAlgLimit)
     B.stableVal_eq_of_le hB hfg hl hkl, eval_add]
   exact Valuation.map_add_le_max' (valuation K) _ _
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma NestedBalls.stableVal_C (B : NestedBalls K) (hB : B.NoAlgLimit) (c : K) :
     B.stableVal (Polynomial.C c) = valuation K c := by
   by_cases hc : c = 0
@@ -240,7 +249,7 @@ lemma NestedBalls.stableVal_C (B : NestedBalls K) (hB : B.NoAlgLimit) (c : K) :
   rw [B.stableVal_eq_of_le hB (Polynomial.C_ne_zero.mpr hc) hi
     (subset_rfl : B.le i i), eval_C]
 
-/-- The eventual valuation, as a valuation on `K[X]`. -/
+/-- The eventual valuation, as a valuation on `K[X]`. (Kuhlmann, Theorem 8.28) -/
 noncomputable def NestedBalls.polyValuation (B : NestedBalls K) (hB : B.NoAlgLimit) :
     Valuation K[X] (ValueGroupWithZero K) where
   toFun := B.stableVal
@@ -249,6 +258,7 @@ noncomputable def NestedBalls.polyValuation (B : NestedBalls K) (hB : B.NoAlgLim
   map_zero' := B.stableVal_eq_zero
   map_add_le_max' := B.stableVal_add_le_max hB
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma NestedBalls.nonZeroDivisors_le_polyValuation (B : NestedBalls K)
     (hB : B.NoAlgLimit) :
     nonZeroDivisors K[X] ≤ (B.polyValuation hB).supp.primeCompl := by
@@ -257,18 +267,19 @@ lemma NestedBalls.nonZeroDivisors_le_polyValuation (B : NestedBalls K)
   change B.stableVal f ≠ 0
   exact B.stableVal_ne_zero hB hf0
 
-/-- The eventual valuation on `K(X)` induced by the nested family. -/
+/-- The eventual valuation on `K(X)` induced by the nested family. (Kuhlmann, Theorem 8.28) -/
 noncomputable def NestedBalls.ratFuncValuation (B : NestedBalls K)
     (hB : B.NoAlgLimit) : Valuation (RatFunc K) (ValueGroupWithZero K) :=
   (B.polyValuation hB).extendToLocalization
     (B.nonZeroDivisors_le_polyValuation hB) (RatFunc K)
 
-/-- The valuative relation on `K(X)` induced by the nested family. -/
+/-- The valuative relation on `K(X)` induced by the nested family. (Kuhlmann, Theorem 8.28) -/
 @[instance_reducible]
 noncomputable def NestedBalls.ratFuncValuativeRel (B : NestedBalls K)
     (hB : B.NoAlgLimit) : ValuativeRel (RatFunc K) :=
   ValuativeRel.ofValuation (B.ratFuncValuation hB)
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma NestedBalls.ratFuncValuation_algebraMap_polynomial (B : NestedBalls K)
     (hB : B.NoAlgLimit) (f : K[X]) :
     B.ratFuncValuation hB (algebraMap K[X] (RatFunc K) f) = B.stableVal f :=
@@ -277,12 +288,13 @@ lemma NestedBalls.ratFuncValuation_algebraMap_polynomial (B : NestedBalls K)
   rw [Valuation.extendToLocalization_apply_map_apply]
   rfl
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma NestedBalls.ratFuncValuation_C (B : NestedBalls K) (hB : B.NoAlgLimit)
     (c : K) : B.ratFuncValuation hB (RatFunc.C c) = valuation K c := by
   rw [← RatFunc.algebraMap_C, B.ratFuncValuation_algebraMap_polynomial hB,
     B.stableVal_C hB]
 
-/-- `K(X)` with the eventual valuation is a valuative extension of `K`. -/
+/-- `K(X)` with the eventual valuation is a valuative extension of `K`. (Kuhlmann, Theorem 8.28) -/
 theorem NestedBalls.ratFuncValuativeExtension (B : NestedBalls K)
     (hB : B.NoAlgLimit) :
     letI := B.ratFuncValuativeRel hB
@@ -296,6 +308,7 @@ theorem NestedBalls.ratFuncValuativeExtension (B : NestedBalls K)
   rw [RatFunc.algebraMap_eq_C, B.ratFuncValuation_C, B.ratFuncValuation_C]
   exact (valuation K).vle_iff_le.symm
 
+/-- Helper for Kuhlmann Theorem 8.28. -/
 lemma NestedBalls.ratFuncValuation_eq_div (B : NestedBalls K) (hB : B.NoAlgLimit)
     (φ : RatFunc K) :
     B.ratFuncValuation hB φ =

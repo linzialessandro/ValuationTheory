@@ -31,6 +31,7 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K]
 variable {c : Set (MaxImm (K := K))}
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chain_vle_indep {A B : MaxImm (K := K)}
     (hA : A ∈ c) (hB : B ∈ c) (hc : IsChain (· ≤ ·) c)
     {x y : MaxAmbient K}
@@ -54,7 +55,7 @@ lemma chain_vle_indep {A B : MaxImm (K := K)}
     rw [← hx, ← hy]
     exact hv ⟨x, hxB⟩ ⟨y, hyB⟩
 
-/-- Valuative comparison on the union. -/
+/-- Valuative comparison on the union. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainVle (hc : IsChain (· ≤ ·) c)
     (x y : chainCarrier (K := K) c) : Prop :=
   let A := chainMem₂ hc x.2 y.2
@@ -62,6 +63,7 @@ noncomputable def chainVle (hc : IsChain (· ≤ ·) c)
   have hy : y.1 ∈ A.carrier := chainMem₂_right hc x.2 y.2
   (⟨x.1, hx⟩ : A.carrier) ≤ᵥ ⟨y.1, hy⟩
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainVle_iff_of_mem (hc : IsChain (· ≤ ·) c)
     {A : MaxImm (K := K)} (hA : A ∈ c)
     (x y : chainCarrier (K := K) c)
@@ -70,6 +72,7 @@ lemma chainVle_iff_of_mem (hc : IsChain (· ≤ ·) c)
   chain_vle_indep (chainMem₂_mem hc x.2 y.2) hA hc
     (chainMem₂_left hc x.2 y.2) (chainMem₂_right hc x.2 y.2) hx hy
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainVle_total (hc : IsChain (· ≤ ·) c)
     (x y : chainCarrier (K := K) c) :
     chainVle hc x y ∨ chainVle hc y x := by
@@ -81,6 +84,7 @@ lemma chainVle_total (hc : IsChain (· ≤ ·) c)
   · exact Or.inl ((chainVle_iff_of_mem hc hA x y hx hy).mpr h)
   · exact Or.inr ((chainVle_iff_of_mem hc hA y x hy hx).mpr h)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainVle_trans (hc : IsChain (· ≤ ·) c)
     {x y z : chainCarrier (K := K) c}
     (hxy : chainVle hc x y) (hyz : chainVle hc y z) :
@@ -95,6 +99,7 @@ lemma chainVle_trans (hc : IsChain (· ≤ ·) c)
   exact (chainVle_iff_of_mem hc hA x z hx hz).mpr
     (ValuativeRel.vle_trans hxy' hyz')
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainVle_add (hc : IsChain (· ≤ ·) c)
     {x y z : chainCarrier (K := K) c}
     (hxz : chainVle hc x z) (hyz : chainVle hc y z) :
@@ -116,6 +121,7 @@ lemma chainVle_add (hc : IsChain (· ≤ ·) c)
     Subtype.ext (chainAdd_eq_of_mem hc hA x y hx hy)
   rwa [this]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chain_mul_vle_left (hc : IsChain (· ≤ ·) c)
     {x y : chainCarrier (K := K) c} (hxy : chainVle hc x y)
     (z : chainCarrier (K := K) c) :
@@ -142,6 +148,7 @@ lemma chain_mul_vle_left (hc : IsChain (· ≤ ·) c)
     Subtype.ext (chainMul_eq_of_mem hc hA y z hy hz)
   rwa [hx', hy']
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chain_vle_mul_cancel (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     {x y z : chainCarrier (K := K) c}
     (hz0 : ¬ chainVle hc z (chainZero hne))
@@ -177,18 +184,21 @@ lemma chain_vle_mul_cancel (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
   exact (chainVle_iff_of_mem hc hA x y hx hy).mpr
     (ValuativeRel.vle_mul_cancel hz0' hmul')
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainVle_refl (hc : IsChain (· ≤ ·) c)
     (x : chainCarrier (K := K) c) : chainVle hc x x := by
   obtain ⟨A, hA, hx⟩ := mem_chainCarrier.mp x.2
   exact (chainVle_iff_of_mem hc hA x x hx hx).mpr
     (ValuativeRel.vle_refl _)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chain_vle_mul_comm (hc : IsChain (· ≤ ·) c)
     (x y : chainCarrier (K := K) c) :
     chainVle hc (chainMul hc x y) (chainMul hc y x) := by
   rw [chainMul_comm hc x y]
   exact chainVle_refl hc _
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chain_not_vle_one_zero (hc : IsChain (· ≤ ·) c)
     (hne : c.Nonempty) :
     ¬ chainVle hc (chainOne hne) (chainZero hne) := by
@@ -206,7 +216,7 @@ lemma chain_not_vle_one_zero (hc : IsChain (· ≤ ·) c)
   rw [hz, ho] at h'
   exact ValuativeRel.not_vle_one_zero h'
 
-/-- Valuative relation on a nonempty chain union. -/
+/-- Valuative relation on a nonempty chain union. (Kuhlmann, Lemma 8.20) -/
 @[reducible]
 noncomputable def chainValuativeRel (hc : IsChain (· ≤ ·) c)
     (hne : c.Nonempty) :

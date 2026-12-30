@@ -345,7 +345,7 @@ private lemma weakApproximation_finset_card {ι : Type*} :
       exact (hδ j hj).2 i his _ ((ht i his).2 j hj hij.symm)
 
 /-- **Weak Approximation** for a `Finset` of pairwise independent non-trivial valuations
-on a field `K` of arbitrary rank and characteristic. -/
+on a field `K` of arbitrary rank and characteristic. (Kuhlmann, Theorem 14.47) -/
 theorem weakApproximation_finset {ι : Type*} (s : Finset ι)
     (v : ι → ValuativeRel K)
     (hnt : ∀ i ∈ s, ¬ IsTrivial (v i))
@@ -356,7 +356,7 @@ theorem weakApproximation_finset {ι : Type*} (s : Finset ι)
   weakApproximation_finset_card s.card s rfl v hnt hind a γ hγ
 
 /-- **Weak Approximation** for a finite family of pairwise independent non-trivial valuations
-on a field `K` of arbitrary rank and characteristic. -/
+on a field `K` of arbitrary rank and characteristic. (Kuhlmann, Theorem 14.47) -/
 theorem weakApproximation {ι : Type*} [Finite ι] (v : ι → ValuativeRel K)
     (hnt : ∀ i, ¬ IsTrivial (v i))
     (hind : Pairwise (fun i j ↦ IsIndependent (v i) (v j)))

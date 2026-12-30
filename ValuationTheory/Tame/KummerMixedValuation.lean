@@ -80,6 +80,7 @@ private theorem valuation_tilde_g_lt {F : Type*} [Field F] [ValuativeRel F] [Cha
     rw [hne, Finset.sum_empty, map_zero, zero_pow hp1]
     exact pow_pos hvp0 _
 
+/-- Helper for Kuhlmann Lemma 13.22. -/
 theorem valuation_add_pow_sub_pow_sub_pow_mixed_lt {F : Type*} [Field F] [ValuativeRel F]
     [CharZero F] [CharP 𝓀[F] p] {x y : F}
     (hx : valuation F x ^ p < valuation F (p : F))
@@ -299,7 +300,8 @@ theorem valuation_mixed_sub_one_sub_pow_sub_lt {K L : Type*} [Field K] [Field L]
       (Valuation.map_sub_lt (valuation L) ha_lt_c hpc)
 
 /-- Corollary of `valuation_mixed_sub_one_sub_pow_sub_lt`:
-`v(ϑ - 1 - c) ^ p = v(a - c ^ p - p * c)` whenever `v(p) ^ p < v(a - c ^ p - p * c) ^ (p - 1)`. -/
+`v(ϑ - 1 - c) ^ p = v(a - c ^ p - p * c)` whenever `v(p) ^ p < v(a - c ^ p - p * c) ^ (p - 1)`.
+(Kuhlmann, Lemma 13.22) -/
 theorem valuation_mixed_sub_one_sub_pow_eq {K L : Type*} [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] [CharZero K] [CharP 𝓀[K] p]
     {a c : K} {ϑ : L} (hϑ : ϑ ^ p = algebraMap K L (1 + a))
@@ -316,6 +318,7 @@ theorem valuation_mixed_sub_one_sub_pow_eq {K L : Type*} [Field K] [Field L] [Al
 
 /-! ### Case 2: least element strictly above the bound -/
 
+/-- Helper for Kuhlmann Lemma 13.22. -/
 theorem ne_zero_of_prime_pow_lt {F : Type*} [Field F] [ValuativeRel F] [CharZero F]
     {x : F} (hlt : valuation F (p : F) ^ p < valuation F x ^ (p - 1)) : x ≠ 0 := by
   intro h0

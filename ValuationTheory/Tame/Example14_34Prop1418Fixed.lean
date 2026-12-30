@@ -43,6 +43,7 @@ local notation "K̃" => AlgebraicClosure K
 
 omit [ValuativeRel K] [ValuativeRel K̃] [ValuativeExtension K K̃]
   [Fact p.Prime] [CharP K p] in
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem mem_bot_algClosureEquiv_iff
     (M : IntermediateField K K̃) {x : AlgebraicClosure M} :
     x ∈ (⊥ : IntermediateField M (AlgebraicClosure M)) ↔
@@ -59,6 +60,7 @@ theorem mem_bot_algClosureEquiv_iff
 
 omit [ValuativeRel K] [ValuativeRel K̃] [ValuativeExtension K K̃]
   [Fact p.Prime] [CharP K p] in
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem artinSchreier_symm_algClosureEquiv
     (M : IntermediateField K K̃) {a : M} {ϑ : K̃}
     (hϑ : ϑ ^ p - ϑ = algebraMap M K̃ a) :
@@ -70,7 +72,7 @@ theorem artinSchreier_symm_algClosureEquiv
 
 omit [ValuativeRel K] [ValuativeExtension K K̃] in
 /-- Reverse immediacy transport: henselian `IsImmediateIn` implies fixed
-immediacy of the image generator. -/
+immediacy of the image generator. (Kuhlmann, Example 14.34) -/
 theorem isImmediateAdjoinFixed_of_isImmediateIn
     (M : IntermediateField K K̃)
     (hH : letI := fixedIntermediateValuativeRel (K := K) M; IsHenselian M)
@@ -147,6 +149,7 @@ theorem isImmediateAdjoinFixed_of_isImmediateIn
     (K := M) (L := N)).mpr hN
 
 omit [ValuativeRel K] [ValuativeExtension K K̃] hp in
+/-- Helper for Kuhlmann Example 14.34. -/
 theorem isIndependent_henselian_of_fixed
     (M : IntermediateField K K̃)
     (hH : letI := fixedIntermediateValuativeRel (K := K) M; IsHenselian M)

@@ -40,7 +40,7 @@ section RankOneCompletion
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
-/-- The completion of a rank-at-most-one field is rank-at-most-one. -/
+/-- The completion of a rank-at-most-one field is rank-at-most-one. (Kuhlmann, Example 14.34) -/
 theorem isRankLeOne_completion [IsRankLeOne K] : IsRankLeOne (Completion K) := by
   refine (isRankLeOne_iff_mulArchimedean (R := Completion K)).mpr ?_
   have : MulArchimedean (ValueGroupWithZero K) := inferInstance
@@ -378,7 +378,8 @@ theorem isHenselian_completion_of_isRankLeOne [IsRankLeOne K] :
     exact (heval ⟨a, haO⟩).trans hfa
   · rwa [mem_maximalIdeal_iff_valuation_lt_one]
 
-/-- The henselization of a rank-at-most-one field embeds into the completion. -/
+/-- The henselization of a rank-at-most-one field embeds into the completion.
+(Kuhlmann, Example 14.34) -/
 theorem exists_henselization_algHom_completion [IsRankLeOne K]
     (w : extensions K (AlgebraicClosure K)) :
     letI := henselizationValuativeRel w
@@ -388,7 +389,8 @@ theorem exists_henselization_algHom_completion [IsRankLeOne K]
   have := isHenselian_completion_of_isRankLeOne (K := K)
   exact (existsUnique_algHom_of_henselization (F := Completion K) w).exists
 
-/-- The base field is dense in its henselization when the valuation has rank at most one. -/
+/-- The base field is dense in its henselization when the valuation has rank at most one.
+(Kuhlmann, Example 14.34) -/
 theorem exists_henselization_sub_lt [IsRankLeOne K]
     (w : extensions K (AlgebraicClosure K)) (h : henselization w)
     (γ : (ValueGroupWithZero K)ˣ) :

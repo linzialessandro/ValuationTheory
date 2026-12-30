@@ -333,8 +333,12 @@ local notation "K̃" => AlgebraicClosure K
 /-- The splitting field of `f : K[X]` inside `AlgebraicClosure K` (Kuhlmann, §14.10, Thm 14.37). -/
 noncomputable def splittingFieldIn (f : K[X]) : IntermediateField K K̃ :=
   IntermediateField.adjoin K {α : K̃ | aeval α f = 0}
+
+/-- Helper for Kuhlmann Theorem 14.37. -/
 theorem mem_splittingFieldIn_of_aeval_eq_zero {f : K[X]} {α : K̃} (hα : aeval α f = 0) :
     α ∈ splittingFieldIn f := IntermediateField.subset_adjoin K {α : K̃ | aeval α f = 0} hα
+
+/-- Helper for Kuhlmann Theorem 14.37. -/
 theorem splittingFieldIn_le_iff {f : K[X]} {E : IntermediateField K K̃} :
     splittingFieldIn f ≤ E ↔ ∀ α : K̃, aeval α f = 0 → α ∈ E := IntermediateField.adjoin_le_iff
 

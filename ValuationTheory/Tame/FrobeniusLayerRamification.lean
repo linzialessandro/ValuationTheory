@@ -30,7 +30,7 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- Two values differ by a base value iff the Frobenius images do. -/
+/-- Two values differ by a base value iff the Frobenius images do. (Kuhlmann, Lemma 14.1) -/
 theorem valuation_coset_iff_frobeniusLayer
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L)
     {x y : IntermediateField.extendScalars hFL} (_hx : x ≠ 0) (_hy : y ≠ 0) :
@@ -193,7 +193,7 @@ theorem valuation_coset_iff_frobeniusLayer
     exact hval
 
 /-- Send a value-group class of `L / F` to the corresponding class of the
-Frobenius image. -/
+Frobenius image. (Kuhlmann, Lemma 14.1) -/
 noncomputable def frobeniusLayerQuotientMap
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     letI := algebraicClosureValuativeRel K
@@ -229,7 +229,7 @@ noncomputable def frobeniusLayerQuotientMap
         (valuation Lφ (extendScalarsFrobeniusEquiv (p := p) hFL x))
         ((valuation Lφ).ne_zero_iff.mpr hφ))
 
-/-- The Frobenius layer quotient map is injective. -/
+/-- The Frobenius layer quotient map is injective. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusLayerQuotientMap_injective
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     letI := algebraicClosureValuativeRel K
@@ -304,7 +304,7 @@ theorem frobeniusLayerQuotientMap_injective
   rw [← h1, ← h2, ← hv1, ← hv2]
   exact hqeq
 
-/-- The Frobenius layer quotient map is surjective. -/
+/-- The Frobenius layer quotient map is surjective. (Kuhlmann, Lemma 14.1) -/
 theorem frobeniusLayerQuotientMap_surjective
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :
     letI := algebraicClosureValuativeRel K
@@ -394,7 +394,7 @@ theorem frobeniusLayerQuotientMap_surjective
   rw [this, hqy]
 
 /-- Frobenius preserves the ramification index of a finite extension of
-intermediate fields. -/
+intermediate fields. (Kuhlmann, Lemma 14.1) -/
 theorem ramificationIdx_frobeniusImageOver
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L)
     [FiniteDimensional F (IntermediateField.extendScalars hFL)] :

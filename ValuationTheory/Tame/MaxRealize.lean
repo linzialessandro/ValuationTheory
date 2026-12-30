@@ -32,7 +32,7 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K]
 
 /-- Realize `L` inside the power-set ambient, extending the carrier of
-`A`. -/
+`A`. (Kuhlmann, Theorem 8.22) -/
 noncomputable def realizeMaxImm (A : MaxImm (K := K))
     {L : Type u} [Field L] [Algebra A.carrier L]
     [ValuativeRel L] [ValuativeExtension A.carrier L]
@@ -103,6 +103,7 @@ noncomputable def realizeMaxImm (A : MaxImm (K := K))
     valuativeExt := inferInstance
     immediate := himmN }
 
+/-- Helper for Kuhlmann Theorem 8.22. -/
 lemma subset_realizeMaxImm (A : MaxImm (K := K))
     {L : Type u} [Field L] [Algebra A.carrier L]
     [ValuativeRel L] [ValuativeExtension A.carrier L]

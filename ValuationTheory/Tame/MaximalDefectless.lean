@@ -32,7 +32,7 @@ universe u
 namespace ValuativeRel
 
 /-- Every finite extension of a spherically complete valued field admits a
-valuation basis. -/
+valuation basis. (Kuhlmann, Theorem 11.27) -/
 theorem exists_isValuationBasis_of_isSphericallyComplete
     {K L : Type u} [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]
@@ -66,7 +66,7 @@ theorem IsMaximalField.isDefectless (hK : IsMaximalField K) :
     IsDefectless K :=
   hK.isSphericallyComplete.isDefectless
 
-/-- Every maximal valued field is inseparably defectless. -/
+/-- Every maximal valued field is inseparably defectless. (Kuhlmann, Corollary 11.29) -/
 theorem IsMaximalField.isInseparablyDefectless (hK : IsMaximalField K) :
     IsInseparablyDefectless K := by
   have := hK.isDefectless

@@ -35,27 +35,28 @@ namespace ValuativeRel
 
 variable {K0 : Type u} [Field K0]
 
-/-- A `K0`-embedding of `AlgebraicClosure K0` into `AlgebraicClosure M`. -/
+/-- A `K0`-embedding of `AlgebraicClosure K0` into `AlgebraicClosure M`. (Kuhlmann, Lemma 14.26) -/
 noncomputable def algClosureLift
     (M : Type u) [Field M] [Algebra K0 M] :
     AlgebraicClosure K0 →ₐ[K0] AlgebraicClosure M :=
   IsAlgClosed.lift
 
 /-- Image of an intermediate field of `AlgebraicClosure K0 / K0` in
-`AlgebraicClosure M`. -/
+`AlgebraicClosure M`. (Kuhlmann, Lemma 14.26) -/
 noncomputable def mapIntermediate
     (M : Type u) [Field M] [Algebra K0 M]
     (K : IntermediateField K0 (AlgebraicClosure K0)) :
     IntermediateField K0 (AlgebraicClosure M) :=
   K.map (algClosureLift (K0 := K0) M)
 
-/-- Compositum of `M` with the image of `K` inside `AlgebraicClosure M`. -/
+/-- Compositum of `M` with the image of `K` inside `AlgebraicClosure M`. (Kuhlmann, Lemma 14.26) -/
 noncomputable def compositumInAlgClosure
     (M : Type u) [Field M] [Algebra K0 M]
     (K : IntermediateField K0 (AlgebraicClosure K0)) :
     IntermediateField M (AlgebraicClosure M) :=
   IntermediateField.adjoin M (mapIntermediate (K0 := K0) M K : Set (AlgebraicClosure M))
 
+/-- Helper for Kuhlmann Lemma 14.26. -/
 lemma finiteDimensional_compositumInAlgClosure
     (M : Type u) [Field M] [Algebra K0 M]
     (K : IntermediateField K0 (AlgebraicClosure K0))
@@ -94,7 +95,8 @@ lemma finiteDimensional_compositumInAlgClosure
   rw [← hEq]
   exact hfin
 
-/-- Pullback of the absolute valuation of `AlgebraicClosure M` along the lift. -/
+/-- Pullback of the absolute valuation of `AlgebraicClosure M` along the lift.
+(Kuhlmann, Lemma 14.26) -/
 @[instance_reducible]
 noncomputable def pulledValuativeRel
     (M : Type u) [Field M] [Algebra K0 M] [ValuativeRel M] [IsHenselian M] :
@@ -102,6 +104,7 @@ noncomputable def pulledValuativeRel
   letI := absoluteValuativeRel M
   ValuativeRel.comap (algClosureLift (K0 := K0) M).toRingHom
 
+/-- Helper for Kuhlmann Lemma 14.26. -/
 lemma pulledValuativeRel_eq
     [ValuativeRel K0] [IsHenselian K0]
     (M : Type u) [Field M] [Algebra K0 M] [ValuativeRel M] [IsHenselian M]
@@ -129,6 +132,7 @@ lemma pulledValuativeRel_eq
   let ww : extensions K0 (AlgebraicClosure K0) := ⟨w, hw⟩
   exact congrArg Subtype.val (defaultExtension_eq_of_isHenselian K0 ww).symm
 
+/-- Helper for Kuhlmann Lemma 14.26. -/
 lemma algClosureLift_vle_iff
     [ValuativeRel K0] [IsHenselian K0]
     (M : Type u) [Field M] [Algebra K0 M] [ValuativeRel M] [IsHenselian M]
@@ -403,7 +407,7 @@ theorem linearIndependent_lifted_valuationBasis
       (algClosureLift (K0 := K0) M).injective).mp h))).elim
 
 
-/-- The lifted valuation basis spans the compositum over `M`. -/
+/-- The lifted valuation basis spans the compositum over `M`. (Kuhlmann, Lemma 14.26) -/
 theorem span_lifted_valuationBasis_eq_compositum
     (M : Type u) [Field M] [Algebra K0 M]
     (K : IntermediateField K0 (AlgebraicClosure K0))

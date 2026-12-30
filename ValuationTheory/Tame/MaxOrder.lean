@@ -30,13 +30,13 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
-/-- Inclusion of carriers, as a map of subtypes. -/
+/-- Inclusion of carriers, as a map of subtypes. (Kuhlmann, Theorem 8.22) -/
 def MaxImm.incl {A B : MaxImm (K := K)} (h : A.carrier ⊆ B.carrier) :
     A.carrier → B.carrier :=
   fun x ↦ ⟨x.1, h x.2⟩
 
 /-- `A ≤ B` when the carrier of `A` embeds into the carrier of `B` as a
-valued `K`-algebra. -/
+valued `K`-algebra. (Kuhlmann, Theorem 8.22) -/
 def MaxImm.le (A B : MaxImm (K := K)) : Prop :=
   ∃ h : A.carrier ⊆ B.carrier,
     (∀ x y : A.carrier,
@@ -49,9 +49,11 @@ def MaxImm.le (A B : MaxImm (K := K)) : Prop :=
       (∀ x y : A.carrier,
         MaxImm.incl h x ≤ᵥ MaxImm.incl h y ↔ x ≤ᵥ y)
 
+/-- Helper for Kuhlmann Theorem 8.22. -/
 lemma MaxImm.le_refl (A : MaxImm (K := K)) : A.le A :=
   ⟨fun _ hx ↦ hx, fun _ _ ↦ rfl, fun _ _ ↦ rfl, fun _ ↦ rfl, fun _ _ ↦ Iff.rfl⟩
 
+/-- Helper for Kuhlmann Theorem 8.22. -/
 lemma MaxImm.le_trans {A B C : MaxImm (K := K)}
     (hAB : A.le B) (hBC : B.le C) : A.le C := by
   obtain ⟨hAB, haddAB, hmulAB, halgAB, hvAB⟩ := hAB

@@ -92,7 +92,7 @@ private lemma closedBall_mul_subset_of_closedBall_subset
   exact (Valuation.map_add_le_max' (valuation L) _ _).trans (max_le (hy'.trans hγb) hcb)
 
 /-- If `L/K` has a valuation basis and `(L, v)` is spherically complete, then `(K, v)` is
-spherically complete. -/
+spherically complete. (Kuhlmann, Corollary 6.10) -/
 theorem isSphericallyComplete_of_isValuationBasis_of_isSphericallyComplete
     {K L : Type u} [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L]

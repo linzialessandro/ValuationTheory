@@ -31,16 +31,17 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
-/-- Carrier of the union of a family of ambient extensions. -/
+/-- Carrier of the union of a family of ambient extensions. (Kuhlmann, Lemma 8.20) -/
 def chainCarrier (c : Set (MaxImm (K := K))) : Set (MaxAmbient K) :=
   ⋃ A ∈ c, A.carrier
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma mem_chainCarrier {c : Set (MaxImm (K := K))} {x : MaxAmbient K} :
     x ∈ chainCarrier c ↔ ∃ A ∈ c, x ∈ A.carrier :=
   by
     simp [chainCarrier, Set.mem_iUnion]
 
-/-- A member of a chain containing two given union elements. -/
+/-- A member of a chain containing two given union elements. (Kuhlmann, Lemma 8.20) -/
 lemma exists_mem_chain_of_pair {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c) :
@@ -53,48 +54,53 @@ lemma exists_mem_chain_of_pair {c : Set (MaxImm (K := K))}
   · obtain ⟨hsub, -⟩ := hBA
     exact ⟨A, hA, hxA, hsub hyB⟩
 
-/-- Choose a chain member containing a given union element. -/
+/-- Choose a chain member containing a given union element. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainMem {c : Set (MaxImm (K := K))}
     {x : MaxAmbient K} (hx : x ∈ chainCarrier c) :
     MaxImm (K := K) :=
   Classical.choose (mem_chainCarrier.mp hx)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMem_mem {c : Set (MaxImm (K := K))}
     {x : MaxAmbient K} (hx : x ∈ chainCarrier c) :
     chainMem hx ∈ c :=
   (Classical.choose_spec (mem_chainCarrier.mp hx)).1
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMem_carrier {c : Set (MaxImm (K := K))}
     {x : MaxAmbient K} (hx : x ∈ chainCarrier c) :
     x ∈ (chainMem hx).carrier :=
   (Classical.choose_spec (mem_chainCarrier.mp hx)).2
 
-/-- Choose a chain member containing two union elements. -/
+/-- Choose a chain member containing two union elements. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainMem₂ {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c) :
     MaxImm (K := K) :=
   Classical.choose (exists_mem_chain_of_pair hc hx hy)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMem₂_mem {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c) :
     chainMem₂ hc hx hy ∈ c :=
   (Classical.choose_spec (exists_mem_chain_of_pair hc hx hy)).1
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMem₂_left {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c) :
     x ∈ (chainMem₂ hc hx hy).carrier :=
   (Classical.choose_spec (exists_mem_chain_of_pair hc hx hy)).2.1
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMem₂_right {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c) :
     y ∈ (chainMem₂ hc hx hy).carrier :=
   (Classical.choose_spec (exists_mem_chain_of_pair hc hx hy)).2.2
 
-/-- Operations in a larger chain member agree with operations downstairs. -/
+/-- Operations in a larger chain member agree with operations downstairs. (Kuhlmann, Lemma 8.20) -/
 lemma chain_op_indep {c : Set (MaxImm (K := K))}
     {A B : MaxImm (K := K)} (hA : A ∈ c) (hB : B ∈ c)
     (hc : IsChain (· ≤ ·) c) {x y : MaxAmbient K}
@@ -128,6 +134,7 @@ lemma chain_op_indep {c : Set (MaxImm (K := K))}
       rfl
     rw [hB, hsum, hx, hy]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chain_mul_indep {c : Set (MaxImm (K := K))}
     {A B : MaxImm (K := K)} (hA : A ∈ c) (hB : B ∈ c)
     (hc : IsChain (· ≤ ·) c) {x y : MaxAmbient K}

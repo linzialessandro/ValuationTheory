@@ -30,6 +30,7 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma exists_mem_chain_of_triple {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y z : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c)
@@ -43,13 +44,14 @@ lemma exists_mem_chain_of_triple {c : Set (MaxImm (K := K))}
   · obtain ⟨hsub, -⟩ := hBA
     exact ⟨A, hA, hxA, hyA, hsub hzB⟩
 
-/-- A chosen chain member containing three union elements. -/
+/-- A chosen chain member containing three union elements. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainMem₃ {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y z : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c)
     (hz : z ∈ chainCarrier c) : MaxImm (K := K) :=
   Classical.choose (exists_mem_chain_of_triple hc hx hy hz)
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMem₃_mem {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y z : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c)
@@ -57,6 +59,7 @@ lemma chainMem₃_mem {c : Set (MaxImm (K := K))}
     chainMem₃ hc hx hy hz ∈ c :=
   (Classical.choose_spec (exists_mem_chain_of_triple hc hx hy hz)).1
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMem₃_fst {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y z : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c)
@@ -64,6 +67,7 @@ lemma chainMem₃_fst {c : Set (MaxImm (K := K))}
     x ∈ (chainMem₃ hc hx hy hz).carrier :=
   (Classical.choose_spec (exists_mem_chain_of_triple hc hx hy hz)).2.1
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMem₃_snd {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y z : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c)
@@ -71,6 +75,7 @@ lemma chainMem₃_snd {c : Set (MaxImm (K := K))}
     y ∈ (chainMem₃ hc hx hy hz).carrier :=
   (Classical.choose_spec (exists_mem_chain_of_triple hc hx hy hz)).2.2.1
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMem₃_thd {c : Set (MaxImm (K := K))}
     (hc : IsChain (· ≤ ·) c) {x y z : MaxAmbient K}
     (hx : x ∈ chainCarrier c) (hy : y ∈ chainCarrier c)
@@ -81,7 +86,7 @@ lemma chainMem₃_thd {c : Set (MaxImm (K := K))}
 variable {c : Set (MaxImm (K := K))} (hc : IsChain (· ≤ ·) c)
   (hne : c.Nonempty)
 
-/-- Addition on the union, computed in a member containing both summands. -/
+/-- Addition on the union, computed in a member containing both summands. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainAdd (x y : chainCarrier (K := K) c) :
     chainCarrier (K := K) c :=
   let A := chainMem₂ hc x.2 y.2
@@ -91,7 +96,7 @@ noncomputable def chainAdd (x y : chainCarrier (K := K) c) :
     mem_chainCarrier.mpr ⟨A, chainMem₂_mem hc x.2 y.2,
       (⟨x.1, hx⟩ + ⟨y.1, hy⟩ : A.carrier).2⟩⟩
 
-/-- Multiplication on the union. -/
+/-- Multiplication on the union. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainMul (x y : chainCarrier (K := K) c) :
     chainCarrier (K := K) c :=
   let A := chainMem₂ hc x.2 y.2
@@ -101,6 +106,7 @@ noncomputable def chainMul (x y : chainCarrier (K := K) c) :
     mem_chainCarrier.mpr ⟨A, chainMem₂_mem hc x.2 y.2,
       (⟨x.1, hx⟩ * ⟨y.1, hy⟩ : A.carrier).2⟩⟩
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainAdd_eq_of_mem {A : MaxImm (K := K)} (hA : A ∈ c)
     (x y : chainCarrier (K := K) c)
     (hx : x.1 ∈ A.carrier) (hy : y.1 ∈ A.carrier) :
@@ -109,6 +115,7 @@ lemma chainAdd_eq_of_mem {A : MaxImm (K := K)} (hA : A ∈ c)
   chain_op_indep (chainMem₂_mem hc x.2 y.2) hA hc
     (chainMem₂_left hc x.2 y.2) (chainMem₂_right hc x.2 y.2) hx hy
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainMul_eq_of_mem {A : MaxImm (K := K)} (hA : A ∈ c)
     (x y : chainCarrier (K := K) c)
     (hx : x.1 ∈ A.carrier) (hy : y.1 ∈ A.carrier) :
@@ -117,23 +124,25 @@ lemma chainMul_eq_of_mem {A : MaxImm (K := K)} (hA : A ∈ c)
   chain_mul_indep (chainMem₂_mem hc x.2 y.2) hA hc
     (chainMem₂_left hc x.2 y.2) (chainMem₂_right hc x.2 y.2) hx hy
 
-/-- A chosen member of a nonempty chain. -/
+/-- A chosen member of a nonempty chain. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainAny : MaxImm (K := K) :=
   Classical.choose hne
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainAny_mem : chainAny hne ∈ c :=
   Classical.choose_spec hne
 
-/-- Zero of the union. -/
+/-- Zero of the union. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainZero : chainCarrier (K := K) c :=
   ⟨((0 : (chainAny hne).carrier) : MaxAmbient K),
     mem_chainCarrier.mpr ⟨chainAny hne, chainAny_mem hne, (0 : (chainAny hne).carrier).2⟩⟩
 
-/-- One of the union. -/
+/-- One of the union. (Kuhlmann, Lemma 8.20) -/
 noncomputable def chainOne : chainCarrier (K := K) c :=
   ⟨((1 : (chainAny hne).carrier) : MaxAmbient K),
     mem_chainCarrier.mpr ⟨chainAny hne, chainAny_mem hne, (1 : (chainAny hne).carrier).2⟩⟩
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainZero_eq_of_mem (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     {A : MaxImm (K := K)} (hA : A ∈ c) :
     (chainZero hne).1 = ((0 : A.carrier) : MaxAmbient K) := by
@@ -154,6 +163,7 @@ lemma chainZero_eq_of_mem (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
         MaxAmbient K) = ((0 : A.carrier) : MaxAmbient K) := rfl
     simpa [chainZero, hval] using (congrArg Subtype.val h0).symm
 
+/-- Helper for Kuhlmann Lemma 8.20. -/
 lemma chainOne_eq_of_mem (hc : IsChain (· ≤ ·) c) (hne : c.Nonempty)
     {A : MaxImm (K := K)} (hA : A ∈ c) :
     (chainOne hne).1 = ((1 : A.carrier) : MaxAmbient K) := by

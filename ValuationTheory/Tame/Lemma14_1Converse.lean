@@ -33,7 +33,7 @@ namespace ValuativeRel
 
 variable {K : Type u} [Field K] [ValuativeRel K]
 
-/-- A finite intermediate field of degree one is defectless. -/
+/-- A finite intermediate field of degree one is defectless. (Kuhlmann, Lemma 14.1) -/
 theorem isDefectlessIn_of_intermediateField_finrank_eq_one
     (L : IntermediateField K (AlgebraicClosure K))
     [FiniteDimensional K L] (hdeg : Module.finrank K L = 1) :
@@ -58,7 +58,7 @@ theorem isDefectlessIn_of_intermediateField_finrank_eq_one
 variable {p : ℕ} [Fact p.Prime] [CharP K p]
 
 omit [ValuativeRel K] in
-/-- The zeroth iterate is the base field. -/
+/-- The zeroth iterate is the base field. (Kuhlmann, Lemma 14.1) -/
 theorem pthRootIterate_zero :
     pthRootIterate (K := K) (p := p) 0 = ⊥ := by
   ext x
@@ -70,7 +70,8 @@ theorem pthRootIterate_zero :
     rw [mem_pthRootIterate, pow_zero, pow_one]
     exact hx
 
-/-- Height at most one: the `p`-th root hypothesis already covers these fields. -/
+/-- Height at most one: the `p`-th root hypothesis already covers these fields.
+(Kuhlmann, Lemma 14.1) -/
 theorem IsDefectlessInPthRootField.isDefectlessIn_of_le_pthRootIterate_one
     (h : IsDefectlessInPthRootField (K := K) (p := p))
     (L : IntermediateField K (AlgebraicClosure K))
@@ -80,7 +81,7 @@ theorem IsDefectlessInPthRootField.isDefectlessIn_of_le_pthRootIterate_one
   h L (pthRootIterate_one (K := K) (p := p) ▸ hL)
 
 omit [ValuativeRel K] in
-/-- The `p`-th power of an element of `K^{1/p^{n+1}}` lies in `K^{1/p^n}`. -/
+/-- The `p`-th power of an element of `K^{1/p^{n+1}}` lies in `K^{1/p^n}`. (Kuhlmann, Lemma 14.1) -/
 theorem pow_mem_pthRootIterate_of_mem_succ {n : ℕ}
     {x : AlgebraicClosure K}
     (hx : x ∈ pthRootIterate (K := K) (p := p) (n + 1)) :
@@ -92,7 +93,7 @@ theorem pow_mem_pthRootIterate_of_mem_succ {n : ℕ}
 
 omit [ValuativeRel K] in
 /-- An element of a field inside `K^{1/p^{n+1}}` has `p`-th power in the
-intersection with `K^{1/p^n}`. -/
+intersection with `K^{1/p^n}`. (Kuhlmann, Lemma 14.1) -/
 theorem pow_mem_inf_pthRootIterate
     (L : IntermediateField K (AlgebraicClosure K)) {n : ℕ}
     (hL : L ≤ pthRootIterate (K := K) (p := p) (n + 1))

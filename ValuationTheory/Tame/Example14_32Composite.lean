@@ -86,6 +86,7 @@ private theorem example14_32_pow_mem_and_purelyInsep
   obtain ⟨c, hc⟩ := hpow r
   exact ⟨1, c, by simpa [pow_one] using hc.symm⟩
 
+/-- Helper for Kuhlmann Example 14.32. -/
 noncomputable def example14_32_coarsenSubgroup {A B : Type u} [Field A] [Field B]
     [Algebra A B] (vA wA : ValuativeRel A) (hA : IsCoarsening vA wA)
     (vB : ValuativeRel B) (hv : letI := vA; letI := vB; ValuativeExtension A B) :
@@ -111,6 +112,7 @@ noncomputable def example14_32_coarsenSubgroup {A B : Type u} [Field A] [Field B
         rintro γ ⟨β, hβ, h1, h2⟩
         exact ⟨β, hβ, h2, by simpa using h1⟩ }
 
+/-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_coarsenSubgroup_valuativeExtension {A B : Type u}
     [Field A] [Field B] [Algebra A B]
     (vA wA : ValuativeRel A) (hA : IsCoarsening vA wA)
@@ -172,7 +174,7 @@ private theorem example14_32_mem_integer_ofValuation_iff {F : Type*} [Field F]
   rw [map_one, ValuationSubring.valuation_le_one_iff]
 
 /-- The valuation subring of the `wx`-residue field `𝓀[F]` induced by a finer valuative
-relation `w` with `IsCoarsening w wx`. -/
+relation `w` with `IsCoarsening w wx`. (Kuhlmann, Example 14.32) -/
 noncomputable def example14_32_residueValuationSubring {F : Type u} [Field F]
     (w wx : ValuativeRel F) (_h : IsCoarsening w wx) :
     letI := wx; ValuationSubring 𝓀[F] :=
@@ -228,7 +230,7 @@ noncomputable def example14_32_residueValuationSubring {F : Type u} [Field F]
           simpa [mul_inv_cancel₀ hx0] using h1 }
 
 /-- The valuative relation on the `wx`-residue field `𝓀[F]` induced by `w` when
-`IsCoarsening w wx`. -/
+`IsCoarsening w wx`. (Kuhlmann, Example 14.32) -/
 @[instance_reducible]
 noncomputable def example14_32_residueValuativeRel {F : Type u} [Field F]
     (w wx : ValuativeRel F) (h : IsCoarsening w wx) :
@@ -255,7 +257,7 @@ private theorem example14_32_vle_one_of_residue_mem {F : Type u} [Field F]
   simpa [sub_add_cancel] using w.vle_add hsub hu_w
 
 /-- Every finer valuation `w` with coarsening `wx` is recovered as the composition of `wx`
-with the induced valuative relation on `𝓀[F]`. -/
+with the induced valuative relation on `𝓀[F]`. (Kuhlmann, Example 14.32) -/
 theorem example14_32_eq_composeValuativeRel {F : Type u} [Field F]
     (w wx : ValuativeRel F) (h : IsCoarsening w wx) :
     w = composeValuativeRel wx (example14_32_residueValuativeRel w wx h) := by
@@ -284,7 +286,7 @@ theorem example14_32_eq_composeValuativeRel {F : Type u} [Field F]
           (example14_32_residueValuationSubring w wx h) _).mp hres)
 
 /-- Compatible coarsenings of a valuative extension induce a valuative extension on the
-coarsened residue fields. -/
+coarsened residue fields. (Kuhlmann, Example 14.32) -/
 theorem example14_32_residueValuativeRel_valuativeExtension {A B : Type u}
     [Field A] [Field B] [Algebra A B]
     (vA wA : ValuativeRel A) (hA : IsCoarsening vA wA)
@@ -407,7 +409,7 @@ theorem example14_32_xadic_residue_isPurelyInseparable {η ϑ : Kbar}
 
 omit hp [CharP k p] in
 /-- Coarsening an extension of `v = v_x ∘ v_t` on `K₁⟮ϑ⟯` yields an extension of the
-`x`-adic valuation `v_x` on `K₁⟮ϑ⟯`. -/
+`x`-adic valuation `v_x` on `K₁⟮ϑ⟯`. (Kuhlmann, Example 14.32) -/
 noncomputable def example14_32_coarsen_extension {ϑ : Kbar}
     (w : letI := example14_32ValuativeRel k; extensions K₁ K₁⟮ϑ⟯) :
     letI := ratFuncValuativeRel K₀
@@ -420,7 +422,7 @@ noncomputable def example14_32_coarsen_extension {ϑ : Kbar}
       (ratFuncValuativeRel K₀) (isCoarsening_example14_32 k) w.1 w.2⟩
 
 omit hp [CharP k p] in
-/-- `example14_32_coarsen_extension w` is a coarsening of `w`. -/
+/-- `example14_32_coarsen_extension w` is a coarsening of `w`. (Kuhlmann, Example 14.32) -/
 theorem example14_32_isCoarsening_coarsen_extension {ϑ : Kbar}
     (w : letI := example14_32ValuativeRel k; extensions K₁ K₁⟮ϑ⟯) :
     IsCoarsening w.1 (example14_32_coarsen_extension w).1 :=
