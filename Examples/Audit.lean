@@ -187,6 +187,12 @@ public import ValuationTheory.Tame.Corollary13_41
 public import ValuationTheory.Tame.Corollary13_49Convex
 public import ValuationTheory.Tame.Corollary13_49Extend
 public import ValuationTheory.Tame.Corollary13_49
+public import ValuationTheory.Henselian.CoarseningOrder
+public import ValuationTheory.Henselian.WeakApproximation
+public import ValuationTheory.Henselian.Theorem9_44
+public import ValuationTheory.Henselian.CoreValuationHelpers
+public import ValuationTheory.Henselian.CoreValuation
+public import ValuationTheory.Henselian.HenselianPart
 
 /-!
 # Axiom audit for the worked examples
@@ -1897,3 +1903,54 @@ open ValuativeExtension in
 #print axioms ValuativeRel.extend_functionField_of_le
 #print axioms ValuativeRel.cofinal_of_out_convexHull
 #print axioms ValuativeRel.corollary13_49
+
+
+-- Kuhlmann §§9.13–9.14: Coarsening order, weak approximation, Thm 9.44, Cor 9.45, core, Lemmas 9.46–9.49, henselian part
+#print axioms ValuativeRel.ofValuationSubring_vle_one_iff
+#print axioms ValuativeRel.ofValuationSubring_vle_iff
+#print axioms ValuativeRel.integer_ofValuationSubring
+#print axioms ValuativeRel.ofValuationSubring_integer
+#print axioms ValuativeRel.mem_integer_iff_vle_one
+#print axioms ValuativeRel.mem_integer_ofValuationSubring_iff
+#print axioms ValuativeRel.isCoarsening_iff_integer_le
+#print axioms ValuativeRel.isCoarsening_iff_vle_one
+#print axioms ValuativeRel.isCoarsening_trans
+#print axioms ValuativeRel.isCoarsening_antisymm
+#print axioms ValuativeRel.isCoarsening_total
+#print axioms ValuativeRel.isTrivial_iff_integer_eq_top
+#print axioms ValuativeRel.isTrivial_of_isCoarsening
+#print axioms ValuativeRel.isCoarsening_finestCommonCoarsening_left
+#print axioms ValuativeRel.isCoarsening_finestCommonCoarsening_right
+#print axioms ValuativeRel.finestCommonCoarsening_isCoarsening
+#print axioms ValuativeRel.isIndependent_iff_isTrivial_finestCommonCoarsening
+#print axioms ValuativeRel.finestCommonCoarsening_comm
+#print axioms ValuativeRel.mem_integer_coarseningInf_iff
+#print axioms ValuativeRel.isCoarsening_coarseningInf
+#print axioms ValuativeRel.coarseningInf_isCoarsening
+#print axioms ValuativeRel.valuation_lt_one_iff_eq_zero_or_inv_not_mem
+#print axioms ValuativeRel.valuation_lt_one_coarseningInf_iff
+#print axioms ValuativeRel.mem_maximalIdeal_coarseningInf_iff
+#print axioms ValuativeRel.mem_integer_coarseningSup_iff
+#print axioms ValuativeRel.isCoarsening_coarseningSup
+#print axioms ValuativeRel.coarseningSup_isCoarsening
+#print axioms ValuativeRel.isCoarsening_coarseningSup_of
+#print axioms ValuativeRel.exists_val_lt_and_one_lt_of_isIndependent
+#print axioms ValuativeRel.exists_val_sub_lt_of_isIndependent
+#print axioms ValuativeRel.theorem9_44
+#print axioms ValuativeRel.corollary9_45
+#print axioms ValuativeRel.isCoarsening_coreValuativeRel
+#print axioms ValuativeRel.coreValuativeRel_isCoarsening_of_isSepClosed
+#print axioms ValuativeRel.isSepClosed_of_ringEquiv
+#print axioms ValuativeRel.isSepClosed_residueField_of_isSepClosed
+#print axioms ValuativeRel.lemma9_46
+#print axioms ValuativeRel.lemma9_47
+#print axioms ValuativeRel.lemma9_48
+#print axioms ValuativeRel.trivialValuativeRel_mem_uniqExtFamily
+#print axioms ValuativeRel.isCoarsening_uniqExtSup
+#print axioms ValuativeRel.exists_isCoarsening_mem_extensions
+#print axioms ValuativeRel.lemma9_49_unique
+#print axioms ValuativeRel.lemma9_49_finestCommonCoarsening
+#print axioms ValuativeRel.lemma9_49_independent
+#print axioms ValuativeRel.isCoarsening_henselianPart
+#print axioms ValuativeRel.isHenselian_henselianPart
+#print axioms ValuativeRel.henselianPart_isCoarsening_of_isHenselian

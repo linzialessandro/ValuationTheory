@@ -36,7 +36,7 @@ is the subgroup index of the image of `(ValueGroupWithZero K)ˣ` under
 | --- | --- | --- |
 | Fundamental inequality | `ramificationIdx_mul_inertiaDeg_le_finrank` (`fundamental_inequality`), `valuation_independence`, `IsImmediate` | §6.1, Lemmas 6.12–6.13 |
 | Complete discrete equality | `ramificationIdx_mul_inertiaDeg_eq_finrank`, `span_eq_top_of_completeSpace` | Ch. 6 / Ch. 9 |
-| Henselian fields & henselization | `isHenselian_iff_hasUniqueExtensions`, `ValuativeRel.henselization`, `henselization_isHenselian`, `IsHenselization` | §6.5, §7.1, §7.8, Thm 9.1(3)/(4) |
+| Henselian fields, henselization, core & henselian part | `isHenselian_iff_hasUniqueExtensions`, `ValuativeRel.henselization`, `theorem9_44`, `corollary9_45`, `coreValuativeRel`, `lemma9_46`–`lemma9_49_independent`, `henselianPart` | §6.5, §7.1, §7.8, Thm 9.1(3)/(4), §§9.13–9.14 (9.44–9.49) |
 | Ostrowski's sum | `sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank` (`∑ w, e(w) f(w) ≤ [L:K]`) | §7.9, Thm 7.49, Cor 7.50 |
 | Defect & Lemma of Ostrowski | `ValuativeRel.defect`, `exists_finrank_eq_pow_mul_of_isHenselian`, `exists_defect_eq_pow`, `IsDefectless.of_charZero_residueField` | Ch. 11, Lemmas 11.1–11.25, Thm 11.23 |
 | Ramification theory | Inertia/ramification groups and fields `Z, T, V`; `absoluteInertiaField` (`K^i`), `absoluteRamificationField` (`K^r`) | §7.1–7.5, §7.7, Thms 7.13, 7.16, 7.19, 7.27 |
