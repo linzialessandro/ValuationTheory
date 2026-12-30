@@ -412,7 +412,8 @@ theorem IsSphericallyComplete.of_finiteDimensional
   have hspan := span_eq_top_of_maximal_valuationIndependent hK hb hmax
   exact isSphericallyComplete_of_valuationIndependent_span hK hb hspan
 
-/-- Finite extensions of maximal valued fields are maximal. (Kuhlmann, Lemma 6.13) -/
+/-- Finite extensions of maximal valued fields are maximal.
+(Kuhlmann, Theorem 11.27 and Theorem 8.28) -/
 theorem IsMaximalField.of_finiteDimensional
     [FiniteDimensional K L]
     (hK : IsMaximalField K) :

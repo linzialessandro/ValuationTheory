@@ -241,7 +241,7 @@ theorem IsAdditivePolynomial.eval_add [CommSemiring R] [Fact p.Prime] [CharP R p
     {f : R[X]} (hf : IsAdditivePolynomial p f) (x y : R) : f.eval (x + y) = f.eval x + f.eval y :=
   hf.1.eval_add x y
 
-/-- Kuhlmann, Lemma 12.26. -/
+/-- Kuhlmann, §13.11. -/
 theorem IsAdditivePolynomial.aeval_add [CommSemiring R] [CommSemiring S] [Algebra R S]
     [Fact p.Prime] [CharP S p] {f : R[X]} (hf : IsAdditivePolynomial p f) (x y : S) :
     aeval (x + y) f = aeval x f + aeval y f := by

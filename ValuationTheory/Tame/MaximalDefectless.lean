@@ -66,7 +66,7 @@ theorem IsMaximalField.isDefectless (hK : IsMaximalField K) :
     IsDefectless K :=
   hK.isSphericallyComplete.isDefectless
 
-/-- Every maximal valued field is inseparably defectless. (Kuhlmann, Lemma 14.1) -/
+/-- Every maximal valued field is inseparably defectless. (Kuhlmann, Corollary 11.29) -/
 theorem IsMaximalField.isInseparablyDefectless (hK : IsMaximalField K) :
     IsInseparablyDefectless K := by
   have := hK.isDefectless

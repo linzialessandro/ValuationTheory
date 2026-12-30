@@ -84,7 +84,7 @@ instance (A : MaxImm (K := K)) : ValuativeRel A.carrier := A.valuationRel
 instance (A : MaxImm (K := K)) : ValuativeExtension K A.carrier :=
   A.valuativeExt
 
-/-- Kuhlmann, Theorem 7.42. -/
+/-- Kuhlmann, §8.5, Lemma 8.21 and Theorem 8.22. -/
 lemma isImmediate (A : MaxImm (K := K)) : IsImmediate K A.carrier :=
   A.immediate
 

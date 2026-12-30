@@ -42,7 +42,7 @@ lemma eq_bot_of_surjective_algebraMap
   obtain ⟨c, hc⟩ := h ⟨x, hx⟩
   exact mem_bot.mpr ⟨c, congrArg Subtype.val hc⟩
 
-/-- A maximal valued field is henselian. (Kuhlmann, Corollary 14.43) -/
+/-- A maximal valued field is henselian. (Kuhlmann, Corollary 11.29) -/
 theorem IsMaximalField.isHenselian (hK : IsMaximalField K) :
     IsHenselian K := by
   let w := defaultExtension K
@@ -54,7 +54,8 @@ theorem IsMaximalField.isHenselian (hK : IsMaximalField K) :
     eq_bot_of_surjective_algebraMap hsurj
   exact (isHenselian_iff_henselization_eq_bot w).mpr hbot
 
-/-- A maximal valued field is algebraically maximal. (Kuhlmann, Lemma 13.37) -/
+/-- A maximal valued field is algebraically maximal.
+(Kuhlmann, Corollaries 11.29 and 11.31) -/
 theorem IsMaximalField.isAlgebraicallyMaximal
     (hK : IsMaximalField K) :
     haveI := hK.isHenselian

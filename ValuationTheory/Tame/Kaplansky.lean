@@ -181,12 +181,12 @@ theorem satisfiesHypothesisA_of_ringExpChar_eq_one (h : ringExpChar 𝓀[K] = 1)
     SatisfiesHypothesisA K :=
   isKaplanskyField_iff_satisfiesHypothesisA.mp (isKaplanskyField_of_ringExpChar_eq_one h)
 
-/-- Kuhlmann, Lemma 13.6. -/
+/-- Kuhlmann, §13.11. -/
 theorem IsKaplanskyField.exists_pow_eq (h : IsKaplanskyField K) (γ : (ValueGroupWithZero K)ˣ) :
     ∃ δ : (ValueGroupWithZero K)ˣ, δ ^ ringExpChar 𝓀[K] = γ :=
   h.1 γ
 
-/-- Kuhlmann, Lemma 13.6. -/
+/-- Kuhlmann, §13.11. -/
 theorem IsKaplanskyField.perfectField_residueField (h : IsKaplanskyField K) :
     PerfectField 𝓀[K] :=
   h.2.1

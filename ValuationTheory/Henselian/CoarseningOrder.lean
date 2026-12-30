@@ -200,7 +200,7 @@ def finestCommonCoarseningSubring (v₁ v₂ : ValuativeRel K) : ValuationSubrin
     (fun _ hx ↦ Subring.subset_closure (Or.inl hx))
 
 /-- The finest common coarsening of two valuative relations `v₁` and `v₂`.
-(Kuhlmann, Corollary 9.45) -/
+(Kuhlmann, §§9.13–9.14) -/
 @[instance_reducible]
 def finestCommonCoarsening (v₁ v₂ : ValuativeRel K) : ValuativeRel K :=
   ofValuationSubring (finestCommonCoarseningSubring v₁ v₂)
