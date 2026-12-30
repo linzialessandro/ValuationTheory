@@ -1394,6 +1394,14 @@ General field-theoretic results (Mathlib-upstream candidates) used in §§14.13�
 - `not_charP_dvd_finrank_of_isSepClosed`, `not_odd_prime_dvd_finrank_of_isSepClosed`, `not_isSquare_neg_one_of_finrank_two_of_isSepClosed` (`ValuationTheory/FieldTheory/ArtinSchreierCyclic.lean`)
 - `finrank_eq_two_of_isGalois_of_isSepClosed`, `isSemireal_of_isGalois_of_isSepClosed`, `isRealClosed_of_isGalois_of_isSepClosed`, `charZero_of_isSepClosed`, `isRealClosed_of_isSepClosed`, `isAlgClosed_of_isSepClosed_of_finiteDimensional`, `finrank_eq_two_of_isSepClosed`, `exists_sq_eq_neg_one_adjoin_eq_top_of_isSepClosed`, `artinSchreier_of_isSepClosed`, `not_isSepClosed_of_isAlgClosed_of_one_lt_finrank`, `artinSchreier_of_isAlgClosed`, `isRealClosed_of_isAlgClosed`, `finrank_eq_two_of_isAlgClosed`, `artinSchreier_algebraicClosure` (`ValuationTheory/FieldTheory/ArtinSchreierRealClosed.lean`)
 
+### Theorem 14.47
+
+- `IsHenselianByFinite`, `IsCompatibleWithOrder`, `theorem14_47`, `isRealClosed_and_isAlgClosed_henselianPart`, `henselization_eq_adjoin_sqrt_neg_one`, `natCard_extensions_henselization_eq_two`, `isDefectless_henselization_of_mem_extensions`, `isAlgClosed_residueField_of_between_henselianPart`, `isRealClosed_residueField_iff_isCoarsening_core` (`ValuationTheory/Tame/Theorem14_47.lean`, `Theorem14_47Core.lean`, `Theorem14_47Helpers.lean`, `Theorem14_47Residue.lean`; arbitrary-rank finite Weak Approximation in `ValuationTheory/Henselian/WeakApproximationFinite.lean`: `weakApproximation_finset`, `weakApproximation`). Note: the printed text says 'finest'; with `≤` meaning coarser-than, the proof gives that `v_c^K` is the coarsest such coarsening; we state the equivalence.
+
+### Corollary 14.48
+
+- `corollary14_48` (`ValuationTheory/Tame/Theorem14_47.lean`)
+
 ### Theorem 14.51
 
 - `charZero_residueField_of_isSemireal`, `isTameField_of_finiteDimensional_isTameField`, `theorem14_51` (`ValuationTheory/Tame/Theorem14_51.lean`)
