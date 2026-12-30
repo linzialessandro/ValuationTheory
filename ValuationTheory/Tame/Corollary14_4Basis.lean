@@ -34,13 +34,11 @@ section
 variable {K : Type u} [Field K] [ValuativeRel K] {p : ℕ} [Fact p.Prime] [CharP K p]
 
 omit [ValuativeRel K] [Fact p.Prime] [CharP K p] in
-
 /-- Kuhlmann, Corollary 14.4. -/
 def pBasisMonom {ν : ℕ} (a : Fin ν → K) (k : Fin (p ^ ν)) : K :=
   ∏ j : Fin ν, a j ^ ((k.1 / p ^ j.1) % p)
 
 omit [ValuativeRel K] [CharP K p] in
-
 /-- Kuhlmann, Corollary 14.4. -/
 lemma pBasisMonom_snoc {ν : ℕ} (a : Fin ν → K) (b : K) (k : Fin (p ^ (ν + 1))) :
     pBasisMonom (p := p) (Fin.snoc a b) k =
@@ -72,7 +70,6 @@ lemma pBasisMonom_snoc {ν : ℕ} (a : Fin ν → K) (b : K) (k : Fin (p ^ (ν +
   · exact congrArg (b ^ ·) (Nat.mod_eq_of_lt hlt)
 
 omit [ValuativeRel K] in
-
 /-- Kuhlmann, Corollary 14.4. -/
 lemma pBasisMonom_indep_iff {ν : ℕ} (a : Fin ν → K) :
     (∀ c : Fin (p ^ ν) → K,
@@ -110,7 +107,6 @@ lemma pBasisMonom_indep_iff {ν : ℕ} (a : Fin ν → K) :
     exact one_ne_zero h1
 
 omit [ValuativeRel K] in
-
 /-- Kuhlmann, Corollary 14.4. -/
 lemma pBasisMonom_adjoin_basis {ν : ℕ} (a : Fin ν → K)
     (hli : LinearIndependent (pthPowers K p) (pBasisMonom (p := p) a)) :

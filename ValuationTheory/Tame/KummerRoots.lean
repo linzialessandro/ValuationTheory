@@ -66,7 +66,6 @@ theorem valuation_natCast_prime_pos [CharZero K] : 0 < valuation K (p : K) :=
   zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr (Nat.cast_ne_zero.mpr hp.out.ne_zero))
 
 omit hp in
-
 /-- Helper for Kuhlmann Lemma 9.35. -/
 theorem valuation_natCast_prime_lt_one [CharP 𝓀[K] p] : valuation K (p : K) < 1 := by
   have hpO : (p : K) ∈ 𝒪[K] := by simp
@@ -91,7 +90,6 @@ theorem kummer_root_facts [CharZero K] [CharP 𝓀[K] p] {c : K} (hc : c ^ (p - 
   exact (one_le_pow₀ h).not_gt (hv ▸ valuation_natCast_prime_lt_one)
 
 omit hp in
-
 /-- Helper for Kuhlmann Lemma 9.35. -/
 theorem valuation_lt_one_of_pow_lt_one' {G : Type*} [LinearOrderedCommGroupWithZero G]
     {x : G} {n : ℕ} (h : x ^ n < 1) : x < 1 :=
@@ -156,7 +154,6 @@ theorem kummerG_map [CharZero K] [CharP 𝓀[K] p] {c : K} (hc : c ^ (p - 1) = -
   exact kummerG_coeff_mem hc n
 
 omit hp in
-
 /-- Helper for Kuhlmann Lemma 9.35. -/
 theorem div_mem_integer_of_valuation_le {b d : K} (hb : valuation K b ≤ valuation K d) :
     b / d ∈ 𝒪[K] := by

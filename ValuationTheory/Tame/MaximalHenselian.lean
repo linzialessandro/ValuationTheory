@@ -33,7 +33,6 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K]
 
 omit [ValuativeRel K] in
-
 /-- Helper for Kuhlmann Corollary 11.29. -/
 lemma eq_bot_of_surjective_algebraMap
     {L : IntermediateField K (AlgebraicClosure K)}

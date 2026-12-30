@@ -75,14 +75,12 @@ theorem artinSchreierPoly_natDegree {R : Type*} [CommRing R] [Nontrivial R] (a :
   · rw [natDegree_C, natDegree_X_pow_sub_X hp.out.one_lt]; exact hp.out.pos
 
 omit hp in
-
 /-- Helper for Kuhlmann Lemma 13.15. -/
 theorem artinSchreierPoly_derivative {R : Type*} [CommRing R] [CharP R p] (a : R) :
     derivative (artinSchreierPoly p a) = -1 := by
   simp [artinSchreierPoly, derivative_sub, derivative_X_pow]
 
 omit hp in
-
 /-- Helper for Kuhlmann Lemma 13.15. -/
 theorem artinSchreierPoly_separable {R : Type*} [CommRing R] [CharP R p] (a : R) :
     (artinSchreierPoly p a).Separable := by

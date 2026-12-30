@@ -80,7 +80,6 @@ noncomputable def frobeniusImageElt
   ((frobeniusImageEquiv L hL x : frobeniusImage L hL) : K)
 
 omit [ValuativeRel K] in
-
 /-- Helper for Kuhlmann Lemma 14.1. -/
 theorem frobeniusImageElt_eq
     (L : IntermediateField K (AlgebraicClosure K))

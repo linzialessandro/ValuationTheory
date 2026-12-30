@@ -66,7 +66,7 @@ noncomputable def frobeniusEquivPthPowers : K ≃+* pthPowers K p :=
     obtain ⟨y, hy⟩ := RingHom.mem_fieldRange.mp hx
     exact ⟨y, Subtype.ext hy⟩
 
-/-- Helper for Kuhlmann §14.2.. -/
+/-- Helper for Kuhlmann §14.2. -/
 @[simp]
 theorem frobeniusEquivPthPowers_apply (x : K) :
     (frobeniusEquivPthPowers (K := K) (p := p) x : K) = x ^ p :=

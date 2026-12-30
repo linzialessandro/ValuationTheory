@@ -202,7 +202,6 @@ noncomputable def adjoinAlgClosureEquiv
       simp))
 
 omit [ValuativeRel K̃] [Fact p.Prime] [CharP K p] in
-
 /-- Helper for Kuhlmann Example 14.34. -/
 theorem adjoinAlgClosureEquiv_apply
     (M : IntermediateField K K̃) (η : K̃)

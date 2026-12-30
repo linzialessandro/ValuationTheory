@@ -182,7 +182,6 @@ def HasNoIndependentArtinSchreierDefectFixed
     ¬ IsIndependentArtinSchreierDefectFixed p ϑ
 
 omit [ValuativeRel K] [ValuativeExtension K K̃] [Fact p.Prime] [CharP K p] in
-
 /-- Kuhlmann, Example 14.34. -/
 theorem distanceOver_bot_eq_distance (a : K̃) :
     distanceOver (⊥ : IntermediateField K K̃) a = distance (K := K) a := by

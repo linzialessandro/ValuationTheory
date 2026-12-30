@@ -305,7 +305,6 @@ private theorem example14_32_residueField_map_comp
           (algebraMap 𝒪[A] 𝒪[C]) x).symm))
 
 omit [CharP k p] in
-
 /-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_xadic_theta_mul_X_mem_integer_adjoin {η ϑ : Kbar}
     (hη : η ^ p = algebraMap K₁ Kbar (algebraMap K₀ K₁ (algebraMap (RatFunc k) K₀ RatFunc.X⁻¹)))
@@ -329,7 +328,6 @@ theorem example14_32_xadic_theta_mul_X_mem_integer_adjoin {η ϑ : Kbar}
   exact mem_integer_iff_valuation_le_one.mpr hvYL.le
 
 omit [CharP k p] in
-
 /-- Helper for Kuhlmann Example 14.32. -/
 theorem example14_32_xadic_residue_theta_mul_X_pow_adjoin {η ϑ : Kbar}
     (hη : η ^ p = algebraMap K₁ Kbar (algebraMap K₀ K₁ (algebraMap (RatFunc k) K₀ RatFunc.X⁻¹)))

@@ -43,7 +43,6 @@ local notation "K̃" => AlgebraicClosure K
 
 omit [ValuativeRel K] [ValuativeRel K̃] [ValuativeExtension K K̃]
   [Fact p.Prime] [CharP K p] in
-
 /-- Helper for Kuhlmann Example 14.34. -/
 theorem mem_bot_algClosureEquiv_iff
     (M : IntermediateField K K̃) {x : AlgebraicClosure M} :
@@ -61,7 +60,6 @@ theorem mem_bot_algClosureEquiv_iff
 
 omit [ValuativeRel K] [ValuativeRel K̃] [ValuativeExtension K K̃]
   [Fact p.Prime] [CharP K p] in
-
 /-- Helper for Kuhlmann Example 14.34. -/
 theorem artinSchreier_symm_algClosureEquiv
     (M : IntermediateField K K̃) {a : M} {ϑ : K̃}
@@ -151,7 +149,6 @@ theorem isImmediateAdjoinFixed_of_isImmediateIn
     (K := M) (L := N)).mpr hN
 
 omit [ValuativeRel K] [ValuativeExtension K K̃] hp in
-
 /-- Helper for Kuhlmann Example 14.34. -/
 theorem isIndependent_henselian_of_fixed
     (M : IntermediateField K K̃)

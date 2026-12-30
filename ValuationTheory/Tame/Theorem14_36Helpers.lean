@@ -372,7 +372,6 @@ theorem exists_immediate_pthRoot_of_not_isDefectlessIn
           (ringExpChar_residueField (K := E) (p := p)) hdegM).not.mp hdefM)筺ｩ
 
 omit [ValuativeRel K] [IsHenselian K] hp [CharP K p] in
-
 /-- Helper for Kuhlmann Theorem 14.36. -/
 theorem finInsepDegree_lt_of_sub {F E L : IntermediateField K Kﾌマ [FiniteDimensional K F]
     [FiniteDimensional K E] [FiniteDimensional K L] [CharP E p] [ExpChar E p] (hEF : E 竕､ F)
@@ -410,7 +409,6 @@ theorem finInsepDegree_lt_of_sub {F E L : IntermediateField K Kﾌマ [FiniteDimens
       Module.finrank_mul_finrank, (extendScalarsEquiv hEF).toLinearEquiv.finrank_eq]; exact hlt_K)
 
 omit [ValuativeRel K] [IsHenselian K] hp [CharP K p] in
-
 /-- Helper for Kuhlmann Theorem 14.36. -/
 theorem finInsepDegree_lt_of_lift_separableClosure {F L : IntermediateField K Kﾌマ
     [FiniteDimensional K F] [FiniteDimensional K L]
@@ -436,7 +434,6 @@ theorem finInsepDegree_lt_of_lift_separableClosure {F L : IntermediateField K Kﾌ
   exact finInsepDegree_lt_of_sub (p := p) hEF hEL hLF hEsep hpiEF hfinEF hﾎｷF hﾎｷL
 
 omit [ValuativeRel K] [IsHenselian K] in
-
 /-- Helper for Kuhlmann Theorem 14.36. -/
 theorem finInsepDegree_eq_of_isSeparable {L F' : IntermediateField K Kﾌマ
     [FiniteDimensional K L] [FiniteDimensional K F'] (hLF' : L 竕､ F')

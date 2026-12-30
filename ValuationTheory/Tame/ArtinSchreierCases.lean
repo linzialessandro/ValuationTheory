@@ -50,7 +50,6 @@ private theorem valuation_eq_of_pow_eq {G : Type*} [LinearOrderedCommGroupWithZe
   · exact ((pow_lt_pow_left₀ hgt zero_le hp.out.ne_zero).ne' h).elim
 
 omit [IsHenselian K] hp [CharP K p] in
-
 /-- Helper for Kuhlmann Lemma 13.18. -/
 theorem div_pow_mem_int {b d : K} (hb1 : 1 < valuation K b)
     (hd : valuation K (d ^ p) = valuation K b) : b / d ^ p ∈ 𝒪[K] :=

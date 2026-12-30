@@ -72,7 +72,6 @@ lemma approxSet_nested {x : L} {w₁ w₂ : L} :
 
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma valuation_sub_eq_sup_coords_of_mem {n : ℕ} {b : Fin n → L}
     (hb : IsValuationIndependentFamily (K := K) b)
@@ -96,7 +95,6 @@ lemma valuation_sub_eq_sup_coords_of_mem {n : ℕ} {b : Fin n → L}
   exact hb.2 _
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma mem_closedBall_iff_forall_coord_of_mem {n : ℕ} {b : Fin n → L}
     (hb : IsValuationIndependentFamily (K := K) b)

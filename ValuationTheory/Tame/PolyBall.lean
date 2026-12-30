@@ -31,15 +31,14 @@ namespace ValuativeRel
 variable {K : Type u} [Field K] [ValuativeRel K]
 
 omit [ValuativeRel K] in
-
-/-- Helper for Kuhlmann §8.6.. -/
+/-- Helper for Kuhlmann §8.6. -/
 lemma eval_eq_leadingCoeff_mul_prod_roots {f : K[X]}
     (hsplit : f.Splits) (x : K) :
     f.eval x =
       f.leadingCoeff * (f.roots.map fun r ↦ x - r).prod := by
   exact hsplit.eval_eq_prod_roots x
 
-/-- Helper for Kuhlmann §8.6.. -/
+/-- Helper for Kuhlmann §8.6. -/
 lemma valuation_eval_eq_of_splits_of_avoids_roots
     {c γ x : K} {f : K[X]} (hf : f ≠ 0) (hsplit : f.Splits)
     (hx : x ∈ closedBall c γ)

@@ -99,7 +99,6 @@ noncomputable def frobeniusImageSubfield
     (algebraicClosureFrobeniusEquiv (K := K) (p := p)).toRingHom
 
 omit [ValuativeRel K] in
-
 /-- Helper for Kuhlmann Lemma 14.1. -/
 theorem mem_frobeniusImageSubfield
     {F : IntermediateField K (AlgebraicClosure K)}
@@ -124,7 +123,6 @@ theorem frobeniusImageSubfield_pthRootIterate (n : ℕ) :
     exact (mem_frobeniusImageSubfield (p := p)).mpr ⟨x, hx, hxy⟩
 
 omit [ValuativeRel K] in
-
 /-- Helper for Kuhlmann Lemma 14.1. -/
 theorem frobeniusImageSubfield_mono
     {F L : IntermediateField K (AlgebraicClosure K)} (hFL : F ≤ L) :

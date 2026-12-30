@@ -107,7 +107,6 @@ variable {K : Type u} [Field K] [ValuativeRel K] [IsHenselian K] [CharZero K] [C
 local notation "K̃" => AlgebraicClosure K
 
 omit [ValuativeRel K] [IsHenselian K] [CharZero K] [CharP 𝓀[K] p] in
-
 /-- Helper for Kuhlmann Lemma 13.22. -/
 theorem exists_pow_sub_one_eq_neg_natCast :
     ∃ C : K̃, C ^ (p - 1) = -(p : K̃) := by
@@ -119,7 +118,6 @@ theorem exists_pow_sub_one_eq_neg_natCast :
   exact ⟨C, sub_eq_zero.mp (by simpa [IsRoot.def] using hC_root)⟩
 
 omit [ValuativeRel K] [IsHenselian K] [CharZero K] [CharP 𝓀[K] p] in
-
 /-- Helper for Kuhlmann Lemma 13.22. -/
 theorem not_exists_pow_eq_in_adjoin_root {a : K} (hnp : ¬ ∃ d : K, d ^ p = 1 + a)
     {C : K̃} (hC : C ^ (p - 1) = -(p : K̃)) {x : K⟮C⟯}

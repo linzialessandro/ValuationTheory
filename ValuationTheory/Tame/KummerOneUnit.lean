@@ -125,7 +125,6 @@ theorem valuation_eq_of_pow_eq {G : Type*} [LinearOrderedCommGroupWithZero G]
   · exact ((pow_lt_pow_left₀ hgt zero_le hp.out.ne_zero).ne' h).elim
 
 omit hp in
-
 /-- Helper for Kuhlmann Lemma 13.21. -/
 theorem map_val_lt_one {K L : Type*} [Field K] [Field L] [Algebra K L]
     [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] {x : K}
@@ -135,7 +134,6 @@ theorem map_val_lt_one {K L : Type*} [Field K] [Field L] [Algebra K L]
   exact ValuativeExtension.mapValueGroupWithZero_strictMono hx
 
 omit hp in
-
 /-- Helper for Kuhlmann Lemma 13.21. -/
 theorem div_pow_mem_int_of_ne_zero {K : Type*} [Field K] [ValuativeRel K] {b d : K}
     (hb : b ≠ 0) (hd : valuation K (d ^ p) = valuation K b) : b / d ^ p ∈ 𝒪[K] :=

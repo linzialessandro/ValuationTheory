@@ -216,7 +216,6 @@ lemma nonempty_sInter_of_nested_closedBalls_of_finite
 
 
 omit [Field K] [ValuativeRel K] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma exists_equiv_prod_of_infinite [Infinite K] : Nonempty (K ≃ K × K) := by
   have h : Cardinal.mk (K × K) = Cardinal.mk K := by

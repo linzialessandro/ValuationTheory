@@ -43,7 +43,6 @@ def IsValuationIndependentFamily {n : ℕ} (b : Fin n → L) : Prop :=
         Finset.univ.sup fun i ↦ valuation L (algebraMap K L (c i) * b i)
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma linearIndependent_of_isValuationIndependentFamily {n : ℕ} {b : Fin n → L}
     (hb : IsValuationIndependentFamily (K := K) b) : LinearIndependent K b := by
@@ -63,7 +62,6 @@ lemma linearIndependent_of_isValuationIndependentFamily {n : ℕ} {b : Fin n →
   exact (mul_eq_zero.mp hz).resolve_right (hb.1 i) |> (map_eq_zero _).mp
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma isValuationIndependentFamily_empty :
     IsValuationIndependentFamily (K := K) (L := L) (Fin.elim0 : Fin 0 → L) := by
@@ -93,7 +91,6 @@ lemma exists_maximal_valuationIndependentFamily [FiniteDimensional K L] :
   exact hmax m ⟨b', hb'⟩
 
 omit [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma exists_coords_of_mem_span {n : ℕ} {b : Fin n → L} {x : L}
     (hx : x ∈ Submodule.span K (Set.range b)) :
@@ -109,7 +106,6 @@ noncomputable def spanCoord {n : ℕ} (b : Fin n → L) (x : L)
   Classical.choose (exists_coords_of_mem_span (K := K) hx)
 
 omit [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma spanCoord_spec {n : ℕ} (b : Fin n → L) (x : L)
     (hx : x ∈ Submodule.span K (Set.range b)) :
@@ -143,7 +139,6 @@ lemma coordBall_eq_genClosedBall {n : ℕ} {b : Fin n → L} (hb : ∀ i, b i �
     rwa [le_div_iff₀ hbi] at ht'
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma valuation_sub_eq_sup_coords {n : ℕ} {b : Fin n → L}
     (hb : IsValuationIndependentFamily (K := K) b)
@@ -171,7 +166,6 @@ lemma valuation_sub_eq_sup_coords {n : ℕ} {b : Fin n → L}
   exact hb.2 _
 
 omit [ValuativeRel K] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma mem_closedBall_iff_forall_coord {n : ℕ} {b : Fin n → L}
     (hb : IsValuationIndependentFamily (K := K) b)
@@ -204,7 +198,6 @@ noncomputable def combo {n : ℕ} (b : Fin n → L) (c : Fin n → K) : L :=
   ∑ i, algebraMap K L (c i) * b i
 
 omit [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma spanCoord_combo {n : ℕ} {b : Fin n → L}
     (hli : LinearIndependent K b) (c : Fin n → K)
@@ -225,7 +218,6 @@ lemma spanCoord_combo {n : ℕ} {b : Fin n → L}
 
 
 omit [ValuativeRel K] [ValuativeRel L] [ValuativeExtension K L] in
-
 /-- Helper for Kuhlmann Lemma 11.26. -/
 lemma combo_mem_span {n : ℕ} (b : Fin n → L) (c : Fin n → K) :
     combo b c ∈ Submodule.span K (Set.range b) := by

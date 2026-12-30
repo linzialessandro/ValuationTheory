@@ -38,7 +38,7 @@ noncomputable def algClosedBall (c γ : K) : Set K̃ :=
   letI := absoluteValuativeRel K
   {z | (z - algebraMap K K̃ c) ≤ᵥ algebraMap K K̃ γ}
 
-/-- Helper for Kuhlmann §8.6.. -/
+/-- Helper for Kuhlmann §8.6. -/
 lemma mem_algClosedBall_algebraMap {c γ x : K} :
     algebraMap K K̃ x ∈ algClosedBall c γ ↔ x ∈ closedBall c γ := by
   let := absoluteValuativeRel K
@@ -48,7 +48,7 @@ lemma mem_algClosedBall_algebraMap {c γ x : K} :
   rw [← map_sub]
   exact ValuativeExtension.vle_iff_vle (A := K) (B := K̃) (x - c) γ
 
-/-- Helper for Kuhlmann §8.6.. -/
+/-- Helper for Kuhlmann §8.6. -/
 lemma valuation_sub_eq_of_not_mem_algClosedBall {c γ x : K} {r : K̃}
     (hx : algebraMap K K̃ x ∈ algClosedBall c γ)
     (hr : r ∉ algClosedBall c γ) :
@@ -81,7 +81,7 @@ lemma valuation_sub_eq_of_not_mem_algClosedBall {c γ x : K} {r : K̃}
   rw [hxr]
   exact Valuation.map_add_eq_of_lt_right (valuation K̃) hlt'
 
-/-- Helper for Kuhlmann §8.6.. -/
+/-- Helper for Kuhlmann §8.6. -/
 lemma valuation_eval_eq_of_avoids_alg_roots
     {c γ x : K} {f : K[X]} (hf : f ≠ 0)
     (hx : x ∈ closedBall c γ)
