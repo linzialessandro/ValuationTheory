@@ -65,11 +65,6 @@ theorem ramificationIdx_mul_inertiaDeg_le_finrank [FiniteDimensional K L] :
     ramificationIdx K L * inertiaDeg K L ≤ Module.finrank K L := by
   sorry
 
-/-- Index: Lemma 6.13. Classical alias of the fundamental inequality. -/
-theorem fundamental_inequality [FiniteDimensional K L] :
-    ramificationIdx K L * inertiaDeg K L ≤ Module.finrank K L := by
-  sorry
-
 /-- Index: Theorem 9.1. Hensel's lemma on `𝒪[K]` is unique extension. -/
 theorem isHenselian_iff_hasUniqueExtensions (K : Type*) [Field K] [ValuativeRel K] :
     Reference.IsHenselian K ↔ Reference.HasUniqueExtensions K := by

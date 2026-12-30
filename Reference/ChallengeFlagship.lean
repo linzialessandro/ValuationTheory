@@ -33,14 +33,23 @@ namespace Challenge
 
 universe u
 
-/-- Index: equation (11.1). Defect is local degree over `e f`, as a rational. -/
+/-- Index: equation (11.1). Defect `d(L/K, v) = [L^h : K^h] / (e f)`.
+
+The numerator is Mathlib's `Module.finrank` of the henselizations. The
+denominator uses the reference ramification index and inertia degree. -/
 noncomputable def defect {K : Type u} [Field K] [ValuativeRel K]
     (L : IntermediateField K (AlgebraicClosure K))
     (v : extensions K L) : ℚ :=
-  (localDegree L v : ℚ) /
-    (extensionRamificationIdx v * extensionInertiaDeg v)
+  let u := chooseExtensionToAlgClosure L v
+  let Kh := henselization u
+  let Lh := IntermediateField.extendScalars
+    (le_sup_right : Kh ≤ L ⊔ Kh)
+  letI := v.1
+  haveI : ValuativeExtension K L := v.2
+  (Module.finrank Kh Lh : ℚ) /
+    (Reference.ramificationIdx K L * Reference.inertiaDeg K L)
 
-/-- Index: equation (11.1). The library defect is local degree over `e f`. -/
+/-- Index: equation (11.1). The library defect equals the restated formula. -/
 theorem defect_eq_localDegree_div {K : Type u} [Field K] [ValuativeRel K]
     (L : IntermediateField K (AlgebraicClosure K)) (v : extensions K L) :
     ValuativeRel.defect L v = defect L v := by

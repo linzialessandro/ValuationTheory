@@ -30,6 +30,7 @@ roots = ["Examples.ArtinSchreier", "Examples.Ostrowski", "Examples.Bridge", "Exa
 
 # Reference modules are outside the default library and Examples builds.
 # Challenge proofs are `sorry` and must stay off those targets.
+# The root `Reference.lean` makes `lake build Reference` succeed.
 [[lean_lib]]
 name = "Reference"
 globs = ["Reference.*"]

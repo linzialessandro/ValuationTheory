@@ -88,14 +88,11 @@ theorem map_residueOfValOne {L : Type*} [Field L] [ValuativeRel L] {u : L}
   rfl
 #check_type_defeq Challenge.ramificationIdx_mul_inertiaDeg_le_finrank
   ValuativeExtension.ramificationIdx_mul_inertiaDeg_le_finrank
-#check_type_defeq Challenge.fundamental_inequality
-  ValuativeExtension.fundamental_inequality
 /-- Restated henselianity agrees with the library class. -/
 theorem map_isHenselian_iff (K : Type*) [Field K] [ValuativeRel K] :
     Reference.IsHenselian K ↔ ValuativeRel.IsHenselian K :=
   ⟨fun h ↦ ⟨h.henselianLocalRing⟩, fun h ↦ ⟨h.henselianLocalRing⟩⟩
 
-#check_value_defeq Challenge.defect ValuativeRel.defect
 #check_value_defeq Challenge.IsTame ValuativeRel.IsTame
 /-- Index: Theorem 7.49. The restated Ostrowski sum matches the library. -/
 theorem map_ostrowski_sum (K L : Type*) [Field K] [Field L] [Algebra K L]

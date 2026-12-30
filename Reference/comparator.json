@@ -7,7 +7,6 @@
     "Challenge.isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one",
     "Challenge.valuation_independence",
     "Challenge.ramificationIdx_mul_inertiaDeg_le_finrank",
-    "Challenge.fundamental_inequality",
     "Challenge.isHenselian_iff_hasUniqueExtensions",
     "Challenge.henselization_existsUnique_algHom",
     "Challenge.sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank",
