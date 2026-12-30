@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Reference.Challenge",
+  "solution_module": "Reference.Solution",
+  "theorem_names": [
+    "Challenge.ramificationIdx_self",
+    "Challenge.inertiaDeg_self",
+    "Challenge.isImmediate_iff_ramificationIdx_eq_one_and_inertiaDeg_eq_one",
+    "Challenge.valuation_independence",
+    "Challenge.ramificationIdx_mul_inertiaDeg_le_finrank",
+    "Challenge.isHenselian_iff_hasUniqueExtensions",
+    "Challenge.henselization_existsUnique_algHom",
+    "Challenge.sum_extensionRamificationIdx_mul_extensionInertiaDeg_le_finrank",
+    "Challenge.ramificationIdx_mul_inertiaDeg_mul_natCard_le_finrank",
+    "Challenge.defect_eq_localDegree_div",
+    "Challenge.defect_eq_finrank_div_of_isHenselian",
+    "Challenge.isTame_iff_le_absoluteRamificationField",
+    "Challenge.theorem14_47",
+    "Challenge.theorem14_49"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

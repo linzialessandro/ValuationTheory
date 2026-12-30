@@ -120,6 +120,9 @@ The numbered-result index is [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
 
 Known differences in hypotheses, conventions, and scope are listed in
 [`docs/kuhlmann-differences.md`](docs/kuhlmann-differences.md).
+Independent challenge statements for the flagship definitions and theorems,
+and how to check them with Lean's comparator, are in
+[`docs/statement-review.md`](docs/statement-review.md).
 
 ## Building
 
@@ -129,6 +132,9 @@ lake build
 lake build Examples
 python3 scripts/check_axioms.py
 ```
+
+The optional statement review (`scripts/run_comparator.sh`) is documented in
+[`docs/statement-review.md`](docs/statement-review.md). It is not part of CI.
 
 The toolchain is Lean `v4.36.0-rc1`. Mathlib is pinned to commit
 `7bb03b4c5313d552989ba5b1c6d3f0f436f65d73`. There are no `sorry`s, and every
