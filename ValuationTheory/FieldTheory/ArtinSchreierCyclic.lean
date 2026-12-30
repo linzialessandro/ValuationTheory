@@ -198,7 +198,7 @@ private lemma asCyclic_exists_pow_eq_of_pow_eq_one {S : Type*} [Field S]
 
 /-- If `S / K` is a finite Galois extension of fields of prime characteristic `p` with `S`
 separably closed, then `p` does not divide `[S : K]`.
-(Kuhlmann, Prerequisite for Theorems 14.47 and 14.51 (Artin–Schreier theorem on real closed fields))
+(Kuhlmann, Theorems 14.47 and 14.51)
 -/
 theorem not_charP_dvd_finrank_of_isSepClosed {K S : Type*} [Field K] [Field S] [Algebra K S]
     [IsGalois K S] [FiniteDimensional K S] [IsSepClosed S] (p : ℕ) [Fact p.Prime] [CharP K p] :
@@ -296,7 +296,7 @@ theorem not_charP_dvd_finrank_of_isSepClosed {K S : Type*} [Field K] [Field S] [
 
 /-- If `S / K` is a finite Galois extension with `S` separably closed, then no odd prime
 `q ≠ char K` divides `[S : K]`.
-(Kuhlmann, Prerequisite for Theorems 14.47 and 14.51 (Artin–Schreier theorem on real closed fields))
+(Kuhlmann, Theorems 14.47 and 14.51)
 -/
 theorem not_odd_prime_dvd_finrank_of_isSepClosed {K S : Type*} [Field K] [Field S] [Algebra K S]
     [IsGalois K S] [FiniteDimensional K S] [IsSepClosed S] {q : ℕ} (hq : q.Prime) (hodd : Odd q)
@@ -449,7 +449,7 @@ theorem not_odd_prime_dvd_finrank_of_isSepClosed {K S : Type*} [Field K] [Field 
 
 /-- If `S / K` is a quadratic Galois extension with `char K ≠ 2` and `S` separably closed, then
 `-1` is not a square in `K`.
-(Kuhlmann, Prerequisite for Theorems 14.47 and 14.51 (Artin–Schreier theorem on real closed fields))
+(Kuhlmann, Theorems 14.47 and 14.51)
 -/
 theorem not_isSquare_neg_one_of_finrank_two_of_isSepClosed {K S : Type*} [Field K] [Field S]
     [Algebra K S] [IsGalois K S] [FiniteDimensional K S] [IsSepClosed S]
