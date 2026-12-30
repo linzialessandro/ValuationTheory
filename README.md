@@ -116,12 +116,18 @@ The numbered-result index is [`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
 - N. Bourbaki, *Commutative Algebra*, Chapters 1–7, Chapter VI.
   Bibliography keys: `docs/references.bib`.
 
+## Differences from Kuhlmann
+
+Known differences in hypotheses, conventions, and scope are listed in
+[`docs/kuhlmann-differences.md`](docs/kuhlmann-differences.md).
+
 ## Building
 
 ```bash
 lake exe cache get
 lake build
 lake build Examples
+python3 scripts/check_axioms.py
 ```
 
 The toolchain is Lean `v4.36.0-rc1`. Mathlib is pinned to commit
