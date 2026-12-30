@@ -173,6 +173,9 @@ Theorem 14.47 is coming in a separate pull request.
   `Henselization (RatFunc k)`, because `absoluteRamificationField` requires a henselian base.
   Source: `docs/kuhlmann-index.md:1328`.
 
+- **Theorem 14.47.** The printed text says "`v_c^K` is the finest of all coarsenings `w` of `v_h^K` such that `Kw` is real closed"; with `≤` meaning coarser-than, the proof gives that `v_c^K` is the coarsest such coarsening (`v_c^K ≤ w ↔ Kw` is real closed for `w ≤ v_h^K`). The formalization states the equivalence.
+  Sources: `ValuationTheory/Tame/Theorem14_47.lean`, `docs/kuhlmann-index.md`.
+
 ## Results formalized in a stronger form
 
 - **Lemma 7.9(f).** The docstring describes the formalized version as strengthened.

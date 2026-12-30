@@ -208,6 +208,11 @@ public import ValuationTheory.Tame.KummerValuation
 public import ValuationTheory.Tame.SepClosedCompositum
 public import ValuationTheory.Tame.TameFieldExists
 public import ValuationTheory.Tame.UniquePurelyWild
+public import ValuationTheory.Henselian.WeakApproximationFinite
+public import ValuationTheory.Tame.Theorem14_47Helpers
+public import ValuationTheory.Tame.Theorem14_47Core
+public import ValuationTheory.Tame.Theorem14_47Residue
+public import ValuationTheory.Tame.Theorem14_47
 
 /-!
 # Axiom audit for the worked examples
@@ -2500,3 +2505,37 @@ open ValuativeRel in
 
 -- ValuationTheory/Tame/ValuationIndependentFamily.lean
 #print axioms ValuativeRel.isSphericallyComplete_of_valuationIndependent_span
+
+
+-- ValuationTheory/Henselian/WeakApproximationFinite.lean
+#print axioms ValuativeRel.weakApproximation_finset
+#print axioms ValuativeRel.weakApproximation
+
+-- ValuationTheory/Tame/Theorem14_47Helpers.lean
+#print axioms ValuativeRel.finiteDimensional_henselization_of_isHenselianByFinite
+#print axioms ValuativeRel.isSemireal_of_isSemireal_residueField
+#print axioms ValuativeRel.isSemireal_residueField_of_isCompatibleWithOrder
+#print axioms ValuativeRel.not_isCompatibleWithOrder_of_isAlgClosed_residueField
+#print axioms ValuativeRel.isAlgClosed_residueField_of_isAlgClosed
+#print axioms ValuativeRel.isDefectless_of_isCoarsening_of_isAlgClosed_residueField
+
+-- ValuationTheory/Tame/Theorem14_47Core.lean
+#print axioms ValuativeRel.isRealClosed_and_isAlgClosed_henselianPart
+#print axioms ValuativeRel.henselization_eq_adjoin_sqrt_neg_one
+#print axioms ValuativeRel.natCard_extensions_henselization_eq_two
+
+-- ValuationTheory/Tame/Theorem14_47Residue.lean
+#print axioms ValuativeRel.t1447_isHenselian_comap_ringEquiv
+#print axioms ValuativeRel.t1447_isAlgClosed_of_ringEquiv
+#print axioms ValuativeRel.t1447_isSemireal_of_ringEquiv
+#print axioms ValuativeRel.t1447_mem_integer_of_sq_eq_neg_one
+#print axioms ValuativeRel.t1447_exists_residueEquiv_coarsening
+#print axioms ValuativeRel.t1447_isSquare_of_isRealClosed_finrank_two
+#print axioms ValuativeRel.t1447_isAlgClosed_of_isRealClosed_finrank_two
+
+-- ValuationTheory/Tame/Theorem14_47.lean
+#print axioms ValuativeRel.isDefectless_henselization_of_mem_extensions
+#print axioms ValuativeRel.isAlgClosed_residueField_of_between_henselianPart
+#print axioms ValuativeRel.isRealClosed_residueField_iff_isCoarsening_core
+#print axioms ValuativeRel.theorem14_47
+#print axioms ValuativeRel.corollary14_48
