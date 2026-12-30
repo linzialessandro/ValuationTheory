@@ -589,6 +589,30 @@ Corollary 9.37(d):
 
 - `exists_one_add_sub_mul_eq_mul_pow` (`ValuationTheory/Tame/KummerOneUnitPowers.lean`)
 
+### Theorem 9.44
+
+- `theorem9_44` (`ValuationTheory/Henselian/Theorem9_44.lean`) — F. K. Schmidt's theorem: two non-trivial independent henselian valuations imply `IsSepClosed K` (via `exists_val_sub_lt_of_isIndependent` in `WeakApproximation.lean` and `CoarseningOrder.lean`)
+
+### Corollary 9.45
+
+- `corollary9_45` (`ValuationTheory/Henselian/Theorem9_44.lean`) — two incomparable henselian valuations have separably closed residue field at `finestCommonCoarsening`
+
+### Lemma 9.46
+
+- `lemma9_46`, `coreFamily`, `coreValuativeRel` (`ValuationTheory/Henselian/CoreValuationHelpers.lean`) — properties of the core valuation `v_c` on a henselian field
+
+### Lemma 9.47
+
+- `lemma9_47` (`ValuationTheory/Henselian/CoreValuation.lean`) — cores of two henselian valuations on `K` are comparable
+
+### Lemma 9.48
+
+- `lemma9_48` (`ValuationTheory/Henselian/CoreValuation.lean`) — if `(L|K, v)` is normal and `(L, v)` is henselian, the core restriction to `K` is henselian
+
+### Lemma 9.49
+
+- `uniqExtFamily`, `uniqExtSup`, `lemma9_49_unique`, `lemma9_49_finestCommonCoarsening`, `lemma9_49_independent`, `henselianPart`, `isHenselian_henselianPart`, `henselianPart_isCoarsening_of_isHenselian` (`ValuationTheory/Henselian/HenselianPart.lean`) — unique-extension supremum `v_{L|K}` and henselian part of a valuation
+
 ### Equations
 
 #### (9.13)

@@ -43,7 +43,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 1 | `e`, `f`, towers, fundamental inequality; Artin–Schreier defect example for every prime | done | — |
 | 2 | Contrast example `ℚ_p(√p)`: `e = 2`, `f = 1`, `e f = [L:K]` | done | M |
 | 3 | Defectless equality `e f = [L:K]` over complete discretely valued fields | done (equality) | L |
-| 4 | Henselian valued fields: uniqueness of extension, henselization (Kuhlmann §7.8, Ch. 9) | done (4A–4D) | XL |
+| 4 | Henselian valued fields: uniqueness of extension, henselization, two henselian valuations, core & henselian part (Kuhlmann §7.8, Ch. 9 incl. §§9.13–9.14: Thm 9.44, Cor 9.45, Lemmas 9.46–9.49) | done (4A–4D + §§9.13–9.14) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
 | 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12, 11.17–11.25, and 11.78–11.79; 11.5 and 11.19 approximation types open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
