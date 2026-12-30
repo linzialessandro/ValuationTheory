@@ -7,7 +7,8 @@ covers Kuhlmann Chapter 13 and much of Chapter 14, including §§14.1–14.8,
 §14.13 and the start of §14.14 (results 14.47–14.50)
 are still open (while Theorem 14.51, Corollaries 14.52–14.53, and Example 14.54 are complete), together with the other remaining Chapter 13–14 items listed
 under Stage 8. A numbered index of formalized Kuhlmann results is in
-[`docs/kuhlmann-index.md`](docs/kuhlmann-index.md).
+[`docs/kuhlmann-index.md`](docs/kuhlmann-index.md). Known differences from the book are listed in
+[`docs/kuhlmann-differences.md`](docs/kuhlmann-differences.md).
 
 Two rules hold for every stage.
 

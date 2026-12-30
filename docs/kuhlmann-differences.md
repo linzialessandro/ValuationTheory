@@ -1,0 +1,179 @@
+# Differences from Kuhlmann's *Valuation Theory*
+
+This page records the known differences between this formalization and Franz-Viktor Kuhlmann's
+*Valuation Theory*. Paths are relative to the repository root, with line numbers as of the
+revision that introduced this page. Results not formalized at all are tracked in
+[ROADMAP.md](../ROADMAP.md);
+the [Kuhlmann index](kuhlmann-index.md) lists the formalized results.
+
+Theorem 14.47 is coming in a separate pull request.
+
+## Additional or modified hypotheses
+
+- **Theorem 14.36.** `HasSeparableCompletion` packages the finite-defectless consequence of the
+  book's hypothesis that `K^c | K` is separable. The converse implication has not been checked.
+  The Lean theorem also assumes `[IsHenselian K]`, which the book's statement does not mention
+  (§14.10).
+  Sources: `ValuationTheory/Tame/Theorem14_36.lean:29`,
+  `ValuationTheory/Tame/Theorem14_36.lean:89`,
+  `ROADMAP.md:1215`, `docs/kuhlmann-index.md:1334`.
+- **Theorem 14.19(c).** The hypothesis `IsImmediateIn K K⟮ϑ₁⟯` is stated explicitly. It is carried
+  over from Proposition 14.15, which Kuhlmann cites in the proof; the module documentation records
+  a counterexample without it.
+  Source: `ValuationTheory/Tame/ArtinSchreierDeformation.lean:25`.
+- **Lemma 13.6.** The residue-field perfectness and density conclusions assume a nontrivial
+  valuation. The module documentation notes that this is needed for the trivial valuation on an
+  imperfect field.
+  Source: `ValuationTheory/Tame/ArtinSchreierPurelyWild.lean:22`.
+- **Lemma 13.48.** The restricted valuation on `k` is assumed nontrivial. The docstring notes that
+  this is needed for surjectivity on residue fields.
+  Source: `ValuationTheory/Tame/Lemma13_48.lean:146`.
+- **Proposition 14.40.** The equivalence is stated under `[IsHenselian K]`, because
+  `IsAlgebraicallyMaximal` requires that instance.
+  Source: `ROADMAP.md:1237`.
+- **Example 14.30.** The immediacy statements use the additional hypothesis `[IsAlgClosed k]`,
+  which makes the residue field algebraically closed.
+  Sources: `ValuationTheory/Tame/Example14_30Remark.lean:26`,
+  `ValuationTheory/Tame/Example14_30Remark.lean:242`.
+- **§13.11, additive polynomials.** The definition of a `p`-closed field requires the additive
+  polynomial to be nonzero, because the zero polynomial gives `0 - C c`, which has no root when
+  `c ≠ 0`.
+  Source: `ValuationTheory/Tame/AdditivePolynomial.lean:65`.
+
+## Conventions and equivalent formulations
+
+- **Infinite ramification index and residue degree.** `ramificationIdx` and `inertiaDeg` take values
+  in `ℕ`. An infinite value is recorded as `0`, following `Module.finrank` and `Subgroup.index`.
+  Sources: `ValuationTheory.lean:51`, `ValuationTheory.lean:152`,
+  `ValuationTheory.lean:161`, `README.md:33`.
+- **Multiplicative valuations.** Kuhlmann writes valuations additively; this library uses
+  Mathlib's multiplicative convention, which reverses inequalities.
+  Sources: `ValuationTheory/Tame/ArtinSchreier.lean:17`,
+  `ValuationTheory/Tame/Extremal.lean:19`, `ROADMAP.md:773`.
+- **Krasner constant.** When every automorphism fixes `a`, the Krasner constant is `0`,
+  corresponding to `∞` in additive notation.
+  Source: `ValuationTheory/Tame/Diameter.lean:97`.
+- **Action on valuations.** `σ • w` is the pullback of `w` along `σ⁻¹`, so that the resulting
+  valuation subring is the pointwise image under `σ`.
+  Source: `ValuationTheory/ExtensionDictionary.lean:241`.
+- **Henselian fields.** `IsHenselian` is based on the simple-root form of Hensel's lemma on the
+  valuation ring. Kuhlmann defines henselianity by uniqueness of extensions to algebraic
+  extensions. The equivalence is the content of Theorem 9.1.
+  Sources: `ValuationTheory/Henselian/Defs.lean:14`, `ROADMAP.md:195`.
+- **Characteristic exponent in (TE1) and (PW1).** These conditions use the residue characteristic
+  exponent `ringExpChar 𝓀[K]`, as in Lemma 7.29. The book's wording "of `K`" is read in this way.
+  Sources: `ROADMAP.md:673`, `ROADMAP.md:702`.
+- **Supernatural numbers.** Corollary 11.18 is expressed through finite subextensions, since the
+  pinned Mathlib has no supernatural-number type.
+  Sources: `ValuationTheory/Defect/OstrowskiInfinite.lean:13`, `ROADMAP.md:466`.
+
+## Restricted forms and partial coverage
+
+- **Corollary 6.10.** Formalized for finite extensions, when `L/K` has a valuation basis, when
+  `e f = [L : K]`, or when `L/K` is defectless with a unique valuation extension. The
+  arbitrary-degree form is not formalized. Without uniqueness of the extension, the defectless
+  form does not hold in general.
+  Sources: `docs/kuhlmann-index.md:52`, `ValuationTheory/Tame/Corollary6_10.lean:34`,
+  `ROADMAP.md:945`.
+- **Lemma 6.51.** Used within the compactness argument for Theorems 6.52–6.53; not packaged as a
+  separate named lemma.
+  Source: `docs/kuhlmann-index.md:107`.
+- **Lemmas 6.30 and 6.35.** Formalized for finite standard valuation-transcendence bases only.
+  Sources: `docs/kuhlmann-index.md:81`, `docs/kuhlmann-index.md:88`.
+- **Lemma 11.25.** Lemma 11.25 is stated with automorphisms of
+  `AlgebraicClosure`, which agree with the absolute Galois groups in characteristic zero.
+  Source: `ROADMAP.md:424`.
+- **Lemma 7.46 and equation (7.22).** Lemma 7.46 is formalized for parts (a) and (c) over
+  separable extensions; part (b) for general inseparable `K'/K` and part (d) are not formalized.
+  Equation (7.22) is formalized for separable `K'/K` (`q_i = 1`).
+  Sources: `docs/kuhlmann-index.md:405`, `docs/kuhlmann-index.md:479`.
+- **Lemma 8.20.** The union-of-chains construction is used for Theorem 8.22; it is not packaged
+  as a separate statement of Lemma 8.20.
+  Source: `docs/kuhlmann-index.md:513`.
+- **§9.14, core valuation.** `coreValuativeRel` matches Kuhlmann's `v_c` literally when `K` is
+  henselian (where `K^h = K`). For a general valued field, the core valuation is obtained by
+  restricting from the henselization `K^h`.
+  Source: `ValuationTheory/Henselian/CoreValuation.lean:17`.
+- **Lemma 11.2 and Lemma 24.14.** The source docstrings cite these results as "cf.".
+  Sources: `docs/kuhlmann-index.md:640`, `docs/kuhlmann-index.md:1485`.
+- **Theorem 11.12.** Formalized in defectless form, together with an inseparably defectless
+  variant. The Chapter 11 statement is not separated into typeclasses for separably and
+  inseparably defectless fields.
+  Sources: `docs/kuhlmann-index.md:694`, `ROADMAP.md:468`.
+- **Lemma 11.17.** `exists_defect_eq_pow` assumes a finite extension, whereas Kuhlmann states the
+  lemma for h-finite extensions. The same file also provides h-finite forms.
+  Sources: `ValuationTheory/Defect/OstrowskiLemmaGeneral.lean:19`,
+  `ValuationTheory/Defect/OstrowskiLemmaGeneral.lean:174`.
+- **Corollary 11.18.** Formalized for finite normal extensions and for finite subextensions of
+  arbitrary-degree extensions.
+  Source: `docs/kuhlmann-index.md:720`.
+- **Corollary 11.19.** Formalized for immediate algebraic extensions of henselian fields. The
+  sentence about approximation types is not formalized.
+  Sources: `docs/kuhlmann-index.md:727`, `ROADMAP.md:463`.
+- **Lemma 11.22.** The type-level form assumes `Z ≤ K₀`, working above the decomposition field
+  instead of passing to `K₀^h`; the defect form takes `K₀ = K`. The general defect form for
+  `K ⊆ K₀ ⊆ K₁ ⊆ (Ω|K)^r` is not stated.
+  Sources: `docs/kuhlmann-index.md:741`, `ROADMAP.md:413`.
+- **Lemma 11.78 and Theorem 11.79.** Formalized for a henselian base and `Ω = K̃`. The book allows
+  any normal `Ω/K` over any valued field. The separably defectless variant of Theorem 11.79 is
+  not stated as such; an inseparably defectless form is in `InseparablyDefectlessTransfer.lean`.
+  Sources: `ValuationTheory/Defect/ShiftingDefect.lean:18`,
+  `ValuationTheory/Defect/ShiftingDefectless.lean:44`,
+  `docs/kuhlmann-index.md:785`, `docs/kuhlmann-index.md:792`.
+- **Lemma 13.4.** Formalized for a henselian base and `Ω = K̃`. Its second sentence is read with
+  the tame extension `F` in place of the finite extension `L`.
+  Sources: `docs/kuhlmann-index.md:854`, `ValuationTheory/Tame/DefectShift.lean:107`,
+  `ROADMAP.md:693`.
+- **Lemma 13.5.** `IsPurelyWild` is defined for algebraic extensions `L`, inside `K̃`. The converse
+  directions are proved for such algebraic extensions.
+  Sources: `ValuationTheory/Tame/Defs.lean:96`, `ROADMAP.md:696`.
+- **Corollary 13.39.** Formalizes existence and cardinality; the valuation-transcendence-basis
+  clause is not formalized.
+  Source: `docs/kuhlmann-index.md:1007`.
+- **Corollary 13.45.** Formalizes uniqueness of the perfect hull, containment of immediate
+  algebraic extensions, and density; the approximation-type remark is not formalized.
+  Source: `docs/kuhlmann-index.md:1034`.
+- **Example 14.13.** The concrete properties are formalized; the abstract approximation-type
+  predicate `at(a, K)` is not in the library.
+  Source: `docs/kuhlmann-index.md:1180`.
+- **Example 14.30.** The closing remark on the Generalized Stability Theorem is out of scope.
+  Source: `docs/kuhlmann-index.md:1268`.
+- **§14.12.** The closing remark on `p`-polynomials is deferred.
+  Source: `ROADMAP.md:1272`.
+- **Lemma 24.37.** Only the finite-approximation fragment used in Lemma 11.11 is formalized.
+  Source: `docs/kuhlmann-index.md:1496`.
+
+## Differences in reading, formulas, and constructions
+
+- **§13.11 remark involving (KAP3).** The book remarks that a field with no extension of degree
+  `p` is Kaplansky. This remark appears doubtful as printed. (KAP1) and (KAP2) follow from that
+  hypothesis; for (KAP3), the formalization uses the stronger hypothesis that there is no finite
+  extension of degree divisible by `p`.
+  The index records the following argument, which is not machine-checked: let `K` be the maximal
+  Galois 2-extension of the perfect hull of `𝔽₂(t)`, with the trivial valuation. Then `K`
+  is perfect
+  and has no extension of degree 2. An `A₄`-extension of `𝔽₂(t)` is linearly disjoint from `K`, and
+  the fixed field of `C₃` gives a separable extension of `K` of degree 4, so (KAP3) fails.
+  Sources: `docs/kuhlmann-index.md:1058`,
+  `ValuationTheory/Tame/KaplanskyAlgebraic.lean:454`,
+  `ValuationTheory/Tame/KaplanskyAlgebraic.lean:495`, `ROADMAP.md:939`.
+- **Lemma 13.4.** The literal reading of the second sentence does not hold in general; see the
+  entry for Lemma 13.4 above.
+  Sources: `ValuationTheory/Tame/DefectShift.lean:107`, `ROADMAP.md:693`.
+- **Example 14.13.** For `b_i = a + t + ⋯ + t^(p^i)`, p. 365 gives the formulas
+  `b_i^p - b_i - t^(p^i) = 0` and `v_t(b_i) = p^i v_t(t)`. The formalization uses
+  `b_i^p - b_i = t^(p^(i+1))` and the corresponding valuation.
+  Source: `ValuationTheory/Tame/Example14_13Approx.lean:21`.
+- **Example 14.34.** The field `L` is chosen by Zorn's lemma rather than as a transfinite tower.
+  The printed citations Corollary 15.27, Lemma 15.29, and Corollary 15.23 are mapped to
+  Proposition 14.17, Lemma 14.28, and Corollary 14.16.
+  Sources: `docs/kuhlmann-index.md:1312`,
+  `ValuationTheory/Tame/Example14_34Completion.lean:21`.
+- **Example 14.35.** The base `k(t)^r` is realized as `absoluteRamificationField` of
+  `Henselization (RatFunc k)`, because `absoluteRamificationField` requires a henselian base.
+  Source: `docs/kuhlmann-index.md:1328`.
+
+## Results formalized in a stronger form
+
+- **Lemma 7.9(f).** The docstring describes the formalized version as strengthened.
+  Source: `ValuationTheory/Henselian/DecompositionFieldProps.lean:18`.

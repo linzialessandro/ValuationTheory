@@ -193,6 +193,21 @@ public import ValuationTheory.Henselian.Theorem9_44
 public import ValuationTheory.Henselian.CoreValuationHelpers
 public import ValuationTheory.Henselian.CoreValuation
 public import ValuationTheory.Henselian.HenselianPart
+public import ValuationTheory.Tame.ArtinSchreierDeformation
+public import ValuationTheory.Tame.Kummer
+public import ValuationTheory.Tame.KummerMixed
+public import ValuationTheory.Tame.KummerMixedCase1
+public import ValuationTheory.Tame.KummerMixedCase2
+public import ValuationTheory.Tame.KummerMixedImmediate
+public import ValuationTheory.Tame.KummerMixedValuation
+public import ValuationTheory.Tame.KummerOneUnit
+public import ValuationTheory.Tame.KummerOneUnitImmediate
+public import ValuationTheory.Tame.KummerOneUnitPowers
+public import ValuationTheory.Tame.KummerRoots
+public import ValuationTheory.Tame.KummerValuation
+public import ValuationTheory.Tame.SepClosedCompositum
+public import ValuationTheory.Tame.TameFieldExists
+public import ValuationTheory.Tame.UniquePurelyWild
 
 /-!
 # Axiom audit for the worked examples
@@ -1954,3 +1969,534 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isCoarsening_henselianPart
 #print axioms ValuativeRel.isHenselian_henselianPart
 #print axioms ValuativeRel.henselianPart_isCoarsening_of_isHenselian
+
+-- Additional coverage of library modules and README flagship declarations.
+
+-- ValuationTheory.lean
+#print axioms ValuativeExtension.valuation_independence
+#print axioms ValuativeExtension.IsImmediate
+
+-- ValuationTheory/Defect/ShiftingDefectAux.lean
+#print axioms ValuativeRel.inertiaDeg_eq_of_diamond
+
+-- ValuationTheory/Defect/ShiftingDefectBasic.lean
+#print axioms ValuativeRel.sup_inf_eq_right_of_linearDisjoint
+
+-- ValuationTheory/Defect/ShiftingDefectReduced.lean
+#print axioms ValuativeRel.finrank_ramificationIdx_inertiaDeg_eq_reduced
+
+-- ValuationTheory/Defect/ShiftingDefectTower.lean
+#print axioms ValuativeRel.finrank_div_eq_of_tower_tame_bot
+
+-- ValuationTheory/Henselian/CoreValuationHelpers.lean
+#print axioms ValuativeRel.coreValuativeRel
+
+-- ValuationTheory/Henselian/HenselianPart.lean
+#print axioms ValuativeRel.henselianPart
+
+-- ValuationTheory/Ramification/AbsoluteIntersectionRamificationDegree.lean
+open ValuativeExtension.AbsoluteIntersection in
+#print axioms finrank_eq_ramificationIdx_mul_inertiaDeg_of_le_sup_ramification
+
+-- ValuationTheory/Ramification/AbsoluteIntersectionRamificationPGroup.lean
+open ValuativeExtension in
+#print axioms isPGroup_valueGroupQuotient_over_inf_absoluteRamificationField_of_finiteDimensional
+
+-- ValuationTheory/Ramification/ArtinSchreierProjective.lean
+#print axioms ValuativeRel.exists_continuous_lift_of_isPGroup_gal
+#print axioms ValuativeRel.isProjectiveProP_gal_of_isProPGroup
+
+-- ValuationTheory/Ramification/FiniteSchurZassenhaus.lean
+#print axioms ValuativeRel.exists_and_conj_complement_of_finite_pGroup_pPrimeQuotient
+
+-- ValuationTheory/Ramification/Gaschutz.lean
+#print axioms ValuativeRel.exists_complement_of_finite_abelian_normal_of_coprime_index
+#print axioms ValuativeRel.exists_open_complement_of_profinite_finite_abelian_normal
+
+-- ValuationTheory/Ramification/ProfiniteComplements.lean
+#print axioms ValuativeRel.exists_and_conj_closedComplement_of_isProPGroup_isProPPrimeQuotient
+
+-- ValuationTheory/Ramification/ProfiniteProjective.lean
+#print axioms ValuativeRel.exists_open_complement_of_finite_abelian_proP_of_sylow_isProjectiveProP
+
+-- ValuationTheory/Ramification/ProfiniteProjectiveComplement.lean
+#print axioms ValuativeRel.exists_closedComplement_of_isProPGroup_of_sylow_isProjectiveProP
+
+-- ValuationTheory/Ramification/ProfiniteSylow.lean
+#print axioms ValuativeRel.IsProfiniteSylow.map_of_surjective
+
+-- ValuationTheory/Ramification/RamificationTowerPGroup.lean
+#print axioms ValuativeExtension.exists_normal_subgroup_index_eq_prime
+
+-- ValuationTheory/Tame/AdditivePolynomial.lean
+#print axioms ValuativeRel.IsAdditivePolynomial.rootAddSubgroup
+#print axioms ValuativeRel.IsPClosed
+
+-- ValuationTheory/Tame/AlgClosureBall.lean
+#print axioms ValuativeRel.valuation_eval_eq_of_avoids_alg_roots
+
+-- ValuationTheory/Tame/AlgebraicClosureFrobenius.lean
+#print axioms ValuativeRel.frobeniusImageSubfield_mono
+
+-- ValuationTheory/Tame/AlgebraicallyMaximal.lean
+#print axioms ValuativeRel.IsAlgebraicallyMaximal
+#print axioms ValuativeRel.IsClosedUnderPurelyWildPthRoots
+
+-- ValuationTheory/Tame/ArtinSchreier.lean
+#print axioms ValuativeRel.exists_artinSchreier_root_of_residue_root
+#print axioms ValuativeRel.mem_artinSchreierRange_of_valuation_le_one
+
+-- ValuationTheory/Tame/ArtinSchreierCases.lean
+#print axioms ValuativeRel.isTame_and_isUnramified_of_valuation_eq_one
+#print axioms ValuativeRel.artinSchreier_case1
+
+-- ValuationTheory/Tame/ArtinSchreierCompletion.lean
+#print axioms ValuativeRel.artinSchreier_of_purelyInseparable_iff
+#print axioms ValuativeRel.artinSchreier_root_of_purelyInseparable
+
+-- ValuationTheory/Tame/ArtinSchreierDefect.lean
+#print axioms ValuativeRel.distance_eq_of_artinSchreier_adjoin_eq
+#print axioms ValuativeRel.IsIdempotentDistance
+
+-- ValuationTheory/Tame/ArtinSchreierDeformation.lean
+#print axioms ValuativeRel.deformPoly
+#print axioms ValuativeRel.deformASPoly
+#print axioms ValuativeRel.theorem14_19_a_defectless
+#print axioms ValuativeRel.theorem14_19_a_mem_bot
+#print axioms ValuativeRel.theorem14_19_b
+#print axioms ValuativeRel.theorem14_19_b_not_approxEquiv
+#print axioms ValuativeRel.theorem14_19_c_approxEquiv_iff
+#print axioms ValuativeRel.theorem14_19_c
+#print axioms ValuativeRel.distance_pow_iff
+
+-- ValuationTheory/Tame/ArtinSchreierImmediate.lean
+#print axioms ValuativeRel.artinSchreier_case3
+
+-- ValuationTheory/Tame/ArtinSchreierNoDependent.lean
+#print axioms ValuativeRel.inCompletion_of_isPurelyInseparable_of_isImmediate
+#print axioms ValuativeRel.inCompletion_of_pow_mem_of_isImmediate
+
+-- ValuationTheory/Tame/ArtinSchreierPersistence.lean
+#print axioms ValuativeRel.exists_independentArtinSchreierDefect_in_algebraicallyMaximal
+#print axioms ValuativeRel.not_independentArtinSchreierDefect_distance_one_of_exists_sepAlgClosed
+
+-- ValuationTheory/Tame/ArtinSchreierPurelyInseparable.lean
+#print axioms ValuativeRel.exists_artinSchreier_of_isPurelyInseparable
+#print axioms ValuativeRel.isIndependentArtinSchreierDefect_of_isPurelyInseparable
+
+-- ValuationTheory/Tame/ArtinSchreierPurelyWild.lean
+#print axioms ValuativeRel.IsClosedUnderPurelyWildArtinSchreier
+#print axioms ValuativeRel.IsClosedUnderPurelyWildArtinSchreier.dense_in_perfectHull
+
+-- ValuationTheory/Tame/BallStability.lean
+#print axioms ValuativeRel.valuation_sub_eq_of_not_mem_closedBall
+
+-- ValuationTheory/Tame/CoarseningBasic.lean
+#print axioms ValuativeRel.isHenselian_of_isCoarsening
+
+-- ValuationTheory/Tame/CoarseningDefectless.lean
+#print axioms ValuativeRel.isDefectlessIn_of_coarsening
+
+-- ValuationTheory/Tame/CoarseningExtension.lean
+#print axioms ValuativeRel.isCoarsening_absoluteValuativeRel
+
+-- ValuationTheory/Tame/CoarseningImmediate.lean
+#print axioms ValuativeRel.isImmediate_iff_forall_exists_valuation_sub_lt
+
+-- ValuationTheory/Tame/CoarseningMaximal.lean
+#print axioms ValuativeRel.IsSeparableAlgebraicallyMaximal.of_coarsening
+
+-- ValuationTheory/Tame/CompletionExtension.lean
+#print axioms ValuativeRel.natDegree_map_completion
+#print axioms ValuativeRel.minpoly_completion_eq_of_aeval_eq_zero
+
+-- ValuationTheory/Tame/DefectlessCompositum.lean
+#print axioms ValuativeRel.exists_finiteDimensional_le_sup_of_finset
+
+-- ValuationTheory/Tame/DefectlessInfinite.lean
+#print axioms ValuativeRel.exists_finite_le_finrank_sup_eq
+
+-- ValuationTheory/Tame/DefectlessInfiniteTrans.lean
+#print axioms ValuativeRel.exists_finite_approx_containing
+
+-- ValuationTheory/Tame/Defs.lean
+#print axioms ValuativeRel.IsUnramified
+
+-- ValuationTheory/Tame/DegreePrimeBasis.lean
+#print axioms ValuativeRel.isDefectlessIn_iff_exists_least_valuation_sub
+
+-- ValuationTheory/Tame/DegreePrimeDefect.lean
+#print axioms ValuativeRel.exists_valuation_sub_lt_of_isImmediate
+
+-- ValuationTheory/Tame/Diameter.lean
+#print axioms ValuativeRel.isHenselian_tfae
+#print axioms ValuativeRel.diameter_le_valuation_sub_of_isHenselian
+
+-- ValuationTheory/Tame/Example14_34Prop1418.lean
+#print axioms ValuativeRel.intermediateAlgClosureValuativeRel_eq_absolute
+#print axioms ValuativeRel.approxEquiv_algClosureEquiv_iff
+
+-- ValuationTheory/Tame/Extremal.lean
+#print axioms ValuativeRel.IsKExtremal
+#print axioms ValuativeRel.IsOExtremal
+
+-- ValuationTheory/Tame/FieldComplements.lean
+#print axioms ValuativeRel.instPerfectField_perfectHull
+#print axioms ValuativeRel.isComplement_separableClosure_iff_perfectHull_isComplement
+
+-- ValuationTheory/Tame/FiniteInseparability.lean
+#print axioms ValuativeRel.isDefectlessIn_of_isValuationBasis
+#print axioms ValuativeRel.isInseparablyDefectless_iff_isDefectlessIn_pthPowers
+
+-- ValuationTheory/Tame/FrobeniusDefectless.lean
+#print axioms ValuativeRel.valuation_coset_iff_frobeniusImage
+
+-- ValuationTheory/Tame/FrobeniusImage.lean
+#print axioms ValuativeRel.finiteDimensional_frobeniusPreimageField
+
+-- ValuationTheory/Tame/FrobeniusInertia.lean
+#print axioms ValuativeRel.inertiaDeg_frobeniusImage
+
+-- ValuationTheory/Tame/FrobeniusLayerDefectless.lean
+#print axioms ValuativeRel.isDefectlessIn_iff_frobeniusImageOver
+
+-- ValuationTheory/Tame/FrobeniusLayerEquiv.lean
+#print axioms ValuativeRel.finrank_frobeniusImageOver
+
+-- ValuationTheory/Tame/FrobeniusLayerInertia.lean
+#print axioms ValuativeRel.inertiaDeg_frobeniusImageOver
+
+-- ValuationTheory/Tame/FrobeniusLayerOrder.lean
+#print axioms ValuativeRel.frobeniusImageOverEquiv_vle
+
+-- ValuationTheory/Tame/FrobeniusLayerRamification.lean
+#print axioms ValuativeRel.ramificationIdx_frobeniusImageOver
+
+-- ValuationTheory/Tame/FrobeniusRamification.lean
+#print axioms ValuativeRel.ramificationIdx_frobeniusImage
+
+-- ValuationTheory/Tame/FrobeniusTransport.lean
+#print axioms ValuativeRel.pthRootToBase_add
+
+-- ValuationTheory/Tame/FrobeniusValuation.lean
+#print axioms ValuativeRel.pthRootFieldEquiv_valuation_le_iff
+
+-- ValuationTheory/Tame/GeneralizedBall.lean
+#print axioms ValuativeRel.nonempty_iInter_genClosedBall
+
+-- ValuationTheory/Tame/GravettBound.lean
+#print axioms ValuativeRel.card_le_residue_pow_valueGroup
+#print axioms ValuativeRel.gravettMap_injective
+
+-- ValuationTheory/Tame/ImmediateCompositum.lean
+#print axioms ValuativeRel.isImmediate_sup_of_finite_isImmediate_of_isDefectlessIn
+
+-- ValuationTheory/Tame/ImmediateCompositumDefectless.lean
+#print axioms ValuativeRel.finrank_sup_eq_and_isDefectlessIn_of_isImmediate
+
+-- ValuationTheory/Tame/ImmediateCompositumInfinite.lean
+#print axioms ValuativeRel.isImmediate_sup_of_isImmediate_of_isDefectlessIn
+
+-- ValuationTheory/Tame/InertiaGalContinuous.lean
+#print axioms ValuativeRel.continuous_absoluteInertiaFieldGalEquiv
+
+-- ValuationTheory/Tame/InseparablyDefectless.lean
+#print axioms ValuativeRel.IsDefectless.isInseparablyDefectless
+
+-- ValuationTheory/Tame/InseparablyDefectlessArtinSchreier.lean
+#print axioms ValuativeRel.IsInseparablyDefectless.of_artinSchreier
+
+-- ValuationTheory/Tame/InseparablyDefectlessExtremal.lean
+#print axioms ValuativeRel.isInseparablyDefectless_iff_isKExtremal_pPolynomial
+#print axioms ValuativeRel.isInseparablyDefectless_iff_isOExtremal_pPolynomial
+
+-- ValuationTheory/Tame/InseparablyDefectlessFinite.lean
+#print axioms ValuativeRel.IsInseparablyDefectless.of_finiteDimensional_of_charP
+#print axioms ValuativeRel.IsInseparablyDefectless.of_finiteDimensional_of_isHenselian
+
+-- ValuationTheory/Tame/InseparablyDefectlessTransfer.lean
+#print axioms ValuativeRel.IsInseparablyDefectless.of_isPurelyInseparable
+#print axioms ValuativeRel.isInseparablyDefectless_iff_isInseparablyDefectless_henselization
+
+-- ValuationTheory/Tame/IsImmediateTrans.lean
+#print axioms ValuativeExtension.isImmediate_trans
+
+-- ValuationTheory/Tame/Kummer.lean
+#print axioms ValuativeRel.adjoin_mul_eq_adjoin
+#print axioms ValuativeRel.adjoin_eq_of_kummer_mul_pow
+#print axioms ValuativeRel.adjoin_eq_of_kummer_mul_pow_of_isPrimitiveRoot
+#print axioms ValuativeRel.finrank_adjoin_eq_prime_of_kummer
+#print axioms ValuativeRel.normal_adjoin_kummer_iff
+
+-- ValuationTheory/Tame/KummerMixed.lean
+#print axioms ValuativeRel.kummerMixedValueSet
+#print axioms ValuativeRel.kummerMixed_le_bound
+
+-- ValuationTheory/Tame/KummerMixedCase1.lean
+#print axioms ValuativeRel.kummerMixed_case1
+
+-- ValuationTheory/Tame/KummerMixedCase2.lean
+#print axioms ValuativeRel.kummerMixed_case2_1
+#print axioms ValuativeRel.kummerMixed_case2_2
+#print axioms ValuativeRel.kummerMixed_case2_iff
+#print axioms ValuativeRel.kummerMixed_case2
+
+-- ValuationTheory/Tame/KummerMixedImmediate.lean
+#print axioms ValuativeRel.kummerMixed_case3
+
+-- ValuationTheory/Tame/KummerMixedValuation.lean
+#print axioms ValuativeRel.valuation_mixed_sub_one_sub_pow_sub_lt
+
+-- ValuationTheory/Tame/KummerOneUnit.lean
+#print axioms ValuativeRel.kummerOneUnit_case2
+#print axioms ValuativeRel.kummerOneUnit_max_dichotomy
+#print axioms ValuativeRel.kummerOneUnit_case1_1
+
+-- ValuationTheory/Tame/KummerOneUnitImmediate.lean
+#print axioms ValuativeRel.kummerOneUnit_case1_2
+
+-- ValuationTheory/Tame/KummerOneUnitPowers.lean
+#print axioms ValuativeRel.exists_pow_eq_one_add_of_pow_sub_one_eq_neg_natCast
+#print axioms ValuativeRel.exists_pow_eq_one_add
+#print axioms ValuativeRel.exists_one_add_eq_mul_pow_of_valuation_lt
+#print axioms ValuativeRel.exists_one_add_eq_mul_pow_of_isPow
+#print axioms ValuativeRel.exists_one_add_pow_add_mul_eq_pow
+#print axioms ValuativeRel.exists_one_add_sub_mul_eq_mul_pow
+
+-- ValuationTheory/Tame/KummerRoots.lean
+#print axioms ValuativeRel.add_one_pow_eq_kummer
+#print axioms ValuativeRel.kummer_root_facts
+#print axioms ValuativeRel.valuation_choose_mul_pow_div_lt_one
+#print axioms ValuativeRel.kummerCoeff
+#print axioms ValuativeRel.kummerG
+#print axioms ValuativeRel.kummerG_coeff_mem
+#print axioms ValuativeRel.kummerTransformedPoly
+#print axioms ValuativeRel.kummerTransformedPoly_map
+#print axioms ValuativeRel.kummerTransformedPoly_aeval
+#print axioms ValuativeRel.pow_eq_of_isRoot_kummerTransformedPoly
+#print axioms ValuativeRel.exists_isRoot_kummerTransformedPoly_of_residue_root
+#print axioms ValuativeRel.isTame_of_coprime_finrank
+#print axioms ValuativeRel.finrank_adjoin_le_of_pow_sub_one_eq_neg_natCast
+#print axioms ValuativeRel.isTame_adjoin_of_pow_sub_one_eq_neg_natCast
+#print axioms ValuativeRel.mem_bot_iff_forall_pow_eq_one
+
+-- ValuationTheory/Tame/KummerValuation.lean
+#print axioms ValuativeRel.kummer_case2
+#print axioms ValuativeRel.kummer_case2_2
+#print axioms ValuativeRel.kummer_case1
+#print axioms ValuativeRel.isPurelyWild_of_kummer_case1
+#print axioms ValuativeRel.kummer_case2_1
+#print axioms ValuativeRel.isPurelyWild_of_kummer_case2_1
+
+-- ValuationTheory/Tame/Lemma14_1.lean
+#print axioms ValuativeRel.IsDefectlessInPthRootField
+#print axioms ValuativeRel.IsDefectlessOverPthPowers
+
+-- ValuationTheory/Tame/Lemma14_1Complete.lean
+#print axioms ValuativeRel.isInseparablyDefectless_iff_isDefectlessInPthRootField
+#print axioms ValuativeRel.IsDefectlessInPthRootField.isInseparablyDefectless
+
+-- ValuationTheory/Tame/Lemma14_1Converse.lean
+#print axioms ValuativeRel.IsDefectlessInPthRootField.isDefectlessIn_of_le_pthRootIterate_one
+#print axioms ValuativeRel.isDefectlessIn_of_intermediateField_finrank_eq_one
+
+-- ValuationTheory/Tame/Lemma14_1Equiv.lean
+#print axioms ValuativeRel.finrank_frobeniusLayerImage_eq
+#print axioms ValuativeRel.frobeniusLayerTopEquiv
+
+-- ValuationTheory/Tame/Lemma14_1Full.lean
+#print axioms ValuativeRel.finrank_extendScalars_sup_eq_of_le
+#print axioms ValuativeRel.finrank_extendScalars_sup_le
+
+-- ValuationTheory/Tame/Lemma14_1Helpers.lean
+#print axioms ValuativeRel.finiteDimensional_extendScalars_of_finiteDimensional
+#print axioms ValuativeRel.finiteDimensional_extendScalars_sup_right
+
+-- ValuationTheory/Tame/Lemma14_1Layer.lean
+#print axioms ValuativeRel.frobeniusImageIterateEquiv
+#print axioms ValuativeRel.frobeniusLayerImage
+
+-- ValuationTheory/Tame/Lemma14_1LayerTransport.lean
+#print axioms ValuativeRel.finiteDimensional_frobeniusLayerImage
+#print axioms ValuativeRel.frobeniusLayerImageValuativeRel
+
+-- ValuationTheory/Tame/Lemma14_1Step.lean
+#print axioms ValuativeRel.isDefectlessIn_iff_frobeniusImage
+#print axioms ValuativeRel.isDefectlessIn_iff_frobeniusPreimageField
+
+-- ValuationTheory/Tame/Lemma14_26.lean
+#print axioms ValuativeRel.lifted_valuationBasis_independent
+#print axioms ValuativeRel.linearIndependent_lifted_valuationBasis
+
+-- ValuationTheory/Tame/Lemma14_26Closed.lean
+#print axioms ValuativeRel.mem_image_of_isSeparable_of_mem_compositum_of_isSeparable
+
+-- ValuationTheory/Tame/Lemma14_26Immediacy.lean
+#print axioms ValuativeRel.isImmediate_compositum_of_isImmediate_of_isDefectlessIn
+#print axioms ValuativeRel.isMaximalField_compositumInAlgClosure
+
+-- ValuationTheory/Tame/Lemma14_26SepClosed.lean
+#print axioms ValuativeRel.mem_image_of_isSeparable_of_mem_compositum
+
+-- ValuationTheory/Tame/MaxAmbient.lean
+#print axioms ValuativeRel.MaxImm.isImmediate
+
+-- ValuationTheory/Tame/MaxField.lean
+#print axioms ValuativeRel.exists_embedding_extend_maxAmbient
+
+-- ValuationTheory/Tame/MaxMaximal.lean
+#print axioms ValuativeRel.exists_maximal_immediate_extension
+
+-- ValuationTheory/Tame/MaxOrder.lean
+#print axioms ValuativeRel.MaxImm.le_trans
+
+-- ValuationTheory/Tame/MaxRealize.lean
+#print axioms ValuativeRel.subset_realizeMaxImm
+
+-- ValuationTheory/Tame/MaxUnion.lean
+#print axioms ValuativeRel.chainCarrier
+
+-- ValuationTheory/Tame/MaxUnionAlg.lean
+#print axioms ValuativeRel.chain_valuativeExtension
+
+-- ValuationTheory/Tame/MaxUnionBound.lean
+#print axioms ValuativeRel.le_chainUnionImm
+
+-- ValuationTheory/Tame/MaxUnionField.lean
+#print axioms ValuativeRel.chainOne_eq_of_mem
+
+-- ValuationTheory/Tame/MaxUnionFieldInst.lean
+#print axioms ValuativeRel.chainMul_zero
+
+-- ValuationTheory/Tame/MaxUnionInv.lean
+#print axioms ValuativeRel.chainInv_eq_of_mem
+
+-- ValuationTheory/Tame/MaxUnionRing.lean
+#print axioms ValuativeRel.chainZero_ne_one
+
+-- ValuationTheory/Tame/MaxUnionVal.lean
+#print axioms ValuativeRel.chain_not_vle_one_zero
+
+-- ValuationTheory/Tame/MaxZorn.lean
+#print axioms ValuativeRel.exists_isMax_maxImm
+
+-- ValuationTheory/Tame/Maximal.lean
+#print axioms ValuativeRel.isTame_iff_le_absoluteRamificationField
+
+-- ValuationTheory/Tame/MaximalHenselian.lean
+#print axioms ValuativeRel.IsMaximalField.isAlgebraicallyMaximal
+
+-- ValuationTheory/Tame/MaximalImmediateAmbient.lean
+#print axioms ValuativeRel.isImmediate_of_ringEquiv
+
+-- ValuationTheory/Tame/MinimalPurelyWild.lean
+#print axioms ValuativeRel.IsMinimalPurelyWild
+#print axioms ValuativeRel.minimalPurelyWild_ramification_structure
+
+-- ValuationTheory/Tame/NestedBallAlgLimit.lean
+#print axioms ValuativeRel.NestedBalls.isImmediate_adjoin_algLimit
+
+-- ValuationTheory/Tame/NestedBallRadius.lean
+#print axioms ValuativeRel.ratFunc_algebraMap_not_surjective
+
+-- ValuationTheory/Tame/NestedBallStable.lean
+#print axioms ValuativeRel.NestedBalls.isImmediate_ratFunc
+
+-- ValuationTheory/Tame/PerfectHullMaximal.lean
+#print axioms ValuativeRel.isPurelyWild_of_le
+#print axioms ValuativeRel.le_perfectHull_inf_separableClosure
+
+-- ValuationTheory/Tame/PolyBall.lean
+#print axioms ValuativeRel.valuation_eval_eq_of_splits_of_avoids_roots
+
+-- ValuationTheory/Tame/ProfiniteMaximalSubgroup.lean
+#print axioms ValuativeRel.exists_openNormalSubgroup_le_of_isCoatom
+#print axioms ValuativeRel.isMulCommutative_and_pow_quotient_inf_of_isCoatom_of_isPGroup
+
+-- ValuationTheory/Tame/PthPowers.lean
+#print axioms ValuativeRel.exists_pow_mem_of_finiteDimensional_purelyInseparable
+
+-- ValuationTheory/Tame/PthRootIterate.lean
+#print axioms ValuativeRel.exists_le_pthRootIterate_of_purelyInseparable
+
+-- ValuationTheory/Tame/PthRootValuation.lean
+#print axioms ValuativeRel.pthRootFieldEquiv_algebraMap
+
+-- ValuationTheory/Tame/PurelyWild.lean
+#print axioms ValuativeRel.inf_absoluteRamificationField_eq_bot_of_isPurelyWild
+#print axioms ValuativeRel.inf_absoluteRamificationField_eq_bot_of_linearDisjoint
+
+-- ValuationTheory/Tame/PurelyWildConverse.lean
+#print axioms ValuativeRel.isPurelyWild_iff_linearDisjoint'
+
+-- ValuationTheory/Tame/RamificationFieldComplementExists.lean
+#print axioms ValuativeRel.exists_fieldComplement_absoluteRamificationField_of_charP
+open ValuativeRel in
+#print axioms exists_fieldComplement_absoluteRamificationField_separableClosure_of_charP
+
+-- ValuationTheory/Tame/RamificationFieldComplements.lean
+#print axioms ValuativeRel.exists_fieldComplement_absoluteRamificationField
+#print axioms ValuativeRel.exists_fieldComplement_absoluteRamificationField_separableClosure
+
+-- ValuationTheory/Tame/RamificationGalProPPrime.lean
+#print axioms ValuativeRel.isProPPrimeGroup_gal_absoluteRamificationField
+
+-- ValuationTheory/Tame/RamificationSylowProjective.lean
+#print axioms ValuativeRel.isProjectiveProP_of_isProfiniteSylow_gal_absoluteRamificationField
+#print axioms ValuativeRel.isProjectiveProP_of_isProfiniteSylow_gal_quotient_ramFieldInSep
+
+-- ValuationTheory/Tame/RelativeDefectless.lean
+#print axioms ValuativeRel.isDefectlessInRelativePthRoot_of_pthRootField
+
+-- ValuationTheory/Tame/RelativePthRoot.lean
+#print axioms ValuativeRel.finiteDimensional_mapIntermediateAlgebraicClosure
+
+-- ValuationTheory/Tame/SepClosedCompositum.lean
+#print axioms ValuativeRel.isPurelyInseparable_extendScalars_sup
+#print axioms ValuativeRel.mem_of_isSeparable_of_mem_sup_of_isPurelyInseparable
+
+-- ValuationTheory/Tame/SeparablyTame.lean
+#print axioms ValuativeRel.isDefectless_iff_forall_finiteDimensional_isPurelyWild
+#print axioms ValuativeRel.isSeparablyDefectless_iff_forall_finiteDimensional_isPurelyWild
+
+-- ValuationTheory/Tame/SphericalComplete.lean
+#print axioms ValuativeRel.mem_closedBall
+
+-- ValuationTheory/Tame/SphericalImpliesMaximal.lean
+#print axioms ValuativeRel.IsSphericallyComplete.isMaximalField
+
+-- ValuationTheory/Tame/SphericalMaximal.lean
+#print axioms ValuativeRel.approxBall_nonempty
+
+-- ValuationTheory/Tame/TameCharacterization.lean
+#print axioms ValuativeRel.IsClosedUnderPurelyWildPthRoots.perfectField_residueField
+#print axioms ValuativeRel.isTameField_of_isAlgebraicallyMaximal_of_divisible_of_perfectField
+
+-- ValuationTheory/Tame/TameFieldExists.lean
+#print axioms ValuativeRel.exists_isTameField_with_valueGroup_residueField_card
+#print axioms ValuativeRel.exists_isTameField_with_addValueGroup_residueField_card
+
+-- ValuationTheory/Tame/TameFields.lean
+#print axioms ValuativeRel.IsTameField
+
+-- ValuationTheory/Tame/Theorem14_36Helpers.lean
+#print axioms ValuativeRel.false_of_immediate_pthRoot_of_minimal
+
+-- ValuationTheory/Tame/UniquePurelyWild.lean
+#print axioms ValuativeRel.exists_algEquiv_of_maximal_isPurelyWild_le_separableClosure
+#print axioms ValuativeRel.exists_algEquiv_of_maximal_isPurelyWild
+
+-- ValuationTheory/Tame/Unramified.lean
+#print axioms ValuativeRel.isTame_and_isUnramified_iff_le_absoluteInertiaField
+#print axioms ValuativeRel.IsUnramified.of_le
+
+-- ValuationTheory/Tame/ValuationBasis.lean
+#print axioms ValuativeExtension.IsValuationBasis
+#print axioms ValuativeRel.exists_isValuationBasis_of_isDefectlessIn
+
+-- ValuationTheory/Tame/ValuationIndependence.lean
+#print axioms ValuativeRel.galoisValuationChar
+#print axioms ValuativeRel.isValuationIndependent_iff
+
+-- ValuationTheory/Tame/ValuationIndependentFamily.lean
+#print axioms ValuativeRel.isSphericallyComplete_of_valuationIndependent_span
