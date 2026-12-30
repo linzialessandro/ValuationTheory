@@ -986,6 +986,14 @@ Partial: Existence and cardinality. The valuation-transcendence-basis clause is 
 
 - `isTameField_of_relativelyAlgClosed`, `lemma13_40` (`ValuationTheory/Tame/Lemma13_40.lean`)
 
+### Corollary 13.41
+
+- `exists_finiteRank_subfield_functionField`, `corollary13_41` (`ValuationTheory/Tame/Corollary13_41.lean`, with helpers in `ValuationTheory/Tame/Corollary13_41Helpers.lean`)
+
+### Corollary 13.42
+
+- `corollary13_42` (`ValuationTheory/Tame/Corollary13_42.lean`)
+
 ### Lemma 13.43
 
 - `isDefectless_iff_forall_finiteDimensional_isPurelyWild`, `isSeparablyDefectless_iff_forall_finiteDimensional_isPurelyWild` (`ValuationTheory/Tame/SeparablyTame.lean`)
@@ -1005,9 +1013,21 @@ Partial: Uniqueness of the perfect hull, containment of immediate algebraic exte
 
 - `dense_in_perfectHull_of_isTameField_perfectHull_bot`, `isSeparablyTameField_iff_isTameField_perfectHull_bot` (`ValuationTheory/Tame/SeparablyTame.lean`)
 
+### Lemma 13.47
+
+- `isSeparablyTameField_of_coarsening` (`ValuationTheory/Tame/Lemma13_47Coarsening.lean`), `isTameField_residueValuativeRelOfCoarsening` (`ValuationTheory/Tame/Lemma13_47Residue.lean`), `lemma13_47` (`ValuationTheory/Tame/Lemma13_47.lean`)
+
 ### Lemma 13.48
 
 - `isSeparablyTameField_of_relativelyAlgClosed`, `lemma13_48` (`ValuationTheory/Tame/Lemma13_48.lean`)
+
+### Corollary 13.49
+
+- `corollary13_49` (`ValuationTheory/Tame/Corollary13_49.lean`, with helpers in `ValuationTheory/Tame/Corollary13_49Convex.lean` and `ValuationTheory/Tame/Corollary13_49Extend.lean`)
+
+### Corollary 13.50
+
+- `corollary13_50` (`ValuationTheory/Tame/Corollary13_42.lean`)
 
 ### §13.11 remark (no extensions of degree `p` ⇒ Kaplansky)
 
