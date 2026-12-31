@@ -253,9 +253,9 @@ theorem twoClosure_forall_finrank_ne_two
   fun h ↦ twoClosure_no_finrank_two h
 
 /-- **Counterexample to the Kaplansky remark** (Kuhlmann, §13.11).
-The trivially valued maximal Galois `2`-extension of the perfect closure of
-`𝔽₄(t)` has characteristic `2`, admits no field extension of degree `2`, and
-is not a Kaplansky field. -/
+The trivially valued compositum of the finite Galois `2`-extensions of the
+perfect closure of `𝔽₄(t)` has characteristic `2`, admits no field extension
+of degree `2`, and is not a Kaplansky field. -/
 theorem kaplanskyRemark_counterexample :
     CharP twoClosure 2 ∧
       (∀ (L : Type) [Field L] [Algebra twoClosure L]

@@ -2589,12 +2589,175 @@ open ValuativeRel in
 #print axioms ValuativeRel.isAlmostMaximal_of_isMaximalByFinite_of_isTrivial_henselianPart
 #print axioms ValuativeRel.theorem14_49
 
--- ValuationTheory/Tame/KaplanskyRemarkCounterexample.lean
-#print axioms kaplanskyRemark_counterexample
-#print axioms twoClosure_forall_finrank_ne_two
-#print axioms twoClosure_no_finrank_two
-#print axioms not_isKaplanskyField_twoClosure
-#print axioms finrank_adjoin_a4Field_twoClosure
-#print axioms a4Field_inf_twoClosure
+-- ValuationTheory/Tame/KaplanskyRemarkA4.lean
+#print axioms f4Minpoly
+#print axioms f4Minpoly_natDegree
+#print axioms irreducible_f4Minpoly
+#print axioms F4
+#print axioms f4Omega
+#print axioms f4Omega_rel
+#print axioms f4Omega_sq
+#print axioms f4Omega_mul_succ
+#print axioms F4t
+#print axioms f4t
+#print axioms f4t_ne_zero
+#print axioms a4Poly
+#print axioms a4Poly_monic
+#print axioms a4Lift
+#print axioms a4Lift_monic
+#print axioms a4Lift_map
+#print axioms span_X_prime
+#print axioms a4Lift_eisenstein
+#print axioms irreducible_a4Lift
+#print axioms irreducible_a4Poly
+#print axioms a4Poly_natDegree
+#print axioms a4Poly_derivative
+#print axioms a4Poly_separable
+#print axioms a4QuadResolvent
+#print axioms a4CubicResolvent
+#print axioms a4CubicResolvent_natDegree
+#print axioms irreducible_a4CubicResolvent
+#print axioms a4SplittingField
+#print axioms a4Poly_splits_splittingField
+#print axioms card_rootSet_a4
+#print axioms a4Root
+#print axioms a4Root_injective
+#print axioms a4Root_aeval
+#print axioms four_dvd_finrank_a4SplittingField
+#print axioms a4ResolventRoot
+#print axioms a4Poly_coeff_zero
+#print axioms a4Poly_coeff_one
+#print axioms a4Poly_coeff_two
+#print axioms a4Poly_coeff_three
+#print axioms a4_mapped_splits_prod
+#print axioms prod_four_expand
+#print axioms prod_four_coeff_three
+#print axioms prod_four_coeff_two
+#print axioms prod_four_coeff_one
+#print axioms prod_four_coeff_zero
+#print axioms a4_prod_expand
+#print axioms a4_sum_roots
+#print axioms a4_esymm_two
+#print axioms a4_esymm_three
+#print axioms a4_esymm_four
+#print axioms resolvent_identity_char_two
+#print axioms a4ResolventRoot_aeval
+#print axioms a4ResolventRoot_minpoly
+#print axioms three_dvd_finrank_a4SplittingField
+#print axioms a4ResolventRoot_ne_zero
+#print axioms a4ResolventRoot_cube
+
+-- ValuationTheory/Tame/KaplanskyRemarkA4Degree.lean
+#print axioms sq_injective_char_two
+#print axioms a4_sum_pair_eq
+#print axioms a4_sum_roots_swap
+#print axioms a4_esymm_two_swap
+#print axioms a4_esymm_three_swap
+#print axioms a4ResolventRoot02
+#print axioms a4ResolventRoot02_aeval
+#print axioms a4Omega
+#print axioms a4Omega_rel
+#print axioms a4Omega_sq
+#print axioms a4Omega_cube
+#print axioms a4Omega_ne_one
+#print axioms a4ResolventRoot02_cube
+#print axioms cubic_root_eq_omega_multiples
+#print axioms a4ResolventRoot02_mem_adjoin
+#print axioms a4Gal_card_eq_finrank
+#print axioms a4_finrank_dvd_twenty_four
+#print axioms a4Omega_mem_adjoin
+#print axioms a4_cubic_roots_mem_adjoin
+#print axioms a4Omega_sq_ne_one
+#print axioms a4_resolvent_roots_distinct
+#print axioms X_sub_C_not_dvd_X_sub_C
+#print axioms a4Cubic_map_eq_prod
+#print axioms a4CubicResolvent_separable
+
+-- ValuationTheory/Tame/KaplanskyRemarkA4Resolvent.lean
+#print axioms finrank_adjoin_a4ResolventRoot
+#print axioms a4ResolventRoot03
+#print axioms a4ResolventRoot02_ne_03
+#print axioms a4ResolventRoot02_mem
+#print axioms a4Root_mem_rootSet
+#print axioms a4GalRootPerm
+#print axioms a4GalRootPerm_injective
+#print axioms finrank_a4SplittingField_ne_twenty_four
 #print axioms finrank_a4SplittingField
+
+-- ValuationTheory/Tame/KaplanskyRemarkA4Gal.lean
+#print axioms a4GalRootHom
+#print axioms a4GalRootHom_injective
+#print axioms card_rootSet_a4_nat
+#print axioms card_perm_rootSet_a4
+#print axioms card_gal_a4SplittingField
+#print axioms card_range_a4GalRootHom
+#print axioms index_range_a4GalRootHom
+#print axioms range_a4GalRootHom_eq_alternating
+#print axioms alternating_rootSet_no_index_two
+#print axioms alternating_rootSet_no_normal_card_three
+
+-- ValuationTheory/Tame/KaplanskyRemarkTwoClosure.lean
+#print axioms f4tAlgClosure
+#print axioms f4tPerfect
+#print axioms IsTwoExtension
+#print axioms twoClosure
+#print axioms isTwoExtension_bot
+#print axioms twoClosure_nonempty
+#print axioms isPGroup_prod
+#print axioms isTwoExtension_sup
+#print axioms isTwoExtension_finset_sup
+#print axioms twoClosure_eq_iSup_subtype
+#print axioms exists_twoExtension_of_mem_twoClosure
+#print axioms exists_twoExtension_of_finset
+#print axioms le_twoClosure_of_isTwoExtension
+#print axioms isTwoExtension_of_finiteDimensional_isGalois_card
+#print axioms isPGroup_gal_of_finrank_pow
+#print axioms algHom_fixes_perfect
+#print axioms twoClosure_map_eq_of_algHom
+#print axioms minpoly_perfect_eq_of_separable
+#print axioms finrank_adjoin_perfect_eq_of_separable
+
+-- ValuationTheory/Tame/KaplanskyRemarkNoQuadratic.lean
+#print axioms exists_algEquiv_apply_eq_of_aeval
+#print axioms exists_poly_map_eq_of_coeff_mem
+#print axioms isGalois_adjoin_of_finrank_two
+#print axioms isPGroup_gal_of_isGalois_pow
+#print axioms isPGroup_gal_sup_of_isPGroup
+#print axioms exists_pow_finrank_of_isPGroup_gal
+#print axioms isGalois_and_pow_finrank_finset_sup
+#print axioms minpoly_natDegree_eq_two_of_coeff_mem
+#print axioms finrank_adjoin_eq_two_of_minpoly
+#print axioms minpoly_natDegree_conj
+#print axioms not_mem_of_adjoin_finrank_two
 #print axioms twoClosure_no_intermediate_finrank_two
+#print axioms twoClosure_no_finrank_two
+
+-- ValuationTheory/Tame/KaplanskyRemarkDisjoint.lean
+#print axioms a4GalEquivAlternating
+#print axioms a4_no_intermediate_finrank_two
+#print axioms a4_no_normal_finrank_four
+#print axioms a4Field
+#print axioms a4FieldEquiv
+#print axioms finrank_a4Field
+#print axioms twoClosureOverF4t
+#print axioms two_pow_finrank_of_mem_twoClosure
+#print axioms a4Field_inf_twoClosure
+#print axioms linearDisjoint_of_inf_eq_bot
+#print axioms finrank_adjoin_a4Field_twoClosure
+
+-- ValuationTheory/Tame/KaplanskyRemarkCounterexample.lean
+#print axioms trivialValuativeRel
+#print axioms valuation_eq_one_of_trivial
+#print axioms integer_eq_univ_of_trivial
+#print axioms maximalIdeal_eq_bot_of_trivial
+#print axioms residueFieldEquivOfTrivial
+#print axioms valueGroup_units_eq_one_of_trivial
+#print axioms residueField_twoClosure_equiv
+#print axioms charP_residueField_twoClosure
+#print axioms ringExpChar_residueField_twoClosure
+#print axioms perfectField_residueField_twoClosure
+#print axioms kaplanskyCounterexampleExtension
+#print axioms finrank_kaplanskyCounterexampleExtension
+#print axioms not_isKaplanskyField_twoClosure
+#print axioms twoClosure_forall_finrank_ne_two
+#print axioms kaplanskyRemark_counterexample
