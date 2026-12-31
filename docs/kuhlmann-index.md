@@ -1057,11 +1057,12 @@ Partial: Uniqueness of the perfect hull, containment of immediate algebraic exte
 
 - Partial: `isKaplanskyField_of_forall_not_dvd_finrank` (`ValuationTheory/Tame/Theorem13_52.lean`) under the stronger hypothesis
   "no finite extension of degree divisible by `p`"; (KAP1) and (KAP2) follow from the literal hypothesis.
-- Doubtful as printed (not machine-checked): let `K` be the maximal Galois 2-extension of the perfect hull
-  of `𝔽₂(t)`, with the trivial valuation. Then `K` is perfect and has no Galois 2-extensions, so no
-  extension of degree 2. An `A₄`-extension of `𝔽₂(t)` exists (`A₄` is solvable) and is linearly disjoint
-  from `K`, since `A₄` has no nontrivial 2-group quotient; its fixed field of `C₃` gives a separable
-  extension of `K` of degree 4, so (KAP3) fails for `Kv = K`.
+- Refuted: `kaplanskyRemark_counterexample`
+  (`ValuationTheory/Tame/KaplanskyRemarkCounterexample.lean`). Let `K` be the compositum of the
+  finite Galois 2-extensions of the perfect closure of `𝔽₄(t)`, with the trivial valuation.
+  Then `K` has characteristic 2, admits no field extension of degree 2, and is not a Kaplansky
+  field: the splitting field of `X⁴ + tX + t` yields a separable extension of degree 12, so
+  (KAP3) fails for the residue field.
 
 ### Theorem 13.51
 

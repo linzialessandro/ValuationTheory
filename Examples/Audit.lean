@@ -88,6 +88,7 @@ public import ValuationTheory.Tame.Section14_10
 public import ValuationTheory.Tame.MaximalSphericallyComplete
 public import ValuationTheory.Tame.FiniteExtensionMaximal
 public import ValuationTheory.Tame.Section13_11
+public import ValuationTheory.Tame.KaplanskyRemarkCounterexample
 public import ValuationTheory.Tame.MaximalDefectless
 public import ValuationTheory.Tame.Corollary14_6
 public import ValuationTheory.Tame.StandardValuationTranscendence
@@ -2587,3 +2588,13 @@ open ValuativeRel in
 #print axioms ValuativeRel.completeSpace_of_isMaximalByFinite_of_not_isTrivial_henselianPart
 #print axioms ValuativeRel.isAlmostMaximal_of_isMaximalByFinite_of_isTrivial_henselianPart
 #print axioms ValuativeRel.theorem14_49
+
+-- ValuationTheory/Tame/KaplanskyRemarkCounterexample.lean
+#print axioms kaplanskyRemark_counterexample
+#print axioms twoClosure_forall_finrank_ne_two
+#print axioms twoClosure_no_finrank_two
+#print axioms not_isKaplanskyField_twoClosure
+#print axioms finrank_adjoin_a4Field_twoClosure
+#print axioms a4Field_inf_twoClosure
+#print axioms finrank_a4SplittingField
+#print axioms twoClosure_no_intermediate_finrank_two
