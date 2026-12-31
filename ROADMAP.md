@@ -940,10 +940,11 @@ and only if it admits no finite extension of degree divisible by `p`. `IsKaplans
 a Kaplansky field (`IsKaplanskyField.of_isAlgebraic`). The remark that a field with no extension
 of degree `p` is Kaplansky is formalized only under the stronger hypothesis that there is no
 finite extension of degree divisible by `p`
-(`isKaplanskyField_of_forall_not_dvd_finrank`); the literal statement looks doubtful as
-printed: the maximal Galois 2-extension of the perfect hull of `𝔽₂(t)`, trivially valued, has no
-extension of degree 2 but gets a separable extension of degree 4 from an `A₄`-extension of `𝔽₂(t)`,
-so (KAP3) fails (paper argument, not machine-checked; see `docs/kuhlmann-index.md`).
+(`isKaplanskyField_of_forall_not_dvd_finrank`); the literal statement is refuted by
+`kaplanskyRemark_counterexample`: the compositum of the finite Galois 2-extensions of the
+perfect closure of `𝔽₄(t)`, trivially valued, has no extension of degree 2 and a separable
+extension of degree 12 coming from the splitting field of `X⁴ + tX + t`, so (KAP3) fails
+(see `docs/kuhlmann-index.md`).
 The defectless form of **Corollary 6.10** for finite extensions is in
 `ValuationTheory/Tame/Corollary6_10.lean`: if `L/K` has a valuation basis (or
 `e(L/K) f(L/K) = [L : K]`, or `L/K` is defectless with a unique valuation extension) and

@@ -146,15 +146,15 @@ Theorem 14.47 is coming in a separate pull request.
 ## Differences in reading, formulas, and constructions
 
 - **§13.11 remark involving (KAP3).** The book remarks that a field with no extension of degree
-  `p` is Kaplansky. This remark appears doubtful as printed. (KAP1) and (KAP2) follow from that
-  hypothesis; for (KAP3), the formalization uses the stronger hypothesis that there is no finite
-  extension of degree divisible by `p`.
-  The index records the following argument, which is not machine-checked: let `K` be the maximal
-  Galois 2-extension of the perfect hull of `𝔽₂(t)`, with the trivial valuation. Then `K`
-  is perfect
-  and has no extension of degree 2. An `A₄`-extension of `𝔽₂(t)` is linearly disjoint from `K`, and
-  the fixed field of `C₃` gives a separable extension of `K` of degree 4, so (KAP3) fails.
+  `p` is Kaplansky. This remark is refuted by `kaplanskyRemark_counterexample`. (KAP1) and (KAP2)
+  follow from that hypothesis; for (KAP3), the formalization of the remark uses the stronger
+  hypothesis that there is no finite extension of degree divisible by `p`.
+  The counterexample takes `K` to be the compositum of the finite Galois 2-extensions of the
+  perfect closure of `𝔽₄(t)`, with the trivial valuation. Then `K` has no extension of degree 2.
+  The splitting field of `X⁴ + tX + t` over `𝔽₄(t)` has degree 12 and is linearly disjoint from
+  `K`, so `K` has a separable extension of degree 12 and (KAP3) fails for the residue field.
   Sources: `docs/kuhlmann-index.md:1058`,
+  `ValuationTheory/Tame/KaplanskyRemarkCounterexample.lean`,
   `ValuationTheory/Tame/KaplanskyAlgebraic.lean:454`,
   `ValuationTheory/Tame/KaplanskyAlgebraic.lean:495`, `ROADMAP.md:939`.
 - **Lemma 13.4.** The literal reading of the second sentence does not hold in general; see the
