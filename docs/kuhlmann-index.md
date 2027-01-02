@@ -521,6 +521,54 @@ Partial: Separable `K'/K` (`q_i = 1`).
 
 ## Chapter 8
 
+### Approximation types (§8.1, §8.6)
+
+- `closedBallV`, `openBallV`, `ApproximationType`, `ApproximationType.ball_mono`, `ApproximationType.support`, `ApproximationType.mem_support_of_le`, `ApproximationType.IsTrivial`, `ApproximationType.ball_zero_eq_singleton`, `ApproximationType.IsValueImmediate`, `ApproximationType.IsResidueImmediate`, `ApproximationType.IsImmediateType`, `ApproximationType.IsValueTranscendental`, `ApproximationType.IsResidueTranscendental`, `ApproximationType.IsCompletionType`, `ApproximationType.trichotomy`, `approxType`, `mem_approxType_ball`, `mem_approxType_openBall`, `approxType_isTrivial_iff`, `approxType_isValueImmediate_iff`, `approxType_isCompletionType_algebraMap`, `approxType_isImmediateType_algebraMap`, `IsValuativelyDenseIn`, `ApproximationType.Eventually`, `ApproximationType.FixesVal`, `ApproximationType.IsTranscendentalType`, `ApproximationType.IsAlgebraicType` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+### Lemma 8.1
+
+- `isImmediate_iff_forall_finite_intermediateField`, `not_isLeast_support_of_isImmediate`, `isImmediate_iff_forall_isImmediateType`, `isImmediateType_approxType_iff` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+Lemma 8.1(a):
+
+- `isImmediate_iff_forall_finite_intermediateField` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+Lemma 8.1(b):
+
+- `not_isLeast_support_of_isImmediate` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+Lemma 8.1(c):
+
+- `isImmediate_iff_forall_isImmediateType` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+Lemma 8.1(d):
+
+- `isImmediateType_approxType_iff` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+### Lemma 8.2
+
+- `not_isImmediateType_of_isVsDefectless` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+### Lemma 8.3
+
+- `isValuativelyDenseIn_iff_forall_finite_intermediateField`, `support_eq_ne_zero_of_isValuativelyDenseIn`, `isValuativelyDenseIn_iff_forall_isCompletionType` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+Lemma 8.3(a):
+
+- `isValuativelyDenseIn_iff_forall_finite_intermediateField` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+Lemma 8.3(b):
+
+- `support_eq_ne_zero_of_isValuativelyDenseIn` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+Lemma 8.3(c):
+
+- `isValuativelyDenseIn_iff_forall_isCompletionType` (`ValuationTheory/Tame/ApproximationType.lean`)
+
+### Lemma 8.4
+
+- `isValuativelyDenseIn_of_isImmediate_of_isDiscrete` (`ValuationTheory/Tame/ApproximationType.lean`)
+
 ### Lemma 8.20
 
 - `chainCarrier` (`ValuationTheory/Tame/MaxUnion.lean`)
@@ -535,6 +583,10 @@ Partial: Union-of-chains construction used for Theorem 8.22; not a separately pa
 
 - `exists_maximal_immediate_extension` (`ValuationTheory/Tame/MaxMaximal.lean`)
 - `exists_isMax_maxImm` (`ValuationTheory/Tame/MaxZorn.lean`)
+
+### Theorem 8.27
+
+- `isMaximalField_iff_forall_isTrivial_of_isImmediateType`, `isSphericallyComplete_iff_forall_isTrivial_of_isImmediateType` (`ValuationTheory/Tame/ApproximationType.lean`)
 
 ### Theorem 8.28
 

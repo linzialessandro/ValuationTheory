@@ -86,6 +86,7 @@ public import ValuationTheory.Tame.Proposition14_27
 public import ValuationTheory.Tame.Section14_8
 public import ValuationTheory.Tame.Section14_10
 public import ValuationTheory.Tame.MaximalSphericallyComplete
+public import ValuationTheory.Tame.ApproximationType
 public import ValuationTheory.Tame.FiniteExtensionMaximal
 public import ValuationTheory.Tame.Section13_11
 public import ValuationTheory.Tame.KaplanskyRemarkCounterexample
@@ -1213,6 +1214,46 @@ open ValuativeExtension in
 #print axioms ValuativeRel.IsMaximalField.isSphericallyComplete
 #print axioms ValuativeRel.IsSphericallyComplete.of_finiteDimensional
 #print axioms ValuativeRel.IsMaximalField.of_finiteDimensional
+
+-- ValuationTheory/Tame/ApproximationType.lean
+#print axioms ValuativeRel.closedBallV
+#print axioms ValuativeRel.openBallV
+#print axioms ValuativeRel.ApproximationType
+#print axioms ValuativeRel.ApproximationType.ball_mono
+#print axioms ValuativeRel.ApproximationType.support
+#print axioms ValuativeRel.ApproximationType.mem_support_of_le
+#print axioms ValuativeRel.ApproximationType.IsTrivial
+#print axioms ValuativeRel.ApproximationType.ball_zero_eq_singleton
+#print axioms ValuativeRel.ApproximationType.IsValueImmediate
+#print axioms ValuativeRel.ApproximationType.IsResidueImmediate
+#print axioms ValuativeRel.ApproximationType.IsImmediateType
+#print axioms ValuativeRel.ApproximationType.IsValueTranscendental
+#print axioms ValuativeRel.ApproximationType.IsResidueTranscendental
+#print axioms ValuativeRel.ApproximationType.IsCompletionType
+#print axioms ValuativeRel.ApproximationType.trichotomy
+#print axioms ValuativeRel.approxType
+#print axioms ValuativeRel.mem_approxType_ball
+#print axioms ValuativeRel.mem_approxType_openBall
+#print axioms ValuativeRel.IsValuativelyDenseIn
+#print axioms ValuativeRel.approxType_isTrivial_iff
+#print axioms ValuativeRel.approxType_isValueImmediate_iff
+#print axioms ValuativeRel.approxType_isCompletionType_algebraMap
+#print axioms ValuativeRel.approxType_isImmediateType_algebraMap
+#print axioms ValuativeRel.isImmediate_iff_forall_finite_intermediateField
+#print axioms ValuativeRel.not_isLeast_support_of_isImmediate
+#print axioms ValuativeRel.isImmediate_iff_forall_isImmediateType
+#print axioms ValuativeRel.isImmediateType_approxType_iff
+#print axioms ValuativeRel.not_isImmediateType_of_isVsDefectless
+#print axioms ValuativeRel.isValuativelyDenseIn_iff_forall_finite_intermediateField
+#print axioms ValuativeRel.support_eq_ne_zero_of_isValuativelyDenseIn
+#print axioms ValuativeRel.isValuativelyDenseIn_iff_forall_isCompletionType
+#print axioms ValuativeRel.isValuativelyDenseIn_of_isImmediate_of_isDiscrete
+#print axioms ValuativeRel.ApproximationType.Eventually
+#print axioms ValuativeRel.ApproximationType.FixesVal
+#print axioms ValuativeRel.ApproximationType.IsTranscendentalType
+#print axioms ValuativeRel.ApproximationType.IsAlgebraicType
+#print axioms ValuativeRel.isMaximalField_iff_forall_isTrivial_of_isImmediateType
+#print axioms ValuativeRel.isSphericallyComplete_iff_forall_isTrivial_of_isImmediateType
 
 -- Stage 8: Kuhlmann §14.10 Theorems 14.36 and 14.37
 #print axioms ValuativeRel.isImmediate_completion
