@@ -87,6 +87,8 @@ public import ValuationTheory.Tame.Section14_8
 public import ValuationTheory.Tame.Section14_10
 public import ValuationTheory.Tame.MaximalSphericallyComplete
 public import ValuationTheory.Tame.ApproximationType
+public import ValuationTheory.Tame.ApproximationTypeTranscendentalBase
+public import ValuationTheory.Tame.ApproximationTypeTranscendental
 public import ValuationTheory.Tame.FiniteExtensionMaximal
 public import ValuationTheory.Tame.Section13_11
 public import ValuationTheory.Tame.KaplanskyRemarkCounterexample
@@ -1254,6 +1256,41 @@ open ValuativeExtension in
 #print axioms ValuativeRel.ApproximationType.IsAlgebraicType
 #print axioms ValuativeRel.isMaximalField_iff_forall_isTrivial_of_isImmediateType
 #print axioms ValuativeRel.isSphericallyComplete_iff_forall_isTrivial_of_isImmediateType
+
+-- ValuationTheory/Tame/ApproximationTypeTranscendentalBase.lean
+#print axioms ValuativeRel.ApproximationType.Eventually.and
+#print axioms ValuativeRel.ApproximationType.Eventually.mono
+#print axioms ValuativeRel.ApproximationType.Eventually.exists
+#print axioms ValuativeRel.ApproximationType.Eventually.finset
+#print axioms ValuativeRel.ApproximationType.exists_lt_ball
+#print axioms ValuativeRel.ApproximationType.FixesVal.unique
+#print axioms ValuativeRel.ApproximationType.fixedVal
+#print axioms ValuativeRel.ApproximationType.fixedVal_eq
+#print axioms ValuativeRel.ApproximationType.fixedVal_eq_of_eventually
+#print axioms ValuativeRel.ApproximationType.fixedVal_zero
+#print axioms ValuativeRel.ApproximationType.fixedVal_C
+#print axioms ValuativeRel.ApproximationType.fixedVal_mul
+#print axioms ValuativeRel.ApproximationType.fixedVal_add_le_max
+#print axioms ValuativeRel.ApproximationType.fixedVal_ne_zero
+#print axioms ValuativeRel.ApproximationType.fixedVal_X_sub_C
+#print axioms ValuativeRel.ApproximationType.polyValuation
+#print axioms ValuativeRel.ApproximationType.nonZeroDivisors_le_polyValuation
+#print axioms ValuativeRel.ApproximationType.ratFuncValuation
+#print axioms ValuativeRel.ApproximationType.ratFuncValuativeRel
+#print axioms ValuativeRel.ApproximationType.ratFuncValuation_eq_div
+#print axioms ValuativeRel.ApproximationType.ratFuncValuativeExtension
+#print axioms ValuativeRel.ApproximationType.valuation_ratFunc_eq
+#print axioms ValuativeRel.ApproximationType.approxType_ratFuncX
+
+-- ValuationTheory/Tame/ApproximationTypeTranscendental.lean
+#print axioms ValuativeRel.valuation_aeval_eq_fixedVal_of_approxType_eq
+#print axioms ValuativeRel.eventually_valuation_aeval_sub_lt_of_approxType_eq
+#print axioms ValuativeRel.transcendental_of_approxType_eq
+#print axioms ValuativeRel.ApproximationType.isImmediate_ratFunc
+#print axioms ValuativeRel.theorem8_24_exists
+#print axioms ValuativeRel.theorem8_24_unique
+#print axioms ValuativeRel.isImmediate_and_transcendental_of_isTranscendentalType
+#print axioms ValuativeRel.corollary8_25
 
 -- Stage 8: Kuhlmann §14.10 Theorems 14.36 and 14.37
 #print axioms ValuativeRel.isImmediate_completion
