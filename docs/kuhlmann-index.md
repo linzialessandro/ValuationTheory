@@ -888,7 +888,15 @@ Partial: Henselian base and `Ω = K̃`. Separably / inseparably defectless varia
 
 - `finrank_eq_defect_mul_of_normal` (`ValuationTheory/Defect/Basic.lean`)
 
-## Chapter 12
+## Chapter 12. Additive polynomials
+
+### Lemma 12.1
+
+- `isAdditivePolynomial_of_aeval_add_on_finset`, `isAdditivelyEvaluating_of_aeval_add_on_finset` (`ValuationTheory/Tame/AdditivePolynomialChar.lean`)
+
+### Theorem 12.2
+
+- `IsAdditivelyEvaluating`, `IsAdditivePolynomial.isAdditivelyEvaluating`, `isAdditivelyEvaluating_iff_isAdditivePolynomial` (`ValuationTheory/Tame/AdditivePolynomialChar.lean`)
 
 ### Lemma 12.3 (a)
 
@@ -897,6 +905,11 @@ Partial: Henselian base and `Ω = K̃`. Separably / inseparably defectless varia
 ### Corollary 12.3
 
 - `IsAdditivePolynomial.rootAddSubgroup` (`ValuationTheory/Tame/AdditivePolynomial.lean`)
+- `rootAddSubgroupOfExpChar`, `rootSet_isAddSubgroup_of_isAdditivePolynomial`, `isAdditivePolynomial_of_rootSet_closed_add_of_separable`, `isAdditivePolynomial_of_aeval_add_of_card_le`, `isAdditivePolynomial_of_aeval_add_of_infinite` (`ValuationTheory/Tame/AdditivePolynomialChar.lean`)
+
+### Theorem 12.4
+
+- `IsPPolynomial.comp`, `IsAdditivePolynomial.comp`, `IsAdditivePolynomial.comp_add`, `AdditivePolyRing`, `AdditivePolyRing.phi`, `AdditivePolyRing.C`, `AdditivePolyRing.phi_mul_C`, `AdditivePolyRing.pDeg`, `AdditivePolyRing.natDegree_eq_pow_pDeg`, `AdditivePolyRing.pDeg_mul`, `AdditivePolyRing.exists_left_div_mod`, `AdditivePolyRing.isPrincipal_leftIdeal` (`ValuationTheory/Tame/AdditivePolyRing.lean`)
 
 ### Condition (12.9) and Lemma 12.25
 

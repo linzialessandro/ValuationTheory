@@ -39,6 +39,10 @@ Theorem 14.47 is coming in a separate pull request.
   polynomial to be nonzero, because the zero polynomial gives `0 - C c`, which has no root when
   `c ≠ 0`.
   Source: `ValuationTheory/Tame/AdditivePolynomial.lean:65`.
+- **Lemma 12.1.** The formalization includes the hypothesis `A.Nonempty` (equivalently
+  `max 1 f.natDegree ≤ A.card`) to exclude the vacuous `A = ∅` case for nonzero constant
+  polynomials, where `f.natDegree = 0 ≤ 0` holds without `f` being additive.
+  Source: `ValuationTheory/Tame/AdditivePolynomialChar.lean`.
 - **Lemmas 8.1(d), 8.2, and 8.4.** `isImmediateType_approxType_iff` (Lemma 8.1(d)) and
   `not_isImmediateType_of_isVsDefectless` (Lemma 8.2) state `a ∉ Set.range (algebraMap K L)`
   explicitly, since for `c ∈ K` the trivial type `at(c, K)` is immediate by `(ATVI)`+`(ATRI)`
