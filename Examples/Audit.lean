@@ -177,6 +177,7 @@ public import ValuationTheory.Tame.Lemma13_40
 public import ValuationTheory.Tame.Lemma13_48
 public import ValuationTheory.Tame.Corollary6_10
 public import ValuationTheory.Tame.Corollary6_10Arbitrary
+public import ValuationTheory.Tame.Lemma6_5
 public import ValuationTheory.FieldTheory.AdditivePolynomialRoots
 public import ValuationTheory.FieldTheory.Lemma12_26
 public import ValuationTheory.FieldTheory.Theorem12_28
@@ -2859,6 +2860,9 @@ open ValuativeRel in
 #print axioms ValuativeRel.corollary6_10_of_forall_isDefectlessIn
 #print axioms ValuativeRel.corollary6_10_of_isHenselian_of_forall_isDefectlessIn
 #print axioms ValuativeRel.corollary6_10
+
+-- ValuationTheory/Tame/Lemma6_5.lean
+#print axioms ValuativeRel.IsVsDefectless.trans
 
 -- ValuationTheory/Tame/Example14_50Base.lean
 #print axioms ValuativeRel.isTrivial_of_isHenselian_real

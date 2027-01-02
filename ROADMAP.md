@@ -949,7 +949,8 @@ extension of degree 12 coming from the splitting field of `X⁴ + tX + t`, so (K
 `e(L/K) f(L/K) = [L : K]`, or `L/K` is defectless with a unique valuation extension, and
 `(L, v)` is maximal, then `(K, v)` is maximal) and in the arbitrary-degree vs-defectless form
 plus algebraic subextension corollaries in `ValuationTheory/Tame/Corollary6_10Arbitrary.lean`
-(along with Lemmas 6.5–6.7). Without uniqueness of the valuation extension, the defectless form
+(along with Lemmas 6.5–6.7; Lemma 6.5 is complete across `Corollary6_10Arbitrary.lean` and
+`ValuationTheory/Tame/Lemma6_5.lean`). Without uniqueness of the valuation extension, the defectless form
 fails.
 **Theorem 13.52** is `theorem13_52`: a henselian valued field of characteristic `p > 0` is
 `p`-closed if and only if it is an algebraically maximal Kaplansky field. **Theorem 13.53** is

@@ -87,6 +87,12 @@ Theorem 14.47 is coming in a separate pull request.
   without which it does not hold in general.
   Sources: `docs/kuhlmann-index.md`, `ValuationTheory/Tame/Corollary6_10.lean:34`,
   `ValuationTheory/Tame/Corollary6_10Arbitrary.lean`, `ROADMAP.md:945`.
+- **Lemma 6.5.** Both halves are formalized: the subextension half as `IsVsDefectless.subextension`
+  (`ValuationTheory/Tame/Corollary6_10Arbitrary.lean`) and the transitivity half as
+  `IsVsDefectless.trans` (`ValuationTheory/Tame/Lemma6_5.lean`), with the same hypotheses as the
+  book.
+  Sources: `ValuationTheory/Tame/Corollary6_10Arbitrary.lean`,
+  `ValuationTheory/Tame/Lemma6_5.lean`, `docs/kuhlmann-index.md`.
 - **Lemma 6.51.** Used within the compactness argument for Theorems 6.52–6.53; not packaged as a
   separate named lemma.
   Source: `docs/kuhlmann-index.md:107`.
