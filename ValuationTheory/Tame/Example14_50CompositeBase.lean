@@ -284,7 +284,8 @@ theorem isHenselian_residue_of_isHenselian_composeValuativeRel
   exact ⟨@henselianLocalRing_of_surj_local_hom Rv _ _ hH.henselianLocalRing _ _ φ hsurj hunit⟩
 
 /-- If `w` is a nontrivial henselian valuation on `K`, then
-`henselianPart (composeValuativeRel w vbar)` is nontrivial and finer than (coarsens to) `w`.
+`henselianPart (composeValuativeRel w vbar)` is nontrivial, and
+`w` is a coarsening of the henselian part (the henselian part is finer than `w`).
 (Kuhlmann, §14.14, Examples 14.50) -/
 theorem not_isTrivial_henselianPart_composeValuativeRel
     {K : Type u} [Field K] (w : ValuativeRel K) (hw_nt : ¬ IsTrivial w)
