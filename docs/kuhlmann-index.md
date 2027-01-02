@@ -841,8 +841,7 @@ Partial: Finite normal case, and the identity on finite subextensions of an arbi
 
 - `exists_finrank_eq_pow_of_isImmediate_of_isHenselian_intermediate` (`ValuationTheory/Defect/OstrowskiInfinite.lean`)
 - `exists_finrank_eq_pow_of_isImmediate_of_isHenselian` (`ValuationTheory/Defect/OstrowskiLemmaGeneral.lean`)
-
-Partial: Immediate algebraic extensions of henselian fields. The approximation-type sentence is not formalized.
+- `corollary11_19_assocMinPoly`, `corollary11_19_assocMinPoly_pos`, `corollary11_19_exists`, `isTrivial_of_isAlgebraicType_of_charZero_residueField`, `isTranscendentalType_of_isImmediateType_of_charZero_residueField` (`ValuationTheory/Tame/Corollary11_19ApproxType.lean`)
 
 ### Corollary 11.20
 
@@ -890,6 +889,13 @@ Partial: Type form above the decomposition field, and the defect form for `K_0 =
 ### Lemma 11.30
 
 - `IsAlgebraicallyMaximal` (`ValuationTheory/Tame/AlgebraicallyMaximal.lean`)
+- `isAlgebraicallyMaximal_iff_forall_isTrivial_of_isAlgebraicType`, `IsAlgebraicallyMaximal.isTrivial_of_isAlgebraicType` (`ValuationTheory/Tame/Corollary11_19ApproxType.lean`)
+
+### Theorem 11.32
+
+- `IsAlgebraicallyMaximal.isTranscendentalType_of_isImmediateType` (`ValuationTheory/Tame/Corollary11_19ApproxType.lean`)
+
+Partial: Proof step showing that every nontrivial immediate approximation type over an algebraically maximal henselian field is transcendental.
 
 ### Example 11.47
 

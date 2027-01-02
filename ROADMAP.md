@@ -47,7 +47,7 @@ Difficulty: **S** (a few hundred lines), **M** (one substantial file),
 | 3 | Defectless equality `e f = [L:K]` over complete discretely valued fields | done (equality) | L |
 | 4 | Henselian valued fields: uniqueness of extension, henselization, two henselian valuations, core & henselian part (Kuhlmann §7.8, Ch. 9 incl. §§9.13–9.14: Thm 9.44, Cor 9.45, Lemmas 9.46–9.49) | done (4A–4D + §§9.13–9.14) | XL |
 | 5 | Ostrowski's sum `∑ eᵢ fᵢ ≤ [L:K]` over all extensions (Kuhlmann §7.9) | done | L |
-| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12, 11.17–11.25, and 11.78–11.79; 11.5 and 11.19 approximation types open | L–XL |
+| 6 | Defect: definition, defectless extensions and fields, Lemma of Ostrowski (Kuhlmann Ch. 11) | 6A–6D done through 11.12, 11.17–11.25 (incl. 11.19 approximation types), and 11.78–11.79; 11.5 open | L–XL |
 | 7 | Ramification theory: decomposition, inertia, ramification fields (Kuhlmann Ch. 7) | 7A done; 7B done | XL |
 | 8 | Tame and purely wild extensions, tame fields, and defectless / maximal fields (Kuhlmann Ch. 13–14) | Ch. 13 largely in place, with listed §13.6 and §13.9–13.11 gaps; Ch. 14 includes §§14.1–14.12 (Examples 14.30–14.35 complete), Theorem 14.47, Corollary 14.48, Theorem 14.49, Examples 14.50 (both `ℂ|ℝ` and composite `ℂ((t))|ℝ((t))` nontrivial-henselian-part variant in residue char 0 and mixed char `p`; post-(14.22) reduction awaits Corollary 24.56), Theorem 14.51, Corollaries 14.52–14.53, and Example 14.54 | XL |
 | 9 | Upstreaming to Mathlib | steps 1–3 prepared in-repo; bump assessed | — |
@@ -458,12 +458,17 @@ intermediate fields of `AlgebraicClosure K / K`):
     there is no `Supernatural` type at this Mathlib pin), and
     `exists_finrank_eq_pow_of_isImmediate_of_isHenselian_intermediate` (every finite subextension of
     an immediate algebraic extension of a henselian field has degree a power of `p`).
+  - `ValuationTheory/Tame/Corollary11_19ApproxType.lean` (**Corollary 11.19**, approximation-type
+    clause, and algebraically maximal characterization): `corollary11_19_assocMinPoly`,
+    `corollary11_19_assocMinPoly_pos`, `corollary11_19_exists`,
+    `isTrivial_of_isAlgebraicType_of_charZero_residueField`,
+    `isTranscendentalType_of_isImmediateType_of_charZero_residueField`,
+    `IsAlgebraicallyMaximal.isTrivial_of_isAlgebraicType`,
+    `IsAlgebraicallyMaximal.isTranscendentalType_of_isImmediateType`, and
+    `isAlgebraicallyMaximal_iff_forall_isTrivial_of_isAlgebraicType`.
 - **Remaining Stage 6 gaps:**
   - Lemma 11.5 (vector-space defect): out of scope. Kuhlmann calls the proof difficult
     ([GRE–MAT–POP1]).
-  - Corollary 11.19, second sentence: the degree of an immediate algebraic approximation type.
-    This needs Kuhlmann's Chapter 8 (approximation types and Theorem 8.18), which is not
-    formalized. The immediate algebraic extension clause is in `OstrowskiInfinite.lean`.
   - Supernatural-number packaging of Corollary 11.18: the identity is proved on finite
     subextensions, not as one multiplication in a supernatural monoid.
   - Separably defectless and inseparably defectless fields in Theorem 11.12 are not separate
@@ -480,7 +485,7 @@ intermediate fields of `AlgebraicClosure K / K`):
 - **Missing.** Any notion of defect or defectless extension or field (no match
   for `defect`, `defectless` or `henselization` in the Mathlib tree).
 - **Difficulty.** L–XL (Stages 6A–6D done through 11.12, 11.17–11.25, and 11.78–11.79;
-  Lemma 11.5 and the approximation-type clause of Corollary 11.19 remain open).
+  Lemma 11.5 remains open).
 
 ## Stage 7: ramification theory of valued fields (7A done; 7B done)
 

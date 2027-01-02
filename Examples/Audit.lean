@@ -92,6 +92,7 @@ public import ValuationTheory.Tame.ApproximationTypeTranscendental
 public import ValuationTheory.Tame.ApproximationTypeAlgebraic
 public import ValuationTheory.Tame.PseudoCauchyBasic
 public import ValuationTheory.Tame.PseudoCauchyKaplansky
+public import ValuationTheory.Tame.Corollary11_19ApproxType
 public import ValuationTheory.Tame.FiniteExtensionMaximal
 public import ValuationTheory.Tame.Section13_11
 public import ValuationTheory.Tame.KaplanskyRemarkCounterexample
@@ -1133,6 +1134,16 @@ open ValuativeExtension in
 #print axioms ValuativeExtension.exists_finrank_eq_pow_of_isImmediate_of_isHenselian
 #print axioms ValuativeRel.isDefectlessIn_of_prime_finrank_of_not_isImmediate_of_isHenselian
 #print axioms ValuativeRel.isDefectlessIn_and_subsingleton_of_prime_finrank_of_not_isImmediate_of_normal
+
+-- Stage 8B: Tame/Corollary11_19ApproxType (Corollary 11.19 approximation types & alg. maximality)
+#print axioms ValuativeRel.corollary11_19_assocMinPoly
+#print axioms ValuativeRel.corollary11_19_assocMinPoly_pos
+#print axioms ValuativeRel.corollary11_19_exists
+#print axioms ValuativeRel.isTrivial_of_isAlgebraicType_of_charZero_residueField
+#print axioms ValuativeRel.isTranscendentalType_of_isImmediateType_of_charZero_residueField
+#print axioms ValuativeRel.IsAlgebraicallyMaximal.isTrivial_of_isAlgebraicType
+#print axioms ValuativeRel.IsAlgebraicallyMaximal.isTranscendentalType_of_isImmediateType
+#print axioms ValuativeRel.isAlgebraicallyMaximal_iff_forall_isTrivial_of_isAlgebraicType
 
 -- Stage 6B: Defect/ResidueCharZero (Theorem 11.23)
 #print axioms ValuativeRel.defect_eq_one_of_charZero_residueField
