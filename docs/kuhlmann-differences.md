@@ -69,12 +69,13 @@ Theorem 14.47 is coming in a separate pull request.
 
 ## Restricted forms and partial coverage
 
-- **Corollary 6.10.** Formalized for finite extensions, when `L/K` has a valuation basis, when
-  `e f = [L : K]`, or when `L/K` is defectless with a unique valuation extension. The
-  arbitrary-degree form is not formalized. Without uniqueness of the extension, the defectless
-  form does not hold in general.
-  Sources: `docs/kuhlmann-index.md:52`, `ValuationTheory/Tame/Corollary6_10.lean:34`,
-  `ROADMAP.md:945`.
+- **Corollary 6.10.** Both the finite forms (`ValuationTheory/Tame/Corollary6_10.lean`) and the
+  arbitrary-degree vs-defectless form (`ValuationTheory/Tame/Corollary6_10Arbitrary.lean`) are
+  formalized, proved via spherical completeness and Theorem 8.28 rather than maximal immediate
+  extensions directly. The defectless form still requires uniqueness of the valuation extension,
+  without which it does not hold in general.
+  Sources: `docs/kuhlmann-index.md`, `ValuationTheory/Tame/Corollary6_10.lean:34`,
+  `ValuationTheory/Tame/Corollary6_10Arbitrary.lean`, `ROADMAP.md:945`.
 - **Lemma 6.51.** Used within the compactness argument for Theorems 6.52–6.53; not packaged as a
   separate named lemma.
   Source: `docs/kuhlmann-index.md:107`.

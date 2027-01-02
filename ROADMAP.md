@@ -945,11 +945,13 @@ finite extension of degree divisible by `p`
 perfect closure of `𝔽₄(t)`, trivially valued, has no extension of degree 2 and a separable
 extension of degree 12 coming from the splitting field of `X⁴ + tX + t`, so (KAP3) fails
 (see `docs/kuhlmann-index.md`).
-The defectless form of **Corollary 6.10** for finite extensions is in
-`ValuationTheory/Tame/Corollary6_10.lean`: if `L/K` has a valuation basis (or
-`e(L/K) f(L/K) = [L : K]`, or `L/K` is defectless with a unique valuation extension) and
-`(L, v)` is maximal, then `(K, v)` is maximal. Without uniqueness the defectless form fails,
-and the arbitrary-degree vs-defectless statement is not formalized.
+**Corollary 6.10** is formalized both for finite extensions in
+`ValuationTheory/Tame/Corollary6_10.lean` (if `L/K` has a valuation basis, or
+`e(L/K) f(L/K) = [L : K]`, or `L/K` is defectless with a unique valuation extension, and
+`(L, v)` is maximal, then `(K, v)` is maximal) and in the arbitrary-degree vs-defectless form
+plus algebraic subextension corollaries in `ValuationTheory/Tame/Corollary6_10Arbitrary.lean`
+(along with Lemmas 6.5–6.7). Without uniqueness of the valuation extension, the defectless form
+fails.
 **Theorem 13.52** is `theorem13_52`: a henselian valued field of characteristic `p > 0` is
 `p`-closed if and only if it is an algebraically maximal Kaplansky field. **Theorem 13.53** is
 `theorem13_53`: a henselian Kaplansky field is algebraically maximal if and only if it is a tame

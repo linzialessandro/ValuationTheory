@@ -173,6 +173,7 @@ public import ValuationTheory.Tame.Lemma13_40Helpers
 public import ValuationTheory.Tame.Lemma13_40
 public import ValuationTheory.Tame.Lemma13_48
 public import ValuationTheory.Tame.Corollary6_10
+public import ValuationTheory.Tame.Corollary6_10Arbitrary
 public import ValuationTheory.FieldTheory.AdditivePolynomialRoots
 public import ValuationTheory.FieldTheory.Lemma12_26
 public import ValuationTheory.FieldTheory.Theorem12_28
@@ -2761,3 +2762,17 @@ open ValuativeRel in
 #print axioms not_isKaplanskyField_twoClosure
 #print axioms twoClosure_forall_finrank_ne_two
 #print axioms kaplanskyRemark_counterexample
+
+-- ValuationTheory/Tame/Corollary6_10Arbitrary.lean
+#print axioms ValuativeRel.IsVsDefectless
+#print axioms ValuativeRel.valuativeExtension_comap_intermediateField
+#print axioms ValuativeRel.IsVsDefectless.subextension
+#print axioms ValuativeRel.isVsDefectless_iff_forall_finite_intermediateField
+#print axioms ValuativeRel.exists_min_valuation_sub_of_isValuationBasis_subspace
+#print axioms ValuativeRel.exists_min_valuation_sub_of_isVsDefectless
+#print axioms ValuativeRel.isSphericallyComplete_of_isVsDefectless
+#print axioms ValuativeRel.isMaximalField_of_isVsDefectless
+#print axioms ValuativeRel.isSphericallyComplete_of_forall_isValuationBasis
+#print axioms ValuativeRel.corollary6_10_of_forall_isValuationBasis
+#print axioms ValuativeRel.corollary6_10_of_forall_isDefectlessIn
+#print axioms ValuativeRel.corollary6_10_of_isHenselian_of_forall_isDefectlessIn
