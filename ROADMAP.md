@@ -1274,8 +1274,17 @@ henselianity version `isSeparableAlgebraicallyMaximal_of_forall_separable_isOExt
 `ValuationTheory/Tame/Proposition14_41K.lean` (unassumed-henselianity `K`-extremal sufficiency
 `isSeparableAlgebraicallyMaximal_of_forall_separable_isKExtremalPoly`), and
 `ValuationTheory/Tame/Elementarity14_12.lean` (**Corollary 14.46**: `sepAlgMaximalTheory`,
-`models_sepAlgMaximalTheory_iff`). Remaining deferred in §14.12: the closing `p`-polynomial
-remark (which depends on Theorem 13 of [Ku3]).
+`models_sepAlgMaximalTheory_iff`), and `ValuationTheory/Tame/Section14_12PPoly.lean` (the closing
+`p`-polynomial remarks of §§14.11–14.12 in characteristic `p > 0`, using
+`theorem13_24_exists_additivePoly`:
+`exists_separable_additivePoly_sub_C_not_isKExtremalPoly`,
+`exists_separable_additivePoly_sub_C_not_isOExtremalPoly`,
+`isSeparableAlgebraicallyMaximal_iff_forall_separable_additivePoly_sub_C_isKExtremalPoly`,
+`isSeparableAlgebraicallyMaximal_iff_forall_separable_additivePoly_sub_C_isOExtremalPoly`,
+`exists_additivePoly_sub_C_not_isKExtremalPoly`,
+`exists_additivePoly_sub_C_not_isOExtremalPoly`,
+`isAlgebraicallyMaximal_iff_forall_additivePoly_sub_C_isKExtremalPoly`,
+`isAlgebraicallyMaximal_iff_forall_additivePoly_sub_C_isOExtremalPoly`).
 
 - **Tame fields** (Kuhlmann §13.9 "Tame fields"). A henselian `K` is a *tame
   field* if `K̃/K` is tame, *separably tame* if `Kˢᵉᵖ/K` is tame, and *purely

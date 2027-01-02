@@ -156,8 +156,12 @@ Theorem 14.47 is coming in a separate pull request.
   Source: `docs/kuhlmann-index.md:1180`.
 - **Example 14.30.** The closing remark on the Generalized Stability Theorem is out of scope.
   Source: `docs/kuhlmann-index.md:1268`.
-- **§14.12.** The closing remark on `p`-polynomials is deferred.
-  Source: `ROADMAP.md:1272`.
+- **§§14.11–14.12 (`p`-polynomial remarks).** Formalized in
+  `ValuationTheory/Tame/Section14_12PPoly.lean` under `[IsHenselian K]`, `[Fact p.Prime]`, and
+  `[CharP K p]`. Because `IsPPolynomial p` in `AdditivePolynomial.lean` excludes the constant term
+  for `p > 0` (matching `IsAdditivePolynomial p`), general `p`-polynomials with constant term are
+  written `A - C c` with `IsAdditivePolynomial p A`.
+  Source: `ValuationTheory/Tame/Section14_12PPoly.lean`.
 - **Lemma 24.37.** Only the finite-approximation fragment used in Lemma 11.11 is formalized.
   Source: `docs/kuhlmann-index.md:1496`.
 
