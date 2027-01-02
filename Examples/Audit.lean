@@ -108,6 +108,7 @@ public import ValuationTheory.Tame.Corollary14_11PBasis
 public import ValuationTheory.Tame.Corollary14_44
 public import ValuationTheory.Tame.Corollary14_45
 public import ValuationTheory.Tame.Section14_12
+public import ValuationTheory.Tame.Section14_12PPoly
 public import ValuationTheory.Tame.Corollary14_11Insep
 public import ValuationTheory.Tame.Corollary14_11Laurent
 public import ValuationTheory.Tame.Corollary14_12
@@ -1379,6 +1380,16 @@ open ValuativeExtension in
 #print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_iff_forall_separable_isKExtremalPoly
 #print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_iff_forall_separable_isOExtremalPoly
 #print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_of_forall_separable_isOExtremalPoly
+
+-- ValuationTheory/Tame/Section14_12PPoly.lean
+#print axioms ValuativeRel.exists_separable_additivePoly_sub_C_not_isKExtremalPoly
+#print axioms ValuativeRel.exists_separable_additivePoly_sub_C_not_isOExtremalPoly
+#print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_iff_forall_separable_additivePoly_sub_C_isKExtremalPoly
+#print axioms ValuativeRel.isSeparableAlgebraicallyMaximal_iff_forall_separable_additivePoly_sub_C_isOExtremalPoly
+#print axioms ValuativeRel.exists_additivePoly_sub_C_not_isKExtremalPoly
+#print axioms ValuativeRel.exists_additivePoly_sub_C_not_isOExtremalPoly
+#print axioms ValuativeRel.isAlgebraicallyMaximal_iff_forall_additivePoly_sub_C_isKExtremalPoly
+#print axioms ValuativeRel.isAlgebraicallyMaximal_iff_forall_additivePoly_sub_C_isOExtremalPoly
 -- Stage 8: Kuhlmann §14.2 Corollary 14.11 (degree of inseparability, valuation p-basis, perfect hull)
 #print axioms ValuativeRel.isValuationPBasis_of_span_of_distinct_val
 #print axioms ValuativeRel.finrank_pthPowers_eq_of_isValuationPBasis

@@ -1403,6 +1403,10 @@ Lemma 14.38(2):
 
 - `vfBezoutFormula`, `sepKExtremalSentence`, `sepAlgMaximalTheory`, `models_sepAlgMaximalTheory_iff` (`ValuationTheory/Tame/Elementarity14_12.lean`)
 
+### §§14.11–14.12 (`p`-polynomial remarks)
+
+- `exists_separable_additivePoly_sub_C_not_isKExtremalPoly`, `exists_separable_additivePoly_sub_C_not_isOExtremalPoly`, `isSeparableAlgebraicallyMaximal_iff_forall_separable_additivePoly_sub_C_isKExtremalPoly`, `isSeparableAlgebraicallyMaximal_iff_forall_separable_additivePoly_sub_C_isOExtremalPoly`, `exists_additivePoly_sub_C_not_isKExtremalPoly`, `exists_additivePoly_sub_C_not_isOExtremalPoly`, `isAlgebraicallyMaximal_iff_forall_additivePoly_sub_C_isKExtremalPoly`, `isAlgebraicallyMaximal_iff_forall_additivePoly_sub_C_isOExtremalPoly` (`ValuationTheory/Tame/Section14_12PPoly.lean`) — for a henselian valued field `(K, v)` of prime characteristic `p`, characterizes `IsAlgebraicallyMaximal K` via `K`- and `𝒪`-extremality with respect to all `p`-polynomials `A - C c` (`IsAdditivePolynomial p A`), and `IsSeparableAlgebraicallyMaximal K` via all separable `p`-polynomials `A - C c`.
+
 ### Prerequisite for Theorems 14.47 and 14.51 (Artin–Schreier theorem on real closed fields)
 
 General field-theoretic results (Mathlib-upstream candidates) used in §§14.13–14.14:
