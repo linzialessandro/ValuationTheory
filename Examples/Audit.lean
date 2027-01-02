@@ -178,6 +178,8 @@ public import ValuationTheory.Tame.Lemma13_48
 public import ValuationTheory.Tame.Corollary6_10
 public import ValuationTheory.Tame.Corollary6_10Arbitrary
 public import ValuationTheory.FieldTheory.AdditivePolynomialRoots
+public import ValuationTheory.Tame.AdditivePolynomialChar
+public import ValuationTheory.Tame.AdditivePolyRing
 public import ValuationTheory.FieldTheory.Lemma12_26
 public import ValuationTheory.FieldTheory.Theorem12_28
 public import ValuationTheory.Tame.Theorem13_24
@@ -2124,6 +2126,33 @@ open ValuativeExtension in
 -- ValuationTheory/Tame/AdditivePolynomial.lean
 #print axioms ValuativeRel.IsAdditivePolynomial.rootAddSubgroup
 #print axioms ValuativeRel.IsPClosed
+
+-- Chapter 12: Additive polynomials
+-- ValuationTheory/Tame/AdditivePolynomialChar.lean
+#print axioms ValuativeRel.IsAdditivelyEvaluating
+#print axioms ValuativeRel.IsAdditivePolynomial.isAdditivelyEvaluating
+#print axioms ValuativeRel.isAdditivePolynomial_of_aeval_add_on_finset
+#print axioms ValuativeRel.isAdditivelyEvaluating_of_aeval_add_on_finset
+#print axioms ValuativeRel.isAdditivelyEvaluating_iff_isAdditivePolynomial
+#print axioms ValuativeRel.rootAddSubgroupOfExpChar
+#print axioms ValuativeRel.rootSet_isAddSubgroup_of_isAdditivePolynomial
+#print axioms ValuativeRel.isAdditivePolynomial_of_rootSet_closed_add_of_separable
+#print axioms ValuativeRel.isAdditivePolynomial_of_aeval_add_of_card_le
+#print axioms ValuativeRel.isAdditivePolynomial_of_aeval_add_of_infinite
+
+-- ValuationTheory/Tame/AdditivePolyRing.lean
+#print axioms ValuativeRel.IsPPolynomial.comp
+#print axioms ValuativeRel.IsAdditivePolynomial.comp
+#print axioms ValuativeRel.IsAdditivePolynomial.comp_add
+#print axioms ValuativeRel.AdditivePolyRing
+#print axioms ValuativeRel.AdditivePolyRing.phi
+#print axioms ValuativeRel.AdditivePolyRing.C
+#print axioms ValuativeRel.AdditivePolyRing.phi_mul_C
+#print axioms ValuativeRel.AdditivePolyRing.pDeg
+#print axioms ValuativeRel.AdditivePolyRing.natDegree_eq_pow_pDeg
+#print axioms ValuativeRel.AdditivePolyRing.pDeg_mul
+#print axioms ValuativeRel.AdditivePolyRing.exists_left_div_mod
+#print axioms ValuativeRel.AdditivePolyRing.isPrincipal_leftIdeal
 
 -- ValuationTheory/Tame/AlgClosureBall.lean
 #print axioms ValuativeRel.valuation_eval_eq_of_avoids_alg_roots
