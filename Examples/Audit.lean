@@ -221,6 +221,8 @@ public import ValuationTheory.Tame.Theorem14_49Completion
 public import ValuationTheory.Tame.Theorem14_49
 public import ValuationTheory.Tame.Example14_50Base
 public import ValuationTheory.Tame.Example14_50
+public import ValuationTheory.Tame.Example14_50CompositeBase
+public import ValuationTheory.Tame.Example14_50Composite
 
 /-!
 # Axiom audit for the worked examples
@@ -2792,3 +2794,30 @@ open ValuativeRel in
 #print axioms ValuativeRel.exists_example14_50_complex_of_countable
 #print axioms ValuativeRel.example14_50_complex_charZero
 #print axioms ValuativeRel.example14_50_complex_mixedChar
+
+-- Examples 14.50 (composite variant, §14.14)
+-- ValuationTheory/Tame/Example14_50CompositeBase.lean
+#print axioms ValuativeRel.isSphericallyComplete_composeValuativeRel_laurentSeries
+#print axioms ValuativeRel.isMaximalField_composeValuativeRel_laurentSeries
+#print axioms ValuativeRel.isHenselian_residue_of_isHenselian_composeValuativeRel
+#print axioms ValuativeRel.not_isTrivial_henselianPart_composeValuativeRel
+#print axioms ValuativeRel.laurentSeries_C_mem_integer
+#print axioms ValuativeRel.mem_maximalIdeal_laurentSeries_iff
+#print axioms ValuativeRel.laurentSeriesConstCoeffHom
+#print axioms ValuativeRel.laurentSeriesResidueEquiv
+#print axioms ValuativeRel.laurentSeriesResidueEquiv_apply_residue
+#print axioms ValuativeRel.laurentSeriesResidueEquiv_symm_apply
+
+-- ValuationTheory/Tame/Example14_50Composite.lean
+#print axioms ValuativeRel.laurentSeriesRealToComplex
+#print axioms ValuativeRel.laurentSeriesRealToComplex_coeff
+#print axioms ValuativeRel.laurentSeriesRealComplexAlgebra
+#print axioms ValuativeRel.finrank_laurentSeries_real_complex
+#print axioms ValuativeRel.valuativeExtension_laurentSeries_real_complex
+#print axioms ValuativeRel.mem_composeLaurent_iff
+#print axioms ValuativeRel.laurentSeriesCompositeValuativeRel
+#print axioms ValuativeRel.laurentSeriesCompositeResidueEquiv
+#print axioms ValuativeRel.laurentSeriesCompositeResidueEquiv_apply_residue
+#print axioms ValuativeRel.example14_50_composite_of_complex
+#print axioms ValuativeRel.example14_50_composite_charZero
+#print axioms ValuativeRel.example14_50_composite_mixedChar

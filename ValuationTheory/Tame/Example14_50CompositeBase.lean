@@ -104,9 +104,11 @@ theorem isSphericallyComplete_composeValuativeRel_laurentSeries (k : Type u) [Fi
           rw [show c₀ + a * u.1 - c j = a * d by
               dsimp only [d]; rw [mul_sub, mul_div_cancel₀ _ ha0]; ring,
             show γ j = a * g from (mul_div_cancel₀ _ ha0).symm]
-          exact ⟨fun h ↦ by simpa [← mul_assoc, inv_mul_cancel₀ ha0] using
-              v.mul_vle_mul_left h a⁻¹,
-            fun h ↦ v.mul_vle_mul_left h a⟩
+          let := v
+          have ha_pos : (0 : ValueGroupWithZero (LaurentSeries k)) < valuation _ a :=
+            lt_of_le_of_ne zero_le ((Valuation.ne_zero_iff _).mpr ha0).symm
+          simp only [(valuation _).vle_iff_le, map_mul]
+          exact mul_le_mul_iff_right₀ ha_pos
         change v.vle (c₀ + a * u.1 - c j) (γ j) ↔ _
         rw [hveq, ← show IsLocalRing.residue 𝒪[LaurentSeries k] ⟨d, hd⟩ =
             IsLocalRing.residue 𝒪[LaurentSeries k] u - cbar j hj from
@@ -142,7 +144,10 @@ theorem isSphericallyComplete_composeValuativeRel_laurentSeries (k : Type u) [Fi
       let pick (r : 𝓀[LaurentSeries k]) :=
         if h : ∃ j, ∃ hj : j ∈ S, gbar j hj = r then Classical.choose h else i₀
       have hpm r : pick r ∈ S := by
-        dsimp only [pick]; split_ifs with h; · exact (Classical.choose_spec h).1; · exact fun _ hx ↦ hx
+        dsimp only [pick]
+        split_ifs with h
+        · exact (Classical.choose_spec h).1
+        · exact Set.Subset.rfl
       let c' r := cbar (pick r) (hpm r); let γ' r := gbar (pick r) (hpm r)
       obtain ⟨ζ, hζ⟩ := hvbar c' γ' (fun r ↦ ⟨c' r, by
           change vbar.vle (c' r - c' r) (γ' r); rw [sub_self]; exact @zero_vle _ _ vbar _⟩)
@@ -266,7 +271,8 @@ theorem isHenselian_residue_of_isHenselian_composeValuativeRel
     have hr0 : (φ x).1 ≠ 0 := fun h0 ↦ zero_ne_one (by rwa [h0, zero_mul] at hmul)
     have hx1 : valuation K x.1 = 1 := val_eq_one_of_res_ne (x := ⟨x.1, ((hmem x.1).mp x.2).1⟩) hr0
     have hx0 : x.1 ≠ 0 := (Valuation.ne_zero_iff _).mp (hx1 ▸ one_ne_zero)
-    have hiw : x.1⁻¹ ∈ 𝒪[K] := mem_integer_iff_valuation_le_one.mpr (by rw [map_inv₀, hx1, inv_one])
+    have hiw : x.1⁻¹ ∈ 𝒪[K] :=
+      mem_integer_iff_valuation_le_one.mpr (by rw [map_inv₀, hx1, inv_one])
     have hir : IsLocalRing.residue 𝒪[K] ⟨x.1⁻¹, hiw⟩ = ui.1 := mul_left_cancel₀ hr0 (by
       have h1 : (φ x).1 * IsLocalRing.residue 𝒪[K] ⟨x.1⁻¹, hiw⟩ = 1 := by
         change IsLocalRing.residue 𝒪[K] ⟨x.1, _⟩ * _ = 1

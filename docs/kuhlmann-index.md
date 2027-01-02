@@ -1426,8 +1426,10 @@ General field-theoretic results (Mathlib-upstream candidates) used in §§14.13�
 
 - `isTrivial_of_isHenselian_real`, `not_isHenselian_real_of_not_isTrivial`, `isTrivial_henselianPart_real`, `isAlgClosed_of_isMaximalField_of_isImmediate`, `continuum_le_mk_of_isMaximalField`, `mk_eq_continuum_of_countable_of_isMaximalField` (`ValuationTheory/Tame/Example14_50Base.lean`)
 - `exists_example14_50_complex_of_countable`, `example14_50_complex_charZero`, `example14_50_complex_mixedChar` (`ValuationTheory/Tame/Example14_50.lean`)
+- `isSphericallyComplete_composeValuativeRel_laurentSeries`, `isMaximalField_composeValuativeRel_laurentSeries`, `isHenselian_residue_of_isHenselian_composeValuativeRel`, `not_isTrivial_henselianPart_composeValuativeRel`, `laurentSeriesResidueEquiv` (`ValuationTheory/Tame/Example14_50CompositeBase.lean`)
+- `laurentSeriesCompositeValuativeRel`, `laurentSeriesCompositeResidueEquiv`, `example14_50_composite_of_complex`, `example14_50_composite_charZero`, `example14_50_composite_mixedChar` (`ValuationTheory/Tame/Example14_50Composite.lean`)
 
-Partial: the `ℂ|ℝ` examples (both residue characteristic 0 and mixed characteristic `p`, with trivial henselian part) are formalized; the composite example with nontrivial henselian part `v'` is left as a follow-up. The paragraph after (14.22) (reducing a finite defectless-by-finite extension `(L|K, v)` to an immediate degree-`p` extension) is out of scope because Corollary 24.56 (Chapter 24: `L^r|K^r` as a tower of degree-`p` extensions) is not formalized.
+Both the `ℂ|ℝ` examples (residue characteristic 0 and mixed characteristic `p`, with trivial henselian part) and the composite `ℂ((t))|ℝ((t))` variant (residue characteristic 0 and mixed characteristic `p`, with henselian part equal to `laurentSeriesValuativeRel ℝ`) are formalized. The paragraph after (14.22) (reducing a finite defectless-by-finite extension `(L|K, v)` to an immediate degree-`p` extension) remains out of scope pending Corollary 24.56 (Chapter 24: `L^r|K^r` as a tower of degree-`p` extensions).
 
 ### Theorem 14.51
 
