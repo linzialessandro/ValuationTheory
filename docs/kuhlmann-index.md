@@ -1422,6 +1422,13 @@ General field-theoretic results (Mathlib-upstream candidates) used in §§14.13�
 
 - `IsMaximalByFinite`, `IsAlmostMaximal`, `theorem14_49`, `isMaximalField_henselization_of_isMaximalByFinite`, `isMaximalField_henselianPart_of_isMaximalByFinite`, `completeSpace_of_isMaximalByFinite_of_not_isTrivial_henselianPart`, `isAlmostMaximal_of_isMaximalByFinite_of_isTrivial_henselianPart` (`ValuationTheory/Tame/Theorem14_49.lean`, `Theorem14_49Helpers.lean`, `Theorem14_49Density.lean`, `Theorem14_49Completion.lean`). Note: the statement of (4) says that `(K, v)` is almost maximal, while the last line of the proof says that `(K, v)` is almost complete.
 
+### Examples 14.50
+
+- `isTrivial_of_isHenselian_real`, `not_isHenselian_real_of_not_isTrivial`, `isTrivial_henselianPart_real`, `isAlgClosed_of_isMaximalField_of_isImmediate`, `continuum_le_mk_of_isMaximalField`, `mk_eq_continuum_of_countable_of_isMaximalField` (`ValuationTheory/Tame/Example14_50Base.lean`)
+- `exists_example14_50_complex_of_countable`, `example14_50_complex_charZero`, `example14_50_complex_mixedChar` (`ValuationTheory/Tame/Example14_50.lean`)
+
+Partial: the `ℂ|ℝ` examples (both residue characteristic 0 and mixed characteristic `p`, with trivial henselian part) are formalized; the composite example with nontrivial henselian part `v'` is left as a follow-up. The paragraph after (14.22) (reducing a finite defectless-by-finite extension `(L|K, v)` to an immediate degree-`p` extension) is out of scope because Corollary 24.56 (Chapter 24: `L^r|K^r` as a tower of degree-`p` extensions) is not formalized.
+
 ### Theorem 14.51
 
 - `charZero_residueField_of_isSemireal`, `isTameField_of_finiteDimensional_isTameField`, `theorem14_51` (`ValuationTheory/Tame/Theorem14_51.lean`)
@@ -1527,4 +1534,4 @@ Partial: The finite-approximation fragment used in Lemma 11.11.
 
 - `finrank_pthPowers_le_of_isSeparableExtension` (`ValuationTheory/Tame/Theorem14_5.lean`)
 
-Index entries: 241.
+Index entries: 242.

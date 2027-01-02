@@ -219,6 +219,8 @@ public import ValuationTheory.Tame.Theorem14_49Helpers
 public import ValuationTheory.Tame.Theorem14_49Density
 public import ValuationTheory.Tame.Theorem14_49Completion
 public import ValuationTheory.Tame.Theorem14_49
+public import ValuationTheory.Tame.Example14_50Base
+public import ValuationTheory.Tame.Example14_50
 
 /-!
 # Axiom audit for the worked examples
@@ -2776,3 +2778,17 @@ open ValuativeRel in
 #print axioms ValuativeRel.corollary6_10_of_forall_isValuationBasis
 #print axioms ValuativeRel.corollary6_10_of_forall_isDefectlessIn
 #print axioms ValuativeRel.corollary6_10_of_isHenselian_of_forall_isDefectlessIn
+#print axioms ValuativeRel.corollary6_10
+
+-- ValuationTheory/Tame/Example14_50Base.lean
+#print axioms ValuativeRel.isTrivial_of_isHenselian_real
+#print axioms ValuativeRel.not_isHenselian_real_of_not_isTrivial
+#print axioms ValuativeRel.isTrivial_henselianPart_real
+#print axioms ValuativeRel.isAlgClosed_of_isMaximalField_of_isImmediate
+#print axioms ValuativeRel.continuum_le_mk_of_isMaximalField
+#print axioms ValuativeRel.mk_eq_continuum_of_countable_of_isMaximalField
+
+-- ValuationTheory/Tame/Example14_50.lean
+#print axioms ValuativeRel.exists_example14_50_complex_of_countable
+#print axioms ValuativeRel.example14_50_complex_charZero
+#print axioms ValuativeRel.example14_50_complex_mixedChar
