@@ -126,9 +126,14 @@ Theorem 14.47 is coming in a separate pull request.
 - **Corollary 11.18.** Formalized for finite normal extensions and for finite subextensions of
   arbitrary-degree extensions.
   Source: `docs/kuhlmann-index.md:720`.
-- **Corollary 11.19.** Formalized for immediate algebraic extensions of henselian fields. The
-  sentence about approximation types is not formalized.
-  Sources: `docs/kuhlmann-index.md:727`, `ROADMAP.md:463`.
+- **Corollary 11.19.** Both the immediate algebraic extension clause and the approximation-type
+  clause are formalized, using the residue characteristic exponent `ringExpChar 𝓀[K]` (as in
+  `exists_finrank_eq_pow_of_isImmediate_of_isHenselian`, which applies in mixed characteristic
+  where the book writes the characteristic exponent of `K`) and an explicit nontriviality
+  hypothesis `¬ A.IsTrivial` for the approximation-type clause.
+  Sources: `ValuationTheory/Defect/OstrowskiLemmaGeneral.lean`,
+  `ValuationTheory/Defect/OstrowskiInfinite.lean`,
+  `ValuationTheory/Tame/Corollary11_19ApproxType.lean`, `docs/kuhlmann-index.md`.
 - **Lemma 11.22.** The type-level form assumes `Z ≤ K₀`, working above the decomposition field
   instead of passing to `K₀^h`; the defect form takes `K₀ = K`. The general defect form for
   `K ⊆ K₀ ⊆ K₁ ⊆ (Ω|K)^r` is not stated.
