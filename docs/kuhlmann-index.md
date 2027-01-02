@@ -584,6 +584,15 @@ Partial: Union-of-chains construction used for Theorem 8.22; not a separately pa
 - `exists_maximal_immediate_extension` (`ValuationTheory/Tame/MaxMaximal.lean`)
 - `exists_isMax_maxImm` (`ValuationTheory/Tame/MaxZorn.lean`)
 
+### Theorem 8.24
+
+- `ApproximationType.fixedVal`, `ApproximationType.polyValuation`, `ApproximationType.ratFuncValuation`, `ApproximationType.ratFuncValuativeRel`, `ApproximationType.ratFuncValuativeExtension`, `ApproximationType.approxType_ratFuncX` (`ValuationTheory/Tame/ApproximationTypeTranscendentalBase.lean`)
+- `ApproximationType.isImmediate_ratFunc`, `valuation_aeval_eq_fixedVal_of_approxType_eq`, `eventually_valuation_aeval_sub_lt_of_approxType_eq`, `transcendental_of_approxType_eq`, `theorem8_24_exists`, `theorem8_24_unique` (`ValuationTheory/Tame/ApproximationTypeTranscendental.lean`)
+
+### Corollary 8.25
+
+- `isImmediate_and_transcendental_of_isTranscendentalType`, `corollary8_25` (`ValuationTheory/Tame/ApproximationTypeTranscendental.lean`)
+
 ### Theorem 8.27
 
 - `isMaximalField_iff_forall_isTrivial_of_isImmediateType`, `isSphericallyComplete_iff_forall_isTrivial_of_isImmediateType` (`ValuationTheory/Tame/ApproximationType.lean`)

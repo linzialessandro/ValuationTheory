@@ -46,6 +46,10 @@ Theorem 14.47 is coming in a separate pull request.
   `isValuativelyDenseIn_of_isImmediate_of_isDiscrete` (Lemma 8.4) is stated under
   `[IsDiscrete K] [IsRankLeOne K]`.
   Source: `ValuationTheory/Tame/ApproximationType.lean`.
+- **Theorem 8.24 and Corollary 8.25.** The nontriviality hypothesis `¬ A.IsTrivial` is stated
+  explicitly, matching Kuhlmann §8.6's convention that immediate approximation types are
+  non-trivial (since for `c ∈ K` the trivial type `at(c, K)` satisfies `IsImmediateType`).
+  Source: `ValuationTheory/Tame/ApproximationTypeTranscendental.lean`.
 
 ## Conventions and equivalent formulations
 
