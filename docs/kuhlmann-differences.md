@@ -78,6 +78,13 @@ Theorem 14.47 is coming in a separate pull request.
 - **Supernatural numbers.** Corollary 11.18 is expressed through finite subextensions, since the
   pinned Mathlib has no supernatural-number type.
   Sources: `ValuationTheory/Defect/OstrowskiInfinite.lean:13`, `ROADMAP.md:466`.
+- **Pseudo-Cauchy sequences (§§8.2–8.4).** Pseudo-Cauchy sequences are indexed by arbitrary
+  nonempty linear orders without a maximum element (`[LinearOrder ι] [Nonempty ι] [NoMaxOrder ι]`)
+  rather than limit ordinals, and Proposition 8.11 (`fixesVal_or_eventually_strictAnti_eval`)
+  formalizes the valuation dichotomy (eventually fixed or eventually strictly decreasing in
+  multiplicative notation).
+  Sources: `ValuationTheory/Tame/PseudoCauchyBasic.lean`,
+  `ValuationTheory/Tame/PseudoCauchyKaplansky.lean`.
 
 ## Restricted forms and partial coverage
 
