@@ -39,6 +39,13 @@ Theorem 14.47 is coming in a separate pull request.
   polynomial to be nonzero, because the zero polynomial gives `0 - C c`, which has no root when
   `c ≠ 0`.
   Source: `ValuationTheory/Tame/AdditivePolynomial.lean:65`.
+- **Lemmas 8.1(d), 8.2, and 8.4.** `isImmediateType_approxType_iff` (Lemma 8.1(d)) and
+  `not_isImmediateType_of_isVsDefectless` (Lemma 8.2) state `a ∉ Set.range (algebraMap K L)`
+  explicitly, since for `c ∈ K` the trivial type `at(c, K)` is immediate by `(ATVI)`+`(ATRI)`
+  while `v(c - c) = 0` has no strictly smaller value.
+  `isValuativelyDenseIn_of_isImmediate_of_isDiscrete` (Lemma 8.4) is stated under
+  `[IsDiscrete K] [IsRankLeOne K]`.
+  Source: `ValuationTheory/Tame/ApproximationType.lean`.
 
 ## Conventions and equivalent formulations
 
