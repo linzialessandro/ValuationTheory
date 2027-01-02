@@ -180,6 +180,7 @@ public import ValuationTheory.Tame.Corollary6_10Arbitrary
 public import ValuationTheory.FieldTheory.AdditivePolynomialRoots
 public import ValuationTheory.Tame.AdditivePolynomialChar
 public import ValuationTheory.Tame.AdditivePolyRing
+public import ValuationTheory.Tame.AdditivePolyRingRight
 public import ValuationTheory.FieldTheory.Lemma12_26
 public import ValuationTheory.FieldTheory.Theorem12_28
 public import ValuationTheory.Tame.Theorem13_24
@@ -2165,6 +2166,19 @@ open ValuativeExtension in
 #print axioms ValuativeRel.AdditivePolyRing.pDeg_mul
 #print axioms ValuativeRel.AdditivePolyRing.exists_left_div_mod
 #print axioms ValuativeRel.AdditivePolyRing.isPrincipal_leftIdeal
+
+-- ValuationTheory/Tame/AdditivePolyRingRight.lean
+#print axioms ValuativeRel.AdditivePolyRing.exists_pow_pow_eq_of_perfect
+#print axioms ValuativeRel.AdditivePolyRing.exists_right_div_mod
+#print axioms ValuativeRel.AdditivePolyRing.isPrincipal_rightIdeal
+#print axioms ValuativeRel.AdditivePolyRing.exists_right_inter_eq_zero_of_not_perfect
+#print axioms ValuativeRel.AdditivePolyRing.instSMul
+#print axioms ValuativeRel.AdditivePolyRing.smul_def
+#print axioms ValuativeRel.AdditivePolyRing.phi_surjective_iff_perfect
+#print axioms ValuativeRel.AdditivePolyRing.divisible_of_isAlgClosed
+#print axioms ValuativeRel.AdditivePolyRing.phi_sub_one_smul_one
+#print axioms ValuativeRel.AdditivePolyRing.phi_sub_one_ne_zero
+#print axioms ValuativeRel.AdditivePolyRing.instModule
 
 -- ValuationTheory/Tame/AlgClosureBall.lean
 #print axioms ValuativeRel.valuation_eval_eq_of_avoids_alg_roots
