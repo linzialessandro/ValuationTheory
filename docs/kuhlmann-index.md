@@ -40,8 +40,9 @@ Lemma 5.6(d):
 ### Lemma 6.5
 
 - `IsVsDefectless.subextension` (`ValuationTheory/Tame/Corollary6_10Arbitrary.lean`)
+- `IsVsDefectless.trans` (`ValuationTheory/Tame/Lemma6_5.lean`)
 
-Partial: First half (subextension of a vs-defectless extension is vs-defectless).
+Both halves are formalized (Lemma 6.5 complete).
 
 ### Lemma 6.6
 
