@@ -89,6 +89,8 @@ public import ValuationTheory.Tame.MaximalSphericallyComplete
 public import ValuationTheory.Tame.ApproximationType
 public import ValuationTheory.Tame.ApproximationTypeTranscendentalBase
 public import ValuationTheory.Tame.ApproximationTypeTranscendental
+public import ValuationTheory.Tame.ApproximationTypeAlgebraicBase
+public import ValuationTheory.Tame.ApproximationTypeAlgebraic
 public import ValuationTheory.Tame.FiniteExtensionMaximal
 public import ValuationTheory.Tame.Section13_11
 public import ValuationTheory.Tame.KaplanskyRemarkCounterexample
@@ -2914,3 +2916,26 @@ open ValuativeRel in
 #print axioms ValuativeRel.example14_50_composite_of_complex
 #print axioms ValuativeRel.example14_50_composite_charZero
 #print axioms ValuativeRel.example14_50_composite_mixedChar
+
+-- ValuationTheory/Tame/ApproximationTypeAlgebraicBase.lean
+#print axioms ValuativeRel.ApproximationType.ext
+#print axioms ValuativeRel.ApproximationType.FixesVal.C
+#print axioms ValuativeRel.ApproximationType.FixesVal.mul
+#print axioms ValuativeRel.ApproximationType.FixesVal.X_sub_C
+#print axioms ValuativeRel.ApproximationType.FixesVal.val
+#print axioms ValuativeRel.ApproximationType.FixesVal.eventually_eq
+#print axioms ValuativeRel.ApproximationType.FixesVal.val_eq_of_eventually
+#print axioms ValuativeRel.ApproximationType.FixesVal.val_ne_zero
+#print axioms ValuativeRel.ApproximationType.IsAssocMinPoly
+#print axioms ValuativeRel.ApproximationType.exists_isAssocMinPoly
+#print axioms ValuativeRel.ApproximationType.one_lt_natDegree_of_isAssocMinPoly
+#print axioms ValuativeRel.ApproximationType.irreducible_of_isAssocMinPoly
+#print axioms ValuativeRel.exists_root_approxType_eq_of_not_fixesVal
+#print axioms ValuativeRel.eventually_valuation_sub_lt_root_of_fixesVal
+
+-- ValuationTheory/Tame/ApproximationTypeAlgebraic.lean
+#print axioms ValuativeRel.eventually_valuation_aeval_sub_lt_of_isAssocMinPoly
+#print axioms ValuativeRel.valuation_aeval_eq_of_isAssocMinPoly
+#print axioms ValuativeRel.isImmediate_adjoin_of_isAssocMinPoly
+#print axioms ValuativeRel.theorem8_26_exists
+#print axioms ValuativeRel.theorem8_26_unique

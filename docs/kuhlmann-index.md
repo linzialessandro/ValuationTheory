@@ -594,6 +594,11 @@ Partial: Union-of-chains construction used for Theorem 8.22; not a separately pa
 
 - `isImmediate_and_transcendental_of_isTranscendentalType`, `corollary8_25` (`ValuationTheory/Tame/ApproximationTypeTranscendental.lean`)
 
+### Theorem 8.26
+
+- `ApproximationType.FixesVal.C`, `ApproximationType.FixesVal.mul`, `ApproximationType.FixesVal.X_sub_C`, `ApproximationType.FixesVal.val`, `ApproximationType.FixesVal.eventually_eq`, `ApproximationType.FixesVal.val_eq_of_eventually`, `ApproximationType.FixesVal.val_ne_zero`, `ApproximationType.IsAssocMinPoly`, `ApproximationType.exists_isAssocMinPoly`, `ApproximationType.one_lt_natDegree_of_isAssocMinPoly`, `ApproximationType.irreducible_of_isAssocMinPoly`, `exists_root_approxType_eq_of_not_fixesVal`, `eventually_valuation_sub_lt_root_of_fixesVal` (`ValuationTheory/Tame/ApproximationTypeAlgebraicBase.lean`)
+- `eventually_valuation_aeval_sub_lt_of_isAssocMinPoly`, `valuation_aeval_eq_of_isAssocMinPoly`, `isImmediate_adjoin_of_isAssocMinPoly`, `theorem8_26_exists`, `theorem8_26_unique` (`ValuationTheory/Tame/ApproximationTypeAlgebraic.lean`)
+
 ### Theorem 8.27
 
 - `isMaximalField_iff_forall_isTrivial_of_isImmediateType`, `isSphericallyComplete_iff_forall_isTrivial_of_isImmediateType` (`ValuationTheory/Tame/ApproximationType.lean`)
