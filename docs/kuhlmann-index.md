@@ -37,6 +37,20 @@ Lemma 5.6(d):
 
 - `isImmediate_iff_forall_exists_valuation_sub_lt` (`ValuationTheory/Tame/CoarseningImmediate.lean`)
 
+### Lemma 6.5
+
+- `IsVsDefectless.subextension` (`ValuationTheory/Tame/Corollary6_10Arbitrary.lean`)
+
+Partial: First half (subextension of a vs-defectless extension is vs-defectless).
+
+### Lemma 6.6
+
+- `isVsDefectless_iff_forall_finite_intermediateField` (`ValuationTheory/Tame/Corollary6_10Arbitrary.lean`)
+
+### Lemma 6.7
+
+- `exists_min_valuation_sub_of_isValuationBasis_subspace`, `exists_min_valuation_sub_of_isVsDefectless` (`ValuationTheory/Tame/Corollary6_10Arbitrary.lean`)
+
 ### Lemma 6.8
 
 - `isImmediate_sup_of_finite_isImmediate_of_isDefectlessIn` (`ValuationTheory/Tame/ImmediateCompositum.lean`)
@@ -48,8 +62,9 @@ Lemma 5.6(d):
 ### Corollary 6.10
 
 - `exists_isValuationBasis_of_isDefectlessIn_of_valuativeExtension`, `isSphericallyComplete_of_isValuationBasis_of_isSphericallyComplete`, `isMaximalField_of_isValuationBasis_of_isMaximalField`, `corollary6_10_of_mul_eq_finrank`, `corollary6_10_of_isDefectlessIn` (`ValuationTheory/Tame/Corollary6_10.lean`)
+- `IsVsDefectless`, `isSphericallyComplete_of_isVsDefectless`, `isMaximalField_of_isVsDefectless`, `isSphericallyComplete_of_forall_isValuationBasis`, `corollary6_10_of_forall_isValuationBasis`, `corollary6_10_of_forall_isDefectlessIn`, `corollary6_10_of_isHenselian_of_forall_isDefectlessIn` (`ValuationTheory/Tame/Corollary6_10Arbitrary.lean`)
 
-Partial: Finite extensions. Proved when `L/K` has a valuation basis, when `e(L/K) f(L/K) = [L : K]`, and when `L/K` is defectless with a unique extension of the valuation. The vs-defectless statement for extensions of arbitrary degree is not formalized, and the defectless statement without uniqueness of the extension is false.
+The arbitrary-degree vs-defectless form is formalized, together with the finite and algebraic valuation-basis and defectless forms; the defectless form requires uniqueness of the valuation extension.
 
 ### Lemma 6.12
 
