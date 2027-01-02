@@ -184,7 +184,7 @@ the result as well as its number. The book's public table of contents
 | 8 | Approximation types, maximal immediate extensions | Stage 8 (partial: approximation types, §8.1 Lemmas 8.1–8.4, maximal extensions, Theorem 8.24, Corollary 8.25, Theorems 8.27–8.28) |
 | 9 | Hensel's Lemma | Stages 4 and 8 |
 | 11 | Defect | Stages 6 and 8 |
-| 12 | Additive polynomials | Stage 8 (partial: §§12.1–12.2, Lemma 12.1, Theorems 12.2, 12.4, Corollary 12.3) |
+| 12 | Additive polynomials | Stage 8 (partial: §§12.1–12.2, Lemma 12.1, Theorems 12.2, 12.4, Corollary 12.3, Example 12.5) |
 | 13 | The tame and the wild valuation theory | Stage 8 |
 | 14 | Extremality, maximality, and defectless fields | Stage 8 |
 

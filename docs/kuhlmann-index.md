@@ -904,6 +904,11 @@ Partial: Henselian base and `Ω = K̃`. Separably / inseparably defectless varia
 ### Theorem 12.4
 
 - `IsPPolynomial.comp`, `IsAdditivePolynomial.comp`, `IsAdditivePolynomial.comp_add`, `AdditivePolyRing`, `AdditivePolyRing.phi`, `AdditivePolyRing.C`, `AdditivePolyRing.phi_mul_C`, `AdditivePolyRing.pDeg`, `AdditivePolyRing.natDegree_eq_pow_pDeg`, `AdditivePolyRing.pDeg_mul`, `AdditivePolyRing.exists_left_div_mod`, `AdditivePolyRing.isPrincipal_leftIdeal` (`ValuationTheory/Tame/AdditivePolyRing.lean`)
+- `AdditivePolyRing.exists_pow_pow_eq_of_perfect`, `AdditivePolyRing.exists_right_div_mod`, `AdditivePolyRing.isPrincipal_rightIdeal`, `AdditivePolyRing.exists_right_inter_eq_zero_of_not_perfect` (`ValuationTheory/Tame/AdditivePolyRingRight.lean`)
+
+### Example 12.5
+
+- `AdditivePolyRing.instSMul`, `AdditivePolyRing.smul_def`, `AdditivePolyRing.instModule`, `AdditivePolyRing.phi_surjective_iff_perfect`, `AdditivePolyRing.divisible_of_isAlgClosed`, `AdditivePolyRing.phi_sub_one_smul_one`, `AdditivePolyRing.phi_sub_one_ne_zero` (`ValuationTheory/Tame/AdditivePolyRingRight.lean`)
 
 ### Condition (12.9) and Lemma 12.25
 
