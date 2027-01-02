@@ -51,6 +51,13 @@ Theorem 14.47 is coming in a separate pull request.
   non-trivial (since for `c ∈ K` the trivial type `at(c, K)` satisfies `IsImmediateType`).
   Sources: `ValuationTheory/Tame/ApproximationTypeTranscendental.lean`,
   `ValuationTheory/Tame/ApproximationTypeAlgebraic.lean`.
+- **Lemma 8.12.** `IsPseudoCauchy.exists_root_isPseudoLimit_of_not_fixesVal` adds the hypothesis
+  that the pseudo-Cauchy sequence has no pseudo-limit in `K` (`¬ ∃ a : K, IsPseudoLimitIn c a`),
+  which Kuhlmann's statement does not assume. This hypothesis is a convenience for the formal proof
+  and is not needed for the mathematical statement: the proof passes through the associated
+  approximation type, which the formalization relates to the sequence under this assumption. The
+  book proves the lemma in general by factoring the polynomial over the algebraic closure.
+  Source: `ValuationTheory/Tame/PseudoCauchyKaplansky.lean`.
 
 ## Conventions and equivalent formulations
 
@@ -113,6 +120,14 @@ Theorem 14.47 is coming in a separate pull request.
   separable extensions; part (b) for general inseparable `K'/K` and part (d) are not formalized.
   Equation (7.22) is formalized for separable `K'/K` (`q_i = 1`).
   Sources: `docs/kuhlmann-index.md:405`, `docs/kuhlmann-index.md:479`.
+- **Proposition 8.11.** Only the valuation dichotomy is formalized
+  (`IsPseudoCauchy.fixesVal_or_eventually_strictAnti_eval`): the values of `f(aν)` are eventually
+  fixed or eventually strictly decreasing in multiplicative notation. The other half, that
+  `(f(aν))` is ultimately a pseudo-Cauchy sequence, is not formalized.
+  Source: `ValuationTheory/Tame/PseudoCauchyKaplansky.lean`.
+- **Lemmas 8.8–8.10 and 8.14–8.16.** These lemmas are not packaged as separate declarations.
+  Sources: `docs/kuhlmann-index.md`, `ValuationTheory/Tame/PseudoCauchyBasic.lean`,
+  `ValuationTheory/Tame/PseudoCauchyKaplansky.lean`.
 - **Lemma 8.20.** The union-of-chains construction is used for Theorem 8.22; it is not packaged
   as a separate statement of Lemma 8.20.
   Source: `docs/kuhlmann-index.md:513`.
