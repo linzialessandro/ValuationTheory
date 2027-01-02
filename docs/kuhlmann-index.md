@@ -569,6 +569,42 @@ Lemma 8.3(c):
 
 - `isValuativelyDenseIn_of_isImmediate_of_isDiscrete` (`ValuationTheory/Tame/ApproximationType.lean`)
 
+### Lemma 8.5
+
+- `IsPseudoCauchy.radius`, `IsPseudoCauchy.radius_eq`, `IsPseudoCauchy.radius_strictAnti`, `IsPseudoCauchy.radius_ne_zero`, `IsPseudoCauchy.isPseudoLimit_iff_val_sub_eq_radius`, `IsPseudoCauchy.isPseudoLimit_iff_val_sub_le_radius`, `IsPseudoCauchy.isPseudoLimit_or_eventually_val_sub_eq`, `IsPseudoCauchy.isPseudoLimitIn_or_eventually_val_sub_eq` (`ValuationTheory/Tame/PseudoCauchyBasic.lean`)
+
+### Corollary 8.6
+
+- `IsPseudoCauchy.strictAnti_val_or_eventually_val_eq` (`ValuationTheory/Tame/PseudoCauchyBasic.lean`)
+
+### Lemma 8.7
+
+- `isPseudoCauchy_of_strictAnti_radius` (`ValuationTheory/Tame/PseudoCauchyBasic.lean`)
+
+### Proposition 8.11
+
+- `IsPseudoCauchy.fixesVal_or_eventually_strictAnti_eval` (`ValuationTheory/Tame/PseudoCauchyKaplansky.lean`)
+
+### Lemma 8.12
+
+- `IsPseudoCauchy.exists_root_isPseudoLimit_of_not_fixesVal` (`ValuationTheory/Tame/PseudoCauchyKaplansky.lean`)
+
+### Lemma 8.13
+
+- `IsPseudoCauchy.isPseudoLimitIn_iff_not_fixesVal_X_sub_C` (`ValuationTheory/Tame/PseudoCauchyKaplansky.lean`)
+
+### Theorem 8.17
+
+- `IsPseudoCauchy.IsTranscendentalType`, `theorem8_17_exists`, `theorem8_17_unique` (`ValuationTheory/Tame/PseudoCauchyKaplansky.lean`)
+
+### Theorem 8.18
+
+- `IsPseudoCauchy.IsAssocMinPoly`, `IsPseudoCauchy.isAssocMinPoly_iff_toApproximationType`, `theorem8_18_exists`, `theorem8_18_unique` (`ValuationTheory/Tame/PseudoCauchyKaplansky.lean`)
+
+### Theorem 8.19
+
+- `isMaximalField_iff_forall_exists_isPseudoLimitIn`, `theorem8_19` (`ValuationTheory/Tame/PseudoCauchyKaplansky.lean`)
+
 ### Lemma 8.20
 
 - `chainCarrier` (`ValuationTheory/Tame/MaxUnion.lean`)

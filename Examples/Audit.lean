@@ -89,8 +89,9 @@ public import ValuationTheory.Tame.MaximalSphericallyComplete
 public import ValuationTheory.Tame.ApproximationType
 public import ValuationTheory.Tame.ApproximationTypeTranscendentalBase
 public import ValuationTheory.Tame.ApproximationTypeTranscendental
-public import ValuationTheory.Tame.ApproximationTypeAlgebraicBase
 public import ValuationTheory.Tame.ApproximationTypeAlgebraic
+public import ValuationTheory.Tame.PseudoCauchyBasic
+public import ValuationTheory.Tame.PseudoCauchyKaplansky
 public import ValuationTheory.Tame.FiniteExtensionMaximal
 public import ValuationTheory.Tame.Section13_11
 public import ValuationTheory.Tame.KaplanskyRemarkCounterexample
@@ -2924,3 +2925,39 @@ open ValuativeRel in
 #print axioms ValuativeRel.isImmediate_adjoin_of_isAssocMinPoly
 #print axioms ValuativeRel.theorem8_26_exists
 #print axioms ValuativeRel.theorem8_26_unique
+
+-- ValuationTheory/Tame/PseudoCauchyBasic.lean
+#print axioms ValuativeRel.IsPseudoCauchy.radius
+#print axioms ValuativeRel.IsPseudoCauchy.radius_eq
+#print axioms ValuativeRel.IsPseudoCauchy.radius_strictAnti
+#print axioms ValuativeRel.IsPseudoCauchy.radius_ne_zero
+#print axioms ValuativeRel.IsPseudoCauchy.isPseudoLimit_iff_val_sub_eq_radius
+#print axioms ValuativeRel.IsPseudoCauchy.isPseudoLimit_iff_val_sub_le_radius
+#print axioms ValuativeRel.IsPseudoCauchy.isPseudoLimit_or_eventually_val_sub_eq
+#print axioms ValuativeRel.IsPseudoCauchy.isPseudoLimitIn_or_eventually_val_sub_eq
+#print axioms ValuativeRel.IsPseudoCauchy.strictAnti_val_or_eventually_val_eq
+#print axioms ValuativeRel.isPseudoCauchy_of_strictAnti_radius
+#print axioms ValuativeRel.IsPseudoCauchy.toApproximationTypeOfNoLimit
+#print axioms ValuativeRel.IsPseudoCauchy.toApproximationType
+#print axioms ValuativeRel.IsPseudoCauchy.toApproximationType_support
+#print axioms ValuativeRel.IsPseudoCauchy.toApproximationType_isImmediateType
+#print axioms ValuativeRel.IsPseudoCauchy.toApproximationType_isTrivial_iff
+#print axioms ValuativeRel.IsPseudoCauchy.isPseudoLimit_iff_approxType_eq
+#print axioms ValuativeRel.IsPseudoCauchy.FixesVal
+#print axioms ValuativeRel.IsPseudoCauchy.fixesVal_iff_toApproximationType_fixesVal
+
+-- ValuationTheory/Tame/PseudoCauchyKaplansky.lean
+#print axioms ValuativeRel.IsPseudoCauchy.exists_root_isPseudoLimit_of_not_fixesVal
+#print axioms ValuativeRel.IsPseudoCauchy.fixesVal_or_eventually_strictAnti_eval
+#print axioms ValuativeRel.IsPseudoCauchy.isPseudoLimitIn_iff_not_fixesVal_X_sub_C
+#print axioms ValuativeRel.IsPseudoCauchy.IsTranscendentalType
+#print axioms ValuativeRel.IsPseudoCauchy.IsAssocMinPoly
+#print axioms ValuativeRel.IsPseudoCauchy.isAssocMinPoly_iff_toApproximationType
+#print axioms ValuativeRel.IsPseudoCauchy.not_exists_isPseudoLimitIn_of_isTranscendentalType
+#print axioms ValuativeRel.IsPseudoCauchy.not_exists_isPseudoLimitIn_of_isAssocMinPoly
+#print axioms ValuativeRel.theorem8_17_exists
+#print axioms ValuativeRel.theorem8_17_unique
+#print axioms ValuativeRel.theorem8_18_exists
+#print axioms ValuativeRel.theorem8_18_unique
+#print axioms ValuativeRel.isMaximalField_iff_forall_exists_isPseudoLimitIn
+#print axioms ValuativeRel.theorem8_19
